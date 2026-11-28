@@ -139,6 +139,50 @@ Result: **366 pads + 140 datasheet rules OK**, DRC 0 unconnected, only the 5 int
 - **LED data**: 74AHCT1G125 buffer (TTL input takes the open-drain PB6 with the core's 2.2 k pull-up to 5 V, `modules/ws2812`),
   33 R series resistor, then D1-D5 and on to column 1 (J6 -> column J5).
 
+## Core PCB – status (built, routed, verified)
+Own layout of the **MBHP_CORE_STM32F4** circuit (`ucapps.de/mbhp/mbhp_core_stm32f4.pdf`, T. Klose 2013-10-19; the original
+layout by SmashTV is not published). `core/build_core.py` -> `core/core.kicad_pcb`, routed with `./route.sh core`, Gerbers in
+`fab/core.zip`. Result: **298 pads + 57 connector labels + 10 buffer paths OK**, DRC 0 errors / 0 warnings / 0 unconnected.
+For own use: the circuit is (C) T. Klose, midibox.org ("All rights reserved"); do not sell or publish the board files.
+- **Board** 140 x 92 mm, 2 layers, 4 x M3 in the corners. The STM32F407G-DISC1 plugs in turned 90 deg: USB OTG (MIDI) at the
+  left board edge, ST-LINK USB to the right (outline + arrows on the silkscreen, so it cannot go in 180 deg wrong).
+- **Discovery sockets SK1/SK2** (2x25 female, 8.5 mm): positions from ST UM1472 Rev 9, Figure 5 (outer rows 53.34 mm apart,
+  6.33 mm from the edges, lowest row 2.22 mm above the OTG edge); pad numbers = Discovery pin numbers (UM1472 Table 7).
+- **Connectors**: same pin numbering as the original and as the left/column PCBs (pin 2r-1 left / 2r right column of row r,
+  row 1 = Vs/Vd). Top edge J10A, J16, J5B, J5A; bottom edge J11E, J4B, J10B, J4A; right J19, J8/9 (ref `J8_9`), J15B, J15A;
+  small headers J15_S, J18 (CAN), J2 (5 V), J17 (USB power). Every GPIO checked by `verify_core.py` twice: the label in the
+  ucapps drawing and the Discovery pin position from UM1472.
+- **IC1 74HCT541** buffers SO/SC/RC1/RC2 of SPI1 (J8/9) and SPI2 (J19) to 5 V; SI comes back direct (PB14, PB4, 5 V tolerant).
+  **IC2 74HC595** makes D0-D7 for J15 (SCLK PD6, RCLK PD3, SER = RS PA8, OE = RW PC11, D7 read back on PD7 -
+  `mios32/STM32F4xx/mios32_board.c`); R33 4x1k pull-ups on RW/E1/E2/RS to VLCD.
+- **J15_S: jumper 2-3 (3V3) for the OLEDs** (see Power below), 1-2 only for 5 V character LCDs.
+- **SD socket** (TE 2041021) on J16 = SPI0, CS = RC1 = PB2 (`include/mios32/mios32_sdcard.h`), card slot at the left edge
+  under the Discovery. Added to the original: C16 100 n at the SD supply.
+- **Under the Discovery** (8.5 mm socket height, through-hole pins of its SWD/jumpers/crystals/audio jack stick out below)
+  only low parts: SD socket, C16, the 4 IIC pull-ups. IC1/IC2 (7.6 mm in sockets), T1 and the trimmers are next to it.
+- **VERIFY before ordering**: Piher PT6-H pin order (1/3 ends, 2 wiper) against the trimmer you buy; BC337 is C-B-E (2N3904
+  is E-B-C: turn it round); TE 2041021 variant and footprint against the socket you buy; socket height >= 8.5 mm.
+
+| Ref | Part | Qty |
+|---|---|---|
+| SK1, SK2 | female header 2x25, 2.54 mm, 8.5 mm high | 2 |
+| J10A, J10B, J16, J5A, J5B, J11E, J4A, J4B, J19, J8_9 | box header 2x5 (IDC, "Wannenstecker") | 10 |
+| J15A, J15B | box header 2x8 | 2 |
+| J15_S | pin header 1x3 + jumper | 1 |
+| J2, J17, J18 | pin header 1x2 (+ jumper on J17 if the Discovery is powered from its USB) | 3 |
+| IC1 | 74HCT541 (DIP-20) + socket | 1 |
+| IC2 | 74HC595 (DIP-16) + socket | 1 |
+| T1 | BC337 (TO-92) | 1 |
+| D1 | 1N4148 | 1 |
+| R7a, R7b, R8a, R8b | 2.2 k | 4 |
+| R11, R13 | 1 k | 2 |
+| R12 | 10 k | 1 |
+| R33 | 4 x 1 k SIL-5, common pin 1 | 1 |
+| P1, P2 | 10 k trimmer, Piher PT6 horizontal | 2 |
+| C14, C15, C16 | 100 n ceramic, 2.5 mm | 3 |
+| SD1 | SD socket TE 2041021 | 1 |
+| – | STM32F407G-DISC1 | 1 |
+
 ## Power (revised after reading the Newhaven datasheet, p. 6/7)
 - **Newhaven in jumper option #1**: on every display move the 0 R from **R14 to R15**. Then the boost converter runs from
   BC_VDD (pin 3) = 5 V: **150 mA typ / 170 mA max at 100 % on**, and VDD (pin 2) 3.3 V only feeds the logic (200 uA).

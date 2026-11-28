@@ -102,7 +102,7 @@ while y < H - 3:
 # GND pins of connectors, encoders and small keys: full connection to the planes (return current between boards must see a low impedance)
 for f in b.GetFootprints():
     ref = f.GetReference()
-    if ref[0] == "J" or ref.startswith("EN") or (ref[0] == "S" and ref[1].isdigit()):     # connectors, encoders, small keys
+    if ref[0] == "J" or ref.startswith("EN") or ref.startswith("SK") or (ref[0] == "S" and ref[1].isdigit()):     # connectors, sockets, encoders, small keys
         for pd in f.Pads():
             if pd.GetNetname() == "GND":
                 pd.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
