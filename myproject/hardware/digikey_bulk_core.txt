@@ -1,0 +1,17 @@
+1, 497-16287-ND, STM32F407G-DISC1 Discovery board (the MCU of the core)
+2, S7128-ND, Sullins PPPC252LFBN-RC 2x25 female socket 8.5 mm, SK1 + SK2 (Discovery plugs in)
+2, CD74HCT541E, IC1 74HCT541 DIP-20 TI (1 + 1) - SN74HCT541N out of stock until 2027
+2, SN74HC595N, IC2 74HC595 DIP-16 (1 + 1)
+1, 1-2199298-6, DIP-20 socket for IC1
+1, 1-2199298-4, DIP-16 socket for IC2
+5, K104K15X7RF5TL2, 100 nF disc 2.5 mm, C14 C15 C16 (3 + 2)
+10, CFR-25JB-52-2K2, 2.2k 1/4 W axial, R7a R8a R7b R8b (R7b = pull-up of the LED data line PB6 on J4B - required)
+2, 4605X-101-102LF, R33 4x1k bussed SIP-5 (pull-ups RS/RW/E1/E2) (1 + 1)
+1, 1528-4682-ND, Adafruit 4682 microSD breakout (3V) on J16 - SD1 TE 2041021-4 obsolete, leave SD1 empty
+10, 61201021621, box header 2x5: J8/9 J4B J11E J19 J16 J4A J5A J5B J10A J10B
+3, 61300211121, pin header 1x2: J2 (5 V in), J17 (+1)
+2, 60900213421, jumper 2.54 mm for J15_S (set to 3V3 for the OLEDs) (+1)
+4, 61201023021, IDC socket 2x5 for ribbon: SD cable on J16 + 2 spare
+4, 732-2103-ND, IDC socket 2x8 (Wurth 61201623021) spares for the OLED bus cable
+1, 1866-2138-ND, Mean Well GST40A05-P1J 5 V 5 A adapter, 2.1 x 5.5 plug (C13 mains cord not included)
+1, PJ-005A, DC jack panel mount for the rear wall (2.0 mm pin = fits 2.1 mm plugs)

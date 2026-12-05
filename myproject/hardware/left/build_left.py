@@ -38,7 +38,8 @@ for c, name in enumerate(trans):
       padnets={"1": "KEY_" + name, "2": "GND"}, value="KEY_" + name)
     din = "LED_IN" if c == 0 else "LED_D%d" % c
     dout = "LED_OUT" if c == 4 else "LED_D%d" % (c + 1)
-    P("seq4oled", "LED_SK6812MINI-E_ReverseMount_Cut3.5x3.1", "D%d" % (c + 1), KX[c], Y_T + 5.08,
+    # reverse mount: soldered on the BOTTOM, lens up through the cut-out into the switch (first batch: F.Cu = wrong)
+    P("seq4oled", "LED_SK6812MINI-E_ReverseMount_Cut3.5x3.1", "D%d" % (c + 1), KX[c], Y_T + 5.08, back=True,
       padnets={"1": "VLED", "2": dout, "3": "GND", "4": din}, value="SK6812MINI-E")
     P("Capacitor_SMD", "C_0603_1608Metric", "CL%d" % (c + 1), KX[c] + 9.525, Y_T + 5.08, rot=90,
       padnets={"1": "VLED", "2": "GND"}, value="100nF")

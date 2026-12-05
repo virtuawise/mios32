@@ -183,6 +183,25 @@ For own use: the circuit is (C) T. Klose, midibox.org ("All rights reserved"); d
 | SD1 | SD socket TE 2041021 | 1 |
 | – | STM32F407G-DISC1 | 1 |
 
+## SK6812MINI-E on the wrong side (first batch) – LED board fix
+The first batch of column + left PCBs (commit c021f9b7, `fab/column.zip` / `left.zip` of 25 Nov) has the reverse-mount
+SK6812MINI-E footprints on **F.Cu**. A reverse-mount LED is soldered on the side of its pads with the body through the
+cut-out, so on F.Cu its lens points **down** into the case (KiCad's 3D model: body 0.84 mm into the hole). Mounting it
+lens-up on the top pads is impossible: the mirrored part puts VDD/GND on the data pads in every orientation.
+- **Future boards:** `build_column.py` / `build_left.py` place the LEDs on **B.Cu** (`back=True`), boards re-routed,
+  verify + DRC clean, new Gerbers in `fab/column.zip` / `fab/left.zip` (`fab/make_gerbers.sh`).
+- **First batch:** `ledboard/` – a 1.6 mm board screwed flat against the bottom of each key PCB on the same M1.6 stack
+  screws (+1.6 mm longer). LEDs reverse-mounted on its bottom, lens up through its own cut-out and the empty cut-out of
+  the key PCB. NPTH clearance holes for every MX pin (+ solder), post and peg; top = VLED plane, bottom = GND + data, all
+  parts on the bottom, headers cut flush on top. `ledcol` 90.6 x 66.5 mm (12 LEDs, 4x), `ledleft` 98.3 x 27.5 mm (5 LEDs).
+  `ledboard/run.sh` builds + DRC (0 errors, 0 unconnected); `verify_fit.py` checks against the first-batch PCBs from git:
+  every LED centred under a cut-out, 91 pins/holes cleared, pinout + chain -> OK. Gerbers `fab/ledcol.zip`, `fab/ledleft.zip`.
+- **Wiring (1:1 three-wire cables, 1 VLED, 2 data, 3 GND):** left PCB J6 -> ledleft J1; ledleft J2 -> ledcol(1) J1;
+  ledcol(n) J2 -> ledcol(n+1) J1; every ledcol J3 -> J5 of its column PCB (5 V for the OLED boost). Column J6 unused.
+  **Left PCB wire mod:** LED_IN (R40, end towards the top edge) -> J6 pin 2 on the top side, since the empty D1..D5 pads
+  break the chain to J6.
+- Parts per set: 17 x 100 nF 0603, 5 x 10 uF 0805, 53 x SK6812MINI-E (Adafruit 4960), 10 x 1x3 header.
+
 ## Power (revised after reading the Newhaven datasheet, p. 6/7)
 - **Newhaven in jumper option #1**: on every display move the 0 R from **R14 to R15**. Then the boost converter runs from
   BC_VDD (pin 3) = 5 V: **150 mA typ / 170 mA max at 100 % on**, and VDD (pin 2) 3.3 V only feeds the logic (200 uA).
@@ -237,7 +256,7 @@ plate opening, every standoff >= 1 mm from cut-outs/holes/edge -> **OK**. DRC of
 | 3F + 1T cap (small keys) | top 14.9, travel 1 | APEM: 1T h = 14.9 mm, 3F travel 1 mm | **3.3 mm** (pressed 2.3) |
 | MX housing | top 11.6 | plate + 6.6 mm (Cherry MX) | flush with the panel top |
 | MX + 18 mm cap (big keys) | top ~19-20, travel 4 | cap height depends on the profile – **VERIFY with the sample caps** | ~8 mm (pressed ~4) |
-| Newhaven glass | 2.5 – 8.5 | module 6.0 mm thick (datasheet), soldered on its pins over a 2.5 mm spacer | 1.5 mm below the panel back |
+| Newhaven glass | 4.5 – 8.5 | module 6.0 mm incl. the folded glass ribbon (~2 mm below its PCB, measured), on a 4.5 mm spacer: ribbon 0.75 mm above the SOIC 74HC165s | 1.5 mm below the panel back |
 | EC11E15244G1 shaft ("20 mm") | top 24.5 | Alps drawing 5 (p.206): 4.5 mm body + 20 mm shaft above the mounting surface; bushing top ~11.5 | ~12.9 mm shaft for the knob (not 8.4) |
 | Beat LED 3 mm | top ~10.3 | 5 mm LED spacer + 5.3 mm LED body – **VERIFY** (or a light pipe) | in the 3.2 mm hole |
 Consequences already applied: the Newhaven is soldered directly (a 1x20 socket would put the glass at 14.5 mm, above the

@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soldeer-guide SEQ</title>
+<style>
+:root {
+  --bg: #f6f5f1; --panel: #ffffff; --ink: #1d1d1b; --muted: #6b6a64; --line: #e2e0d8;
+  --pcb: #2f6b45; --pcb-edge: #1f4d31; --pad: #c9a64b; --pad-dim: rgba(201,166,75,.35);
+  --accent: #e8590c; --accent-soft: rgba(232,89,12,.18); --done: #2b8a3e; --done-soft: rgba(43,138,62,.22);
+  --pin1: #e03131; --warn-bg: #fff4e6; --warn-ink: #8a3b00; --test-bg: #e7f5ff; --test-ink: #0b4f80;
+  --chip: #f1efe8; --chip-done: #d3f0da;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161615; --panel: #1f1f1d; --ink: #ecebe6; --muted: #a09e96; --line: #33322e;
+    --pcb: #24563a; --pcb-edge: #17391f; --pad: #d6b45a; --pad-dim: rgba(214,180,90,.30);
+    --accent: #ff8a3d; --accent-soft: rgba(255,138,61,.22); --done: #51cf66; --done-soft: rgba(81,207,102,.22);
+    --pin1: #ff6b6b; --warn-bg: #3a2410; --warn-ink: #ffc078; --test-bg: #10293d; --test-ink: #8cc8f5;
+    --chip: #2a2926; --chip-done: #1f3d27;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161615; --panel: #1f1f1d; --ink: #ecebe6; --muted: #a09e96; --line: #33322e;
+  --pcb: #24563a; --pcb-edge: #17391f; --pad: #d6b45a; --pad-dim: rgba(214,180,90,.30);
+  --accent: #ff8a3d; --accent-soft: rgba(255,138,61,.22); --done: #51cf66; --done-soft: rgba(81,207,102,.22);
+  --pin1: #ff6b6b; --warn-bg: #3a2410; --warn-ink: #ffc078; --test-bg: #10293d; --test-ink: #8cc8f5;
+  --chip: #2a2926; --chip-done: #1f3d27;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+header { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+h1 { font-size: 17px; margin: 0 8px 0 0; font-weight: 650; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button { border: 0; background: var(--panel); color: var(--ink); padding: 6px 12px; font: inherit; font-size: 14px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.progress { flex: 1 1 160px; min-width: 140px; display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+.bar { flex: 1; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+.bar > i { display: block; height: 100%; background: var(--done); width: 0; transition: width .2s; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 16px; padding: 16px; max-width: 1400px; margin: 0 auto; }
+@media (max-width: 860px) { main { grid-template-columns: 1fr; } .mapwrap { position: static !important; } }
+.steps { display: flex; flex-direction: column; gap: 8px; }
+.step { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; cursor: pointer; }
+.step.active { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.step.complete { opacity: .62; }
+.step.complete.active { opacity: 1; }
+.step h3 { margin: 0; font-size: 15px; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.step h3 .n { color: var(--muted); font-variant-numeric: tabular-nums; min-width: 1.6em; }
+.step h3 .pkg { font-weight: 400; color: var(--muted); font-size: 13px; }
+.step h3 .cnt { margin-left: auto; font-weight: 500; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.step .side { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .04em; padding: 1px 6px; border-radius: 4px; background: var(--ink); color: var(--bg); }
+.step .dk { margin: 4px 0 0; font-size: 12.5px; color: var(--muted); }
+.step .dk a { color: inherit; }
+.step .dk code { font-size: 12px; }
+.step .note { margin: 6px 0 0; font-size: 13.5px; color: var(--muted); }
+.step.active .note { color: var(--ink); }
+.warn { margin: 8px 0 0; padding: 8px 10px; border-radius: 8px; background: var(--warn-bg); color: var(--warn-ink); font-size: 13.5px; }
+.step.test { background: var(--test-bg); color: var(--test-ink); border-color: transparent; }
+.step.test .note { color: var(--test-ink); }
+.chips { display: none; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.step.active .chips { display: flex; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 6px; background: var(--chip); border: 1px solid transparent; font-size: 13px; cursor: pointer; user-select: none; }
+.chip input { margin: 0; accent-color: var(--done); }
+.chip.done { background: var(--chip-done); }
+.chip.hot { border-color: var(--accent); }
+.chip small { color: var(--muted); font-variant-numeric: tabular-nums; }
+.allbtn { margin-top: 8px; font: inherit; font-size: 12.5px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 6px; padding: 3px 8px; cursor: pointer; display: none; }
+.step.active .allbtn { display: inline-block; }
+.mapwrap { position: sticky; top: 72px; align-self: start; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+.maphead { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 8px; font-size: 13px; color: var(--muted); }
+svg { width: 100%; height: auto; display: block; max-height: calc(100vh - 170px); }
+.legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; background: var(--c); }
+.copysel { display: none; }
+.copysel.on { display: inline-flex; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Soldeer-guide</h1>
+  <div class="seg" id="boardsel"></div>
+  <div class="seg copysel" id="copysel" title="Column-PCB: welk van de 4 borden"></div>
+  <div class="progress"><div class="bar"><i id="bar"></i></div><span id="ptext"></span></div>
+</header>
+<main>
+  <div class="steps" id="steps"></div>
+  <div class="mapwrap">
+    <div class="maphead">
+      <span id="maptitle"></span>
+      <div class="seg" id="sidesel">
+        <button data-side="boven" aria-pressed="true">Bovenkant</button>
+        <button data-side="onder" aria-pressed="false">Onderkant</button>
+      </div>
+    </div>
+    <svg id="map" xmlns="http://www.w3.org/2000/svg"></svg>
+    <div class="legend">
+      <span style="--c: var(--accent)">huidige stap</span>
+      <span style="--c: var(--done)">gesoldeerd</span>
+      <span style="--c: var(--pin1)">pin 1 / polariteit</span>
+      <span style="--c: transparent; outline: 1px dashed var(--muted)">gestippeld = andere kant</span>
+    </div>
+    <div class="legend" id="probelegend" hidden>
+      <b>Meetpunten:</b>
+      <span style="--c: #e03131">rode pen: +5 V</span>
+      <span style="--c: #e8a200">rode pen: +3,3 V</span>
+      <span style="--c: #1c7ed6">zwarte pen: GND</span>
+    </div>
+  </div>
+</main>
+<script>
+const BOARDS = /*DATA*/null;
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+let state = store.get("sg-state", { board: "left", copy: 1, step: 0, side: "boven" });
+let hot = null;
+const $ = id => document.getElementById(id);
+const board = () => BOARDS.find(b => b.key === state.board) || BOARDS[0];
+const doneKey = () => "sg-done-" + state.board + (board().mult > 1 ? "-" + state.copy : "");
+let done = new Set(store.get(doneKey(), []));
+const save = () => { store.set("sg-state", state); store.set(doneKey(), [...done]); };
+const fmt = v => v.toFixed(1).replace(".", ",");
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+
+function renderHeader() {
+  const bs = $("boardsel"); bs.innerHTML = "";
+  for (const b of BOARDS) {
+    const btn = document.createElement("button"); btn.textContent = b.name + (b.mult > 1 ? " (×" + b.mult + ")" : "");
+    btn.setAttribute("aria-pressed", b.key === state.board);
+    btn.onclick = () => { state.board = b.key; state.step = 0; done = new Set(store.get(doneKey(), [])); autoSide(); save(); renderAll(); };
+    bs.appendChild(btn);
+  }
+  const cs = $("copysel"); cs.innerHTML = ""; cs.classList.toggle("on", board().mult > 1);
+  for (let i = 1; i <= board().mult; i++) {
+    const btn = document.createElement("button"); btn.textContent = "Bord " + i; btn.setAttribute("aria-pressed", i === state.copy);
+    btn.onclick = () => { state.copy = i; done = new Set(store.get(doneKey(), [])); save(); renderAll(); };
+    cs.appendChild(btn);
+  }
+  for (const btn of $("sidesel").children) btn.setAttribute("aria-pressed", btn.dataset.side === state.side);
+}
+
+function progress() {
+  const b = board(); let tot = 0, d = 0;
+  for (const s of b.steps) for (const r of s.refs || []) { tot++; if (done.has(r)) d++; }
+  const jp = b.key === "column";  // only one CS jumper per board is made
+  if (jp) { const j = b.steps.find(s => (s.refs || []).some(r => r.startsWith("JP"))); if (j) { tot -= j.refs.length - 1; d = d - j.refs.filter(r => done.has(r)).length + Math.min(1, j.refs.filter(r => done.has(r)).length); } }
+  $("bar").style.width = (tot ? 100 * d / tot : 0) + "%";
+  $("ptext").textContent = d + " / " + tot + " onderdelen";
+}
+
+function stepComplete(s) {
+  if (!s.refs) return false;
+  if (s.refs.some(r => r.startsWith("JP"))) return s.refs.some(r => done.has(r));
+  return s.refs.every(r => done.has(r));
+}
+
+function renderSteps() {
+  const b = board(), box = $("steps"); box.innerHTML = "";
+  let n = 0;
+  b.steps.forEach((s, i) => {
+    const d = document.createElement("div");
+    d.className = "step" + (s.test ? " test" : "") + (i === state.step ? " active" : "") + (stepComplete(s) ? " complete" : "");
+    const sides = new Set((s.refs || []).map(r => b.parts[r].side));
+    const sideTag = sides.has("onder") ? '<span class="side">ONDERKANT</span>' : "";
+    const cnt = s.refs ? s.refs.filter(r => done.has(r)).length + "/" + s.refs.length : "";
+    d.innerHTML = `<h3><span class="n">${s.test ? "✓" : ++n}</span>${s.t} <span class="pkg">${s.pkg || ""}</span> ${sideTag}<span class="cnt">${cnt}</span></h3>`
+      + (s.warn ? `<div class="warn">${s.warn}</div>` : "")
+      + (s.dk ? `<p class="dk">Digi-Key: ${s.dk.map(([pn, url]) => url ? `<a href="${url}" target="_blank" onclick="event.stopPropagation()"><code>${pn}</code></a>` : `<code>${pn}</code>`).join(" · ")}</p>` : "")
+      + `<p class="note">${s.note || ""}</p>`;
+    if (s.refs) {
+      const chips = document.createElement("div"); chips.className = "chips";
+      for (const r of s.refs) {
+        const p = b.parts[r];
+        const c = document.createElement("label"); c.className = "chip" + (done.has(r) ? " done" : "") + (hot === r ? " hot" : "");
+        c.title = `${p.val} – ${p.fp}\nx ${fmt(p.x)} mm, y ${fmt(p.y)} mm vanaf linksboven (bovenaanzicht), ${p.side}kant`;
+        c.innerHTML = `<input type="checkbox" ${done.has(r) ? "checked" : ""}> ${r} <small>${fmt(p.x)} / ${fmt(p.y)}</small>`;
+        c.querySelector("input").onchange = e => { e.target.checked ? done.add(r) : done.delete(r); save(); renderAll(); };
+        c.onmouseenter = () => { hot = r; renderMap(); };
+        c.onmouseleave = () => { hot = null; renderMap(); };
+        c.onclick = e => e.stopPropagation();
+        chips.appendChild(c);
+      }
+      d.appendChild(chips);
+      if (!s.refs.some(r => r.startsWith("JP"))) {
+        const all = document.createElement("button"); all.className = "allbtn";
+        const allDone = s.refs.every(r => done.has(r));
+        all.textContent = allDone ? "Alles uitvinken" : "Alles aanvinken";
+        all.onclick = e => { e.stopPropagation(); s.refs.forEach(r => allDone ? done.delete(r) : done.add(r)); save(); renderAll(); };
+        d.appendChild(all);
+      }
+    }
+    d.onclick = () => { if (state.step !== i) { state.step = i; autoSide(); save(); renderAll(); } };
+    box.appendChild(d);
+  });
+}
+
+function renderMap() {
+  const b = board(), svg = $("map"), M = 3, mirror = state.side === "onder";
+  svg.innerHTML = "";
+  const G = (b.steps[state.step] || {}).probe ? 8 : 0;   // test step: label strips above and below the board
+  svg.setAttribute("viewBox", `${-M} ${-M - G} ${b.w + 2 * M} ${b.h + 2 * M + 2 * G}`);
+  const X = x => mirror ? b.w - x : x;
+  const css = getComputedStyle(document.documentElement);
+  const C = k => css.getPropertyValue(k).trim();
+  el("rect", { x: 0, y: 0, width: b.w, height: b.h, rx: 1.2, fill: C("--pcb"), stroke: C("--pcb-edge"), "stroke-width": .6 }, svg);
+  el("text", { x: b.w / 2, y: 3.2, "text-anchor": "middle", "font-size": 2.4, fill: "rgba(255,255,255,.55)" }, svg).textContent =
+    (b.key === "left" ? "achterkant / boven" : b.key === "core" ? "componentenkant / boven" : "achterkant (OLED) / boven") + (mirror ? " – gezien van ONDER" : "");
+  const step = b.steps[state.step] || {}, cur = new Set(step.refs || step.show || []);   // show = highlight only (no checkboxes)
+  const parts = Object.values(b.parts);
+  const drawPad = (p, fill, g) => {
+    const cx = X(p.x), cy = p.y, a = mirror ? p.a : -p.a;
+    const t = `rotate(${a} ${cx} ${cy})`;
+    if (p.s === "circle" || (p.k === "np_thru_hole")) el("ellipse", { cx, cy, rx: p.w / 2, ry: p.h / 2, fill, transform: t }, g);
+    else el("rect", { x: cx - p.w / 2, y: cy - p.h / 2, width: p.w, height: p.h, rx: p.s === "rect" ? 0 : Math.min(p.w, p.h) * .25, fill, transform: t }, g);
+  };
+  // all pads, dim
+  const base = el("g", {}, svg);
+  for (const pt of parts) {
+    const hole = pt.fp.startsWith("MountingHole");
+    for (const pd of pt.pads) drawPad(pd, hole ? "#111" : C("--pad-dim"), base);
+  }
+  // done parts
+  for (const pt of parts) if (done.has(pt.ref) && pt.box && !cur.has(pt.ref)) {
+    const [x0, y0, x1, y1] = pt.box;
+    el("rect", { x: Math.min(X(x0), X(x1)), y: y0, width: x1 - x0, height: y1 - y0, fill: C("--done-soft"), stroke: C("--done"), "stroke-width": .3,
+      "stroke-dasharray": (pt.side === "onder") !== mirror ? "1 .7" : "none" }, svg);
+  }
+  // current step
+  const hl = el("g", {}, svg);
+  for (const r of cur) {
+    const pt = b.parts[r]; if (!pt || !pt.box) continue;
+    const [x0, y0, x1, y1] = pt.box, other = (pt.side === "onder") !== mirror, isHot = hot === r, isDone = done.has(r);
+    const col = isDone ? C("--done") : C("--accent");
+    el("rect", { x: Math.min(X(x0), X(x1)) - .4, y: y0 - .4, width: x1 - x0 + .8, height: y1 - y0 + .8, rx: .6,
+      fill: isDone ? C("--done-soft") : C("--accent-soft"), stroke: col, "stroke-width": isHot ? .9 : .45, "stroke-dasharray": other ? "1.2 .8" : "none" }, hl);
+    for (const pd of pt.pads) drawPad(pd, step.pol && pd.n === (step.pin1 || "1") ? C("--pin1") : C("--pad"), hl);
+    if (cur.size > 8 && !isHot) continue;
+    const lx = (X(x0) + X(x1)) / 2, ly = y0 - 1.1, fs = Math.max(1.8, Math.min(3, (x1 - x0) * .9));
+    const tx = el("text", { x: lx, y: ly < 2 ? y1 + fs + .4 : ly, "text-anchor": "middle", "font-size": isHot ? fs * 1.3 : fs, "font-weight": 700,
+      fill: col, stroke: C("--panel"), "stroke-width": .5, "paint-order": "stroke" }, hl);
+    tx.textContent = r;
+  }
+  // test steps: measuring points - small ring on the pad, label in a box beside it with a leader line, labels never overlap
+  const probes = [];
+  for (const [r, n, label, kind, raw] of step.probe || []) {
+    const pt = b.parts[r]; if (!pt) continue;
+    const pd = pt.pads.find(q => q.n === n); if (!pd) continue;
+    probes.push({ r, pd, label: raw ? label : `${label}  (${r} pin ${n})`, col: kind === "gnd" ? "#1c7ed6" : kind === "v3" ? "#e8a200" : "#e03131", cx: X(pd.x), cy: pd.y });
+  }
+  if (probes.length) {
+    el("rect", { x: -M, y: -M, width: b.w + 2 * M, height: b.h + 2 * M, fill: "rgba(0,0,0,.35)" }, hl);   // dim the board
+    const FS = 2.3, BH = FS + 1.4;
+    const defs = el("defs", {}, hl);
+    const mk = el("marker", { id: "arw", viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 4, markerHeight: 4, orient: "auto" }, defs);
+    el("path", { d: "M0,0 L10,5 L0,10 z", fill: "#fff" }, mk);
+    // one short label per part (J1, C9 ...) OUTSIDE the board - strip above for the upper half, below for the lower half -
+    // with one arrow to that part; the ring colours say which pad is +5 V / 3,3 V / GND (legend under the map)
+    const groups = [];
+    for (const p of probes) { let g = groups.find(g => g.r === p.r); if (!g) groups.push(g = { r: p.r, ps: [] }); g.ps.push(p); }
+    for (const p of probes) { drawPad(p.pd, p.col, hl); el("circle", { cx: p.cx, cy: p.cy, r: 1.35, fill: "none", stroke: "#fff", "stroke-width": .35 }, hl); }
+    const LF = 3, LH = LF + 1.4;
+    for (const g of groups) { g.cx = g.ps.reduce((a, p) => a + p.cx, 0) / g.ps.length; g.cy = g.ps.reduce((a, p) => a + p.cy, 0) / g.ps.length; g.top = g.cy < b.h / 2; }
+    for (const top of [true, false]) {
+      let right = -1e9;
+      for (const g of groups.filter(g => g.top === top).sort((u, v) => u.cx - v.cx)) {
+        const w = g.r.length * LF * .62 + 2, x = Math.max(right + 1.5, Math.max(-M + .5, Math.min(b.w + M - .5 - w, g.cx - w / 2)));
+        right = x + w;
+        const ly = top ? -M - 1.5 - LH / 2 : b.h + M + 1.5 + LH / 2, ay = top ? ly + LH / 2 : ly - LH / 2, ax = x + w / 2;
+        const tgt = g.ps.reduce((a, p) => (top ? p.cy < a.cy : p.cy > a.cy) ? p : a);   // the pad nearest the label
+        const dx = tgt.cx - ax, dy = tgt.cy - ay, d = Math.hypot(dx, dy) || 1;
+        el("line", { x1: ax, y1: ay, x2: tgt.cx - dx / d * 1.7, y2: tgt.cy - dy / d * 1.7, stroke: "#fff", "stroke-width": .55, "marker-end": "url(#arw)" }, hl);
+        el("rect", { x, y: ly - LH / 2, width: w, height: LH, rx: .8, fill: "#fff" }, hl);
+        const tx = el("text", { x: ax, y: ly + LF * .36, "font-size": LF, "font-weight": 700, fill: "#111", "text-anchor": "middle" }, hl);
+        tx.textContent = g.r;
+      }
+    }
+  }
+  $("probelegend").hidden = !probes.length;
+  $("maptitle").textContent = `${b.name}${b.mult > 1 ? " – bord " + state.copy : ""} · ${fmt(b.w)} × ${fmt(b.h)} mm`;
+}
+
+// show the map from the side the current step's parts are on (bottom-side parts -> "Onderkant")
+function autoSide() {
+  const b = board(), s = b.steps[state.step] || {}, rs = (s.refs || s.show || []).map(r => b.parts[r]).filter(Boolean);
+  if (rs.length && rs.every(p => p.side === "onder")) state.side = "onder";
+  else if (rs.length && rs.every(p => p.side === "boven")) state.side = "boven";
+}
+
+function renderAll() { renderHeader(); renderSteps(); renderMap(); progress(); }
+for (const btn of $("sidesel").children) btn.onclick = () => { state.side = btn.dataset.side; save(); renderAll(); };
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowDown" || e.key === "j") { state.step = Math.min(board().steps.length - 1, state.step + 1); autoSide(); save(); renderAll(); }
+  if (e.key === "ArrowUp" || e.key === "k") { state.step = Math.max(0, state.step - 1); autoSide(); save(); renderAll(); }
+});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", renderMap);
+// open the side that the current step is on
+renderAll();
+</script>
+</body>
+</html>

@@ -21,7 +21,7 @@ cur = None; mode = 'G01'; segs = []
 for ln in body:
     ln = ln.strip()
     if ln in ('G01*', 'G02*', 'G03*'): mode = ln[:3]; continue
-    if ln == 'G75*': continue
+    if ln == 'G75*' or re.match(r'D\d+\*$', ln) or ln.startswith('%T'): continue   # aperture switch (0.05 mm footprint cut-outs) / X2 attributes
     m = re.match(r'X(-?\d+)Y(-?\d+)(?:I(-?\d+)J(-?\d+))?D0([12])\*$', ln)
     if not m: raise SystemExit('unparsed: ' + ln)
     x, y = int(m[1]), int(m[2])

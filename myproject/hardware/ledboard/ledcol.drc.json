@@ -1,0 +1,314 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-03T21:12:15",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [],
+    "source": "ledcol.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of D11",
+                    "pos": {
+                        "x": 154.825,
+                        "y": 159.02
+                    },
+                    "uuid": "3341f016-3511-456d-bb83-4fe0b8ce140f"
+                },
+                {
+                    "description": "NPTH pad of K11",
+                    "pos": {
+                        "x": 154.825,
+                        "y": 156.54
+                    },
+                    "uuid": "bf7b4731-1549-41cf-98fc-1198853e488c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of D12",
+                    "pos": {
+                        "x": 173.875,
+                        "y": 159.02
+                    },
+                    "uuid": "7356862a-91b7-422a-afb3-c85d148118e8"
+                },
+                {
+                    "description": "NPTH pad of K12",
+                    "pos": {
+                        "x": 173.875,
+                        "y": 156.54
+                    },
+                    "uuid": "81ebe83d-28b1-4103-9bc7-049ad9ff79fb"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of D7",
+                    "pos": {
+                        "x": 154.825,
+                        "y": 135.07
+                    },
+                    "uuid": "f5b8aeee-cf3f-42bf-acc0-c14705a13742"
+                },
+                {
+                    "description": "NPTH pad of K7",
+                    "pos": {
+                        "x": 154.825,
+                        "y": 132.59
+                    },
+                    "uuid": "c5b269a8-e600-4a13-be93-bf4558a10ed6"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of D3",
+                    "pos": {
+                        "x": 154.825,
+                        "y": 111.1
+                    },
+                    "uuid": "41f039c1-a750-4809-8119-1f3231c23533"
+                },
+                {
+                    "description": "NPTH pad of K3",
+                    "pos": {
+                        "x": 154.825,
+                        "y": 108.62
+                    },
+                    "uuid": "0c3c7eb5-a64b-4b38-a010-785c1f4ef0ac"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of D4",
+                    "pos": {
+                        "x": 173.875,
+                        "y": 111.1
+                    },
+                    "uuid": "a2676d26-7e1c-4139-90a4-8e43a96a2ad9"
+                },
+                {
+                    "description": "NPTH pad of K4",
+                    "pos": {
+                        "x": 173.875,
+                        "y": 108.62
+                    },
+                    "uuid": "5594575f-ed09-417f-8bb4-2946cfd34f85"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of D8",
+                    "pos": {
+                        "x": 173.875,
+                        "y": 135.07
+                    },
+                    "uuid": "15069676-1692-4540-9eba-984d8ad793f7"
+                },
+                {
+                    "description": "NPTH pad of K8",
+                    "pos": {
+                        "x": 173.875,
+                        "y": 132.59
+                    },
+                    "uuid": "5fa2265b-21c3-4b80-af2e-9f44d116a272"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of D6",
+                    "pos": {
+                        "x": 135.775,
+                        "y": 135.07
+                    },
+                    "uuid": "23e55b97-5d56-4cf0-9a3e-7f62e6e7b772"
+                },
+                {
+                    "description": "NPTH pad of K6",
+                    "pos": {
+                        "x": 135.775,
+                        "y": 132.59
+                    },
+                    "uuid": "33ebdc09-144b-40c1-aac9-de8026cbb2c1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of D2",
+                    "pos": {
+                        "x": 135.775,
+                        "y": 111.1
+                    },
+                    "uuid": "f11e6381-ac77-4917-8d77-1ca759dc1f9e"
+                },
+                {
+                    "description": "NPTH pad of K2",
+                    "pos": {
+                        "x": 135.775,
+                        "y": 108.62
+                    },
+                    "uuid": "e9a52535-77b3-46b6-9a85-12b8b8709c30"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of D10",
+                    "pos": {
+                        "x": 135.775,
+                        "y": 159.02
+                    },
+                    "uuid": "2faecf64-b0ae-4ff8-ac27-1217779fc285"
+                },
+                {
+                    "description": "NPTH pad of K10",
+                    "pos": {
+                        "x": 135.775,
+                        "y": 156.54
+                    },
+                    "uuid": "fecac3d1-6a72-4120-9595-e4a18584ca29"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of D9",
+                    "pos": {
+                        "x": 116.725,
+                        "y": 159.02
+                    },
+                    "uuid": "3f5be4cb-2469-482d-b81a-f29424754c3e"
+                },
+                {
+                    "description": "NPTH pad of K9",
+                    "pos": {
+                        "x": 116.725,
+                        "y": 156.54
+                    },
+                    "uuid": "cc32a898-19fe-4e01-8aef-aa936078187a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of D5",
+                    "pos": {
+                        "x": 116.725,
+                        "y": 135.07
+                    },
+                    "uuid": "3481ad52-b65d-4cd8-9cdb-d86cbba678c7"
+                },
+                {
+                    "description": "NPTH pad of K5",
+                    "pos": {
+                        "x": 116.725,
+                        "y": 132.59
+                    },
+                    "uuid": "e005f6a9-4190-4e39-b461-13d65118b663"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of D1",
+                    "pos": {
+                        "x": 116.725,
+                        "y": 111.1
+                    },
+                    "uuid": "e2445fdb-5db8-43b9-b4cb-880e888cecdc"
+                },
+                {
+                    "description": "NPTH pad of K1",
+                    "pos": {
+                        "x": 116.725,
+                        "y": 108.62
+                    },
+                    "uuid": "bea9fd71-2a86-4146-abbd-607469154c16"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        }
+    ]
+}

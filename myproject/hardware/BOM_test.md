@@ -165,3 +165,8 @@ Black/red caps dropped again (opaque). **1T16 frosted white**: DigiKey 0 in stoc
   (factory order only). In stock: Adafruit **4954 = Kailh tactile brown 10-pack (1528-4954-ND, 10 packs)** and 4955 = Kailh
   white clicky (1528-4955-ND, 52). Fine for the fit/feel test, but not silent - for the build buy Cherry MX Silent
   (PCB mount, black housing) at a keyboard shop.
+
+### Cap choice (definitive, 2026-12-04, user): all small keys unlit
+- All 13 small keys: plain 3FTH9 **without LED**; caps **1T09 black** (12x, 679-2120-ND) + **1T08 red** for Rec. (S12, 679-2119-ND).
+  10 x 1T09 were ordered -> order 2-4 more black + 1-2 red.
+- Leave out R25-R37 (small-key LED resistors) and all 2x3x4 mm LEDs; R38 (beat LED) stays. U4/U5 stay (U5 drives the beat LED).

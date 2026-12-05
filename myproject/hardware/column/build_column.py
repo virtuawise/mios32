@@ -75,7 +75,9 @@ for rname, ry in rows:
 for i, (ref, x, y) in enumerate(leds):
     din = "LED_IN" if i == 0 else "LED_D%d" % i
     dout = "LED_OUT" if i == len(leds) - 1 else "LED_D%d" % (i + 1)
-    place("seq4oled", "LED_SK6812MINI-E_ReverseMount_Cut3.5x3.1", ref, x, y,
+    # reverse mount: soldered on the BOTTOM, body up through the cut-out, lens shines up into the switch
+    # (first batch had them on F.Cu = lens pointing down into the case; fixed by the LED board, see ../ledcol)
+    place("seq4oled", "LED_SK6812MINI-E_ReverseMount_Cut3.5x3.1", ref, x, y, back=True,
           padnets={"1": "VLED", "2": dout, "3": "GND", "4": din}, value="SK6812MINI-E")
     place("Capacitor_SMD", "C_0603_1608Metric", "CL%d" % (i + 1), x + 9.525, y + 0.0, rot=90,   # in the gap between two switches
           padnets={"1": "VLED", "2": "GND"}, value="100nF")

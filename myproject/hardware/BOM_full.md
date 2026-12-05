@@ -24,7 +24,7 @@ Paste `digikey_bulk_full.txt` into DigiKey's Bulk Add.
 | 6 | 1528-4954-ND | Kailh MX brown, pack (53 needed + spares) - CHECK pack size | $6.95 | $41.70 | live only 9 in stock |
 | 6 | 1528-5008-ND | smoked DSA caps, 10-pack (53 + spares) | $5.95 | $35.70 | live 24 |
 | 15 | 3FTH9 | MEC 3FTH9 small key (13 + 2) | $2.93 | $44.01 | live 7082 (679-3730-5-ND) |
-| 10 | 679-2120-ND | MEC 1T09 black cap (8 select-mode keys + 2) | $0.754 | $7.54 | live 540 |
+| 10 (+4) | 679-2120-ND | MEC 1T09 black cap - 12 needed (all small keys except Rec.), 10 ordered: order 4 more | $0.754 | $7.54 | live 540 |
 | 26 | 97730506330R | Wurth WA-SMSI M1.6 standoff 5 mm (22 stack holes + 4) - CHECK count against the plate stack | $0.81 | $21.06 | live 1428 (732-13685-1-ND) |
 | 22 | 61201021621 | box header 2x5 (20 + 2) | $0.443 | $9.75 | live 58923 |
 | 2 | 61201621621 | box header 2x8, core J15A (1 + 1) | $0.6 | $1.20 | live 6344 |
@@ -58,3 +58,38 @@ Paste `digikey_bulk_full.txt` into DigiKey's Bulk Add.
 - Kailh 4954: only 9 packs in stock; confirm it is a 10-pack before counting on 53 switches.
 - Standoffs: 22 assumes one per stack hole (6 on the left PCB, 4 per column PCB).
 - R26-R33 on the left PCB are left unfitted (select keys without LED), so the LED holes stay empty there.
+
+## Extra order (2026-12-04): LED boards + stack parts — `digikey_bulk_extra.txt`
+| Qty | Part | Note |
+|---|---|---|
+| 30 | CC0603KRX7R9BB104 | 100 nF: LED boards need 53, the 17 CL on the main PCBs are skipped |
+| 4 | GRM21BR61E106KA73L | 10 uF: 1 per LED board |
+| 10 | 61300311121 | 1x3 header: 2 on ledleft, 3 per ledcol |
+| 25 | 906-140-ND | Bivar 906-140 nylon spacer 3.56 x ID 2.2 x OD 3.8 mm, PCB -> plate (22 + 3). DigiKey: not stocked, ~2 weeks; Mouser 749-906-140 stocked |
+| 30 | M1.6 x 10 DIN 912 / ISO 4762 | all 22 stack points (the 4 left points without LED board get a printed 1.6 mm ring under the head, print/spacers_25x_3.5mm.stl); 18 stack points through an LED board (4 x 4 column + 2 left): LED board 1.6 + PCB 1.6 + spacer 3.5 + plate 1.5 = 8.2 mm + max 2 mm thread in the closed WA-SMSI (thread depth 2 mm) — longer bottoms out. Not at DigiKey: TME (Bossard), Amazon, model shop |
+| (0) | M1.6 x 8 | not needed: replaced by M1.6 x 10 + printed 1.6 mm ring (KING has no x8; Conrad Toolcraft 1061795 does) |
+| 10 | M1.6 x 3 DIN 912 / ISO 4762 | 8 margin standoffs, from below the plate (1.5 mm plate + 1.5 mm thread; x4 would bottom out) |
+| 20 | M2.5 x 12 DIN 912 + 20 nuts M2.5 DIN 934 | OLED modules, 4 per display (module PCB 1.6 + 4.5 mm spacer + column PCB 1.6 + nut 2.0 = 9.7) |
+| 16 | spacer M2.5 x 4.5 mm (ID 2.7-2.9, OD <= 5) | under the OLED module corners (ribbon clears the 74HC165s); printable |
+| (later) | M3 screws + 5 mm standoffs, 4x | core PCB on the case floor - depends on the case |
+
+## Core PCB order (2026-12-05) — `digikey_bulk_core.txt`
+PCB `fab/core.zip` ordered at JLCPCB. Parts checked on digikey.nl on 2026-12-05 (EUR excl. VAT).
+| Qty | Part | What | Unit | Stock |
+|---|---|---|---|---|
+| 1 | 497-16287-ND | STM32F407G-DISC1 | €26.75 | 1787 |
+| 2 | S7128-ND (PPPC252LFBN-RC) | 2x25 female socket, 8.51 mm, SK1/SK2 | €2.33 | 14000 |
+| 2 | CD74HCT541E (TI) | IC1, DIP-20 - SN74HCT541N 0 in stock until 04-02-2027 | €1.17 | 1269 |
+| 2 | SN74HC595N | IC2, DIP-16 | €1.65 | in stock |
+| 1 + 1 | 1-2199298-6 / 1-2199298-4 | DIP-20 / DIP-16 socket | €0.56 / €0.27 | 6529 / 8119 |
+| 5 | K104K15X7RF5TL2 | 100 nF disc 2.5 mm, C14-C16 | €0.26 | 238k |
+| 10 | CFR-25JB-52-2K2 | 2.2k axial, R7a/R8a/R7b/R8b (R7b = pull-up of the LED data PB6, required) | €0.032 @10 | 33645 |
+| 2 | 4605X-101-102LF | R33 4x1k bussed SIP-5 | €0.25 | 3688 |
+| 1 | 1528-4682-ND (Adafruit 4682) | microSD breakout on J16 (cable 2x5). TE 2041021-4 for SD1 is obsolete at DigiKey -> SD1 stays empty. J16: 1/2 GND, 3/4 +3V3, 5 SI=PA6 <- DO, 6 SO=PA7 -> DI, 7/8 SC=PA5 -> CLK, 10 RC1=PB2 -> CS | €3.11 | 3663 |
+| 10 | 61201021621 | box header 2x5 (all 10 core ports) | ~€0.44 | 58923 |
+| 3 | 61300211121 | 1x2 header J2, J17 | €0.12 | 361k |
+| 2 | 60900213421 | jumper for J15_S (3V3!) | €0.27 | 103k |
+
+Already in the main order: 2x8 box header for J15A (the spare of the 2 ordered; the other is left PCB J3) - J15B stays empty (2nd LCD port, unused); 1x3 header for J15_S (spares of 61300311121). Extra: 4 x IDC socket 2x5 (61201023021) for the SD cable on J16 - the 22 of the main order go to the 10 panel cables.
+Not fitted for the OLED build: P1, P2 (contrast/backlight pots), T1, R12, R13 (character LCD only); J18, R11, D1 (CAN/MBNet, unused).
+**Total about €45** excl. shipping/VAT.

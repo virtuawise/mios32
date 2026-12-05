@@ -1,0 +1,4 @@
+30, CC0603KRX7R9BB104, 100 nF 0603 extra for the LED boards (53 on LED boards - 17 CL skipped; 85 already ordered)
+4, GRM21BR61E106KA73L, 10 uF 0805 extra (5 on LED boards; 12 already ordered)
+4, 679-2120-ND, MEC 1T09 black cap (12 needed, 10 already ordered, +2 spare)
+2, 679-2119-ND, MEC 1T08 red cap for Rec. (+1 spare)

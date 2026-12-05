@@ -1,0 +1,334 @@
+# Generates SolidCraft batch steps for the complete build (case + PCB stack + panel), from the same numbers as
+# panel/build_panel.py and the KiCad boards. World: X along the panel (left -> right), Y = 0 at the front edge
+# (player side), Z = 0 at the top of the key PCBs. Run: python3 gen_solidcraft.py OUTDIR
+import json, math, os, re, sys
+HW = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+OUT = sys.argv[1]
+
+# ---- panel geometry (copied from panel/build_panel.py) ----
+EXT = 2.0
+MM = 62 / 19.05
+PW, PH = 1545 / MM, 470 / MM
+W, H = PW + 2 * EXT, PH + 2 * EXT                 # 478.71 x 148.41 outline
+CORNER = 12 / MM
+OXg = [360 + g * 91.0 * MM for g in range(4)]
+CX = [(OXg[d] + 31 + k * 62) / MM for d in range(4) for k in range(4)]
+ROWS = [(203 + 29) / MM, (281 + 29) / MM, (359 + 29) / MM]
+ENC_Y = (160 + 17) / MM
+LXc = [(22 + k * 62 + 29) / MM for k in range(5)]
+SROW = [(174.5 + 29) / MM, (228.5 + 29) / MM, (282.5 + 29) / MM]
+TR_Y = (359 + 29) / MM
+DW = ((130 + 48) / MM, (28 + 48) / MM)
+BEAT = ((266 + 9) / MM, (66 + 9) / MM)
+OLED_C = [((OXg[d] + 124) / MM, 50 / MM + 19.18 / 2) for d in range(4)]
+SMALL_N = [5, 5, 3]
+BOARD_Y = 50 / MM + 19.18 + 12.62 - 44.0
+LEFT_X = LXc[0] - 13.0
+COL_X = [OLED_C[d][0] - 45.3 for d in range(4)]
+LEFT_KX = [13.0 + 19.05 * k for k in range(5)]
+LEFT_HOLES = [(24.0, 3.5), (86.0, 3.5), ((LEFT_KX[0] + LEFT_KX[1]) / 2, 84.25), ((LEFT_KX[3] + LEFT_KX[4]) / 2, 84.25), (4.5, 101.5), (100.3 - 4.5, 101.5)]
+COL_HOLES = [(3.5, 80.0), (90.6 - 3.5, 80.0), (3.5, 104.0), (90.6 - 3.5, 104.0)]
+STACK = [(LEFT_X + x, BOARD_Y + y) for x, y in LEFT_HOLES] + [(COL_X[d] + x, BOARD_Y + y) for d in range(4) for x, y in COL_HOLES]
+MARGIN = [(x, (BOARD_Y + 126.0 + PH) / 2) for x in (12.0, 100.0, 194.2, 285.2, 376.2, 462.0)] + [(PW - 3.8, 80.0), (PW - 3.8, 100.0)]
+CAP, CUT_M = 18.0, 1.0
+
+def P(x, y):                                       # panel mm (y down from the rear edge) -> world X, Y
+    return [round(x + EXT, 3), round(H - (y + EXT), 3)]
+
+# ---- stack heights (README "Stack heights", z = 0 at the top of the key PCBs) ----
+Z_PCB, T_PCB = 0.0, 1.6
+Z_PLATE0, Z_PLATE1 = 3.5, 5.0
+Z_FRONT0, Z_FRONT1 = 10.0, 11.6
+# ---- wedge case (wood cheeks, panel tilted towards the player) ----
+# The panel stack (front panel, plate, key PCBs and everything on them) is built flat as before (z = 0 at the top of the
+# key PCBs, y = 0 at the front edge) and then turned by TILT about the X axis and lifted into the case. World after that:
+# z = 0 = underside of the case floor, Y = 0 = front edge of the panel stack before the turn.
+TILT = 22.0                                        # deg, panel slope towards the player
+FLOOR, CHEEK, BACKW, FRONTW = 6.0, 15.0, 6.0, 10.0  # floor, wooden side cheeks, rear wall, front lip (mm)
+UNDER_FRONT = 27.0                                 # free depth under the front edge of the key PCBs (connectors + ribbons)
+REAR_FLAT = 30.0                                   # flat top behind the panel (rear connectors, core)
+LIP = 2.5                                          # cheeks stand this far above the panel surface
+BEV, RB, ROUND = 6.0, 8.0, 3.0                     # front bevel (45 deg), rear chamfer, rounding of the cheek edges
+SQUARE_PANEL = True
+GAP = 0.5
+CORE_SO = 5.0                                      # core standoffs
+_c, _s = math.cos(math.radians(TILT)), math.sin(math.radians(TILT))
+PCB_FRONT_Y = (148.41 - (50 / (62 / 19.05) + 19.18 + 12.62 - 44.0 + 126.0 + 2.0))   # local y of the key PCBs' front edge
+LIFT = FLOOR - (PCB_FRONT_Y * _s - (T_PCB + UNDER_FRONT) * _c)                       # so that point sits on the floor top
+def T(y, z): return y * _c - z * _s, y * _s + z * _c + LIFT                         # local (y, z) -> world (Y, Z)
+Z_FLOOR_TOP = FLOOR
+Z_CORE = Z_FLOOR_TOP + CORE_SO                     # core underside (flat on the floor, not tilted)
+def CORE_POS():                                    # world X, Y of the core's front-left corner: at the back, where the case is highest
+    return 120.0, T(H, Z_FRONT1)[0] + REAR_FLAT - 92.0 - 3.0
+steps = []; BODIES = []
+def s(cmd, **p):
+    steps.append({"command": cmd, "params": p})
+    if p.get("body_name") and p.get("operation") == "new":   # extrude of n profiles -> "X", "X (2)" ... "X (n)"
+        n = layer.count if cmd == "solid.extrude" and p.get("sketch") != None and layer.count else 1
+        BODIES.extend([p["body_name"]] + ["%s (%d)" % (p["body_name"], k) for k in range(2, n + 1)])
+    if cmd == "solid.extrude": layer.count = 0
+def rect(cx, cy, w, h): s("sketch.rectangle.two_point", p0=[round(cx - w / 2, 3), round(cy - h / 2, 3)], p1=[round(cx + w / 2, 3), round(cy + h / 2, 3)])
+def circ(cx, cy, d): s("sketch.circle.center", center=[round(cx, 3), round(cy, 3)], radius=round(d / 2, 3))
+def sketch(name, z): s("sketch.create", plane="XY", offset=str(round(z, 3)), name=name)
+def fin(): s("sketch.finish")
+
+def layer(name, z, items):
+    """items: ("r", cx, cy, w, h, n1, s1, n2, s2) or ("c", cx, cy, d, n1, s1, n2, s2), world coordinates; the first
+    copy is drawn, the rest is a sketch pattern (+X by s1, -Y by s2). All base shapes come first so their ids are known."""
+    sketch(name, z); nl = nc = 0; pats = []
+    # number of separate regions = bodies an extrude "new" makes (overlapping shapes merge into one region)
+    shapes = []
+    for it in items:
+        if it[0] == "r": _, cx, cy, w, h, n1, s1, n2, s2 = it
+        else: _, cx, cy, w, n1, s1, n2, s2 = it; h = w
+        shapes += [(cx + i * s1 - w / 2, cy - j * s2 - h / 2, cx + i * s1 + w / 2, cy - j * s2 + h / 2) for i in range(n1) for j in range(max(n2, 1))]
+    par = list(range(len(shapes)))
+    def root(i):
+        while par[i] != i: i = par[i]
+        return i
+    for i, a in enumerate(shapes):
+        for j in range(i):
+            b_ = shapes[j]
+            if a[0] < b_[2] and b_[0] < a[2] and a[1] < b_[3] and b_[1] < a[3]: par[root(i)] = root(j)
+    layer.count = len({root(i) for i in range(len(shapes))})
+    for it in items:
+        if it[0] == "r":
+            _, cx, cy, w, h, n1, s1, n2, s2 = it; rect(cx, cy, w, h)
+            ids = ["l%d" % (nl + k) for k in range(1, 5)]; nl += 4
+        else:
+            _, cx, cy, d, n1, s1, n2, s2 = it; circ(cx, cy, d)
+            nc += 1; ids = ["c%d" % nc]
+        if n1 * n2 > 1: pats.append((ids, n1, s1, n2, s2))
+    for ids, n1, s1, n2, s2 in pats:
+        p = dict(entities=ids, count=n1, spacing=round(s1, 4), dir=[1, 0])
+        if n2 > 1: p.update(count2=n2, spacing2=round(s2, 4), dir2=[0, -1])
+        s("sketch.pattern.rectangular", **p)
+    fin()
+layer.count = 0
+def box(name, x0, y0, z0, x1, y1, z1, **kw):
+    s("solid.box", corner=[round(x0, 3), round(y0, 3), round(z0, 3)], length=round(x1 - x0, 3), width=round(y1 - y0, 3), height=round(z1 - z0, 3), name=name, **kw)
+
+# ---------------- front panel ----------------
+box("Front panel", 0, 0, Z_FRONT0, W, H, Z_FRONT1, body_name="Front panel", operation="new")
+zf = (Z_FRONT0 + Z_FRONT1) / 2
+# square corners: the panel sits between straight cheeks (panel/build_panel.py still draws R = CORNER - change it before ordering)
+if not SQUARE_PANEL: s("solid.fillet", edges=[[0, 0, zf], [W, 0, zf], [0, H, zf], [W, H, zf]], radius=round(CORNER, 3), name="Front corners", body="Front panel")
+sketch("Front cut-outs", Z_FRONT1)
+def row_cut(xs, y):
+    x0, x1 = min(xs) - CAP / 2 - CUT_M, max(xs) + CAP / 2 + CUT_M
+    c = P((x0 + x1) / 2, y); rect(c[0], c[1], x1 - x0, CAP + 2 * CUT_M)
+for d in range(4):
+    for y in ROWS: row_cut(CX[4 * d:4 * d + 4], y)
+    c = P(*OLED_C[d]); rect(c[0], c[1], 80.0, 21.0)
+row_cut(LXc, TR_Y)
+for r, n in enumerate(SMALL_N):
+    for c_ in range(n): c = P(LXc[c_], SROW[r]); rect(c[0], c[1], 11.0, 11.0)
+for x in CX: c = P(x, ENC_Y); circ(c[0], c[1], 7.5)
+c = P(*DW); circ(c[0], c[1], 7.5)
+c = P(*BEAT); circ(c[0], c[1], 3.2)
+fin()
+s("solid.extrude", sketch="Front cut-outs", distance=Z_FRONT1 - Z_FRONT0, direction="negative", operation="cut", targets=["Front panel"], name="Front cut")
+
+# ---------------- groups (world coordinates of the first copy + pattern) ----------------
+SX = 19.05                                         # key pitch
+SR = ROWS[1] - ROWS[0]                             # GP row pitch (23.97)
+SS = SROW[1] - SROW[0]                             # small key row pitch
+def mx_groups(w, h):
+    g = [("r",) + tuple(P(CX[4 * d], ROWS[0])) + (w, h, 4, SX, 3, SR) for d in range(4)]
+    return g + [("r",) + tuple(P(LXc[0], TR_Y)) + (w, h, 5, SX, 1, 0)]
+def small_groups(w, h):
+    return [("r",) + tuple(P(LXc[0], SROW[0])) + (w, h, 5, SX, 2, SS), ("r",) + tuple(P(LXc[0], SROW[2])) + (w, h, 3, SX, 1, 0)]
+def enc_groups(kind, a, b=None):                    # kind r: a x b square, kind c: diameter a
+    out = []
+    for d in range(4):
+        c = P(CX[4 * d], ENC_Y)
+        out.append(("r", c[0], c[1], a, b, 4, SX, 1, 0) if kind == "r" else ("c", c[0], c[1], a, 4, SX, 1, 0))
+    c = P(*DW)
+    out.append(("r", c[0], c[1], a, b, 1, 0, 1, 0) if kind == "r" else ("c", c[0], c[1], a, 1, 0, 1, 0))
+    return out
+COLP = COL_X[1] - COL_X[0]                          # 91.0 column PCB pitch
+col_stack = [(COL_X[0] + x, BOARD_Y + y) for x, y in COL_HOLES]
+left_stack = [(LEFT_X + x, BOARD_Y + y) for x, y in LEFT_HOLES]
+def holes(pts_col, pts_single, d):
+    return [("c",) + tuple(P(x, y)) + (d, 4, COLP, 1, 0) for x, y in pts_col] + [("c",) + tuple(P(x, y)) + (d, 1, 0, 1, 0) for x, y in pts_single]
+
+# ---------------- switch plate ----------------
+box("Switch plate", 0, 0, Z_PLATE0, W, H, Z_PLATE1, body_name="Switch plate", operation="new")
+zp = (Z_PLATE0 + Z_PLATE1) / 2
+s("solid.fillet", edges=[[0, 0, zp], [W, 0, zp], [0, H, zp]], radius=round(CORNER, 3), name="Plate corners", body="Switch plate")
+XN, YS, XS, YN = 103.0, 54.0, 110.0, ENC_Y + 6.8
+b, c_, d_ = P(XN, YS), P(XS, YS), P(XS, YN)
+sketch("Plate notch", Z_PLATE1)
+s("sketch.line", points=[[b[0], H + 1], [W + 1, H + 1], [W + 1, d_[1]], d_, c_, b], closed=True)
+fin()
+s("solid.extrude", sketch="Plate notch", distance=Z_PLATE1 - Z_PLATE0, direction="negative", operation="cut", targets=["Switch plate"], name="Plate notch cut")
+dwc = P(*DW); bc = P(*BEAT)
+plate_holes = [(x, y) for x, y in col_stack if not (x >= XN and y < YN)]   # columns: only the 2 lower holes of each PCB lie under the plate
+plate_single = left_stack + [(x, y) for x, y in MARGIN if not (x >= XN and y < YN)]
+layer("Plate cut-outs", Z_PLATE1, mx_groups(14.0, 14.0) + small_groups(10.8, 10.8) +
+      [("r", dwc[0], dwc[1], 13.0, 14.0, 1, 0, 1, 0), ("c", bc[0], bc[1], 3.6, 1, 0, 1, 0)] + holes(plate_holes, plate_single, 2.2))
+s("solid.extrude", sketch="Plate cut-outs", distance=Z_PLATE1 - Z_PLATE0, direction="negative", operation="cut", targets=["Switch plate"], name="Plate cut")
+
+# ---------------- key PCBs ----------------
+def board_rect(px, w, h=126.0):
+    a = P(px, BOARD_Y + h); b = P(px + w, BOARD_Y); return a[0], a[1], b[0], b[1]
+pcbs = []
+x0, y0, x1, y1 = board_rect(LEFT_X, 100.3)
+box("Left PCB", x0, y0, Z_PCB - T_PCB, x1, y1, Z_PCB, body_name="Left PCB", operation="new"); pcbs.append("Left PCB")
+for d in range(4):
+    x0, y0, x1, y1 = board_rect(COL_X[d], 90.6)
+    n = "Column PCB %d" % (d + 1)
+    box(n, x0, y0, Z_PCB - T_PCB, x1, y1, Z_PCB, body_name=n, operation="new"); pcbs.append(n)
+layer("PCB stack holes", Z_PCB, holes(col_stack, left_stack, 2.2))
+s("solid.extrude", sketch="PCB stack holes", distance=T_PCB, direction="negative", operation="cut", targets=pcbs, name="PCB holes")
+
+# connectors on the back of the key PCBs (KiCad footprint positions, B.Cu mirrored)
+def fp_list(path):
+    t = open(path).read(); out = []
+    for m in re.finditer(r'\n\t\(footprint "([^"]+)"\s*\n\t\t\(layer "([^"]+)"\)(.*?)\(at ([-\d.]+) ([-\d.]+)(?: ([-\d.]+))?\)', t, re.S):
+        out.append((m.group(1), m.group(2), float(m.group(4)) - 100, float(m.group(5)) - 100, float(m.group(6) or 0)))
+    return out
+BODY = {  # footprint: (local centre x, y, size x, y, height)
+    "IDC-Header_2x05_P2.54mm_Vertical": (1.27, 5.08, 8.9, 20.3, 9.0),
+    "IDC-Header_2x08_P2.54mm_Vertical": (1.27, 8.89, 8.9, 27.9, 9.0),
+    "JST_VH_B2P-VH_1x02_P3.96mm_Vertical": (1.98, 1.6, 7.9, 8.0, 11.0),
+    "CP_Elec_6.3x7.7": (0, 0, 6.6, 6.6, 7.7),
+    "PinHeader_1x03_P2.54mm_Vertical": (0, 2.54, 2.54, 7.62, 8.5),
+    "PinHeader_1x02_P2.54mm_Vertical": (0, 1.27, 2.54, 5.08, 8.5),
+    "PinSocket_2x25_P2.54mm_Vertical": (-1.27, 30.48, 5.08, 63.5, 8.5),
+    "DIP-16_W7.62mm_Socket": (3.81, 8.89, 10.2, 21.0, 4.5),
+    "DIP-20_W7.62mm_Socket": (3.81, 11.43, 10.2, 26.0, 4.5),
+}
+def fp_box(fp, layer_, bx, by, rot):
+    lx, ly, sx, sy, h = BODY[fp]
+    if layer_ == "B.Cu": lx = -lx
+    a = math.radians(rot); ca, sa = round(math.cos(a)), round(math.sin(a))
+    cx, cy = bx + lx * ca + ly * sa, by - lx * sa + ly * ca
+    if abs(sa) == 1: sx, sy = sy, sx
+    return cx, cy, sx, sy, h
+items = []
+for px, fps, n1 in [(LEFT_X, fp_list(os.path.join(HW, "left/left.kicad_pcb")), 1), (COL_X[0], fp_list(os.path.join(HW, "column/column.kicad_pcb")), 4)]:
+    for fp, ly, bx, by, rot in fps:
+        if ly == "B.Cu" and fp in BODY:
+            cx, cy, sx, sy, h = fp_box(fp, ly, bx, by, rot)
+            c = P(px + cx, BOARD_Y + cy); items.append(("r", c[0], c[1], sx, sy, n1, COLP, 1, 0))
+layer("Back connectors", Z_PCB - T_PCB, items)
+s("solid.extrude", sketch="Back connectors", distance=9.0, direction="negative", operation="new", body_name="Back connectors", name="Back connectors")
+
+# ---------------- core PCB on the case floor ----------------
+CX0, CY0 = CORE_POS()
+def core_xy(bx, by): return CX0 + bx, CY0 + 92.0 - by
+box("Core PCB", CX0, CY0, Z_CORE, CX0 + 140, CY0 + 92, Z_CORE + T_PCB, body_name="Core PCB", operation="new")
+c = core_xy(4, 88)  # first copy at the front-left; the pattern goes back (+Y), hence -84
+layer("Core standoffs", Z_FLOOR_TOP, [("c", c[0], c[1], 5.0, 2, 132.0, 2, -84.0)])
+s("solid.extrude", sketch="Core standoffs", distance=CORE_SO, operation="new", body_name="Core standoffs", name="Core standoffs")
+items = []; socks = []
+for fp, ly, bx, by, rot in fp_list(os.path.join(HW, "core/core.kicad_pcb")):
+    if ly == "F.Cu" and fp in BODY:
+        cx, cy, sx, sy, h = fp_box(fp, ly, bx, by, rot)
+        c = core_xy(cx, cy); items.append(("r", c[0], c[1], sx, sy, 1, 0, 1, 0))
+        if fp.startswith("PinSocket"): socks.append((cx, cy))
+layer("Core parts", Z_CORE + T_PCB, items)
+s("solid.extrude", sketch="Core parts", distance=9.0, operation="new", body_name="Core connectors", name="Core connectors")
+dx = sum(c[0] for c in socks) / 2; dy = sum(c[1] for c in socks) / 2
+c = core_xy(dx, dy)
+box("Discovery", c[0] - 48.5, c[1] - 33, Z_CORE + T_PCB + 11.0, c[0] + 48.5, c[1] + 33, Z_CORE + T_PCB + 12.6, body_name="STM32F4 Discovery", operation="new")
+
+# ---------------- parts on the key PCBs ----------------
+def part(name, z, items, dist, body, **kw):
+    layer(name, z, items)
+    s("solid.extrude", sketch=name, distance=round(dist, 3), operation="new", body_name=body, name=name, **kw)
+part("MX lower", Z_PCB, mx_groups(14.0, 14.0), Z_PLATE1 - Z_PCB, "MX switches lower")
+part("MX upper", Z_PLATE1, mx_groups(15.6, 15.6), Z_FRONT1 - Z_PLATE1, "MX switches")
+part("MX caps", 12.6, mx_groups(18.0, 18.0), 7.0, "MX caps", taper=-7)
+part("MEC switches", Z_PCB, small_groups(10.0, 10.0), 7.5, "MEC switches")
+part("MEC caps", 7.5, small_groups(10.6, 10.6), 14.9 - 7.5, "MEC caps")
+# EC11E: 12 x 12 body 4.5 mm, bushing 7 mm to 11.5 (README, Alps drawing); knob over the 6 mm shaft (top 24.5)
+part("Encoder bodies", Z_PCB, enc_groups("r", 12.0, 12.0), 4.5, "Encoders")
+part("Encoder bushings", 4.5, enc_groups("c", 7.0), 7.0, "Encoder bushings")
+part("Knobs", Z_FRONT1 + 1.0, enc_groups("c", 12.0)[:-1], 12.0, "Knobs", taper=-3)
+part("Datawheel", Z_FRONT1 + 1.0, [("c", dwc[0], dwc[1], 29.0, 1, 0, 1, 0)], 12.0, "Datawheel")
+# Newhaven NHD-3.12-25664: 88 x 27.8 module, 6.0 mm thick, z 2.5 - 8.5 (README)
+oc = P(*OLED_C[0])
+part("OLED boards", 2.5, [("r", oc[0], oc[1], 88.0, 27.8, 4, COLP, 1, 0)], 1.6, "OLED boards")
+part("OLED glass", 4.1, [("r", oc[0], oc[1], 82.0, 24.0, 4, COLP, 1, 0)], 8.5 - 4.1, "OLED glass")
+part("OLED active", 8.5, [("r", oc[0], oc[1], 76.78, 19.18, 4, COLP, 1, 0)], 0.05, "OLED active area")
+part("Beat LED", 5.0, [("c", bc[0], bc[1], 3.0, 1, 0, 1, 0)], 5.3, "Beat LED")
+# stack: 3.5 mm spacer tubes PCB -> plate, Wuerth 5 mm standoffs plate -> front panel
+part("Spacer tubes", Z_PCB, holes(col_stack, left_stack, 3.5), Z_PLATE0 - Z_PCB, "Spacer tubes")
+part("Standoffs", Z_PLATE1, holes(col_stack, left_stack + MARGIN, 3.3), Z_FRONT0 - Z_PLATE1, "Standoffs")
+
+
+# ---------------- tilt the panel stack, then the wedge case around it ----------------
+core_bodies = {"Core PCB", "Core standoffs", "Core connectors", "STM32F4 Discovery"}
+s("solid.move", bodies=[b_ for b_ in BODIES if b_.split(" (")[0] not in core_bodies], axis=[1, 0, 0], angle=TILT, origin=[0, 0, 0],
+  translate=[0, 0, round(LIFT, 3)], name="Tilt panel")
+PF, PR = T(0, Z_FRONT1), T(H, Z_FRONT1)            # front and rear top corners of the tilted front panel
+YF0, ZF0 = T(0, Z_FRONT1 + LIP)                    # cheek top line: parallel to the panel, LIP above it
+YR0, ZR0 = T(H, Z_FRONT1 + LIP)
+slope = (ZR0 - ZF0) / (YR0 - YF0)
+z_top = lambda Y: ZF0 + (Y - YF0) * slope
+Y_FRONT = PF[0] - GAP - FRONTW                     # outer face of the front rail (= front of the cheeks)
+Y_BACK = PR[0] + REAR_FLAT + BACKW                 # outer face of the rear block
+Z_REAR = PR[1] + LIP                               # flat top of the cheeks behind the panel
+# cheek: front face, 45 deg bevel (LIP above the rail's bevel), the slope, flat rear top, rear chamfer, rear face
+c0 = PF[1] - BEV + LIP
+Yb = (ZF0 - YF0 * slope - c0 + Y_FRONT) / (1 - slope)            # bevel meets the slope
+Yr = YF0 + (Z_REAR - ZF0) / slope                                 # slope meets the flat rear top
+prof = [[Y_FRONT, 0], [Y_FRONT, c0], [Yb, z_top(Yb)], [Yr, Z_REAR], [Y_BACK - RB, Z_REAR], [Y_BACK, PR[1] - RB + LIP], [Y_BACK, 0]]
+XL0, XR0 = -GAP - CHEEK, W + GAP
+Ym = (Yb + Yr) / 2
+for nm, x0, xo, xi in (("Cheek left", XL0, XL0, -GAP), ("Cheek right", XR0, XR0 + CHEEK, XR0)):
+    s("sketch.create", plane="YZ", offset=str(round(x0, 3)), name=nm + " profile")
+    s("sketch.line", points=[[round(a, 3), round(b_, 3)] for a, b_ in prof], closed=True)
+    for k in range(1, 6): s("sketch.fillet", a="l%d" % k, b="l%d" % (k + 1), radius=ROUND)   # round the top outline
+    fin()
+    s("solid.extrude", sketch=nm + " profile", distance=CHEEK, operation="new", body_name=nm, name=nm)
+    s("solid.fillet", edges=[[round(xo, 3), round(Ym, 3), round(z_top(Ym), 3)]], radius=ROUND, body=nm, name=nm + " outer edge")
+    s("solid.fillet", edges=[[round(xi, 3), round(Ym, 3), round(z_top(Ym), 3)]], radius=1.0, body=nm, name=nm + " inner edge")
+# brass inlay lines on the outer faces: two strips parallel to the slope (decoration, 0.8 mm proud)
+for nm, x0, dirn in (("Inlay left", XL0, "negative"), ("Inlay right", XR0 + CHEEK, "positive")):
+    s("sketch.create", plane="YZ", offset=str(round(x0, 3)), name=nm + " sketch")
+    for off in (11.0, 15.0):
+        a = [Yb + 6.0, z_top(Yb + 6.0) - off]; b2 = [Yr - 4.0, z_top(Yr - 4.0) - off]
+        d = math.hypot(b2[0] - a[0], b2[1] - a[1]); nx, ny = -(b2[1] - a[1]) / d * .6, (b2[0] - a[0]) / d * .6
+        s("sketch.line", points=[[round(a[0] + nx, 3), round(a[1] + ny, 3)], [round(b2[0] + nx, 3), round(b2[1] + ny, 3)],
+                                 [round(b2[0] - nx, 3), round(b2[1] - ny, 3)], [round(a[0] - nx, 3), round(a[1] - ny, 3)]], closed=True)
+    fin()
+    s("solid.extrude", sketch=nm + " sketch", distance=0.8, direction=dirn, operation="new", body_name=nm, name=nm)
+box("Floor", -GAP, Y_FRONT, 0, W + GAP, Y_BACK, FLOOR, body_name="Floor", operation="new")
+# front rail between the cheeks: top flush with the panel, same 45 deg bevel as the cheeks (hides the plate and PCB edges)
+s("sketch.create", plane="YZ", offset=str(round(-GAP, 3)), name="Front rail profile")
+s("sketch.line", points=[[round(a, 3), round(b_, 3)] for a, b_ in [[Y_FRONT, FLOOR], [Y_FRONT, PF[1] - BEV], [Y_FRONT + BEV, PF[1]],
+                                                                  [PF[0] - GAP, PF[1]], [PF[0] - GAP, FLOOR]]], closed=True)
+fin()
+s("solid.extrude", sketch="Front rail profile", distance=W + 2 * GAP, operation="new", body_name="Front rail", name="Front rail")
+# rear block between the cheeks: flat top flush with the panel's rear edge, rear wall, chamfer parallel to the cheeks'
+YRi = PR[0] + 0.8
+s("sketch.create", plane="YZ", offset=str(round(-GAP, 3)), name="Rear block profile")
+s("sketch.line", points=[[round(a, 3), round(b_, 3)] for a, b_ in [[YRi, PR[1]], [Y_BACK - RB, PR[1]], [Y_BACK, PR[1] - RB], [Y_BACK, FLOOR],
+                                                                  [Y_BACK - BACKW, FLOOR], [Y_BACK - BACKW, PR[1] - 6.0], [YRi, PR[1] - 6.0]]], closed=True)
+fin()
+s("solid.extrude", sketch="Rear block profile", distance=W + 2 * GAP, operation="new", body_name="Rear block", name="Rear block")
+# cleats on the inside of the cheeks carry the switch plate (screwed from below into the plate's margin)
+for nm, x0 in (("Cleat left", -GAP), ("Cleat right", W + GAP - 8.0)):
+    a, b2 = T(8.0, Z_PLATE0), T(H - 8.0, Z_PLATE0)
+    s("sketch.create", plane="YZ", offset=str(round(x0, 3)), name=nm + " profile")
+    s("sketch.line", points=[[round(a[0], 3), round(a[1], 3)], [round(b2[0], 3), round(b2[1], 3)],
+                             [round(b2[0] + 10 * _s, 3), round(b2[1] - 10 * _c, 3)], [round(a[0] + 10 * _s, 3), round(a[1] - 10 * _c, 3)]], closed=True)
+    fin()
+    s("solid.extrude", sketch=nm + " profile", distance=8.0, operation="new", body_name=nm, name=nm)
+
+# clearance check: underside of the back connectors (local z = -T_PCB - 9) above the core / Discovery (+ ~8 mm parts on it)
+core_top = Z_CORE + T_PCB + 12.6 + 8.0
+y_core_front = CORE_POS()[1]
+conn_under = T(0, -T_PCB - 9.0)
+z_at = lambda Y: conn_under[1] + (Y - conn_under[0]) * math.tan(math.radians(TILT))
+print("case %.1f x %.1f, front %.1f mm, rear %.1f mm high; core top %.1f, connectors above core front edge at %.1f (clearance %.1f)" % (
+    W + 2 * (GAP + CHEEK), Y_BACK - Y_FRONT, c0, Z_REAR, core_top, z_at(y_core_front), z_at(y_core_front) - core_top))
+json.dump({"commands": steps}, open(os.path.join(OUT, "build.json"), "w"), indent=0)
+names = [x["params"].get("name") for x in steps]
+cuts = [0, names.index("Switch plate"), names.index("Left PCB"), names.index("MX lower"), names.index("Tilt panel"), names.index("Tilt panel") + 1, len(steps)]
+for i in range(6):
+    json.dump({"commands": steps[cuts[i]:cuts[i + 1]]}, open(os.path.join(OUT, "stage%d.json" % (i + 1)), "w"))
+print(len(BODIES), "bodies;", len(steps), "steps, stages", [cuts[i + 1] - cuts[i] for i in range(6)])

@@ -1,0 +1,18 @@
+Quantity,Part Number,Customer Reference,Description
+1,497-16287-ND,CORE,STM32F407G-DISC1 Discovery board
+2,S7128-ND,SK1 SK2,Sullins PPPC252LFBN-RC 2x25 female socket 8.5 mm
+2,CD74HCT541E,IC1,74HCT541 DIP-20 TI (1 + 1 spare) - SN74HCT541N out of stock
+2,SN74HC595N,IC2,74HC595 DIP-16 (1 + 1 spare)
+1,1-2199298-6,IC1,DIP-20 socket
+1,1-2199298-4,IC2,DIP-16 socket
+5,K104K15X7RF5TL2,C14 C15 C16,100 nF disc 2.5 mm (3 + 2)
+10,CFR-25JB-52-2K2,R7a R8a R7b R8b,2.2k 1/4 W axial
+2,4605X-101-102LF,R33,4x1k bussed SIP-5 (1 + 1)
+1,1528-4682-ND,J16,Adafruit 4682 microSD breakout (3V) on J16 - SD1 (TE 2041021-4) is obsolete: leave SD1 empty
+10,61201021621,core 2x5,box header 2x5 (all 10 core ports)
+3,61300211121,J2 J17,pin header 1x2 (2 + 1)
+2,60900213421,J15_S,jumper 2.54 mm (set J15_S to 3V3)
+4,61201023021,J16 cable,IDC socket 2x5 for ribbon (SD cable on J16 + 2 spare; the 22 of the main order are all used by the 10 panel cables)
+4,732-2103-ND,J15 cable,Wurth 61201623021 IDC socket 2x8 for ribbon (spares for the OLED bus cable)
+1,1866-2138-ND,PSU,Mean Well GST40A05-P1J 5 V 5 A adapter - plug 2.1 x 5.5 mm; needs a C13 mains cord (not included)
+1,PJ-005A,PSU,Same Sky DC jack panel mount 2.0 mm pin (fits 2.1 mm plugs) for the rear wall
