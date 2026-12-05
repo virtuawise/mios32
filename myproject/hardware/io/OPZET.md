@@ -1,0 +1,147 @@
+# Opzet IO-board, CV-board en CV-jackprint (branch io-board)
+
+Status: **opzet** – nog geen schema of layout. Plaatsing en maten volgen uit het kastmodel
+(`case/gen_solidcraft.py`, stage 7; `case/seq_wedge.sc`). Alles met **CONTROLEREN** wordt nagekeken
+voordat er een layout komt.
+
+## Overzicht
+
+| Print | Plek in de kast | Maat (mm) | Functie |
+|---|---|---|---|
+| **IO-board** | horizontaal op 44 mm boven de bodem, tegen de achterwand, boven de core | ~453 × 40 | MIDI 4 IN + 4 OUT (poort 4 = BLM), 4× IIC-MIDI OUT, USB-C, SD, voeding, footswitch, reset, LEDs |
+| **CV-board** | plat op de bodem links van de core (vooraanzicht), 5 mm afstandhouders | ~102 × 60 | 8-kanaals DAC, opamps 0–10 V, ±12 V, 8 gates |
+| **CV-jackprint** | onder de CV-strook bovenop, 10,5 mm onder het paneel | ~350 × 14 | 16× Thonkiconn (CV1, Gate1, CV2 … recht achter GP1–16) |
+
+Achterwand (van achteren gezien, links → rechts), rij gecentreerd, 14 mm tussen de groepen:
+`Aan/uit · DC 5V · USB · SD │ IIC1–4 │ IN1 OUT1 IN2 OUT2 IN3 OUT3 IN4/PWR OUT4/BLM │ Footswitch · Reset · 4 LEDs`
+
+## Kabels naar de core (bestaande connectoren, pinnen uit `core/build_core.py`)
+
+| Van | Naar | Kabel | Signalen |
+|---|---|---|---|
+| IO J11E | core **J11E** | flat 2×5 | 1 GND, 2 +5V, 3 PD9 = IN2, 4 PA3 = IN1, 5 PD2 = IN4, 6 PB7 = IN3, 7 PD8 = OUT2, 8 PA2 = OUT1, 9 PC12 = OUT4, 10 PC6 = OUT3 |
+| IO J4A | core **J4A** | flat 2×5 | 6 SC (PB10), 8 SD (PB11), 10 +5V, rest GND – pull-ups 2k2 zitten al op de core |
+| IO J16 | core **J16** | flat 2×5 | 1/2 GND, 3/4 +3V3, 5 PA6 ← SD DO, 6 PA7 → DI, 7/8 PA5 CLK, 10 PB2 CS |
+| IO SRIO in | **column 4 J2** (SRIO_DN) | flat 2×5 | verlengt de schuifregisterketen |
+| IO SRIO out | CV-board SRIO in | flat 2×5 | idem (gates) |
+| IO PWR out | core **J2** | 2 draden | +5V / GND (pin 1 vierkant = +5V) |
+| IO LED PWR | left-PCB **J7** (KK396) | 2 draden ≥ 22 AWG | 5 V voor LEDs + OLED's |
+| IO PWR out 2 | CV-board | 2 draden | 5 V voor de ±12 V-omzetter |
+| IO USB | Discovery **CN5** (micro-USB OTG) | korte kabel met micro-B-stekker | VBUS, D+, D−, GND |
+| IO RESET | Discovery **NRST** | 1 draad | core heeft NRST op geen enkele connector: draad aan SK1 pin 6 (onderkant core) – **CONTROLEREN** |
+| CV-board J19 | core **J19** | flat 2×5 | AOUT-SPI: 3/4 +5V, 5 SI PB4, 6 SO, 7/8 SC, 9 RC2, 10 RC1 |
+| CV-board | CV-jackprint | flat 2×10 | 8 CV + 8 gates + GND |
+
+## IO-board
+
+### Voeding
+- DC-jack 2,1 mm (PCB, haaks) → 2-pins naar de **aan/uit-wipschakelaar** (paneelmontage, bedraad) → terug op de print.
+- Beveiliging tegen ompolen: P-MOSFET (≥ 8 A, lage Vgs(th), bv. AO4407A, SO-8) – **CONTROLEREN**.
+- TVS 5 V (SMBJ5.0A) + elco 470 µF + 100 nF.
+- Uitgangen: core J2, left J7 (KK396), CV-board, BLM-poort (polyfuse ~750 mA).
+- Stroombudget (Meanwell 5 A): LEDs + OLED's + core + CV + BLM – **CONTROLEREN** met de LED-helderheid.
+
+### MIDI (poort 1–4 via UART, J11E)
+Schakeling 1-op-1 volgens ucapps **MBHP_MIDI_IO** (`mbhp_midi_io.pdf`), dat direct op J11E hoort:
+- IN: **6N138** (DIP-8) met 220 Ω + 1N4148 aan de DIN-kant en 1k pull-up op pin 6, gevoed uit de +5 V van J11E.
+  (6N137 kan ook, maar dan 10k pull-up, geen weerstand pin 7 → GND en 100 nF tussen pin 5 en 8.)
+- OUT: de STM32-uitgangen staan in **open-drain**; daarom **220 Ω naar +5 V** (DIN pin 4) en **220 Ω naar TX**
+  (DIN pin 5) – bevestigd door TK op het forum (geen 47 Ω, pull-up naar 5 V en niet 3,3 V).
+- Optioneel: activiteits-LEDs met 74HC00 zoals op MBHP_MIDI_IO – niet nodig, wij gebruiken de SEQ-LED-functies.
+- IN1–IN3, OUT1–OUT3: **Same Sky SDS-50J** (Digi-Key CP-2350-ND, Active, ~$1,83, ruim op voorraad), DIN-5 haaks.
+  Precieze maten en footprint uit het SDS-J-datasheet halen – **CONTROLEREN** (model nu 20,5 × 20 × 19,5).
+- **IN4/PWR en OUT4/BLM: DIN-8**, midiphy gebruikt **Same Sky SDF-80J** voor beide. Volgens ucapps
+  (`blm_connector_mbseq.pdf`) gaan MIDI in, MIDI out en +5 V/GND over één kabel; een gewone 5-polige MIDI-stekker past
+  in de DIN-8 en gebruikt dan pin 2/4/5 zoals normaal. Welke extra pinnen (6–8) bij midiphy 5 V en GND dragen staat in
+  geen enkel openbaar document – **OPEN**: navragen bij midiphy / forum, of doormeten aan een MatriX-kabel. Tot die tijd
+  de print zo tekenen dat de 5 V per pin met een jumper of 0 Ω te kiezen is.
+  In de SEQ: MENU → MIDI → Misc → BLM op poort 4.
+
+### IIC-MIDI OUT 1–4 (J4A)
+- 4× MBHP_IIC_MIDI, out-only-variant (`mbhp_iic_midi_out_only.pdf`): per poort een **PIC16F88** met de ucapps-firmware
+  (`mbhp_iic_midi_v1_0c.zip`, niet MIOS), kristal, 220 Ω × 2, DIN-5. Het adres is per PIC vast bedraad op de print.
+- De PIC's komen leeg: je moet ze zelf flashen met een PIC-programmer (PICkit of MBHP_BURNER). Leverbaarheid
+  PIC16F88-I/P (DIP-18, in voetje) – **CONTROLEREN** bij het bestellen.
+- Advies: eerst poort 1–4 bouwen en de IIC-plekken op de print voorzien; de PIC's later bestukken.
+
+### USB
+- USB-C (GCT USB4085-GF-A, Digi-Key 2073-USB4085-GF-ACT-ND, volledig doorsteek) op de print, alleen data (USB 2.0).
+  CC1/CC2 elk 5,1 kΩ naar GND, anders werken C-naar-C-kabels niet. Mantel via 1 MΩ ∥ 4,7 nF naar GND, niet direct
+  (geen aardlus via de computer naar de CV-uitgangen). De mond steekt 2,5 mm over de printrand en zit
+  gelijk met de buitenkant van de achterplaat. VBUS gaat mee naar de Discovery (USB-detectie), maar **J17 blijft open**, dus de
+  computer voedt de SEQ niet en de SEQ voedt de computer niet.
+
+### DC-ingang
+- Same Sky **PJ-005A** (al besteld), paneelmontage: schroefdraad 5/16"-32, gat **8,2 mm** in de achterplaat, moer en
+  ring aan de buitenkant. Bedraad, niet op de print: middenpen (1, +5 V) → aan/uit-schakelaar → **J4.1**, huls (2, GND)
+  → **J4.2**; pin 3 (schakelcontact) blijft los. J4 = JST-VH, 2 draden ≥ 20 AWG (5 A).
+
+### SD
+- Volledige SD-kaart, push-push: Hirose DM1AA-SF-PEJ(72) (Digi-Key H125734-ND, SMD), gelijk met de buitenkant van de
+  achterplaat; SPI op de kaartpinnen 1 CS, 2 DI, 4 VDD, 5 CLK, 7 DO, 3/6 GND. 3,3 V uit J16, 100 nF + 10 µF. 33 Ω in CLK waar de lintkabel aankomt (dempt rinkelen;
+  MIOS32 klokt de kaart op de F4 met 10,5 MHz).
+  Vervangt de Adafruit 4682 (die kan als noodoplossing blijven).
+
+### Footswitch, LEDs, reset (eigen schuifregisters, keten na column 4)
+- 1× **74HC165** = DIN SR 16: footswitch-jack 6,3 mm (tip naar GND schakelt, pull-up 10k) + 7 vrije ingangen
+  (bv. later een Gate-/clock-in). `BUTTON_FOOTSWITCH 16 0` in `MBSEQ_HW.V4`.
+  Let op: sommige sustainpedalen zijn "normaal gesloten" – firmware kijkt alleen naar indrukken/loslaten.
+- 1× **74HC595** = DOUT SR 3: LEDs. Firmware kent `LED_MIDI_IN_COMBINED`, `LED_MIDI_OUT_COMBINED` (en `LED_BEAT`).
+  Een "SD-LED" bestaat niet. Voorstel: **Power** (vast aan 5 V), **MIDI in**, **MIDI out**, **Beat** (of reserve).
+- LEDs: vierkant 5×5 mm met plat front, Kingbright L-1553 (MIDI out geel YDT, MIDI in rood IDT, Beat oranje EDT,
+  Power groen GDT), liggend met de pootjes 90° gebogen, front gelijk met de buitenkant van de achterplaat (gat 5,3 mm
+  vierkant, steek 8,5 mm). 330 Ω (~9 mA): het zijn oudere GaP-LEDs, **CONTROLEREN** of ze fel genoeg zijn.
+- Footswitch-jack: de chromen ring steekt door de achterplaat, gelijk met de buitenkant.
+- Reset: haakse tactschakelaar, verzonken (met een pen indrukken), naar NRST.
+- SRIO-uitgang (2×5) door naar het CV-board.
+
+## CV-board
+- DAC: **1× TLV5630IDW** (SOIC-20, 1,27 mm – zelfde steek als de 74HC165's; MBHP_AOUT_NG, 8 kanalen, 12 bit,
+  `AOUT_IF_TLV5630`). Digi-Key 296-3065-5-ND, Active, ~$20–38 (live prijs nakijken); 2 bestellen (1 reserve).
+  Niet de TSSOP-versie (TLV5630IPW, 0,65 mm). MAX525 valt af (2 nodig, oude versie obsolete, nieuwe slecht leverbaar),
+  MCP4922 ook (firmware: maar 2 kanalen).
+- Passieven **SMD**: weerstanden/condensatoren 0603 (0805 voor elco-vervangers ≥ 10 µF), zoals op de column-PCB's.
+- Opamps (TL074/OPA4171-klasse) voor 0–10 V (1 V/oct), trimmers voor offset/schaal per kanaal of per groep.
+- ±12 V uit 5 V: **Murata NMA0512SC** (Digi-Key 811-1451-5-ND, Active; 1 W, ±42 mA per rail, SIP, doorsteek) – ruim
+  genoeg voor 2× TL074 + 8 uitgangen naar modulaire ingangen (≥ 100 kΩ). Plus LC-filter, eigen analoge massa,
+  één sterpunt.
+- Gates: 1× 74HC595 = DOUT SR 4 (`CV_GATE_SR1 4`), uitgang via buffer/transistor naar 5 V (of 10 V) gates,
+  1k serieweerstand + beveiliging.
+- Uitgangsbeveiliging: 1k serie per CV-uitgang (kortsluitvast), optioneel diodes.
+
+## CV-jackprint
+- 16× Thonkiconn PJ398SM op 19,05 mm hart-op-hart binnen een kolom en 91 mm tussen de kolommen (zelfde raster als de
+  GP-knoppen), moertjes klemmen de CV-strook (2 mm) op de print.
+- Alleen jacks + 2×10-header; twee bevestigingsgaten naar blokjes in het achterblok.
+- Paneel: los FR4-strookje (optie B) of onderdeel van één gezette aluminium bovenplaat (optie A) – keuze open.
+
+## Hardwareconfiguratie (`make_hwcfg.py` → `MBSEQ_HW.V4`)
+- `BUTTON_FOOTSWITCH 16 0`, `LED_MIDI_IN_COMBINED 3 x`, `LED_MIDI_OUT_COMBINED 3 x`, `CV_GATE_SR1 4`.
+- AOUT-type in het CV-menu (opgeslagen in `MBSEQ_GC.V4`).
+- Eerst in de emulator nalopen (geen flash zonder overleg).
+
+## Volgorde
+1. Open punten hierboven nalopen (CONTROLEREN), onderdelen kiezen met Digi-Key-nummers.
+2. `io/build_io.py` (zelfde aanpak als de core: KiCad-script, autorouter, DRC, nettencontrole, Gerbers).
+3. CV-board en jackprint.
+4. Echte printen in het kastmodel, doorsnedes, 1:1-print van de achterwand.
+5. Stappen in de soldeergids.
+
+## Stand layout IO-board (build_io.py, ../route.sh io)
+- Print 452,7 × 52 mm, 2 lagen, connectorposities uit `case/rear_layout.json` (zelfde bron als het kastmodel).
+- Achterrand: alle connectoren steken 0,5 mm over de rand tot tegen de achterplaat. DIN-5/DIN-8 als eigen footprints
+  uit het Same Sky-datasheet (SDS-50J / SDF-80J). Daarachter per poort de onderdelen; vooraan liggende 2×5-headers
+  (kabel naar de core loopt over de voorrand omlaag) en de voedingsaansluitingen.
+- Voeding: DC-paneeljack PJ-005A → aan/uit-wipschakelaar → JST-VH J4 (bedraad) → P-MOSFET AO4407A (ompoolbeveiliging)
+  → **+5V_P** (voedingsbus, 2 mm sporen) → JST-VH naar left-PCB J7, header naar core J2, header naar het CV-board,
+  polyfuse naar de BLM. De logica-+5V van het IO-board via ferriet FB1. TVS SMBJ5.0A + 470 µF op de bus.
+- J11E-pin 2 en J4A-pin 10 (+5 V van de core) zijn bewust niet aangesloten: dit board heeft zijn eigen +5 V.
+- IIC-MIDI: PIC's rechtop achter hun DIN, adres via twee soldeerjumpers per PIC (dicht = 0): IIC1 beide dicht, IIC2 ID0
+  open, IIC3 ID1 open, IIC4 beide open. Bevestigd in de firmware (iic.asm: RB6 hoog = +0x02, RB7 hoog = +0x04, basis
+  0x10) en MIOS32 (adres 0x10 + 2 x poort): IIC1..4 = 0x10/0x12/0x14/0x16. MCLR en LVP staan uit in de config,
+  dus pin 4 (RA5) en pin 9 (RB3) mogen open blijven.
+- BLM: de vrije pinnen (1, 3, 6, 7, 8) van beide DIN-8's, +5V_BLM, GND en de IN4-opto-ingang komen op J17 (2×8) – met
+  draadbruggen instellen zodra de midiphy-pinout bekend is.
+- Reset: J10 → draadje naar NRST (SK1 pin 6 aan de onderkant van de core). USB: J8 → kort kabeltje met micro-B-stekker.
+- Footswitch: tip op DIN SR 16 D0 (U9 pin 11), 7 reserve-ingangen op J13. LEDs: 595 QA/QB/QC = MIDI uit / in / beat,
+  Power-LED vast op +5V.

@@ -1,0 +1,193 @@
+{
+"commands": [
+{
+"command": "body.rename",
+"params": {
+"bodies": [
+"Body1",
+"Body2",
+"Body3",
+"Body4",
+"Body5",
+"Body6",
+"Body7",
+"Body8"
+],
+"name": "IO standoff"
+}
+},
+{
+"command": "appearance.assign",
+"params": {
+"bodies": [
+"Front rail",
+"Rear block",
+"Floor",
+"Cleat left",
+"Cleat right"
+],
+"color": "#1b1b1b"
+}
+},
+{
+"command": "appearance.assign",
+"params": {
+"bodies": [
+"Cheek left",
+"Cheek right"
+],
+"color": "#5a3720"
+}
+},
+{
+"command": "appearance.assign",
+"params": {
+"bodies": [
+"Rear plate",
+"CV strip",
+"Power"
+],
+"color": "#141414"
+}
+},
+{
+"command": "appearance.assign",
+"params": {
+"bodies": [
+"IO PCB",
+"CV jack PCB",
+"CV board"
+],
+"color": "#1f6b3a"
+}
+},
+{
+"command": "appearance.assign",
+"params": {
+"bodies": [
+"IIC1",
+"IIC2",
+"IIC3",
+"IIC4",
+"IN1",
+"OUT1",
+"IN2",
+"OUT2",
+"IN3",
+"OUT3",
+"IN4 PWR",
+"OUT4 BLM",
+"USB",
+"SD",
+"DC 5V",
+"Footswitch"
+],
+"color": "#b8b8b8"
+}
+},
+{
+"command": "appearance.assign",
+"params": {
+"bodies": [
+"CV1",
+"CV2",
+"CV3",
+"CV4",
+"CV5",
+"CV6",
+"CV7",
+"CV8",
+"Gate1",
+"Gate2",
+"Gate3",
+"Gate4",
+"Gate5",
+"Gate6",
+"Gate7",
+"Gate8",
+"Reset"
+],
+"color": "#2a2a2a"
+}
+},
+{
+"command": "appearance.assign",
+"params": {
+"bodies": [
+"LED MIDI out"
+],
+"color": "#f2c200"
+}
+},
+{
+"command": "appearance.assign",
+"params": {
+"bodies": [
+"LED MIDI in"
+],
+"color": "#e03131"
+}
+},
+{
+"command": "appearance.assign",
+"params": {
+"bodies": [
+"LED Beat"
+],
+"color": "#f76707"
+}
+},
+{
+"command": "appearance.assign",
+"params": {
+"bodies": [
+"LED Power"
+],
+"color": "#2fb344"
+}
+},
+{
+"command": "appearance.assign",
+"params": {
+"bodies": [
+"IO standoffs",
+"IO standoff",
+"IO standoff (2)",
+"IO standoff (3)",
+"IO standoff (4)",
+"IO standoff (5)",
+"IO standoff (6)",
+"IO standoff (7)",
+"IO standoff (8)"
+],
+"color": "#c9a35a"
+}
+},
+{
+"command": "inspect.section",
+"params": {
+"plane": "YZ",
+"offset": -205
+}
+},
+{
+"command": "inspect.section.save",
+"params": {
+"name": "Doorsnede achterkant (X 205)"
+}
+},
+{
+"command": "inspect.section",
+"params": {
+"clear": true
+}
+},
+{
+"command": "save",
+"params": {
+"path": "/private/var/folders/qr/r00ydmj55f9bxkmqbcwq7qnr0000gn/T/solidcraft-mcp-1812-22d7308/seq_wedge.sc",
+"overwrite": true
+}
+}
+]
+}
