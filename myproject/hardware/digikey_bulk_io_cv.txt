@@ -2,10 +2,12 @@
 3, OPA4171AID, CV U2 U3 quad op-amp SOIC-14 (2 + 1)
 1, 811-1451-5-ND, CV U5 Murata NMA0512SC +-12 V DC-DC SIP
 2, LM4040D25IDBZR, CV U6 -2.5 V reference SOT-23 (1 + 1)
+2, LM4040C10IDBZR, CV U7 +10 V reference for bipolar SOT-23 (1 + 1)
+2, OPA171AIDBVR, CV U8 +10 V buffer SOT-23-5 (1 + 1)
 8, 3224W-1-104E, CV RV1/3/5../15 offset trimmer 100k 11 turns
 8, 3224W-1-202E, CV RV2/4/6../16 gain trimmer 2k 11 turns
-10, ERA-3AEB103V, CV Rg 10k 0.1% 25 ppm 0603 (8 + 2)
-10, ERA-3AEB153V, CV Rf 15k 0.1% 25 ppm 0603 (8 + 2)
+18, ERA-3AEB153V, CV Rf + Rg 15k 0.1% 25 ppm 0603 (16 + 2)
+10, ERA-3AEB303V, CV Rb 30k 0.1% 25 ppm 0603 to the uni/bipolar switch (8 + 2)
 10, RC0603FR-07390KL, CV Ro 390k 1% 0603 (8 + 2)
 5, RC0805FR-0710RL, CV R33 R34 10R 0805 supply filter (2 + 3)
 4, CL31A226KAHNNNE, CV C97 C98 22uF 25V X5R 1206 (2 + 2)
@@ -17,6 +19,9 @@
 6, BLM21PG601SN1D, ferrite 600R 0805: CV FB1-3 + IO FB1 (4 + 2)
 3, 74HC595D,118, IO U10 + CV U4 SOIC-16 (2 + 1)
 2, 74HC165D,653, IO U9 SOIC-16 (1 + 1)
+4, 74HC14D,653, jack board U1-U3 gate LED drivers SOIC-14 (3 + 1)
+10, 2223-SLW-111629-7A-D-ND, jack board SW1-8 uni/bipolar slide switch Same Sky SLW-111629-7A-D, knob flush with the strip (8 + 2)
+10, WP710A10YD, jack board D9-16 gate LED yellow 3 mm diffused Kingbright (8 + 2)
 5, PIC16F88-I/P-ND, IO U5-U8 IIC-MIDI (4 + 1) - flash with the K150
 5, 6N138, IO U1-U4 MIDI IN opto DIP-8 Lite-On (4 + 1)
 4, ED08DT, DIP-8 socket for the 6N138
@@ -31,29 +36,31 @@
 2, AO4407A, IO Q1 P-MOSFET reverse protection SO-8 (1 + 1)
 2, SMBJ5.0A, IO D5 TVS (1 + 1)
 2, MF-MSMF075-2, IO F1 PTC 0.75 A 1812 BLM supply (1 + 1)
-10, 1N4148W-7-F, IO D1-D4 SOD-123 (4 + 6)
+20, 1N4148W-7-F, IO D1-D4 + jack board D17-24 SOD-123 (12 + 8)
 2, PCE3780CT-ND, IO C99 470uF 10V SMD elco 8x10.5 EEE-FK1A471P (1 + 1)
 2, B2P-VH(LF)(SN), IO J4 J6 JST VH 2-pin header
 4, VHR-2N, JST VH housing for the J4 / J6 wires (+2)
 10, SVH-21T-P1.1, JST VH crimp contacts
-30, CC0603KRX7R9BB104, 100nF 0603: IO 11 + CV 8 (+11)
+40, CC0603KRX7R9BB104, 100nF 0603: IO 11 + CV 10 + jack board 11 (+8)
 10, CC0603JRNPO9BN150, IO 15pF C0G crystal caps (8 + 2)
 5, CC0603KRX7R9BB472, IO C21 4.7nF USB shield (1 + 4)
-15, GRM21BR61E106KA73L, 10uF 25V 0805: IO 6 + CV 4 (+5)
-30, RC0603FR-07220RL, IO 220R (20 + 10)
+15, GRM21BR61E106KA73L, 10uF 25V 0805: IO 6 + CV 5 + jack board 1 (+3)
+35, RC0603FR-07220RL, 220R: IO 20 + jack board 8 (+7)
 25, RC0603FR-0710KL, IO 10k (18 + 7)
-30, RC0603FR-071KL, 1k: IO 4 + CV 16 (+10)
-10, RC0603FR-074K7L, 4.7k: IO 4 + CV 1 (+5)
+35, RC0603FR-071KL, 1k: IO 4 + CV 17 + jack board 8 (+6)
+20, RC0603FR-074K7L, 4.7k: IO 4 + CV 1 + jack board 8 CV LEDs (+7)
 5, RC0603FR-075K1L, IO 5.1k USB CC (2 + 3)
 10, RC0603FR-07330RL, IO 330R LEDs (4 + 6)
 5, RC0603FR-071ML, IO 1M USB shield (1 + 4)
 5, RC0603FR-0733RL, IO 33R SD CLK (1 + 4)
 5, 732-2098-ND, IO J11 J12 J14 J15 J16 box header 2x5 right angle Wurth 61201021721
 2, 61201021621, CV J1 J2 box header 2x5 vertical
-2, 732-2097-ND, CV J4 + jack board J17 box header 2x13 vertical Wurth 61202621621
+2, 732-5401-ND, CV J4 + jack board J17 box header 2x20 vertical Wurth 61204021621
 12, 61201023021, IDC socket 2x5 for 6 ribbons: IO-core J11E, J4A, J16, col4-IO SRIO, IO-CV SRIO, core J19-CV
-3, 61202623021, IDC socket 2x13 for the CV-jack ribbon (2 + 1)
+3, 732-5448-ND, IDC socket 2x20 Wurth 61204023021 for the CV-jack ribbon (2 + 1)
 5, 61300211121, pin header 1x2: IO J5 J7 J10 + CV J3 (+1)
 1, 61300511121, pin header 1x5: IO J8 USB cable
 1, 61300811121, pin header 1x8: IO J13 DIN EXT
 1, 61301621121, pin header 2x8: IO J17 BLM config
+10, RC0603FR-07470KL, jack board 470k pulse stretcher (8 + 2)
+5, RC0603FR-072K2L, CV 2.2k LM4040 10 V feed (1 + 4)

@@ -4,11 +4,14 @@
 # Board coordinates: x from the left end (case X - 10), y from the REAR edge (y = 0, case Y 159.259) to the front.
 #
 # Per CV channel (non-inverting amp, OPA4171 on +-12 V from a Murata NMA0512SC):
-#   DAC out -> +in;  -in -10k- GND;  out -1k- jack node (short-circuit proof), feedback from the jack node:
+#   DAC out -> +in;  -in -15k- GND;  -in -30k- BIPk (uni/bipolar slide switch on the jack board: GND or +10 V);  out -1k- jack node (short-circuit proof), feedback from the jack node:
 #   jack -15k- gain trimmer 2k (rheostat) - -in;  100 pF out -> -in (stable into cable capacitance);
 #   offset: 100k trimmer between VREF (DAC REF, +2.048 V) and VNEG (LM4040 -2.5 V), wiper -390k- -in.
-#   gain = 1 + Rf/Rg + Rf/Ro = 2.54..2.74 (target 2.604: 65536 = 128 semitones = 10.667 V at 1 V/oct, DAC FS 4.096 V)
+#   15k || 30k = 10.0k to a low-impedance node in both switch positions, so the gain is the same:
+#   gain = 1 + Rf/10.0k + Rf/Ro = 2.54..2.74 (target 2.604: 65536 = 128 semitones = 10.667 V at 1 V/oct, DAC FS 4.096 V)
 #   offset = -Vwiper * Rf/Ro = +100..-85 mV (DAC zero-scale error up to +-30 mV x 2.6). Fine tuning: SEQ CV calibration.
+#   bipolar: BIPk = +10 V (LM4040 10 V + OPA171 buffer) shifts by -10 V * Rf/30k = -5.21 V: -5.21 .. +5.45 V
+#   (unipolar 0 .. 10.67 V). The CV LED (bicolour, jack board) loads the jack node by < 1.3 mA, inside the loop.
 # Run with KiCad's Python (../route.sh cv).
 import json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
@@ -81,9 +84,10 @@ for u, ox, chans in (("U2", 22.0, (1, 2, 3, 4)), ("U3", 80.0, (5, 6, 7, 8))):
     for amp, k in zip("ABCD", chans):
         side = -1 if amp in "AB" else 1
         y = OY_ - 4.5 if amp in "AD" else OY_ + 4.5
-        parts = [("CV%d_OUT" % k, "CV%d_INV" % k, "100pF", "C"), ("CV%d_INV" % k, "GND", "10k 0.1% 25ppm", "R"),
+        parts = [("CV%d_OUT" % k, "CV%d_INV" % k, "100pF", "C"), ("CV%d_INV" % k, "GND", "15k 0.1% 25ppm", "R"),
                  ("CV%d_W" % k, "CV%d_INV" % k, "390k", "R"), ("CV%d_OUT" % k, "CV%d" % k, "1k", "R"),
-                 ("CV%d" % k, "CV%d_G" % k, "15k 0.1% 25ppm", "R")]   # gain-setting parts: thin film (drift < 1 cent / 10 K)
+                 ("CV%d" % k, "CV%d_G" % k, "15k 0.1% 25ppm", "R"),
+                 ("CV%d_INV" % k, "CV%d_BIP" % k, "30k 0.1% 25ppm", "R")]   # gain-setting parts: thin film (drift < 1 cent / 10 K)
         for i, (a, b, val, kind) in enumerate(parts):
             (C if kind == "C" else R)(ox + side * (6.5 + 2.0 * i), y, a, b, val)
     # trimmers (Bourns 3224W-1, 11 turns, adjust from the top): offset (100k, 1 = VREF, 3 = VNEG, 2 = wiper) and
@@ -117,6 +121,19 @@ P("Package_TO_SOT_SMD", "SOT-23", "U6", 53.0, 5.0, value="LM4040D25", padnets={"
 R(57.0, 5.0, "-12V", "VNEG", "4.7k")
 C(53.0, 9.0, "VNEG", "GND", "1uF", rot=0)
 
+# +10 V for the bipolar switches: LM4040 10.0 V (SOT-23: 1 cathode, 2 anode, 3 die -> anode) from +12 V through 2.2k
+# (1.3 mA), RC 1k + 10 uF (16 Hz) against reference noise, OPA171 buffer (SOT-23-5: 1 out, 2 V-, 3 +in, 4 -in, 5 V+):
+# the load (0..8 x 0.36 mA, depends on the switches) does not move the reference. No capacitor on the output (stability).
+P("Package_TO_SOT_SMD", "SOT-23-5", "U8", 99.0, 4.5, value="OPA171AIDBVR",
+  padnets={"1": "VREF10", "2": "-12V", "3": "VR10_F", "4": "VREF10", "5": "+12V"})
+C(94.5, 3.0, "+12V", "GND", "100nF", rot=0)
+C(102.8, 7.6, "-12V", "GND", "100nF", rot=0)
+P("Package_TO_SOT_SMD", "SOT-23", "U7", 95.0, 9.5, value="LM4040C10", padnets={"1": "VR10_RAW", "2": "GND", "3": "GND"})
+R(91.5, 9.5, "+12V", "VR10_RAW", "2.2k")
+C(95.0, 13.0, "VR10_RAW", "GND", "1uF", rot=0)
+R(99.0, 9.5, "VR10_RAW", "VR10_F", "1k")
+C(99.0, 13.0, "VR10_F", "GND", "10uF", rot=0, big=True)
+
 # 5 V in from the IO board (IO J7 "CV 5V": 1 +5V, 2 GND)
 PC("Connector_PinHeader_2.54mm", "PinHeader_1x02_P2.54mm_Vertical", "J3", 72.0, 5.0, rot=90, value="5V < IO J7",
    padnets={"1": "+5V", "2": "GND"})
@@ -140,18 +157,19 @@ for g in range(1, 9):
 # ribbon headers along the front edge (in front of the IO board)
 def idc(ref, n, cx, pins, value):
     return PC("Connector_IDC", "IDC-Header_2x%02d_P2.54mm_Vertical" % n, ref, cx, H - 5.0, rot=90, padnets=pins, value=value)
-# J4 -> jack board (same pinout there): every CV between two GND wires, then the 8 gates
+# J4 -> jack board (2x20, same pinout there): every CV between two GND wires, the 8 gates, GND, the 8 switch lines
+# BIP1-8, GND, +10 V, GND, +5 V (gate LED drivers), GND, +5 V, GND
 j4 = {}
 for k in range(1, 9):
     j4[str(2 * k - 1)] = "CV%d" % k; j4[str(2 * k)] = "GND"
-for g in range(1, 9):
-    j4[str(16 + g)] = "GATE%d" % g
-j4["25"] = j4["26"] = "GND"
-idc("J4", 13, 30.0, j4, "CV/GATE > JACKS")
+    j4[str(16 + k)] = "GATE%d" % k
+    j4[str(25 + k)] = "CV%d_BIP" % k
+j4.update({"25": "GND", "34": "GND", "35": "VREF10", "36": "GND", "37": "+5V", "38": "GND", "39": "+5V", "40": "GND"})
+idc("J4", 20, 31.0, j4, "CV/GATE > JACKS")
 # J2 <- IO J12 (SRIO out: 1/2 GND, 3/4 +5V, 5 SI, 6 SO, 7/8 SC, 9 RC2, 10 RC1); +5V comes from J3, SI not used here
-idc("J2", 5, 63.0, {"1": "GND", "2": "GND", "6": "SR_SER", "7": "SR_CLK", "8": "SR_CLK", "10": "SR_RCLK"}, "SRIO < IO J12")
+idc("J2", 5, 72.5, {"1": "GND", "2": "GND", "6": "SR_SER", "7": "SR_CLK", "8": "SR_CLK", "10": "SR_RCLK"}, "SRIO < IO J12")
 # J1 <- core J19 (AOUT SPI, 5 V through the core's 74HCT541: 6 SO, 7/8 SC, 10 RC1); core +5V (3/4) left open
-idc("J1", 5, 88.0, {"1": "GND", "2": "GND", "6": "DAC_DIN", "7": "DAC_SCLK", "8": "DAC_SCLK", "10": "DAC_FS"}, "AOUT < CORE J19")
+idc("J1", 5, 95.0, {"1": "GND", "2": "GND", "6": "DAC_DIN", "7": "DAC_SCLK", "8": "DAC_SCLK", "10": "DAC_FS"}, "AOUT < CORE J19")
 
 # ---------------------------------------------------------------------------------------------------------------------
 # mounting: the IO posts that stand on this board + one more corner (M3, floor standoffs 5 mm under every hole)

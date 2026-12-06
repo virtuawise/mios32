@@ -189,6 +189,63 @@
 "path": "/private/var/folders/qr/r00ydmj55f9bxkmqbcwq7qnr0000gn/T/solidcraft-mcp-1812-22d7308/seq_wedge.sc",
 "overwrite": true
 }
+},
+{
+"command": "appearance.assign",
+"params": {
+"bodies": [
+"CV1 LED",
+"CV2 LED",
+"CV3 LED",
+"CV4 LED",
+"CV5 LED",
+"CV6 LED",
+"CV7 LED",
+"CV8 LED"
+],
+"color": "#2fb344"
+}
+},
+{
+"command": "appearance.assign",
+"params": {
+"bodies": [
+"Gate1 LED",
+"Gate2 LED",
+"Gate3 LED",
+"Gate4 LED",
+"Gate5 LED",
+"Gate6 LED",
+"Gate7 LED",
+"Gate8 LED"
+],
+"color": "#f2c200"
+}
+},
+{
+"command": "appearance.assign",
+"params": {
+"bodies": [
+"CV1 switch",
+"CV2 switch",
+"CV3 switch",
+"CV4 switch",
+"CV5 switch",
+"CV6 switch",
+"CV7 switch",
+"CV8 switch"
+],
+"color": "#2a2a2a"
+}
+},
+{
+"command": "appearance.assign",
+"params": {
+"bodies": [
+"CV strip screws"
+],
+"color": "#141414"
+}
 }
 ]
 }

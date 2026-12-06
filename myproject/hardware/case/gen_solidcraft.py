@@ -46,7 +46,7 @@ Z_FRONT0, Z_FRONT1 = 10.0, 11.6
 TILT = 22.0                                        # deg, panel slope towards the player
 FLOOR, CHEEK, BACKW, FRONTW = 6.0, 15.0, 6.0, 10.0  # floor, wooden side cheeks, rear wall, front lip (mm)
 UNDER_FRONT = 27.0                                 # free depth under the front edge of the key PCBs (connectors + ribbons)
-REAR_FLAT = 30.0                                   # flat top behind the panel (rear connectors, core)
+REAR_FLAT = 40.0                                   # flat top behind the panel (rear connectors, core; 40: CV strip with LED/switch row)
 LIP = 2.5                                          # cheeks stand this far above the panel surface
 BEV, RB, ROUND = 6.0, 8.0, 3.0                     # front bevel (45 deg), rear chamfer, rounding of the cheek edges
 SQUARE_PANEL = True
@@ -378,7 +378,7 @@ x = x0 - u
 IO_X_END = x
 # IO mounting holes (board coordinates: x from the left end, y from the rear edge) - M3 posts from the floor, or from the
 # CV board where it lies underneath; none over the core (X 120-260). io/build_io.py reads them from rear_layout.json.
-CVB = (10.0, 112.0, Y_F - 62.0, Y_F - 2.0)         # CV board X0, X1, Y0, Y1 (see below)
+CVB = (10.0, 117.0, Y_F - 62.0, Y_F - 2.0)         # CV board X0, X1, Y0, Y1 (see below)
 for k, (hx, hy) in enumerate(IO_HOLES):
     px, py = 20.0 + hx, IO_Y1 - hy
     z0 = FLOOR + 5.0 + T_PCB if CVB[0] < px < CVB[1] and CVB[2] < py < CVB[3] else FLOOR
@@ -387,7 +387,8 @@ for k, (hx, hy) in enumerate(IO_HOLES):
 # alternate: GP1 = CV1, GP2 = Gate1, ...). Black FR4 strip flush in a window of the wood; Thonkiconn PJ398SM on a narrow
 # jack board under it. The DAC / op-amp / +-12 V electronics sit on the CV board on the floor next to the core (ribbon).
 TOP_Y0, TOP_Y1 = PR[0] + 10.0, Y_BACK - RB - 3.0   # usable top strip (the key PCBs' rear edge reaches ~PR+8 under it)
-JY = (TOP_Y0 + TOP_Y1) / 2
+LY = TOP_Y0 + 7.0                                  # front row (player side): LEDs + uni/bipolar slide switches
+JY = LY + 12.0                                     # jack row behind it (switch half 5.55 + jack half 4.5 + 2)
 GPX = [P(x, 0)[0] for x in CX]                     # world X of the 16 GP key columns
 # The strip + jack board are ONE module that does not depend on the case material: the jack board hangs under the strip
 # on 5 M3 standoffs (left of jack 1, the 3 gaps between the jack groups, right of jack 16; screws from the top through
@@ -396,7 +397,7 @@ GPX = [P(x, 0)[0] for x in CX]                     # world X of the 16 GP key co
 SX0, SX1 = GPX[0] - 23.0, GPX[-1] + 23.0           # strip (end tabs reach 6 mm over the case top)
 STRIP_OPEN = (GPX[0] - 17.0, GPX[-1] + 17.0)
 JD = 10.5                                          # WQP-518MA (Thonkiconn) depth below the panel = standoff length, VERIFY
-JACK_XL, JACK_XR = 59.0, GPX[-1] + 15.5            # jack board reaches left under the case top (ribbon header)
+JACK_XL, JACK_XR = 41.0, GPX[-1] + 15.5            # jack board reaches left under the case top (2x20 ribbon header)
 JZ1 = PR[1] - 2.0                                  # underside of the strip
 gaps = [(GPX[i] + GPX[i + 1]) / 2 - 0.75 for i in range(len(GPX) - 1) if GPX[i + 1] - GPX[i] > 25.0]
 JACK_SO = [GPX[0] - 12.0] + gaps + [GPX[-1] + 11.5]  # standoff X (jack pads span bushing -7.5 .. +6.0)
@@ -407,14 +408,26 @@ box("CV strip", SX0, TOP_Y0, PR[1] - 2.0, SX1, TOP_Y1, PR[1], body_name="CV stri
 for k, (x, y) in enumerate(STRIP_SCREWS):
     s("solid.cylinder", base=[round(x, 3), round(y, 3), round(PR[1] - 2.5, 3)], diameter=2.8, height=3.0, operation="cut", targets=["CV strip"], name="CV strip screw %d" % k)
 for k, x in enumerate(JACK_SO):
-    s("solid.cylinder", base=[round(x, 3), round((TOP_Y0 + TOP_Y1) / 2, 3), round(PR[1] - 2.5, 3)], diameter=3.2, height=3.0, operation="cut", targets=["CV strip"], name="CV strip M3 %d" % k)
+    s("solid.cylinder", base=[round(x, 3), round(JY, 3), round(PR[1] - 2.5, 3)], diameter=3.2, height=3.0, operation="cut", targets=["CV strip"], name="CV strip M3 %d" % k)
+for k, x in enumerate(JACK_SO):                    # the black countersunk M3 screws in those holes (flush with the strip)
+    s("solid.cylinder", base=[round(x, 3), round(JY, 3), round(PR[1] - 2.0, 3)], diameter=3.2, height=2.0,
+      operation="new" if k == 0 else "join", **({"body_name": "CV strip screws"} if k == 0 else {"targets": ["CV strip screws"]}), name="CV strip screw M3 %d" % k)
 box("CV jack PCB", JACK_XL, TOP_Y0 + 0.5, JZ1 - JD - T_PCB, JACK_XR, TOP_Y1 - 0.5, JZ1 - JD, body_name="CV jack PCB", operation="new")
 for k, xg in enumerate(GPX):
     nm = ("CV%d" if k % 2 == 0 else "Gate%d") % (k // 2 + 1)
     box(nm, xg - 4.5, JY - 4.5, JZ1 - JD, xg + 4.5, JY + 4.5, JZ1, body_name=nm, operation="new")
     s("solid.cylinder", base=[round(xg, 3), round(JY, 3), round(JZ1 - 0.5, 3)], diameter=6.2, height=3.0, operation="cut", targets=["CV strip"], name=nm + " hole")
+    # LED in front of every jack (CV: bicolour red/green, gate: yellow), 3 mm in a 3.1 mm hole, top 0.5 mm under the strip top
+    s("solid.cylinder", base=[round(xg, 3), round(LY, 3), round(JZ1 - 0.5, 3)], diameter=3.1, height=3.0, operation="cut", targets=["CV strip"], name=nm + " LED hole")
+    s("solid.cylinder", base=[round(xg, 3), round(LY, 3), round(JZ1 - JD, 3)], diameter=3.0, height=JD + 1.5,
+      operation="new", body_name=nm + " LED", name=nm + " LED")
+SW_X = [(GPX[2 * i] + GPX[2 * i + 1]) / 2 for i in range(8)]   # uni/bipolar slide switch between the CV and gate LED
+for i, x in enumerate(SW_X):                       # Same Sky SLW-111629-7A-D: body 11.1 x 6.2 x 5.5, knob 2 x 3.8 x 7 (flush), slides along X 2.2
+    box("CV%d switch" % (i + 1), x - 5.55, LY - 3.1, JZ1 - JD, x + 5.55, LY + 3.1, JZ1 - JD + 5.5, body_name="CV%d switch" % (i + 1), operation="new")
+    box("CV%d knob" % (i + 1), x - 1.0, LY - 1.9, JZ1 - JD + 5.5, x + 1.0, LY + 1.9, JZ1 + 2.0, operation="join", targets=["CV%d switch" % (i + 1)])
+    box("CV%d slot" % (i + 1), x - 2.3, LY - 2.1, JZ1 - 0.5, x + 2.3, LY + 2.1, JZ1 + 2.5, operation="cut", targets=["CV strip"])
 # CV electronics on the floor left of the core: 8-ch DAC (J19), op-amps 0-10 V, +-12 V DC-DC, gate drivers
-box("CV board", 10.0, Y_F - 62.0, FLOOR + 5.0, 112.0, Y_F - 2.0, FLOOR + 5.0 + T_PCB, body_name="CV board", operation="new")
+box("CV board", CVB[0], CVB[2], FLOOR + 5.0, CVB[1], CVB[3], FLOOR + 5.0 + T_PCB, body_name="CV board", operation="new")
 # 5 mm floor standoffs under the CV board's 4 holes (cv/build_cv.py: the IO posts that stand on it + one corner) and the
 # 6.5 mm standoff from the jack board's M3 hole up to the wooden top (cvjack/build_cvjack.py H1)
 CV_HOLES = [(20.0 + hx - CVB[0], CVB[3] - (IO_Y1 - hy)) for hx, hy in IO_HOLES]
@@ -427,7 +440,7 @@ for k, x in enumerate(JACK_SO):                    # jack board -> strip (module
     s("solid.cylinder", base=[round(x, 3), round(JY, 3), JZ1 - JD], diameter=5.5, height=JD,
       operation="join", targets=["CV standoffs"], name="CV jack standoff %d" % k)
 json.dump({"gp_x": [round(x, 3) for x in GPX], "strip": [round(SX0, 3), round(TOP_Y0, 3), round(SX1, 3), round(TOP_Y1, 3)],
-           "jack_y": round(JY, 3), "jack_depth": JD, "jack_board_x": [JACK_XL, round(JACK_XR, 3)],
+           "jack_y": round(JY, 3), "led_y": round(LY, 3), "switch_x": [round(x, 3) for x in SW_X], "jack_depth": JD, "jack_board_x": [JACK_XL, round(JACK_XR, 3)],
            "jack_standoffs_x": [round(x, 3) for x in JACK_SO], "strip_screws": [[round(x, 3), round(y, 3)] for x, y in STRIP_SCREWS],
            "strip_open_x": [round(x, 3) for x in STRIP_OPEN], "cv_board": [round(v, 3) for v in CVB]},
           open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "cv_layout.json"), "w"), indent=1)

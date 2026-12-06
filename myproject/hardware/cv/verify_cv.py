@@ -30,24 +30,30 @@ for pin, n in {"1": "GND", "2": "GND", "6": "DAC_DIN", "7": "DAC_SCLK", "8": "DA
     if got.get("J1." + pin) != n: fail("J19 pin", pin)
 for pin in ("3", "4"):
     if got.get("J1." + pin): fail("J19 +5V of the core must stay open")
-# op-amps OPA4171 (SOIC-14): channel k: +in = DAC k, out -1k- CVk, CVk -15k- G, trimmer 2k G -> INV, INV -10k- GND,
+# op-amps OPA4171 (SOIC-14): channel k: +in = DAC k, out -1k- CVk, CVk -15k- G, trimmer 2k G -> INV, INV -15k- GND,
+# INV -30k- BIPk (to the uni/bipolar switch: GND or VREF10),
 # INV -390k- W, W = wiper of the 100k between VREF and VNEG, 100 pF out -> INV
 OPA = {"A": ("1", "2", "3"), "B": ("7", "6", "5"), "C": ("8", "9", "10"), "D": ("14", "13", "12")}
 for u, chans in (("U2", (1, 2, 3, 4)), ("U3", (5, 6, 7, 8))):
     if got[u + ".4"] != "+12V" or got[u + ".11"] != "-12V": fail(u, "supply")
     for r in val:                               # gain-setting resistors must be the 0.1 % thin-film parts
-        if r.startswith("R") and not r.startswith("RV") and val[r].split()[0] in ("10k", "15k") and (two(r) & {"CV%d_INV" % k for k in range(1, 9)} or "_G" in "".join(two(r))) and "0.1%" not in val[r]: fail(r, "not 0.1 %")
+        if r.startswith("R") and not r.startswith("RV") and val[r].split()[0] in ("15k", "30k") and (two(r) & {"CV%d_INV" % k for k in range(1, 9)} or "_G" in "".join(two(r))) and "0.1%" not in val[r]: fail(r, "not 0.1 %")
     for amp, k in zip("ABCD", chans):
         o, m, p = (got["%s.%s" % (u, x)] for x in OPA[amp])
         if p != "DAC_" + "ABCDEFGH"[k - 1]: fail("CV%d +in" % k, p)
         if not part_between("R", o, "CV%d" % k, "1k"): fail("CV%d 1k out" % k)
         if not part_between("R", "CV%d" % k, "CV%d_G" % k, "15k"): fail("CV%d Rf" % k)
-        if not part_between("R", m, "GND", "10k"): fail("CV%d Rg" % k)
+        if not part_between("R", m, "GND", "15k"): fail("CV%d Rg" % k)
+        if not part_between("R", m, "CV%d_BIP" % k, "30k"): fail("CV%d Rb (bipolar)" % k)
         if not part_between("R", m, "CV%d_W" % k, "390k"): fail("CV%d Ro" % k)
         if not part_between("C", o, m, "100pF"): fail("CV%d Cc" % k)
         rg, ro = "RV%d" % (2 * k), "RV%d" % (2 * k - 1)
         if (got[rg + ".1"], got[rg + ".2"], got[rg + ".3"]) != ("CV%d_G" % k, m, m) or not val[rg].startswith("2k"): fail("CV%d gain trimmer" % k)
         if (got[ro + ".1"], got[ro + ".2"], got[ro + ".3"]) != ("VREF", "CV%d_W" % k, "VNEG") or not val[ro].startswith("100k"): fail("CV%d offset trimmer" % k)
+# +10 V reference: LM4040 10 V (1 cathode, 2/3 anode) from +12 V via 2.2k, RC 1k + 10 uF, OPA171 follower
+if (got["U7.1"], got["U7.2"], got["U7.3"]) != ("VR10_RAW", "GND", "GND") or not val["U7"].startswith("LM4040") or "10" not in val["U7"]: fail("LM4040 10 V")
+if not part_between("R", "+12V", "VR10_RAW", "2.2k") or not part_between("R", "VR10_RAW", "VR10_F", "1k") or not part_between("C", "VR10_F", "GND", "10uF"): fail("10 V feed / filter")
+if (got["U8.1"], got["U8.2"], got["U8.3"], got["U8.4"], got["U8.5"]) != ("VREF10", "-12V", "VR10_F", "VREF10", "+12V"): fail("OPA171 follower")
 # NMA0512SC SIP: 1 +Vin 2 -Vin 4 -Vout 5 0V 6 +Vout
 if (got["U5.1"], got["U5.2"], got["U5.4"], got["U5.5"], got["U5.6"]) != ("+5V", "GND", "-12V_R", "GND", "+12V_R"): fail("NMA pinout")
 # supply filter per rail: ferrite, then 10R, then 22 uF
@@ -65,11 +71,14 @@ for pin, n in s595.items():
     if got.get("U4." + pin) != n: fail("74HC595 pin", pin, got.get("U4." + pin))
 for pin, n in {"1": "GND", "2": "GND", "6": "SR_SER", "7": "SR_CLK", "8": "SR_CLK", "10": "SR_RCLK"}.items():
     if got.get("J2." + pin) != n: fail("SRIO pin", pin)
-# jack ribbon: CVk on 2k-1 with GND on 2k, gates 17-24, GND 25/26 (same table in ../cvjack/verify_cvjack.py)
+# jack ribbon 2x20: CVk on 2k-1 with GND on 2k, gates 17-24, GND 25, BIP1-8 26-33, then GND/+10V/GND/+5V/GND/+5V/GND
+# (same table in ../cvjack/verify_cvjack.py)
 for k in range(1, 9):
     if got["J4.%d" % (2 * k - 1)] != "CV%d" % k or got["J4.%d" % (2 * k)] != "GND": fail("J4 CV", k)
     if got["J4.%d" % (16 + k)] != "GATE%d" % k: fail("J4 gate", k)
-if got["J4.25"] != "GND" or got["J4.26"] != "GND": fail("J4 GND")
+    if got["J4.%d" % (25 + k)] != "CV%d_BIP" % k: fail("J4 BIP", k)
+for pin, n in {25: "GND", 34: "GND", 35: "VREF10", 36: "GND", 37: "+5V", 38: "GND", 39: "+5V", 40: "GND"}.items():
+    if got["J4.%d" % pin] != n: fail("J4 pin", pin)
 if got["J3.1"] != "+5V" or got["J3.2"] != "GND": fail("J3 power")
 print("checked", len(exp), "pads ->", "OK" if err == 0 else "%d ERRORS" % err)
 sys.exit(1 if err else 0)

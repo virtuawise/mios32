@@ -9,8 +9,8 @@ voordat er een layout komt.
 | Print | Plek in de kast | Maat (mm) | Functie |
 |---|---|---|---|
 | **IO-board** | horizontaal op 44 mm boven de bodem, tegen de achterwand, boven de core | ~453 × 40 | MIDI 4 IN + 4 OUT (poort 4 = BLM), 4× IIC-MIDI OUT, USB-C, SD, voeding, footswitch, reset, LEDs |
-| **CV-board** | plat op de bodem links van de core (vooraanzicht), 5 mm afstandhouders | ~102 × 60 | 8-kanaals DAC, opamps 0–10 V, ±12 V, 8 gates |
-| **CV-jackprint** | onder de CV-strook bovenop, 10,5 mm onder het paneel | 409 × 14 | 16× WQP-518MA zwart (CV1, Gate1, CV2 … recht achter GP1–16) |
+| **CV-board** | plat op de bodem links van de core (vooraanzicht), 5 mm afstandhouders | 107 × 60 | 8-kanaals DAC, opamps 0–10 V / ±5 V, ±12 V, +10 V-ref, 8 gates |
+| **CV-jackprint** | onder de CV-strook bovenop, 10,5 mm onder het paneel | 427 × 24 | 16× WQP-518MA zwart (CV1, Gate1, CV2 … recht achter GP1–16), 16 LED's, 8 uni/bi-schuifjes |
 
 Achterwand (van achteren gezien, links → rechts), rij gecentreerd, 14 mm tussen de groepen:
 `Aan/uit · DC 5V · USB · SD │ IIC1–4 │ IN1 OUT1 IN2 OUT2 IN3 OUT3 IN4/PWR OUT4/BLM │ Footswitch · Reset · 4 LEDs`
@@ -30,12 +30,13 @@ Achterwand (van achteren gezien, links → rechts), rij gecentreerd, 14 mm tusse
 | IO USB | Discovery **CN5** (micro-USB OTG) | korte kabel met micro-B-stekker | VBUS, D+, D−, GND |
 | IO RESET | Discovery **NRST** | 1 draad | core heeft NRST op geen enkele connector: draad aan SK1 pin 6 (onderkant core) – **CONTROLEREN** |
 | CV-board J19 | core **J19** | flat 2×5 | AOUT-SPI: 3/4 +5V, 5 SI PB4, 6 SO, 7/8 SC, 9 RC2, 10 RC1 |
-| CV-board J4 | CV-jackprint J17 | flat 2×13 | 8 CV + 8 gates + 10 GND |
+| CV-board J4 | CV-jackprint J17 | flat 2×20 | 8 CV + 8 gates + 8 uni/bi-lijnen + +10 V + +5 V + 12 GND |
 
 ## IO-board
 
 ### Voeding
-- DC-jack 2,1 mm (PCB, haaks) → 2-pins naar de **aan/uit-wipschakelaar** (paneelmontage, bedraad) → terug op de print.
+- DC-paneeljack PJ-005A in de FR4-achterplaat (los van het kastmateriaal) → **aan/uit-wipschakelaar** (paneelmontage)
+  → JST-VH J4 op de print, alles bedraad: trekken aan de stekker belast de plaat, niet de print.
 - Beveiliging tegen ompolen: P-MOSFET (≥ 8 A, lage Vgs(th), bv. AO4407A, SO-8) – **CONTROLEREN**.
 - TVS 5 V (SMBJ5.0A) + elco 470 µF + 100 nF.
 - Uitgangen: core J2, left J7 (KK396), CV-board, BLM-poort (polyfuse ~750 mA).
@@ -95,24 +96,29 @@ Schakeling 1-op-1 volgens ucapps **MBHP_MIDI_IO** (`mbhp_midi_io.pdf`), dat dire
 - Reset: haakse tactschakelaar, verzonken (met een pen indrukken), naar NRST.
 - SRIO-uitgang (2×5) door naar het CV-board.
 
-## CV-board (cv/build_cv.py, ../route.sh cv) – layout klaar, 302 pads OK, DRC schoon
-- 102 × 60 mm op de bodem links van de core; 3 van de 4 M3-gaten dragen de IO-board-palen.
+## CV-board (cv/build_cv.py, ../route.sh cv) – layout klaar, 368 pads OK, DRC schoon
+- 107 × 60 mm op de bodem links van de core; 3 van de 4 M3-gaten dragen de IO-board-palen.
 - DAC **TLV5630IDW** op core J19 (6 SO → DIN, 7/8 SC → SCLK, 10 RC1 → FS; MODE hoog = µC-modus, LDAC laag, PRE hoog),
   interne referentie 2,048 V → 0–4,095 V. REF ontkoppeld met 4,7 µF ∥ 100 pF (datasheet fig. 13).
 - 2× **OPA4171AID** (SOIC-14, rail-to-rail out) op ±12 V uit **NMA0512SC**; per rail 10 µF → ferriet (MHz-pieken) →
   10 Ω + 22 µF 1206 X5R (CL31A226KAHNNNE) (dempt de ~100 kHz-rimpel 30–40 dB; kost 0,06–0,08 V, de NMA geeft ~±13 V bij deze last).
-- Per kanaal: niet-inverterend, Rg 10k, Rf 15k, Ro 390k (Rf en Rg 0,1 % 25 ppm dunne film; Ro gewoon 1 %, bepaalt maar 4 % van de gain, < 1 cent drift per 10 °C), Rf in serie met de **gain-trimmer 2k** (3224W, 11 slagen), 1k uitgang binnen de
+- Per kanaal: niet-inverterend, Rg 15k ∥ Rb 30k (= 10,0k; Rb naar de uni/bi-lijn, die altijd laagohmig op GND of +10 V
+  staat, dus de gain is in beide standen gelijk), Rf 15k, Ro 390k (Rf, Rg, Rb 0,1 % 25 ppm dunne film; Ro gewoon 1 %, bepaalt maar 4 % van de gain, < 1 cent drift per 10 °C), Rf in serie met de **gain-trimmer 2k** (3224W, 11 slagen), 1k uitgang binnen de
   terugkoppeling (kortsluitvast, geen meetfout door de belasting), 100 pF compensatie;
   **offset-trimmer 100k** tussen VREF (+2,048 V) en LM4040 (−2,5 V), loper via 390k naar −in.
   Gain 2,54–2,74 (doel 2,604 = 10,667 V bij volle schaal, 1 V/oct), offset +100…−85 mV (DAC-nulfout ±30 mV × 2,6).
+- **Uni/bipolair per kanaal** (schuifje op de jackprint): GND → 0 … +10,67 V; +10 V → −5,21 … +5,45 V
+  (verschuiving −10 V × Rf/30k). +10 V: LM4040 10 V uit +12 V via 2,2k, RC 1k + 10 µF, OPA171-buffer (last 0–2,9 mA
+  afhankelijk van de schuifjes verschuift de referentie niet). Bipolair: 0 V ligt bij noot 64 → transponeren/stemmen;
+  `CV_DISPLAY_BIPOLAR` in de opties toont de kalibratiepunten als −5…+5 V. Kalibreren in de stand waarin je het kanaal gebruikt.
 - Afregelen: SEQ CV-pagina → kalibratie 1 V → offset-trimmer, 8 V → gain-trimmer, herhalen; daarna eventueel per
   octaaf fijn met de software-punten (12 per kanaal, MBSEQ_GC.V4). Trimmers zijn bereikbaar voordat het IO-board erop zit.
 - Gates: 74HC595 = DOUT SR 4 (`CV_GATE_SR1 4`, gate 1 = QH … gate 8 = QA), 1k serie + 1 nF naar GND
   vóór de flatkabel (flank ~1 µs i.p.v. ~15 ns → minder overspraak op de CV-aders), 0/5 V.
-- Kabels: J1 ← core J19, J2 ← IO J12 (SRIO), J3 ← IO J7 (5 V), J4 → jackprint (2×13: CV k op pin 2k−1 met GND
-  ernaast, gates op 17–24).
+- Kabels: J1 ← core J19, J2 ← IO J12 (SRIO), J3 ← IO J7 (5 V), J4 → jackprint (2×20: CV k op pin 2k−1 met GND
+  ernaast, gates 17–24, GND 25, uni/bi-lijnen 26–33, dan GND, +10 V, GND, +5 V, GND, +5 V, GND).
 
-## CV-jackprint (cvjack/build_cvjack.py, ../route.sh cvjack) – layout klaar, 58 pads OK, DRC schoon
+## CV-jackprint (cvjack/build_cvjack.py, ../route.sh cvjack) – layout klaar, 304 pads OK, DRC schoon
 - 16× **QingPu WQP-518MA zwart (hex)** (PJ398SM-footprint), 90° gedraaid; bus precies op elke GP-kolom
   (controle in verify_cvjack.py). Volgorde CV1, Gate1, CV2 … Gate8.
 - **Strook + jackprint = één module, los van het kastmateriaal:** 5 M3-afstandsbussen (binnendraad, lengte = hoogte
@@ -121,8 +127,18 @@ Schakeling 1-op-1 volgens ucapps **MBHP_MIDI_IO** (`mbhp_midi_io.pdf`), dat dire
   klemmen de strook ook.
 - Alleen de uiteinden van de strook (6 mm over de kast, 2 mm sponning) zitten aan de kast: 2× M2,5 verzonken per kant
   (houtschroef / moer of tapgat in metaal / inzetmoer in 3D-print). Opening in de kast X GP1−17 … GP16+17 mm.
-- 408,8 × 14 mm; loopt links door onder de kastbovenkant voor de 2×13-header (onderkant, naar CV-board J4).
-- Strook: zwart FR4 376 × 15 mm (los, optie B) of deel van één gezette aluminium bovenplaat (optie A) – keuze open.
+- Voorste rij (spelerkant, 12 mm vóór de jacks), alles door de strook:
+  - per CV een **tweekleurige 3 mm LED rood/groen, 2 pootjes** (groen = positief, rood = negatief; vóór het solderen
+    met een 3 V-knoopcel kijken welk pootje groen geeft → pad 1), via 4,7k aan de jack (≤ 1,3 mA, binnen de lus van het CV-board);
+  - per gate een **gele 3 mm LED**: 74HC14 (Schmitt, de gateflank is ~1 µs) → pulsverlenger (diode + 220 Ω ontlaadt
+    100 nF, 470k laadt op → ≥ ~35 ms zichtbaar, ook bij een trigger van 1 ms) → 74HC14 → 1k → LED;
+  - tussen CV- en gate-LED het **uni/bi-schuifje Same Sky SLW-111629-7A-D** (knop 12,5 mm boven de print = gelijk met
+    de bovenkant van de strook, sleuf 4,6 × 4,2 mm, beide polen parallel): **knop links = ±5 V, rechts = 0–10 V**.
+  - LED's op een afstandshouder van ~7 mm zodat de kop net in het gat van 3,1 mm valt – **CONTROLEREN** met de 518MA-hoogte.
+- Alle SMD aan de onderkant (3× 74HC14 in de groepsgaten, pulsverlengers, weerstanden); boven alleen jacks, LED's, schuifjes.
+- 426,8 × 24 mm; loopt links door onder de kastbovenkant voor de 2×20-header (onderkant, naar CV-board J4).
+- Kast: vlakke bovenkant achter het paneel 40 mm (was 30) voor de diepere strook.
+- Strook: zwart FR4 376 × 25 mm (los, optie B) of deel van één gezette aluminium bovenplaat (optie A) – keuze open.
 
 ## Hardwareconfiguratie (`make_hwcfg.py` → `MBSEQ_HW.V4`)
 - `BUTTON_FOOTSWITCH 16 0`, `LED_MIDI_IN_COMBINED 3 x`, `LED_MIDI_OUT_COMBINED 3 x`, `CV_GATE_SR1 4`.
