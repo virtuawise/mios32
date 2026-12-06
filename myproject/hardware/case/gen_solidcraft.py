@@ -230,7 +230,9 @@ for fp, ly, bx, by, rot in fp_list(os.path.join(HW, "core/core.kicad_pcb")):
         if fp.startswith("PinSocket"): socks.append((cx, cy))
 layer("Core parts", Z_CORE + T_PCB, items)
 s("solid.extrude", sketch="Core parts", distance=9.0, operation="new", body_name="Core connectors", name="Core connectors")
-dx = sum(c[0] for c in socks) / 2; dy = sum(c[1] for c in socks) / 2
+# Discovery outline from core/build_core.py (DX, DY = 3, 13; 97 x 66, turned 90 deg): the headers are NOT centred on it
+# (they sit ~16 mm towards its OTG edge), so place it from the outline, not from the socket centre
+dx, dy = 3.0 + 97.0 / 2, 13.0 + 66.0 / 2
 c = core_xy(dx, dy)
 box("Discovery", c[0] - 48.5, c[1] - 33, Z_CORE + T_PCB + 11.0, c[0] + 48.5, c[1] + 33, Z_CORE + T_PCB + 12.6, body_name="STM32F4 Discovery", operation="new")
 
@@ -310,14 +312,15 @@ s("sketch.line", points=[[round(a, 3), round(b_, 3)] for a, b_ in [[YRi, PR[1]],
                                                                   [Y_BACK - BACKW, FLOOR], [Y_BACK - BACKW, PR[1] - 6.0], [YRi, PR[1] - 6.0]]], closed=True)
 fin()
 s("solid.extrude", sketch="Rear block profile", distance=W + 2 * GAP, operation="new", body_name="Rear block", name="Rear block")
-# cleats on the inside of the cheeks carry the switch plate (screwed from below into the plate's margin)
-for nm, x0 in (("Cleat left", -GAP), ("Cleat right", W + GAP - 8.0)):
+# cleats on the inside of the cheeks carry the switch plate (screwed from below into the plate's margin). The left one is
+# only 4 mm wide: the left key PCB and its back connectors reach to X 3.95 under the plate (no margin screws on that side)
+for nm, x0, cw in (("Cleat left", -GAP, 4.0), ("Cleat right", W + GAP - 8.0, 8.0)):
     a, b2 = T(8.0, Z_PLATE0), T(H - 8.0, Z_PLATE0)
     s("sketch.create", plane="YZ", offset=str(round(x0, 3)), name=nm + " profile")
     s("sketch.line", points=[[round(a[0], 3), round(a[1], 3)], [round(b2[0], 3), round(b2[1], 3)],
                              [round(b2[0] + 10 * _s, 3), round(b2[1] - 10 * _c, 3)], [round(a[0] + 10 * _s, 3), round(a[1] - 10 * _c, 3)]], closed=True)
     fin()
-    s("solid.extrude", sketch=nm + " profile", distance=8.0, operation="new", body_name=nm, name=nm)
+    s("solid.extrude", sketch=nm + " profile", distance=cw, operation="new", body_name=nm, name=nm)
 
 # ---------------- rear I/O (stage 7): connector plate in a window of the rear wall, IO board above the core, CV board ----------------
 # Mock-up blocks for the layout (step 1); the real boards replace them once io/ and cv/ exist. Seen from BEHIND, high X is left.
