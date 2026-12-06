@@ -82,7 +82,7 @@ def free(x, y, r):
     for t in b.GetTracks():
         if t.HitTest(p, pcbnew.FromMM(r + t.GetWidth() / 2e6)):
             return False
-    for z in b.Zones():                                   # keep-outs (LED cut-outs, isolated stack holes)
+    for z in list(b.Zones()) + [z for f in b.GetFootprints() for z in f.Zones()]:   # keep-outs (LED cut-outs, isolated stack holes, footprint rule areas)
         if z.GetIsRuleArea() and z.GetDoNotAllowVias() and z.Outline().Collide(p, pcbnew.FromMM(r)):
             return False
     return True

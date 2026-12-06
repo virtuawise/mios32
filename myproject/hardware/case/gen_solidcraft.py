@@ -324,9 +324,7 @@ for nm, x0 in (("Cleat left", -GAP), ("Cleat right", W + GAP - 8.0)):
 Y_IN = Y_BACK - BACKW                              # inner face of the rear wall
 RP_T = 2.0                                         # rear connector plate (black FR4 like the front panel, from JLCPCB)
 Y_F = Y_IN - RP_T                                  # inner face of that plate = front face of every connector
-WIN = (8.0, FLOOR + 6.0, W - 8.0, PR[1] - 14.0)    # window in the wood (X0, Z0, X1, Z1)
-box("Rear window", WIN[0], Y_IN - 1, WIN[1], WIN[2], Y_BACK + 1, WIN[3], operation="cut", targets=["Rear block"])
-box("Rear plate", WIN[0] - 4, Y_F, WIN[1] - 4, WIN[2] + 4, Y_IN, WIN[3] + 4, body_name="Rear plate", operation="new")
+WIN = (8.0, FLOOR + 6.0, W - 8.0, PR[1] - 14.0)    # area the connector row is centred in (the real window follows the row)
 def wall_hole(nm, x, z, d=None, w=None, h=None):
     if d: s("solid.cylinder", base=[round(x, 3), round(Y_F - 0.5, 3), round(z, 3)], axis=[0, 1, 0], diameter=d, height=RP_T + 1, operation="cut", targets=["Rear plate"], name=nm + " hole")
     else: box(nm + " hole", x - w / 2, Y_F - 0.5, z - h / 2, x + w / 2, Y_IN + 0.5, z + h / 2, operation="cut", targets=["Rear plate"])
@@ -364,14 +362,31 @@ for nm, kind in io:
     else: u = w / 2
     pos.append((nm, kind, u)); u += w / 2; prev = (kind, w)
 x0 = (WIN[0] + WIN[2]) / 2 + u / 2                 # centre the whole row in the window
+# Window in the wood: the connector row + 5 mm at the ends (rocker / LEDs: no plug shells there), Z zt-4 .. zt+24
+# (room around the DIN plug shells, ~20 mm); the black
+# FR4 rear plate (2 mm, inside the wall) is 10 mm larger all round and screwed to the inside of the wall with M3 pan
+# heads (wood screw / insert / nut, independent of the case material); the connectors only pass through its holes.
+RWIN = (x0 - u - 5.0, zt - 4.0, x0 + 5.0, zt + 24.0)
+RLIP = 10.0
+RPLATE = (RWIN[0] - RLIP, RWIN[1] - RLIP, RWIN[2] + RLIP, RWIN[3] + RLIP)
+box("Rear window", RWIN[0], Y_IN - 1, RWIN[1], RWIN[2], Y_BACK + 1, RWIN[3], operation="cut", targets=["Rear block"])
+box("Rear plate", RPLATE[0], Y_F, RPLATE[1], RPLATE[2], Y_IN, RPLATE[3], body_name="Rear plate", operation="new")
+nsx = 6                                            # M3 holes along top and bottom (5 mm from the plate edge) + 1 per end
+RSCREWS = [(RPLATE[0] + 5.0 + i * (RPLATE[2] - RPLATE[0] - 10.0) / (nsx - 1), z) for i in range(nsx) for z in (RPLATE[1] + 5.0, RPLATE[3] - 5.0)]
+RSCREWS += [(x, (RPLATE[1] + RPLATE[3]) / 2) for x in (RPLATE[0] + 5.0, RPLATE[2] - 5.0)]
+for k, (x, z) in enumerate(RSCREWS):
+    wall_hole("Rear plate M3 %d" % k, x, z, d=3.2)
 for nm, kind, uu in pos:
     w, d, h, hole = SPEC[kind]; x = x0 - uu
     yf = Y_IN if kind in FLUSH else Y_F
     z0 = zt + (1.1 if kind == "dc" else 0.0)       # the panel DC jack hangs free above the board
     box(nm, x - w / 2, yf - d, z0, x + w / 2, yf, z0 + h, body_name=nm, operation="new")
     wall_hole(nm, x, z0 + (10.0 if kind.startswith("din") else h / 2), **hole)
-json.dump({"io_depth": IO_DEPTH, "io_holes": IO_HOLES, "io_x0": 20.0, "io_x1": round(W - 6.0, 3), "io_rear_y": round(IO_Y1, 3), "core_x": [CX0, CX0 + 140.0],
-           "items": [{"name": nm, "kind": kind, "x": round(x0 - uu, 3)} for nm, kind, uu in pos]},
+json.dump({"rear_plate": [round(v, 3) for v in RPLATE], "rear_window": [round(v, 3) for v in RWIN],
+           "rear_screws": [[round(x, 3), round(z, 3)] for x, z in RSCREWS], "y_inner": round(Y_IN, 3), "zt": round(zt, 3),
+           "io_depth": IO_DEPTH, "io_holes": IO_HOLES, "io_x0": 20.0, "io_x1": round(W - 6.0, 3), "io_rear_y": round(IO_Y1, 3), "core_x": [CX0, CX0 + 140.0],
+           "items": [{"name": nm, "kind": kind, "x": round(x0 - uu, 3), "z": round(zt + (1.1 if kind == "dc" else 0.0) + (10.0 if kind.startswith("din") else SPEC[kind][2] / 2), 3),
+                      "hole": SPEC[kind][3]} for nm, kind, uu in pos]},
           open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rear_layout.json"), "w"), indent=1)
 print("rear row %.1f mm long, %.1f mm from the window edges" % (u, (WIN[2] - WIN[0] - u) / 2))
 x = x0 - u
@@ -395,18 +410,18 @@ GPX = [P(x, 0)[0] for x in CX]                     # world X of the 16 GP key co
 # the strip), the jack nuts clamp the strip too. Only the strip's two end tabs touch the case: a 2 mm rebate, 2x M2.5
 # countersunk per end (wood screw, nut/tapped hole in metal, heat insert in a print). Opening in the top: STRIP_OPEN.
 SX0, SX1 = GPX[0] - 23.0, GPX[-1] + 23.0           # strip (end tabs reach 6 mm over the case top)
-STRIP_OPEN = (GPX[0] - 17.0, GPX[-1] + 17.0)
+STRIP_OPEN = (GPX[0] - 15.5, GPX[-1] + 15.0)        # clears the outer standoffs (d 5.5 at -12 / +11.5); end tabs 7.5 / 8 mm
 JD = 10.5                                          # WQP-518MA (Thonkiconn) depth below the panel = standoff length, VERIFY
-JACK_XL, JACK_XR = 41.0, GPX[-1] + 15.5            # jack board reaches left under the case top (2x20 ribbon header)
+JACK_XL, JACK_XR = 41.0, GPX[-1] + 15.0            # jack board reaches left under the case top (2x20 ribbon header)
 JZ1 = PR[1] - 2.0                                  # underside of the strip
 gaps = [(GPX[i] + GPX[i + 1]) / 2 - 0.75 for i in range(len(GPX) - 1) if GPX[i + 1] - GPX[i] > 25.0]
 JACK_SO = [GPX[0] - 12.0] + gaps + [GPX[-1] + 11.5]  # standoff X (jack pads span bushing -7.5 .. +6.0)
-STRIP_SCREWS = [(x, y) for x in (GPX[0] - 20.0, GPX[-1] + 20.0) for y in ((TOP_Y0 + TOP_Y1) / 2 - 3.8, (TOP_Y0 + TOP_Y1) / 2 + 3.8)]
+STRIP_SCREWS = [(x, y) for x in ((SX0 + STRIP_OPEN[0]) / 2, (SX1 + STRIP_OPEN[1]) / 2) for y in ((TOP_Y0 + TOP_Y1) / 2 - 6.0, (TOP_Y0 + TOP_Y1) / 2 + 6.0)]   # M2 countersunk (head 3.8) in the middle of the tabs
 box("CV strip rebate", SX0, TOP_Y0, PR[1] - 2.0, SX1, TOP_Y1, PR[1] + 1.0, operation="cut", targets=["Rear block"])
 box("CV strip window", STRIP_OPEN[0], TOP_Y0, PR[1] - 7.0, STRIP_OPEN[1], TOP_Y1, PR[1] + 1.0, operation="cut", targets=["Rear block"])
 box("CV strip", SX0, TOP_Y0, PR[1] - 2.0, SX1, TOP_Y1, PR[1], body_name="CV strip", operation="new")
 for k, (x, y) in enumerate(STRIP_SCREWS):
-    s("solid.cylinder", base=[round(x, 3), round(y, 3), round(PR[1] - 2.5, 3)], diameter=2.8, height=3.0, operation="cut", targets=["CV strip"], name="CV strip screw %d" % k)
+    s("solid.cylinder", base=[round(x, 3), round(y, 3), round(PR[1] - 2.5, 3)], diameter=2.4, height=3.0, operation="cut", targets=["CV strip"], name="CV strip screw %d" % k)
 for k, x in enumerate(JACK_SO):
     s("solid.cylinder", base=[round(x, 3), round(JY, 3), round(PR[1] - 2.5, 3)], diameter=3.2, height=3.0, operation="cut", targets=["CV strip"], name="CV strip M3 %d" % k)
 for k, x in enumerate(JACK_SO):                    # the black countersunk M3 screws in those holes (flush with the strip)
@@ -447,7 +462,7 @@ json.dump({"gp_x": [round(x, 3) for x in GPX], "strip": [round(SX0, 3), round(TO
 print("CV strip X %.1f-%.1f Y %.1f-%.1f (%.1f deep), jack PCB underside Z %.1f, DIN tops Z %.1f" % (
     SX0, SX1, TOP_Y0, TOP_Y1, TOP_Y1 - TOP_Y0, JZ1 - JD - T_PCB, zt + DIN[2]))
 print("rear plate X %.1f-%.1f Z %.1f-%.1f; IO board X 20-%.1f (connectors to %.1f) Z %.1f; core top %.1f" % (
-    WIN[0] - 4, WIN[2] + 4, WIN[1] - 4, WIN[3] + 4, W - 6.0, IO_X_END, IO_Z, Z_CORE + T_PCB + 12.6 + 8.0))
+    RPLATE[0], RPLATE[2], RPLATE[1], RPLATE[3], W - 6.0, IO_X_END, IO_Z, Z_CORE + T_PCB + 12.6 + 8.0))
 
 # clearance check: underside of the back connectors (local z = -T_PCB - 9) above the core / Discovery (+ ~8 mm parts on it)
 core_top = Z_CORE + T_PCB + 12.6 + 8.0

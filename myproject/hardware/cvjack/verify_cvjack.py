@@ -44,7 +44,7 @@ for k in range(16):
     f = b.FindFootprintByReference("D%d" % (k // 2 + 1 + (8 if k % 2 else 0)))
     x, y = case_xy(f)
     if abs(x - gp[k]) > 0.05 or abs(y - L["led_y"]) > 0.05: fail("LED of jack", k + 1, "at %.2f %.2f" % (x, y))
-# gates: GATE -> inv -> G_INV -220R- G_D -diode(K=1)- G_X (470k to +5V, 100nF to GND) -> inv -> G_DRV -1k- G_LED -> LED -> GND
+# gates: GATE -10k- G_IN -> inv -> G_INV -220R- G_D -diode(K=1)- G_X (470k to +5V, 100nF to GND) -> inv -> G_DRV -1k- G_LED -> LED -> GND
 INV = {"1": "2", "3": "4", "5": "6", "13": "12", "11": "10", "9": "8"}
 inv = {}
 for u in ("U1", "U2", "U3"):
@@ -52,7 +52,7 @@ for u in ("U1", "U2", "U3"):
     for a, y_ in INV.items(): inv[got[u + "." + a]] = got[u + "." + y_]
 for g in range(1, 9):
     d = "D%d" % (16 + g)
-    ok = inv.get("GATE%d" % g) == "G%d_INV" % g and inv.get("G%d_X" % g) == "G%d_DRV" % g and \
+    ok = inv.get("G%d_IN" % g) == "G%d_INV" % g and part("R", "GATE%d" % g, "G%d_IN" % g, "10k") and inv.get("G%d_X" % g) == "G%d_DRV" % g and \
          (got[d + ".1"], got[d + ".2"]) == ("G%d_D" % g, "G%d_X" % g) and part("R", "G%d_D" % g, "G%d_INV" % g, "220") and \
          part("R", "+5V", "G%d_X" % g, "470k") and part("C", "G%d_X" % g, "GND", "100nF") and \
          part("R", "G%d_DRV" % g, "G%d_LED" % g, "1k") and (got["D%d.1" % (8 + g)], got["D%d.2" % (8 + g)]) == ("GND", "G%d_LED" % g)

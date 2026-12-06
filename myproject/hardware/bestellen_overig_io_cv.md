@@ -17,5 +17,18 @@
 
 Al besteld/in huis: PJ-005A DC-jack, Mean Well-adapter (digikey_bulk_core.txt), K150-programmer.
 
-Printen (JLCPCB): io.kicad_pcb (452,7 × 52 mm), cv.kicad_pcb (107 × 60 mm), cvjack.kicad_pcb (426,8 × 24 mm) – Gerbers nog maken.
-Panelen: achterplaat en CV-strook (zwart FR4) – nog maken.
+| 14 + 2 | M3 × 8 bolkop/cilinderkop + passende bevestiging in de achterwand (houtschroef M3-vervanger, inzetmoer of moer – hangt van het kastmateriaal af) | – | achterplaat van binnen tegen de wand |
+| 5 + 1 | M3 × 6 **verzonken, zwart** (DIN 7991) | – | CV-strook → afstandsbussen jackprint |
+| 4 + 2 | M2 **verzonken, zwart** (DIN 7991) + bevestiging in de kast | – | eindlippen CV-strook |
+
+## Printen bij JLCPCB (Gerbers in `fab/`)
+| Zip | Board | Maat | Opties |
+|---|---|---|---|
+| `io.zip` | IO-board | 452,7 × 52 mm | 2 lagen, 1,6 mm, HASL lood-vrij, groen of zwart |
+| `cv.zip` | CV-board | 107 × 60 mm | 2 lagen, 1,6 mm |
+| `cvjack.zip` | jackprint | 426,8 × 24 mm | 2 lagen, 1,6 mm |
+| `rear.zip` | achterplaat | 465,4 × 48 mm | **2,0 mm**, zwarte soldeermasker, witte opdruk, geen koper nodig |
+| `strip.zip` | CV-strook | 376,1 × 25 mm | **2,0 mm**, zwart / wit; **verzonken gaten** (optie "countersunk holes", 90°): de 5 gaten van 3,2 mm (kop Ø 6,0) en de 4 van 2,4 mm (M2, kop Ø 3,8) |
+
+Vóór het bestellen: `fab/print_1to1/*_A4.pdf` op 100 % printen (schaalbalk = 50 mm nameten), aan elkaar plakken en de
+echte onderdelen erop leggen (DIN-bussen, USB-C, SD, voetschakelaar-jack, resetknop, box headers, jacks, schuifjes, LED's).

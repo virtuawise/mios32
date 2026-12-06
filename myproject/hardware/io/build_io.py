@@ -276,7 +276,7 @@ cls = lambda n, w, cl, vd, vdr: {"clearance": cl, "name": n, "pcb_color": "rgba(
                                  "schematic_color": "rgba(0, 0, 0, 0.000)", "track_width": w, "tuning_profile": "",
                                  "via_diameter": vd, "via_drill": vdr}
 pro["net_settings"]["classes"] = [cls("Default", 0.25, 0.2, 0.6, 0.3), cls("GND", 0.5, 0.2, 0.8, 0.4),
-                                  cls("Power", 0.5, 0.25, 0.8, 0.4), cls("PowerBus", 2.0, 0.3, 1.0, 0.5),
+                                  cls("Power", 0.5, 0.2, 0.8, 0.4), cls("PowerBus", 2.0, 0.3, 1.0, 0.5),
                                   cls("BLM", 0.6, 0.25, 0.8, 0.4)]
 pro["net_settings"]["netclass_patterns"] = [{"netclass": c, "pattern": p} for p, c in
     (("GND", "GND"), ("+5V", "Power"), ("+3V3", "Power"), ("VIN", "PowerBus"), ("VSW", "PowerBus"), ("+5V_P", "PowerBus"),

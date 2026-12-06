@@ -6,7 +6,7 @@
 #           inside the CV board's feedback loop, so no pitch error).
 #   Switch: slides left/right; common = CVk_BIP (CV board, 29.4k to the op-amp's -in); knob left = VREF10 = bipolar
 #           -5.2..+5.5 V, knob right = GND = unipolar 0..10.7 V. Both poles in parallel.
-#   Gate LED: yellow, driven by 74HC14 (Schmitt: the gate edges are slowed to ~1 us by the CV board's 1 nF) with a
+#   Gate LED: yellow, driven by 74HC14 (input through 10k: survives a CV / +-12 V patched into the gate jack) (Schmitt: the gate edges are slowed to ~1 us by the CV board's 1 nF) with a
 #           pulse stretcher, so a 1 ms trigger still shows for ~35 ms: GATE -> inv1 -> diode + 220R discharge 100 nF,
 #           470k recharges it -> inv2 -> 1k -> LED.
 # Strip + this board are one module, independent of the case material: 5 M3 standoffs (length = jack depth) from this
@@ -78,7 +78,7 @@ for (u, gates), gxc in zip(CHIPS.items(), gaps):
     pn = {"7": "GND", "14": "+5V"}
     for i, g in enumerate(gates):
         a1, y1 = INV[2 * i]; a2, y2 = INV[2 * i + 1]
-        pn.update({a1: "GATE%d" % g, y1: "G%d_INV" % g, a2: "G%d_X" % g, y2: "G%d_DRV" % g})
+        pn.update({a1: "G%d_IN" % g, y1: "G%d_INV" % g, a2: "G%d_X" % g, y2: "G%d_DRV" % g})
     for i in range(2 * len(gates), 6):              # unused inverters: input to GND
         pn[INV[i][0]] = "GND"
     P("Package_SO", "SOIC-14_3.9x8.7mm_P1.27mm", u, bx(gxc), LY - 1.0, back=True, value="74HC14", padnets=pn)
@@ -91,6 +91,7 @@ for g in range(1, 9):
     P("Diode_SMD", "D_SOD-123", "D%d" % (16 + g), x0 + 1.2, LY - 4.6, rot=0, back=True, value="1N4148W",
       padnets={"1": "G%d_D" % g, "2": "G%d_X" % g})                    # 1 = cathode
     R(x0, LY - 1.4, "G%d_D" % g, "G%d_INV" % g, "220")
+    R(x0 + 4.0, LY - 1.4, "GATE%d" % g, "G%d_IN" % g, "10k")          # input protection: a CV or +-12 V patched into a gate jack
     R(x0 + 2.0, LY - 1.4, "+5V", "G%d_X" % g, "470k")
     C(x0, LY + 2.2, "G%d_X" % g, "GND", "100nF")
     R(x0 + 2.0, LY + 2.2, "G%d_DRV" % g, "G%d_LED" % g, "1k")
@@ -116,7 +117,7 @@ s.SetPosition(V(40.0, H - 1.6)); s.SetTextSize(pcbnew.VECTOR2I_MM(0.8, 0.8)); s.
 s.SetMirrored(True); B.b.Add(s)
 for f_ in B.b.GetFootprints():                      # boardlib puts 0603 references on B_Fab before the flip -> back to B_Fab
     if f_.IsFlipped() and f_.Reference().GetLayer() == pcbnew.F_Fab: f_.Reference().SetLayer(pcbnew.B_Fab)
-    if f_.GetReference().startswith("D") and f_.GetValue() != "1N4148W":   # LED GND leads: solid zone connection
+    if (f_.GetReference().startswith("D") and f_.GetValue() != "1N4148W") or f_.GetReference().startswith("SW"):   # LED / switch GND: solid
         for p in f_.Pads():
             if p.GetNetname() == "GND": p.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
 ds = B.b.GetDesignSettings(); ds.m_TrackMinWidth = pcbnew.FromMM(0.127)

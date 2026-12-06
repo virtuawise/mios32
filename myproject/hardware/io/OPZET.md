@@ -125,8 +125,9 @@ Schakeling 1-op-1 volgens ucapps **MBHP_MIDI_IO** (`mbhp_midi_io.pdf`), dat dire
   jack print→paneel, ~10–10,5 mm – **CONTROLEREN** met de 518MA) van de print naar de strook: links van jack 1, in de
   3 gaten tussen de jackgroepen en rechts van jack 16; zwarte verzonken M3 van boven door de strook. De jackmoertjes
   klemmen de strook ook.
-- Alleen de uiteinden van de strook (6 mm over de kast, 2 mm sponning) zitten aan de kast: 2× M2,5 verzonken per kant
-  (houtschroef / moer of tapgat in metaal / inzetmoer in 3D-print). Opening in de kast X GP1−17 … GP16+17 mm.
+- Alleen de uiteinden van de strook (lip 7,5 / 8 mm over de kast, 2 mm sponning) zitten aan de kast: 2× M2 verzonken per
+  kant, midden in de lip (houtschroef / moer of tapgat in metaal / inzetmoer in 3D-print). Opening in de kast
+  X GP1−15,5 … GP16+15 mm (net vrij van de buitenste afstandsbussen).
 - Voorste rij (spelerkant, 12 mm vóór de jacks), alles door de strook:
   - per CV een **tweekleurige 3 mm LED rood/groen, 2 pootjes** (groen = positief, rood = negatief; vóór het solderen
     met een 3 V-knoopcel kijken welk pootje groen geeft → pad 1), via 4,7k aan de jack (≤ 1,3 mA, binnen de lus van het CV-board);
@@ -138,7 +139,15 @@ Schakeling 1-op-1 volgens ucapps **MBHP_MIDI_IO** (`mbhp_midi_io.pdf`), dat dire
 - Alle SMD aan de onderkant (3× 74HC14 in de groepsgaten, pulsverlengers, weerstanden); boven alleen jacks, LED's, schuifjes.
 - 426,8 × 24 mm; loopt links door onder de kastbovenkant voor de 2×20-header (onderkant, naar CV-board J4).
 - Kast: vlakke bovenkant achter het paneel 40 mm (was 30) voor de diepere strook.
-- Strook: zwart FR4 376 × 25 mm (los, optie B) of deel van één gezette aluminium bovenplaat (optie A) – keuze open.
+- Strook: zwart FR4 376,1 × 25 × 2,0 mm (`panel/build_rear_strip.py` → `panel/strip.kicad_pcb`, `fab/strip.zip`),
+  verzonken M3/M2,5. `panel/verify_rear_strip.py` legt elke jack, LED, schuifje en afstandsbus van de jackprint over de strook.
+- Gate-ingangen van de 74HC14 via 10k: een CV of ±12 V in een gate-jack gesteken beschadigt niets.
+
+## Achterplaat (`panel/rear.kicad_pcb`, `fab/rear.zip`)
+- Zwart FR4 465,4 × 48 × 2,0 mm, aan de binnenkant van de achterwand, rand van 10 mm rond het venster in het hout
+  (venster = connectorrij + 5 mm aan de uiteinden, Z 41,6–69,6: ruimte voor de DIN-stekkerhulzen); 14 M3-gaten in de rand,
+  van binnen vastgeschroefd (bolkop; houtschroef/inzetmoer/moer, los van het kastmateriaal). Witte opdruk boven elk gat.
+- `verify_rear_strip.py`: elk onderdeel van het IO-board aan de achterrand valt in een gat van de plaat.
 
 ## Hardwareconfiguratie (`make_hwcfg.py` → `MBSEQ_HW.V4`)
 - `BUTTON_FOOTSWITCH 16 0`, `LED_MIDI_IN_COMBINED 3 x`, `LED_MIDI_OUT_COMBINED 3 x`, `CV_GATE_SR1 4`.

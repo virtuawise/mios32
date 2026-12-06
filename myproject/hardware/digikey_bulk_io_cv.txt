@@ -46,7 +46,7 @@
 5, CC0603KRX7R9BB472, IO C21 4.7nF USB shield (1 + 4)
 15, GRM21BR61E106KA73L, 10uF 25V 0805: IO 6 + CV 5 + jack board 1 (+3)
 35, RC0603FR-07220RL, 220R: IO 20 + jack board 8 (+7)
-25, RC0603FR-0710KL, IO 10k (18 + 7)
+30, RC0603FR-0710KL, 10k: IO 18 + jack board 8 gate inputs (+4)
 35, RC0603FR-071KL, 1k: IO 4 + CV 17 + jack board 8 (+6)
 20, RC0603FR-074K7L, 4.7k: IO 4 + CV 1 + jack board 8 CV LEDs (+7)
 5, RC0603FR-075K1L, IO 5.1k USB CC (2 + 3)
