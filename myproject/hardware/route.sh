@@ -16,5 +16,6 @@ kicad-cli pcb drc --severity-all --format json -o drc.json $B.kicad_pcb > /dev/n
 python3 -c "
 import json; from collections import Counter; d=json.load(open('drc.json'))
 print('DRC', dict(Counter((v['severity'], v['type']) for v in d['violations'])), 'unconnected', len(d['unconnected_items']))"
-kicad-cli pcb render --side top -w 1600 -h 2200 -o render_top.png $B.kicad_pcb > /dev/null 2>&1
-kicad-cli pcb render --side bottom -w 1600 -h 2200 -o render_bottom.png $B.kicad_pcb > /dev/null 2>&1
+RA="-w 1600 -h 2200"; [ -f render.args ] && RA=$(cat render.args)     # per-board size/zoom (whole board in view)
+kicad-cli pcb render --side top $RA -o render_top.png $B.kicad_pcb > /dev/null 2>&1
+kicad-cli pcb render --side bottom $RA -o render_bottom.png $B.kicad_pcb > /dev/null 2>&1

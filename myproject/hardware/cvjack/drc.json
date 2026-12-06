@@ -1,0 +1,84 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-05T21:04:54",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [],
+    "source": "cvjack.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of J17 on B.Silkscreen",
+                    "pos": {
+                        "x": 140.625,
+                        "y": 111.95
+                    },
+                    "uuid": "23456aa9-3b40-4290-9e92-432f435c57a9"
+                },
+                {
+                    "description": "PCB text 'SEQ4 CV JACKS - CV1 GATE1 ... CV8 GATE8' on B.Silkscreen",
+                    "pos": {
+                        "x": 128.0,
+                        "y": 112.4
+                    },
+                    "uuid": "7787f751-57f7-4cc5-aa11-7b9085f6c805"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB text 'SEQ4 CV JACKS - CV1 GATE1 ... CV8 GATE8' on B.Silkscreen",
+                    "pos": {
+                        "x": 128.0,
+                        "y": 112.4
+                    },
+                    "uuid": "7787f751-57f7-4cc5-aa11-7b9085f6c805"
+                },
+                {
+                    "description": "Segment of J17 on B.Silkscreen",
+                    "pos": {
+                        "x": 140.125,
+                        "y": 112.95
+                    },
+                    "uuid": "9e0420c6-d216-42d8-93fe-cdc5dce5aedb"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        }
+    ]
+}

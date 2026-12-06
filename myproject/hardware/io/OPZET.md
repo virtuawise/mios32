@@ -10,7 +10,7 @@ voordat er een layout komt.
 |---|---|---|---|
 | **IO-board** | horizontaal op 44 mm boven de bodem, tegen de achterwand, boven de core | ~453 × 40 | MIDI 4 IN + 4 OUT (poort 4 = BLM), 4× IIC-MIDI OUT, USB-C, SD, voeding, footswitch, reset, LEDs |
 | **CV-board** | plat op de bodem links van de core (vooraanzicht), 5 mm afstandhouders | ~102 × 60 | 8-kanaals DAC, opamps 0–10 V, ±12 V, 8 gates |
-| **CV-jackprint** | onder de CV-strook bovenop, 10,5 mm onder het paneel | ~350 × 14 | 16× Thonkiconn (CV1, Gate1, CV2 … recht achter GP1–16) |
+| **CV-jackprint** | onder de CV-strook bovenop, 10,5 mm onder het paneel | 409 × 14 | 16× WQP-518MA zwart (CV1, Gate1, CV2 … recht achter GP1–16) |
 
 Achterwand (van achteren gezien, links → rechts), rij gecentreerd, 14 mm tussen de groepen:
 `Aan/uit · DC 5V · USB · SD │ IIC1–4 │ IN1 OUT1 IN2 OUT2 IN3 OUT3 IN4/PWR OUT4/BLM │ Footswitch · Reset · 4 LEDs`
@@ -30,7 +30,7 @@ Achterwand (van achteren gezien, links → rechts), rij gecentreerd, 14 mm tusse
 | IO USB | Discovery **CN5** (micro-USB OTG) | korte kabel met micro-B-stekker | VBUS, D+, D−, GND |
 | IO RESET | Discovery **NRST** | 1 draad | core heeft NRST op geen enkele connector: draad aan SK1 pin 6 (onderkant core) – **CONTROLEREN** |
 | CV-board J19 | core **J19** | flat 2×5 | AOUT-SPI: 3/4 +5V, 5 SI PB4, 6 SO, 7/8 SC, 9 RC2, 10 RC1 |
-| CV-board | CV-jackprint | flat 2×10 | 8 CV + 8 gates + GND |
+| CV-board J4 | CV-jackprint J17 | flat 2×13 | 8 CV + 8 gates + 10 GND |
 
 ## IO-board
 
@@ -95,25 +95,34 @@ Schakeling 1-op-1 volgens ucapps **MBHP_MIDI_IO** (`mbhp_midi_io.pdf`), dat dire
 - Reset: haakse tactschakelaar, verzonken (met een pen indrukken), naar NRST.
 - SRIO-uitgang (2×5) door naar het CV-board.
 
-## CV-board
-- DAC: **1× TLV5630IDW** (SOIC-20, 1,27 mm – zelfde steek als de 74HC165's; MBHP_AOUT_NG, 8 kanalen, 12 bit,
-  `AOUT_IF_TLV5630`). Digi-Key 296-3065-5-ND, Active, ~$20–38 (live prijs nakijken); 2 bestellen (1 reserve).
-  Niet de TSSOP-versie (TLV5630IPW, 0,65 mm). MAX525 valt af (2 nodig, oude versie obsolete, nieuwe slecht leverbaar),
-  MCP4922 ook (firmware: maar 2 kanalen).
-- Passieven **SMD**: weerstanden/condensatoren 0603 (0805 voor elco-vervangers ≥ 10 µF), zoals op de column-PCB's.
-- Opamps (TL074/OPA4171-klasse) voor 0–10 V (1 V/oct), trimmers voor offset/schaal per kanaal of per groep.
-- ±12 V uit 5 V: **Murata NMA0512SC** (Digi-Key 811-1451-5-ND, Active; 1 W, ±42 mA per rail, SIP, doorsteek) – ruim
-  genoeg voor 2× TL074 + 8 uitgangen naar modulaire ingangen (≥ 100 kΩ). Plus LC-filter, eigen analoge massa,
-  één sterpunt.
-- Gates: 1× 74HC595 = DOUT SR 4 (`CV_GATE_SR1 4`), uitgang via buffer/transistor naar 5 V (of 10 V) gates,
-  1k serieweerstand + beveiliging.
-- Uitgangsbeveiliging: 1k serie per CV-uitgang (kortsluitvast), optioneel diodes.
+## CV-board (cv/build_cv.py, ../route.sh cv) – layout klaar, 302 pads OK, DRC schoon
+- 102 × 60 mm op de bodem links van de core; 3 van de 4 M3-gaten dragen de IO-board-palen.
+- DAC **TLV5630IDW** op core J19 (6 SO → DIN, 7/8 SC → SCLK, 10 RC1 → FS; MODE hoog = µC-modus, LDAC laag, PRE hoog),
+  interne referentie 2,048 V → 0–4,095 V. REF ontkoppeld met 4,7 µF ∥ 100 pF (datasheet fig. 13).
+- 2× **OPA4171AID** (SOIC-14, rail-to-rail out) op ±12 V uit **NMA0512SC**; per rail 10 µF → ferriet (MHz-pieken) →
+  10 Ω + 22 µF 1206 X5R (CL31A226KAHNNNE) (dempt de ~100 kHz-rimpel 30–40 dB; kost 0,06–0,08 V, de NMA geeft ~±13 V bij deze last).
+- Per kanaal: niet-inverterend, Rg 10k, Rf 15k, Ro 390k (Rf en Rg 0,1 % 25 ppm dunne film; Ro gewoon 1 %, bepaalt maar 4 % van de gain, < 1 cent drift per 10 °C), Rf in serie met de **gain-trimmer 2k** (3224W, 11 slagen), 1k uitgang binnen de
+  terugkoppeling (kortsluitvast, geen meetfout door de belasting), 100 pF compensatie;
+  **offset-trimmer 100k** tussen VREF (+2,048 V) en LM4040 (−2,5 V), loper via 390k naar −in.
+  Gain 2,54–2,74 (doel 2,604 = 10,667 V bij volle schaal, 1 V/oct), offset +100…−85 mV (DAC-nulfout ±30 mV × 2,6).
+- Afregelen: SEQ CV-pagina → kalibratie 1 V → offset-trimmer, 8 V → gain-trimmer, herhalen; daarna eventueel per
+  octaaf fijn met de software-punten (12 per kanaal, MBSEQ_GC.V4). Trimmers zijn bereikbaar voordat het IO-board erop zit.
+- Gates: 74HC595 = DOUT SR 4 (`CV_GATE_SR1 4`, gate 1 = QH … gate 8 = QA), 1k serie + 1 nF naar GND
+  vóór de flatkabel (flank ~1 µs i.p.v. ~15 ns → minder overspraak op de CV-aders), 0/5 V.
+- Kabels: J1 ← core J19, J2 ← IO J12 (SRIO), J3 ← IO J7 (5 V), J4 → jackprint (2×13: CV k op pin 2k−1 met GND
+  ernaast, gates op 17–24).
 
-## CV-jackprint
-- 16× Thonkiconn PJ398SM op 19,05 mm hart-op-hart binnen een kolom en 91 mm tussen de kolommen (zelfde raster als de
-  GP-knoppen), moertjes klemmen de CV-strook (2 mm) op de print.
-- Alleen jacks + 2×10-header; twee bevestigingsgaten naar blokjes in het achterblok.
-- Paneel: los FR4-strookje (optie B) of onderdeel van één gezette aluminium bovenplaat (optie A) – keuze open.
+## CV-jackprint (cvjack/build_cvjack.py, ../route.sh cvjack) – layout klaar, 58 pads OK, DRC schoon
+- 16× **QingPu WQP-518MA zwart (hex)** (PJ398SM-footprint), 90° gedraaid; bus precies op elke GP-kolom
+  (controle in verify_cvjack.py). Volgorde CV1, Gate1, CV2 … Gate8.
+- **Strook + jackprint = één module, los van het kastmateriaal:** 5 M3-afstandsbussen (binnendraad, lengte = hoogte
+  jack print→paneel, ~10–10,5 mm – **CONTROLEREN** met de 518MA) van de print naar de strook: links van jack 1, in de
+  3 gaten tussen de jackgroepen en rechts van jack 16; zwarte verzonken M3 van boven door de strook. De jackmoertjes
+  klemmen de strook ook.
+- Alleen de uiteinden van de strook (6 mm over de kast, 2 mm sponning) zitten aan de kast: 2× M2,5 verzonken per kant
+  (houtschroef / moer of tapgat in metaal / inzetmoer in 3D-print). Opening in de kast X GP1−17 … GP16+17 mm.
+- 408,8 × 14 mm; loopt links door onder de kastbovenkant voor de 2×13-header (onderkant, naar CV-board J4).
+- Strook: zwart FR4 376 × 15 mm (los, optie B) of deel van één gezette aluminium bovenplaat (optie A) – keuze open.
 
 ## Hardwareconfiguratie (`make_hwcfg.py` → `MBSEQ_HW.V4`)
 - `BUTTON_FOOTSWITCH 16 0`, `LED_MIDI_IN_COMBINED 3 x`, `LED_MIDI_OUT_COMBINED 3 x`, `CV_GATE_SR1 4`.
