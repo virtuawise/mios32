@@ -87,7 +87,7 @@ Schakeling 1-op-1 volgens ucapps **MBHP_MIDI_IO** (`mbhp_midi_io.pdf`), dat dire
   onder de column-prints. Alleen VIN (+5V), GND, 3.3V, pin 18 (SDA) en 19 (SCL) zijn verbonden – pinout **CONTROLEREN**
   met de PJRC-kaart. **VIN-VUSB-pad op de Teensy doorsnijden** (anders voeden de SEQ en de computer elkaar bij het flashen).
 - Hub **TI TUSB2046B** (LQFP-32, full speed 12 Mbit/s, ruim genoeg voor MIDI), zelfgevoed, per-poort-overstroom,
-  6 MHz-kristal (27 pF, Rd 1,5k), 27 Ω in elke D+/D−, 15k pull-downs per poort, 1,5k pull-up op de upstream-D+, 3,3 V
+  6 MHz-kristal ECS-60-20-4VX (Digi-Key XC1571-ND; 27 pF, Rd 1,5k), 27 Ω in elke D+/D−, 15k pull-downs per poort, 1,5k pull-up op de upstream-D+, 3,3 V
   uit een AP2112K. Upstream via J19 en een kort kabeltje naar de 5 hostpinnen van de Teensy.
 - Per poort: USB-C GCT USB4085 (zelfde als de computerpoort), **Rp 56k** naar 5 V op CC1/CC2 (Type-C "default power"),
   VBUS pas aan als een apparaat is ingestoken (74LVC1G08: een CC laag → TPS2552 aan; "cold socket", zo voedt de SEQ nooit
