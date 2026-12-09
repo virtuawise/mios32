@@ -4,6 +4,7 @@
 import json, math, os, re, sys
 HW = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 OUT = sys.argv[1]
+METAL = len(sys.argv) > 2 and sys.argv[2] == "metal"   # all-aluminium case variant (layout numbers unchanged)
 
 # ---- panel geometry (copied from panel/build_panel.py) ----
 EXT = 2.0
@@ -45,6 +46,9 @@ Z_FRONT0, Z_FRONT1 = 10.0, 11.6
 # z = 0 = underside of the case floor, Y = 0 = front edge of the panel stack before the turn.
 TILT = 22.0                                        # deg, panel slope towards the player
 FLOOR, CHEEK, BACKW, FRONTW = 6.0, 15.0, 6.0, 10.0  # floor, wooden side cheeks, rear wall, front lip (mm)
+SHEET, TS, FEET = 2.0, 1.5, 4.0                   # metal variant: 2 mm tub (floor + sides, floor top stays at FLOOR, 4 mm feet),
+                                                   # 1.5 mm hood (front lip + front panel + CV top + rear wall, one bent part)
+if METAL: CHEEK, FRONTW = SHEET, -0.5             # (= -GAP) hood's front lip at the panel's front edge
 UNDER_FRONT = 27.0                                 # free depth under the front edge of the key PCBs (connectors + ribbons)
 REAR_FLAT = 40.0                                   # flat top behind the panel (rear connectors, core; 40: CV strip with LED/switch row)
 LIP = 2.5                                          # cheeks stand this far above the panel surface
@@ -153,7 +157,8 @@ def holes(pts_col, pts_single, d):
     return [("c",) + tuple(P(x, y)) + (d, 4, COLP, 1, 0) for x, y in pts_col] + [("c",) + tuple(P(x, y)) + (d, 1, 0, 1, 0) for x, y in pts_single]
 
 # ---------------- switch plate ----------------
-box("Switch plate", 0, 0, Z_PLATE0, W, H, Z_PLATE1, body_name="Switch plate", operation="new")
+PLX = 2.0 if METAL else 0                          # metal: plate 2 mm narrower each side (the hood's side flanges)
+box("Switch plate", PLX, 0, Z_PLATE0, W - PLX, H, Z_PLATE1, body_name="Switch plate", operation="new")
 zp = (Z_PLATE0 + Z_PLATE1) / 2
 s("solid.fillet", edges=[[0, 0, zp], [W, 0, zp], [0, H, zp]], radius=round(CORNER, 3), name="Plate corners", body="Switch plate")
 XN, YS, XS, YN = 103.0, 54.0, 110.0, ENC_Y + 6.8
@@ -273,54 +278,109 @@ z_top = lambda Y: ZF0 + (Y - YF0) * slope
 Y_FRONT = PF[0] - GAP - FRONTW                     # outer face of the front rail (= front of the cheeks)
 Y_BACK = PR[0] + REAR_FLAT + BACKW                 # outer face of the rear block
 Z_REAR = PR[1] + LIP                               # flat top of the cheeks behind the panel
-# cheek: front face, 45 deg bevel (LIP above the rail's bevel), the slope, flat rear top, rear chamfer, rear face
-c0 = PF[1] - BEV + LIP
-Yb = (ZF0 - YF0 * slope - c0 + Y_FRONT) / (1 - slope)            # bevel meets the slope
-Yr = YF0 + (Z_REAR - ZF0) / slope                                 # slope meets the flat rear top
-prof = [[Y_FRONT, 0], [Y_FRONT, c0], [Yb, z_top(Yb)], [Yr, Z_REAR], [Y_BACK - RB, Z_REAR], [Y_BACK, PR[1] - RB + LIP], [Y_BACK, 0]]
-XL0, XR0 = -GAP - CHEEK, W + GAP
-Ym = (Yb + Yr) / 2
-for nm, x0, xo, xi in (("Cheek left", XL0, XL0, -GAP), ("Cheek right", XR0, XR0 + CHEEK, XR0)):
-    s("sketch.create", plane="YZ", offset=str(round(x0, 3)), name=nm + " profile")
-    s("sketch.line", points=[[round(a, 3), round(b_, 3)] for a, b_ in prof], closed=True)
-    for k in range(1, 6): s("sketch.fillet", a="l%d" % k, b="l%d" % (k + 1), radius=ROUND)   # round the top outline
+Y_INm = Y_BACK - BACKW                             # outer face of the rear wall (connector fronts are flush with it)
+if METAL:
+    # TUB (one bent 2 mm sheet, powder coated): floor + both sides, side tops flush with the hood (panel slope, flat rear)
+    box("Floor", -GAP - SHEET, Y_FRONT, FLOOR - SHEET, W + GAP + SHEET, Y_INm, FLOOR, body_name="Floor", operation="new")
+    # rear lip of the tub, 8 mm, just inside the hood's rear wall: carries the wall's lower edge (plugs, DC jack, rocker)
+    # and is the end stop when the hood is slid forward into place
+    box("Floor rear lip", 2.0, Y_INm - TS - SHEET, FLOOR, W - 2.0, Y_INm - TS, FLOOR + 8.0, body_name="Floor rear lip", operation="new")   # ends clear the hood's rear tabs
+    _cx0 = CORE_POS()[0]                           # cut-out over the core (its rear edge reaches 1 mm past the lip line)
+    box("Floor rear lip core cut", _cx0 - 2.0, Y_INm - TS - SHEET - 1.0, FLOOR, _cx0 + 142.0, Y_INm - TS + 1.0, FLOOR + 9.0, operation="cut", targets=["Floor rear lip"])
+    side = [[Y_FRONT, FLOOR - SHEET], [Y_FRONT, PF[1]], [PR[0], PR[1]], [Y_INm, PR[1]], [Y_INm, FLOOR - SHEET]]
+    for nm, x0 in (("Side left", -GAP - SHEET), ("Side right", W + GAP)):
+        s("sketch.create", plane="YZ", offset=str(round(x0, 3)), name=nm + " profile")
+        s("sketch.line", points=[[round(a, 3), round(b_, 3)] for a, b_ in side], closed=True)
+        fin()
+        s("solid.extrude", sketch=nm + " profile", distance=SHEET, operation="new", body_name=nm, name=nm)
+    # HOOD (one bent 1.5 mm sheet, powder coated + engraved): front lip, the front panel (body "Front panel"), the flat
+    # CV top ("Rear block": the CV cuts target it) and the rear wall ("Rear plate", below). Lowered 3 mm behind its place,
+    # then slid forward so the rear connectors enter their holes.
+    box("Front wall", -GAP, Y_FRONT, FLOOR, W + GAP, Y_FRONT + TS, PF[1], body_name="Front wall", operation="new")
+    box("Rear block", -GAP, PR[0], PR[1] - TS, W + GAP, Y_INm, PR[1], body_name="Rear block", operation="new")
+    # side flanges of the hood (bent down under the panel's side edges, M3 press nuts; screws through the tub sides)
+    fl = [list(T(10.0, Z_FRONT0)), list(T(H - 6.0, Z_FRONT0)), list(T(H - 6.0, Z_FRONT0 - 12.0)), list(T(10.0, Z_FRONT0 - 12.0))]
+    PLAY = 0.75                                    # hood flanges/tabs <-> tub sides: bend tolerance +-0.3..0.5 per part + powder coat;
+                                                   # the side screws pull the flanges against the sides
+    for nm, x0 in (("Hood flange left", -GAP + PLAY), ("Hood flange right", W + GAP - TS - PLAY)):
+        s("sketch.create", plane="YZ", offset=str(round(x0, 3)), name=nm + " profile")
+        s("sketch.line", points=[[round(a, 3), round(b_, 3)] for a, b_ in fl], closed=True)
+        fin()
+        s("solid.extrude", sketch=nm + " profile", distance=TS, operation="new", body_name=nm, name=nm)
+    for k, (fx, fy) in enumerate([(30.0, Y_FRONT + 25.0), (W - 30.0, Y_FRONT + 25.0), (30.0, Y_INm - 25.0), (W - 30.0, Y_INm - 25.0)]):
+        s("solid.cylinder", base=[round(fx, 3), round(fy, 3), round(FLOOR - SHEET - FEET, 3)], diameter=16.0, height=FEET,
+          operation="new" if k == 0 else "join", **({"body_name": "Feet"} if k == 0 else {"targets": ["Feet"]}), name="Foot %d" % k)
+    # tabs of the hood: front lip and rear wall bent 90 deg at both ends, along the inside of the tub sides
+    for side, x0 in (("left", -GAP + PLAY), ("right", W + GAP - TS - PLAY)):
+        box("Hood tab front " + side, x0, Y_FRONT + TS, FLOOR + 6.0, x0 + TS, Y_FRONT + 14.0, PF[1] - 8.0, body_name="Hood tab front " + side, operation="new")
+        box("Hood tab rear " + side, x0, Y_INm - 16.0, FLOOR + 6.0, x0 + TS, Y_INm - TS, PR[1] - 8.0, body_name="Hood tab rear " + side, operation="new")
+    # hood -> tub: black countersunk M3 x 5 through the tub side into an M3 press nut (flush) in the hood's flange / tabs;
+    # 5 per side, the only visible screws. The flange screws sit between the panel and the switch plate (local z 7.5).
+    HOOD_SCREWS = [(Y_FRONT + 8.0, (FLOOR + PF[1]) / 2), tuple(T(35.0, 7.5)), tuple(T(H - 30.0, 7.5)),
+                   (Y_INm - 9.0, FLOOR + 14.0), (Y_INm - 9.0, PR[1] - 16.0)]
+    for side, xo, dirx in (("left", -GAP - SHEET, -1), ("right", W + GAP + SHEET, 1)):
+        for k, (sy, sz) in enumerate(HOOD_SCREWS):
+            s("solid.cylinder", base=[round(xo, 3), round(sy, 3), round(sz, 3)], axis=[dirx, 0, 0], diameter=5.6, height=0.3,
+              operation="new" if (side, k) == ("left", 0) else "join", **({"body_name": "Hood screws"} if (side, k) == ("left", 0) else {"targets": ["Hood screws"]}),
+              name="Hood screw %s %d" % (side, k))
+            xn = -GAP + PLAY + TS if side == "left" else W + GAP - TS - PLAY
+            s("solid.cylinder", base=[round(xn, 3), round(sy, 3), round(sz, 3)], axis=[-dirx, 0, 0], diameter=4.6, height=0.6,
+              operation="new" if (side, k) == ("left", 0) else "join", **({"body_name": "Hood press nuts"} if (side, k) == ("left", 0) else {"targets": ["Hood press nuts"]}),
+              name="Hood nut %s %d" % (side, k))
+    # slotted holes in the tub sides (3.4 x 5 along Y): bend tolerances and the 3 mm slide; black button heads M3 x 5 + washer
+    for side, x0 in (("left", -GAP - SHEET), ("right", W + GAP)):
+        for k, (sy, sz) in enumerate(HOOD_SCREWS):
+            box("Side slot %s %d" % (side, k), x0 - 0.5, sy - 2.5, sz - 1.7, x0 + SHEET + 0.5, sy + 2.5, sz + 1.7, operation="cut",
+                targets=["Side " + side])
+else:
+    # cheek: front face, 45 deg bevel (LIP above the rail's bevel), the slope, flat rear top, rear chamfer, rear face
+    c0 = PF[1] - BEV + LIP
+    Yb = (ZF0 - YF0 * slope - c0 + Y_FRONT) / (1 - slope)            # bevel meets the slope
+    Yr = YF0 + (Z_REAR - ZF0) / slope                                 # slope meets the flat rear top
+    prof = [[Y_FRONT, 0], [Y_FRONT, c0], [Yb, z_top(Yb)], [Yr, Z_REAR], [Y_BACK - RB, Z_REAR], [Y_BACK, PR[1] - RB + LIP], [Y_BACK, 0]]
+    XL0, XR0 = -GAP - CHEEK, W + GAP
+    Ym = (Yb + Yr) / 2
+    for nm, x0, xo, xi in (("Cheek left", XL0, XL0, -GAP), ("Cheek right", XR0, XR0 + CHEEK, XR0)):
+        s("sketch.create", plane="YZ", offset=str(round(x0, 3)), name=nm + " profile")
+        s("sketch.line", points=[[round(a, 3), round(b_, 3)] for a, b_ in prof], closed=True)
+        for k in range(1, 6): s("sketch.fillet", a="l%d" % k, b="l%d" % (k + 1), radius=ROUND)   # round the top outline
+        fin()
+        s("solid.extrude", sketch=nm + " profile", distance=CHEEK, operation="new", body_name=nm, name=nm)
+        s("solid.fillet", edges=[[round(xo, 3), round(Ym, 3), round(z_top(Ym), 3)]], radius=ROUND, body=nm, name=nm + " outer edge")
+        s("solid.fillet", edges=[[round(xi, 3), round(Ym, 3), round(z_top(Ym), 3)]], radius=1.0, body=nm, name=nm + " inner edge")
+    # brass inlay lines on the outer faces: two strips parallel to the slope (decoration, 0.8 mm proud)
+    for nm, x0, dirn in (("Inlay left", XL0, "negative"), ("Inlay right", XR0 + CHEEK, "positive")):
+        s("sketch.create", plane="YZ", offset=str(round(x0, 3)), name=nm + " sketch")
+        for off in (11.0, 15.0):
+            a = [Yb + 6.0, z_top(Yb + 6.0) - off]; b2 = [Yr - 4.0, z_top(Yr - 4.0) - off]
+            d = math.hypot(b2[0] - a[0], b2[1] - a[1]); nx, ny = -(b2[1] - a[1]) / d * .6, (b2[0] - a[0]) / d * .6
+            s("sketch.line", points=[[round(a[0] + nx, 3), round(a[1] + ny, 3)], [round(b2[0] + nx, 3), round(b2[1] + ny, 3)],
+                                     [round(b2[0] - nx, 3), round(b2[1] - ny, 3)], [round(a[0] - nx, 3), round(a[1] - ny, 3)]], closed=True)
+        fin()
+        s("solid.extrude", sketch=nm + " sketch", distance=0.8, direction=dirn, operation="new", body_name=nm, name=nm)
+    box("Floor", -GAP, Y_FRONT, 0, W + GAP, Y_BACK, FLOOR, body_name="Floor", operation="new")
+    # front rail between the cheeks: top flush with the panel, same 45 deg bevel as the cheeks (hides the plate and PCB edges)
+    s("sketch.create", plane="YZ", offset=str(round(-GAP, 3)), name="Front rail profile")
+    s("sketch.line", points=[[round(a, 3), round(b_, 3)] for a, b_ in [[Y_FRONT, FLOOR], [Y_FRONT, PF[1] - BEV], [Y_FRONT + BEV, PF[1]],
+                                                                      [PF[0] - GAP, PF[1]], [PF[0] - GAP, FLOOR]]], closed=True)
     fin()
-    s("solid.extrude", sketch=nm + " profile", distance=CHEEK, operation="new", body_name=nm, name=nm)
-    s("solid.fillet", edges=[[round(xo, 3), round(Ym, 3), round(z_top(Ym), 3)]], radius=ROUND, body=nm, name=nm + " outer edge")
-    s("solid.fillet", edges=[[round(xi, 3), round(Ym, 3), round(z_top(Ym), 3)]], radius=1.0, body=nm, name=nm + " inner edge")
-# brass inlay lines on the outer faces: two strips parallel to the slope (decoration, 0.8 mm proud)
-for nm, x0, dirn in (("Inlay left", XL0, "negative"), ("Inlay right", XR0 + CHEEK, "positive")):
-    s("sketch.create", plane="YZ", offset=str(round(x0, 3)), name=nm + " sketch")
-    for off in (11.0, 15.0):
-        a = [Yb + 6.0, z_top(Yb + 6.0) - off]; b2 = [Yr - 4.0, z_top(Yr - 4.0) - off]
-        d = math.hypot(b2[0] - a[0], b2[1] - a[1]); nx, ny = -(b2[1] - a[1]) / d * .6, (b2[0] - a[0]) / d * .6
-        s("sketch.line", points=[[round(a[0] + nx, 3), round(a[1] + ny, 3)], [round(b2[0] + nx, 3), round(b2[1] + ny, 3)],
-                                 [round(b2[0] - nx, 3), round(b2[1] - ny, 3)], [round(a[0] - nx, 3), round(a[1] - ny, 3)]], closed=True)
+    s("solid.extrude", sketch="Front rail profile", distance=W + 2 * GAP, operation="new", body_name="Front rail", name="Front rail")
+    # rear block between the cheeks: flat top flush with the panel's rear edge, rear wall, chamfer parallel to the cheeks'
+    YRi = PR[0] + 0.8
+    s("sketch.create", plane="YZ", offset=str(round(-GAP, 3)), name="Rear block profile")
+    s("sketch.line", points=[[round(a, 3), round(b_, 3)] for a, b_ in [[YRi, PR[1]], [Y_BACK - RB, PR[1]], [Y_BACK, PR[1] - RB], [Y_BACK, FLOOR],
+                                                                      [Y_BACK - BACKW, FLOOR], [Y_BACK - BACKW, PR[1] - 6.0], [YRi, PR[1] - 6.0]]], closed=True)
     fin()
-    s("solid.extrude", sketch=nm + " sketch", distance=0.8, direction=dirn, operation="new", body_name=nm, name=nm)
-box("Floor", -GAP, Y_FRONT, 0, W + GAP, Y_BACK, FLOOR, body_name="Floor", operation="new")
-# front rail between the cheeks: top flush with the panel, same 45 deg bevel as the cheeks (hides the plate and PCB edges)
-s("sketch.create", plane="YZ", offset=str(round(-GAP, 3)), name="Front rail profile")
-s("sketch.line", points=[[round(a, 3), round(b_, 3)] for a, b_ in [[Y_FRONT, FLOOR], [Y_FRONT, PF[1] - BEV], [Y_FRONT + BEV, PF[1]],
-                                                                  [PF[0] - GAP, PF[1]], [PF[0] - GAP, FLOOR]]], closed=True)
-fin()
-s("solid.extrude", sketch="Front rail profile", distance=W + 2 * GAP, operation="new", body_name="Front rail", name="Front rail")
-# rear block between the cheeks: flat top flush with the panel's rear edge, rear wall, chamfer parallel to the cheeks'
-YRi = PR[0] + 0.8
-s("sketch.create", plane="YZ", offset=str(round(-GAP, 3)), name="Rear block profile")
-s("sketch.line", points=[[round(a, 3), round(b_, 3)] for a, b_ in [[YRi, PR[1]], [Y_BACK - RB, PR[1]], [Y_BACK, PR[1] - RB], [Y_BACK, FLOOR],
-                                                                  [Y_BACK - BACKW, FLOOR], [Y_BACK - BACKW, PR[1] - 6.0], [YRi, PR[1] - 6.0]]], closed=True)
-fin()
-s("solid.extrude", sketch="Rear block profile", distance=W + 2 * GAP, operation="new", body_name="Rear block", name="Rear block")
-# cleats on the inside of the cheeks carry the switch plate (screwed from below into the plate's margin). The left one is
-# only 4 mm wide: the left key PCB and its back connectors reach to X 3.95 under the plate (no margin screws on that side)
-for nm, x0, cw in (("Cleat left", -GAP, 4.0), ("Cleat right", W + GAP - 8.0, 8.0)):
-    a, b2 = T(8.0, Z_PLATE0), T(H - 8.0, Z_PLATE0)
-    s("sketch.create", plane="YZ", offset=str(round(x0, 3)), name=nm + " profile")
-    s("sketch.line", points=[[round(a[0], 3), round(a[1], 3)], [round(b2[0], 3), round(b2[1], 3)],
-                             [round(b2[0] + 10 * _s, 3), round(b2[1] - 10 * _c, 3)], [round(a[0] + 10 * _s, 3), round(a[1] - 10 * _c, 3)]], closed=True)
-    fin()
-    s("solid.extrude", sketch=nm + " profile", distance=cw, operation="new", body_name=nm, name=nm)
+    s("solid.extrude", sketch="Rear block profile", distance=W + 2 * GAP, operation="new", body_name="Rear block", name="Rear block")
+    # cleats on the inside of the cheeks carry the switch plate (screwed from below into the plate's margin). The left one is
+    # only 4 mm wide: the left key PCB and its back connectors reach to X 3.95 under the plate (no margin screws on that side)
+    for nm, x0, cw in (("Cleat left", -GAP, 4.0), ("Cleat right", W + GAP - 8.0, 8.0)):
+        a, b2 = T(8.0, Z_PLATE0), T(H - 8.0, Z_PLATE0)
+        s("sketch.create", plane="YZ", offset=str(round(x0, 3)), name=nm + " profile")
+        s("sketch.line", points=[[round(a[0], 3), round(a[1], 3)], [round(b2[0], 3), round(b2[1], 3)],
+                                 [round(b2[0] + 10 * _s, 3), round(b2[1] - 10 * _c, 3)], [round(a[0] + 10 * _s, 3), round(a[1] - 10 * _c, 3)]], closed=True)
+        fin()
+        s("solid.extrude", sketch=nm + " profile", distance=cw, operation="new", body_name=nm, name=nm)
 
 # ---------------- rear I/O (stage 7): connector plate in a window of the rear wall, IO board above the core, CV board ----------------
 # Mock-up blocks for the layout (step 1); the real boards replace them once io/ and cv/ exist. Seen from BEHIND, high X is left.
@@ -329,6 +389,8 @@ RP_T = 2.0                                         # rear connector plate (black
 Y_F = Y_IN - RP_T                                  # inner face of that plate = front face of every connector
 WIN = (8.0, FLOOR + 6.0, W - 8.0, PR[1] - 14.0)    # area the connector row is centred in (the real window follows the row)
 def wall_hole(nm, x, z, d=None, w=None, h=None):
+    if METAL and not nm.startswith("Rear plate M3"):   # metal hood: 0.5 mm extra all round (the rear wall is two bends away from the
+        d = d and d + 1.0; w = w and w + 1.0; h = h and h + 1.0   # panel, the connectors sit on the IO board in the tub)
     if d: s("solid.cylinder", base=[round(x, 3), round(Y_F - 0.5, 3), round(z, 3)], axis=[0, 1, 0], diameter=d, height=RP_T + 1, operation="cut", targets=["Rear plate"], name=nm + " hole")
     else: box(nm + " hole", x - w / 2, Y_F - 0.5, z - h / 2, x + w / 2, Y_IN + 0.5, z + h / 2, operation="cut", targets=["Rear plate"])
 # IO board: horizontal, 10 mm above the core (Discovery + parts), carried by long standoffs on the core's rear holes + floor posts
@@ -386,12 +448,15 @@ x0 = POST_X + (_ur + _uf) / 2
 RWIN = (x0 - u - 5.0, zt - 4.0, x0 + 5.0, zt + 24.0)
 RLIP, RLIP_X = 10.0, 8.5                           # lip top/bottom; 8.5 at the ends (the plate must stay between the cheeks)
 RPLATE = (RWIN[0] - RLIP_X, RWIN[1] - RLIP, RWIN[2] + RLIP_X, RWIN[3] + RLIP)
-box("Rear window", RWIN[0], Y_IN - 1, RWIN[1], RWIN[2], Y_BACK + 1, RWIN[3], operation="cut", targets=["Rear block"])
-box("Rear plate", RPLATE[0], Y_F, RPLATE[1], RPLATE[2], Y_IN, RPLATE[3], body_name="Rear plate", operation="new")
+if METAL:
+    box("Rear plate", -GAP, Y_IN - TS, FLOOR, W + GAP, Y_IN, PR[1] - TS, body_name="Rear plate", operation="new")
+else:
+    box("Rear window", RWIN[0], Y_IN - 1, RWIN[1], RWIN[2], Y_BACK + 1, RWIN[3], operation="cut", targets=["Rear block"])
+    box("Rear plate", RPLATE[0], Y_F, RPLATE[1], RPLATE[2], Y_IN, RPLATE[3], body_name="Rear plate", operation="new")
 nsx = 6                                            # M3 holes along top and bottom (5 mm from the plate edge) + 1 per end
 RSCREWS = [(RPLATE[0] + RLIP_X / 2 + i * (RPLATE[2] - RPLATE[0] - RLIP_X) / (nsx - 1), z) for i in range(nsx) for z in (RPLATE[1] + 5.0, RPLATE[3] - 5.0)]
 RSCREWS += [(x, (RPLATE[1] + RPLATE[3]) / 2) for x in (RPLATE[0] + RLIP_X / 2, RPLATE[2] - RLIP_X / 2)]
-for k, (x, z) in enumerate(RSCREWS):
+for k, (x, z) in enumerate([] if METAL else RSCREWS):
     wall_hole("Rear plate M3 %d" % k, x, z, d=3.2)
 for nm, kind, uu in pos:
     w, d, h, hole = SPEC[kind]; x = x0 - uu
@@ -399,7 +464,19 @@ for nm, kind, uu in pos:
     z0 = zt + (1.1 if kind == "dc" else 0.0)       # the panel DC jack hangs free above the board
     box(nm, x - w / 2, yf - d, z0, x + w / 2, yf, z0 + h, body_name=nm, operation="new")
     wall_hole(nm, x, z0 + (10.0 if kind.startswith("din") else h / 2), **hole)
-json.dump({"rear_plate": [round(v, 3) for v in RPLATE], "rear_window": [round(v, 3) for v in RWIN],
+if METAL:                                          # ventilation only at the hot spots, rear wall only: 5 slots 3 x 12 mm low (inlet) and
+    # 5 high (outlet) behind the buck converters: U11/U12 (LEDs + logic, IO board x 393 + L at +8.9) and U13 (USB, x 37.5)
+    # next to the CV board's +-12 V converter
+    for spot, xc in (("bucks", IO_X0 + 393.0 + 4.5), ("usb", IO_X0 + 37.5 + 4.5)):
+        for row, zc in (("low", FLOOR + 17.0), ("high", PR[1] - TS - 9.0)):
+            for k in range(5):
+                xv = xc + 8.0 * (k - 2)
+                box("Vent %s %s %d" % (spot, row, k), xv - 1.5, Y_IN - TS - 0.5, zc - 6.0, xv + 1.5, Y_IN + 0.5, zc + 6.0, operation="cut", targets=["Rear plate"])
+if METAL:                                          # earth: M4 press stud in the floor under the DC jack (ring lug -> IO GND);
+    _xd = [x0 - uu for nm, kind, uu in pos if nm == "DC 12V"][0]   # on the tub, so it stays with the IO board when the hood comes off
+    s("solid.cylinder", base=[round(_xd, 3), round(Y_IN - 20.0, 3), FLOOR], axis=[0, 0, 1], diameter=4.0, height=10.0,
+      operation="new", body_name="Earth stud", name="Earth stud")
+if not METAL: json.dump({"rear_plate": [round(v, 3) for v in RPLATE], "rear_window": [round(v, 3) for v in RWIN],
            "rear_screws": [[round(x, 3), round(z, 3)] for x, z in RSCREWS], "y_inner": round(Y_IN, 3), "zt": round(zt, 3),
            "io_depth": IO_DEPTH, "io_holes": IO_HOLES, "io_x0": IO_X0, "io_x1": round(W - 6.0, 3), "io_rear_y": round(IO_Y1, 3), "core_x": [CX0, CX0 + 140.0],
            "items": [{"name": nm, "kind": kind, "x": round(x0 - uu, 3), "z": round(zt + (1.1 if kind == "dc" else 0.0) + (10.0 if kind.startswith("din") else SPEC[kind][2] / 2), 3),
@@ -434,30 +511,32 @@ JZ1 = PR[1] - 2.0                                  # underside of the strip
 gaps = [(GPX[i] + GPX[i + 1]) / 2 - 0.75 for i in range(len(GPX) - 1) if GPX[i + 1] - GPX[i] > 25.0]
 JACK_SO = [GPX[0] - 12.0] + gaps + [GPX[-1] + 11.5]  # standoff X (jack pads span bushing -7.5 .. +6.0)
 STRIP_SCREWS = [(x, y) for x in ((SX0 + STRIP_OPEN[0]) / 2, (SX1 + STRIP_OPEN[1]) / 2) for y in ((TOP_Y0 + TOP_Y1) / 2 - 6.0, (TOP_Y0 + TOP_Y1) / 2 + 6.0)]   # M2 countersunk (head 3.8) in the middle of the tabs
-box("CV strip rebate", SX0, TOP_Y0, PR[1] - 2.0, SX1, TOP_Y1, PR[1] + 1.0, operation="cut", targets=["Rear block"])
-box("CV strip window", STRIP_OPEN[0], TOP_Y0, PR[1] - 7.0, STRIP_OPEN[1], TOP_Y1, PR[1] + 1.0, operation="cut", targets=["Rear block"])
-box("CV strip", SX0, TOP_Y0, PR[1] - 2.0, SX1, TOP_Y1, PR[1], body_name="CV strip", operation="new")
-for k, (x, y) in enumerate(STRIP_SCREWS):
+SKT = "Rear block" if METAL else "CV strip"
+if not METAL:
+  box("CV strip rebate", SX0, TOP_Y0, PR[1] - 2.0, SX1, TOP_Y1, PR[1] + 1.0, operation="cut", targets=["Rear block"])
+  box("CV strip window", STRIP_OPEN[0], TOP_Y0, PR[1] - 7.0, STRIP_OPEN[1], TOP_Y1, PR[1] + 1.0, operation="cut", targets=["Rear block"])
+  box("CV strip", SX0, TOP_Y0, PR[1] - 2.0, SX1, TOP_Y1, PR[1], body_name="CV strip", operation="new")
+for k, (x, y) in enumerate([] if METAL else STRIP_SCREWS):
     s("solid.cylinder", base=[round(x, 3), round(y, 3), round(PR[1] - 2.5, 3)], diameter=2.4, height=3.0, operation="cut", targets=["CV strip"], name="CV strip screw %d" % k)
-for k, x in enumerate(JACK_SO):
+for k, x in enumerate([] if METAL else JACK_SO):
     s("solid.cylinder", base=[round(x, 3), round(JY, 3), round(PR[1] - 2.5, 3)], diameter=3.2, height=3.0, operation="cut", targets=["CV strip"], name="CV strip M3 %d" % k)
-for k, x in enumerate(JACK_SO):                    # the black countersunk M3 screws in those holes (flush with the strip)
+for k, x in enumerate([] if METAL else JACK_SO):    # the black countersunk M3 screws in those holes (flush with the strip)
     s("solid.cylinder", base=[round(x, 3), round(JY, 3), round(PR[1] - 2.0, 3)], diameter=3.2, height=2.0,
       operation="new" if k == 0 else "join", **({"body_name": "CV strip screws"} if k == 0 else {"targets": ["CV strip screws"]}), name="CV strip screw M3 %d" % k)
 box("CV jack PCB", JACK_XL, TOP_Y0 + 0.5, JZ1 - JD - T_PCB, JACK_XR, TOP_Y1 - 0.5, JZ1 - JD, body_name="CV jack PCB", operation="new")
 for k, xg in enumerate(GPX):
     nm = ("CV%d" if k % 2 == 0 else "Gate%d") % (k // 2 + 1)
     box(nm, xg - 4.5, JY - 4.5, JZ1 - JD, xg + 4.5, JY + 4.5, JZ1, body_name=nm, operation="new")
-    s("solid.cylinder", base=[round(xg, 3), round(JY, 3), round(JZ1 - 0.5, 3)], diameter=6.2, height=3.0, operation="cut", targets=["CV strip"], name=nm + " hole")
+    s("solid.cylinder", base=[round(xg, 3), round(JY, 3), round(JZ1 - 0.5, 3)], diameter=6.2, height=3.0, operation="cut", targets=[SKT], name=nm + " hole")
     # LED in front of every jack (CV: bicolour red/green, gate: yellow), 3 mm in a 3.1 mm hole, top 0.5 mm under the strip top
-    s("solid.cylinder", base=[round(xg, 3), round(LY, 3), round(JZ1 - 0.5, 3)], diameter=3.1, height=3.0, operation="cut", targets=["CV strip"], name=nm + " LED hole")
+    s("solid.cylinder", base=[round(xg, 3), round(LY, 3), round(JZ1 - 0.5, 3)], diameter=3.1, height=3.0, operation="cut", targets=[SKT], name=nm + " LED hole")
     s("solid.cylinder", base=[round(xg, 3), round(LY, 3), round(JZ1 - JD, 3)], diameter=3.0, height=JD + 1.5,
       operation="new", body_name=nm + " LED", name=nm + " LED")
 SW_X = [(GPX[2 * i] + GPX[2 * i + 1]) / 2 for i in range(8)]   # uni/bipolar slide switch between the CV and gate LED
 for i, x in enumerate(SW_X):                       # Same Sky SLW-111629-7A-D: body 11.1 x 6.2 x 5.5, knob 2 x 3.8 x 7 (flush), slides along X 2.2
     box("CV%d switch" % (i + 1), x - 5.55, LY - 3.1, JZ1 - JD, x + 5.55, LY + 3.1, JZ1 - JD + 5.5, body_name="CV%d switch" % (i + 1), operation="new")
     box("CV%d knob" % (i + 1), x - 1.0, LY - 1.9, JZ1 - JD + 5.5, x + 1.0, LY + 1.9, JZ1 + 2.0, operation="join", targets=["CV%d switch" % (i + 1)])
-    box("CV%d slot" % (i + 1), x - 2.3, LY - 2.1, JZ1 - 0.5, x + 2.3, LY + 2.1, JZ1 + 2.5, operation="cut", targets=["CV strip"])
+    box("CV%d slot" % (i + 1), x - 2.3, LY - 2.1, JZ1 - 0.5, x + 2.3, LY + 2.1, JZ1 + 2.5, operation="cut", targets=[SKT])
 # CV electronics on the floor left of the core: 8-ch DAC (J19), op-amps 0-10 V, +-12 V DC-DC, gate drivers
 box("CV board", CVB[0], CVB[2], FLOOR + 5.0, CVB[1], CVB[3], FLOOR + 5.0 + T_PCB, body_name="CV board", operation="new")
 # 5 mm floor standoffs under the CV board's 4 holes (cv/build_cv.py: the IO posts that stand on it + one corner) and the
@@ -471,7 +550,7 @@ for k, (hx, hy) in enumerate(CV_HOLES):
 for k, x in enumerate(JACK_SO):                    # jack board -> strip (module), M3 female-female, length JD
     s("solid.cylinder", base=[round(x, 3), round(JY, 3), JZ1 - JD], diameter=5.5, height=JD,
       operation="join", targets=["CV standoffs"], name="CV jack standoff %d" % k)
-json.dump({"gp_x": [round(x, 3) for x in GPX], "strip": [round(SX0, 3), round(TOP_Y0, 3), round(SX1, 3), round(TOP_Y1, 3)],
+if not METAL: json.dump({"gp_x": [round(x, 3) for x in GPX], "strip": [round(SX0, 3), round(TOP_Y0, 3), round(SX1, 3), round(TOP_Y1, 3)],
            "jack_y": round(JY, 3), "led_y": round(LY, 3), "switch_x": [round(x, 3) for x in SW_X], "jack_depth": JD, "jack_board_x": [JACK_XL, round(JACK_XR, 3)],
            "jack_standoffs_x": [round(x, 3) for x in JACK_SO], "strip_screws": [[round(x, 3), round(y, 3)] for x, y in STRIP_SCREWS],
            "strip_open_x": [round(x, 3) for x in STRIP_OPEN], "cv_board": [round(v, 3) for v in CVB]},
@@ -487,11 +566,12 @@ y_core_front = CORE_POS()[1]
 conn_under = T(0, -T_PCB - 9.0)
 z_at = lambda Y: conn_under[1] + (Y - conn_under[0]) * math.tan(math.radians(TILT))
 print("case %.1f x %.1f, front %.1f mm, rear %.1f mm high; core top %.1f, connectors above core front edge at %.1f (clearance %.1f)" % (
-    W + 2 * (GAP + CHEEK), Y_BACK - Y_FRONT, c0, Z_REAR, core_top, z_at(y_core_front), z_at(y_core_front) - core_top))
+    W + 2 * (GAP + CHEEK), Y_BACK - Y_FRONT, PF[1] if METAL else c0, PR[1] if METAL else Z_REAR, core_top, z_at(y_core_front), z_at(y_core_front) - core_top))
 json.dump({"commands": steps}, open(os.path.join(OUT, "build.json"), "w"), indent=0)
+json.dump(BODIES, open(os.path.join(OUT, "bodies.json"), "w"))
 names = [x["params"].get("name") for x in steps]
 cuts = [0, names.index("Switch plate"), names.index("Left PCB"), names.index("MX lower"), names.index("Tilt panel"), names.index("Tilt panel") + 1,
-        names.index("Rear window"), len(steps)]
+        names.index("Rear plate" if METAL else "Rear window"), len(steps)]
 for i in range(7):
     json.dump({"commands": steps[cuts[i]:cuts[i + 1]]}, open(os.path.join(OUT, "stage%d.json" % (i + 1)), "w"))
 print(len(BODIES), "bodies;", len(steps), "steps, stages", [cuts[i + 1] - cuts[i] for i in range(7)])
