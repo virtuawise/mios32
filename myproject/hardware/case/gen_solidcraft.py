@@ -333,27 +333,37 @@ def wall_hole(nm, x, z, d=None, w=None, h=None):
     else: box(nm + " hole", x - w / 2, Y_F - 0.5, z - h / 2, x + w / 2, Y_IN + 0.5, z + h / 2, operation="cut", targets=["Rear plate"])
 # IO board: horizontal, 10 mm above the core (Discovery + parts), carried by long standoffs on the core's rear holes + floor posts
 IO_Z = 44.0
-IO_DEPTH = 52.0                                    # = io/build_io.py H
+IO_DEPTH = 62.0                                    # = io/build_io.py H (62: power supplies, USB hub and Teensy in the front band)
 IO_Y0, IO_Y1 = Y_F - 0.5 - IO_DEPTH, Y_F - 0.5
-IO_HOLES = [(4.0, IO_DEPTH - 4.0), (75.0, IO_DEPTH - 4.0), (252.0, IO_DEPTH - 4.0), (354.5, IO_DEPTH - 4.0), (448.0, IO_DEPTH - 4.0),
-            (74.2, 8.0), (258.75, 8.0), (355.6, 38.0), (448.0, 8.0)]
-box("IO PCB", 20.0, IO_Y0, IO_Z, W - 6.0, IO_Y1, IO_Z + T_PCB, body_name="IO PCB", operation="new")
+# IO board from case X IO_X0 (10: room for the 4 USB-C host ports at the left end); the holes keep their case positions
+# (case X = 20 + the old board x): the CV board's posts below depend on them
+IO_X0 = 10.0
+# (the three at case X 24 / 95 / 94.2 stand on the CV board and must not move; the floor posts at the rear edge sit in the
+# connector gaps IN1|IIC4 and right of the rocker, the y-38 one right of the IIC1 PIC)
+IO_HOLES = [(x + 20.0 - IO_X0, y) for x, y in [(4.0, 48.0), (75.0, 48.0), (252.0, 48.0), (354.5, 48.0), (448.0, 48.0),
+            (74.2, 8.0), (269.95, 8.0), (365.95, 38.0), (449.0, 8.0)]]
+box("IO PCB", IO_X0, IO_Y0, IO_Z, W - 6.0, IO_Y1, IO_Z + T_PCB, body_name="IO PCB", operation="new")
 zt = IO_Z + T_PCB
+# Teensy 4.1 on 2.5 mm headers (io/build_io.py TX0 = 112: board x 110.7-171.7, y 41.1-58.9), top incl. parts ~2 mm
+box("Teensy 4.1", IO_X0 + 110.7, IO_Y1 - 58.9, zt + 2.5, IO_X0 + 171.7, IO_Y1 - 41.1, zt + 2.5 + 1.6 + 2.0, body_name="Teensy 4.1", operation="new")
 DIN = (20.5, 20.0, 19.5)                           # right-angle PCB DIN socket (W, D, H) - CUI SDS-50J class, VERIFY
-io = [("Power", "sw"), ("DC 5V", "dc"), ("USB", "usb"), ("SD", "sd")] + [("IIC%d" % i, "din5") for i in range(1, 5)] + \
+io = [("Power", "sw"), ("DC 12V", "dc"), ("USB", "usb"), ("SD", "sd")] + [("IIC%d" % i, "din5") for i in range(1, 5)] + \
      [(n, "din5") for n in ("IN1", "OUT1", "IN2", "OUT2", "IN3", "OUT3")] + [("IN4 PWR", "din8"), ("OUT4 BLM", "din8")] + \
-     [("Footswitch", "fs"), ("Reset", "rst")] + [("LED %s" % n, "led") for n in ("MIDI out", "MIDI in", "Beat", "Power")]
+     [("Reset", "rst"), ("Footswitch", "fs")] + [("USBH%d" % n, "usbh") for n in range(1, 5)]   # 4 USB-C host ports (no rear LEDs)
 SPEC = {"sw": (13.0, 18.0, 19.0, dict(w=13.0, h=19.2)),     # snap-in rocker (KCD1 class), wired
         "fs": (18.2, 23.6, 18.2, dict(d=9.5)),              # 6.3 mm jack, PCB mount (footswitch)
         "rst": (7.5, 7.0, 5.0, dict(d=3.5)),                # right-angle tact switch, pushed with a pen
         "led": (5.0, 8.6, 6.0, dict(w=5.3, h=5.3)),         # 5x5 mm square LED (Kingbright L-1553), lying, flush
         "dc": (10.8, 15.5, 10.8, dict(d=8.2)),             # PJ-005A panel jack, 5/16"-32 thread, nut outside, wired
         "usb": (8.95, 9.2, 3.46, dict(w=9.6, h=4.0)),      # USB-C GCT USB4085 (THT), face flush with the plate outside
+        "usbh": (8.95, 9.2, 3.46, dict(w=9.6, h=4.0)),     # same receptacle as USB host port (Teensy 4.1 + TUSB2046B hub)
         "sd": (28.0, 30.5, 3.0, dict(w=28.6, h=3.6)),      # full-size SD Hirose DM1AA push-push, face flush with the plate outside
         "din5": DIN + (dict(d=16.0),), "din8": DIN + (dict(d=16.0),)}
-FLUSH = {"usb", "sd", "led", "fs"}                              # these stick through the plate (front face at Y_IN), the rest stop at Y_F
-GROUP_START = {"Power", "IIC1", "IN1", "Footswitch"}
-GROUP_GAP, ITEM_GAP, LED_PITCH = 10.0, 5.5, 8.5
+FLUSH = {"usb", "usbh", "sd", "led", "fs"}                              # these stick through the plate (front face at Y_IN), the rest stop at Y_F
+GROUP_START = {"Power", "IIC1", "IN1", "USBH1"}
+POST_X = 94.2                                      # IO post at the rear edge that stands on the CV board (IO_HOLES (74.2, 8) + 20): fixed
+POST_GAP = 9.0                                     # Reset | post | Footswitch
+GROUP_GAP, ITEM_GAP, LED_PITCH, USBH_PITCH = 7.5, 5.5, 8.5, 13.0   # USB-C plug overmolds are ~12.5 wide
 u, prev, pos = 0.0, None, []                       # u = distance from the left end seen from behind (= -X)
 for nm, kind in io:
     w = SPEC[kind][0]
@@ -361,22 +371,26 @@ for nm, kind in io:
         if nm in GROUP_START: u += GROUP_GAP + w / 2
         elif kind.startswith("din") and prev[0].startswith("din"): u += 22.0 - prev[1] / 2      # centre to centre 22
         elif kind == "led" and prev[0] == "led": u += LED_PITCH - prev[1] / 2
+        elif kind == "usbh" and prev[0] == "usbh": u += USBH_PITCH - prev[1] / 2
+        elif nm == "Footswitch": u += POST_GAP + w / 2
         else: u += ITEM_GAP + w / 2
     else: u = w / 2
     pos.append((nm, kind, u)); u += w / 2; prev = (kind, w)
-x0 = (WIN[0] + WIN[2]) / 2 + u / 2                 # centre the whole row in the window
+# the row is placed so that the fixed IO post sits in the middle of the Reset | Footswitch gap
+_ur = [uu + SPEC[k][0] / 2 for n, k, uu in pos if n == "Reset"][0]; _uf = [uu - SPEC[k][0] / 2 for n, k, uu in pos if n == "Footswitch"][0]
+x0 = POST_X + (_ur + _uf) / 2
 # Window in the wood: the connector row + 5 mm at the ends (rocker / LEDs: no plug shells there), Z zt-4 .. zt+24
 # (room around the DIN plug shells, ~20 mm); the black
 # FR4 rear plate (2 mm, inside the wall) is 10 mm larger all round and screwed to the inside of the wall with M3 pan
 # heads (wood screw / insert / nut, independent of the case material); the connectors only pass through its holes.
 RWIN = (x0 - u - 5.0, zt - 4.0, x0 + 5.0, zt + 24.0)
-RLIP = 10.0
-RPLATE = (RWIN[0] - RLIP, RWIN[1] - RLIP, RWIN[2] + RLIP, RWIN[3] + RLIP)
+RLIP, RLIP_X = 10.0, 8.5                           # lip top/bottom; 8.5 at the ends (the plate must stay between the cheeks)
+RPLATE = (RWIN[0] - RLIP_X, RWIN[1] - RLIP, RWIN[2] + RLIP_X, RWIN[3] + RLIP)
 box("Rear window", RWIN[0], Y_IN - 1, RWIN[1], RWIN[2], Y_BACK + 1, RWIN[3], operation="cut", targets=["Rear block"])
 box("Rear plate", RPLATE[0], Y_F, RPLATE[1], RPLATE[2], Y_IN, RPLATE[3], body_name="Rear plate", operation="new")
 nsx = 6                                            # M3 holes along top and bottom (5 mm from the plate edge) + 1 per end
-RSCREWS = [(RPLATE[0] + 5.0 + i * (RPLATE[2] - RPLATE[0] - 10.0) / (nsx - 1), z) for i in range(nsx) for z in (RPLATE[1] + 5.0, RPLATE[3] - 5.0)]
-RSCREWS += [(x, (RPLATE[1] + RPLATE[3]) / 2) for x in (RPLATE[0] + 5.0, RPLATE[2] - 5.0)]
+RSCREWS = [(RPLATE[0] + RLIP_X / 2 + i * (RPLATE[2] - RPLATE[0] - RLIP_X) / (nsx - 1), z) for i in range(nsx) for z in (RPLATE[1] + 5.0, RPLATE[3] - 5.0)]
+RSCREWS += [(x, (RPLATE[1] + RPLATE[3]) / 2) for x in (RPLATE[0] + RLIP_X / 2, RPLATE[2] - RLIP_X / 2)]
 for k, (x, z) in enumerate(RSCREWS):
     wall_hole("Rear plate M3 %d" % k, x, z, d=3.2)
 for nm, kind, uu in pos:
@@ -387,7 +401,7 @@ for nm, kind, uu in pos:
     wall_hole(nm, x, z0 + (10.0 if kind.startswith("din") else h / 2), **hole)
 json.dump({"rear_plate": [round(v, 3) for v in RPLATE], "rear_window": [round(v, 3) for v in RWIN],
            "rear_screws": [[round(x, 3), round(z, 3)] for x, z in RSCREWS], "y_inner": round(Y_IN, 3), "zt": round(zt, 3),
-           "io_depth": IO_DEPTH, "io_holes": IO_HOLES, "io_x0": 20.0, "io_x1": round(W - 6.0, 3), "io_rear_y": round(IO_Y1, 3), "core_x": [CX0, CX0 + 140.0],
+           "io_depth": IO_DEPTH, "io_holes": IO_HOLES, "io_x0": IO_X0, "io_x1": round(W - 6.0, 3), "io_rear_y": round(IO_Y1, 3), "core_x": [CX0, CX0 + 140.0],
            "items": [{"name": nm, "kind": kind, "x": round(x0 - uu, 3), "z": round(zt + (1.1 if kind == "dc" else 0.0) + (10.0 if kind.startswith("din") else SPEC[kind][2] / 2), 3),
                       "hole": SPEC[kind][3]} for nm, kind, uu in pos]},
           open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rear_layout.json"), "w"), indent=1)
@@ -398,7 +412,7 @@ IO_X_END = x
 # CV board where it lies underneath; none over the core (X 120-260). io/build_io.py reads them from rear_layout.json.
 CVB = (10.0, 117.0, Y_F - 62.0, Y_F - 2.0)         # CV board X0, X1, Y0, Y1 (see below)
 for k, (hx, hy) in enumerate(IO_HOLES):
-    px, py = 20.0 + hx, IO_Y1 - hy
+    px, py = IO_X0 + hx, IO_Y1 - hy
     z0 = FLOOR + 5.0 + T_PCB if CVB[0] < px < CVB[1] and CVB[2] < py < CVB[3] else FLOOR
     s("solid.cylinder", base=[round(px, 3), round(py, 3), round(z0, 3)], diameter=5.5, height=round(IO_Z - z0, 3), operation="new", body_name="IO standoffs", name="IO standoff %d" % k)
 # CV: 16 jacks in ONE row on the flat top behind the panel, each one straight behind its GP key (CV n / Gate n
@@ -448,7 +462,7 @@ for i, x in enumerate(SW_X):                       # Same Sky SLW-111629-7A-D: b
 box("CV board", CVB[0], CVB[2], FLOOR + 5.0, CVB[1], CVB[3], FLOOR + 5.0 + T_PCB, body_name="CV board", operation="new")
 # 5 mm floor standoffs under the CV board's 4 holes (cv/build_cv.py: the IO posts that stand on it + one corner) and the
 # 6.5 mm standoff from the jack board's M3 hole up to the wooden top (cvjack/build_cvjack.py H1)
-CV_HOLES = [(20.0 + hx - CVB[0], CVB[3] - (IO_Y1 - hy)) for hx, hy in IO_HOLES]
+CV_HOLES = [(IO_X0 + hx - CVB[0], CVB[3] - (IO_Y1 - hy)) for hx, hy in IO_HOLES]
 CV_HOLES = [(x, y) for x, y in CV_HOLES if 0 < x < CVB[1] - CVB[0] and 0 < y < CVB[3] - CVB[2]] + [(4.0, 4.0)]
 for k, (hx, hy) in enumerate(CV_HOLES):
     s("solid.cylinder", base=[round(CVB[0] + hx, 3), round(CVB[3] - hy, 3), FLOOR], diameter=5.5, height=5.0,
@@ -464,7 +478,7 @@ json.dump({"gp_x": [round(x, 3) for x in GPX], "strip": [round(SX0, 3), round(TO
           open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "cv_layout.json"), "w"), indent=1)
 print("CV strip X %.1f-%.1f Y %.1f-%.1f (%.1f deep), jack PCB underside Z %.1f, DIN tops Z %.1f" % (
     SX0, SX1, TOP_Y0, TOP_Y1, TOP_Y1 - TOP_Y0, JZ1 - JD - T_PCB, zt + DIN[2]))
-print("rear plate X %.1f-%.1f Z %.1f-%.1f; IO board X 20-%.1f (connectors to %.1f) Z %.1f; core top %.1f" % (
+print("rear plate X %.1f-%.1f Z %.1f-%.1f; IO board X 10-%.1f (connectors to %.1f) Z %.1f; core top %.1f" % (
     RPLATE[0], RPLATE[2], RPLATE[1], RPLATE[3], W - 6.0, IO_X_END, IO_Z, Z_CORE + T_PCB + 12.6 + 8.0))
 
 # clearance check: underside of the back connectors (local z = -T_PCB - 9) above the core / Discovery (+ ~8 mm parts on it)

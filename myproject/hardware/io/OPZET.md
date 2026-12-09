@@ -8,12 +8,14 @@ voordat er een layout komt.
 
 | Print | Plek in de kast | Maat (mm) | Functie |
 |---|---|---|---|
-| **IO-board** | horizontaal op 44 mm boven de bodem, tegen de achterwand, boven de core | ~453 × 40 | MIDI 4 IN + 4 OUT (poort 4 = BLM), 4× IIC-MIDI OUT, USB-C, SD, voeding, footswitch, reset, LEDs |
+| **IO-board** | horizontaal op 44 mm boven de bodem, tegen de achterwand, boven de core | 462,7 × 62 | MIDI 4 IN + 4 OUT (poort 4 = BLM), 4× IIC-MIDI OUT, USB-C (computer), 4× USB-C host (Teensy 4.1 + hub), SD, 12 V-voeding met 3× 5 V, footswitch, reset |
 | **CV-board** | plat op de bodem links van de core (vooraanzicht), 5 mm afstandhouders | 107 × 60 | 8-kanaals DAC, opamps 0–10 V / ±5 V, ±12 V, +10 V-ref, 8 gates |
 | **CV-jackprint** | onder de CV-strook bovenop, 10,5 mm onder het paneel | 427 × 24 | 16× WQP-518MA zwart (CV1, Gate1, CV2 … recht achter GP1–16), 16 LED's, 8 uni/bi-schuifjes |
 
-Achterwand (van achteren gezien, links → rechts), rij gecentreerd, 14 mm tussen de groepen:
-`Aan/uit · DC 5V · USB · SD │ IIC1–4 │ IN1 OUT1 IN2 OUT2 IN3 OUT3 IN4/PWR OUT4/BLM │ Footswitch · Reset · 4 LEDs`
+Achterwand (van achteren gezien, links → rechts); de rij ligt zo dat de vaste IO-paal (op het CV-board) tussen reset en
+footswitch valt:
+`Aan/uit · DC 12V · USB · SD │ IIC1–4 │ IN1 OUT1 IN2 OUT2 IN3 OUT3 IN4/PWR OUT4/BLM │ Reset · Footswitch │ USB HOST 1–4`
+(geen LEDs meer op de achterwand; de 74HC595 blijft in de keten, zijn 8 uitgangen liggen vrij op J18).
 
 ## Kabels naar de core (bestaande connectoren, pinnen uit `core/build_core.py`)
 
@@ -24,9 +26,10 @@ Achterwand (van achteren gezien, links → rechts), rij gecentreerd, 14 mm tusse
 | IO J16 | core **J16** | flat 2×5 | 1/2 GND, 3/4 +3V3, 5 PA6 ← SD DO, 6 PA7 → DI, 7/8 PA5 CLK, 10 PB2 CS |
 | IO SRIO in | **column 4 J2** (SRIO_DN) | flat 2×5 | verlengt de schuifregisterketen |
 | IO SRIO out | CV-board SRIO in | flat 2×5 | idem (gates) |
-| IO PWR out | core **J2** | 2 draden | +5V / GND (pin 1 vierkant = +5V) |
-| IO LED PWR | left-PCB **J7** (KK396) | 2 draden ≥ 22 AWG | 5 V voor LEDs + OLED's |
-| IO PWR out 2 | CV-board | 2 draden | 5 V voor de ±12 V-omzetter |
+| IO J5 | core **J2** | 2 draden | +5V logica / GND (pin 1 vierkant = +5V) |
+| IO J6 | left-PCB **J7** (KK396) | 2 draden ≥ 20 AWG | +5V_P voor LEDs + OLED's (tot ~4 A) |
+| IO J7 | CV-board J3 | 2 draden | +5V_CV: logica-5 V na een π-filter (ferriet FB4 + 47 µF + 100 nF) voor de DAC en de ±12 V-omzetter |
+| IO J19 | Teensy 4.1 USB-hostpinnen | 5-polig kabeltje | 5V (niet aangesloten), D−, D+, GND, GND |
 | IO USB | Discovery **CN5** (micro-USB OTG) | korte kabel met micro-B-stekker | VBUS, D+, D−, GND |
 | IO RESET | Discovery **NRST** | 1 draad | core heeft NRST op geen enkele connector: draad aan SK1 pin 6 (onderkant core) – **CONTROLEREN** |
 | CV-board J19 | core **J19** | flat 2×5 | AOUT-SPI: 3/4 +5V, 5 SI PB4, 6 SO, 7/8 SC, 9 RC2, 10 RC1 |
@@ -34,13 +37,24 @@ Achterwand (van achteren gezien, links → rechts), rij gecentreerd, 14 mm tusse
 
 ## IO-board
 
-### Voeding
-- DC-paneeljack PJ-005A in de FR4-achterplaat (los van het kastmateriaal) → **aan/uit-wipschakelaar** (paneelmontage)
-  → JST-VH J4 op de print, alles bedraad: trekken aan de stekker belast de plaat, niet de print.
-- Beveiliging tegen ompolen: P-MOSFET (≥ 8 A, lage Vgs(th), bv. AO4407A, SO-8) – **CONTROLEREN**.
-- TVS 5 V (SMBJ5.0A) + elco 470 µF + 100 nF.
-- Uitgangen: core J2, left J7 (KK396), CV-board, BLM-poort (polyfuse ~750 mA).
-- Stroombudget (Meanwell 5 A): LEDs + OLED's + core + CV + BLM – **CONTROLEREN** met de LED-helderheid.
+### Voeding (één 12 V-adapter voor alles)
+- **12 V-adapter, ≥ 5 A (60 W)**, plug 5,5 × 2,1 mm, plus in het midden. DC-paneeljack PJ-005A (5 A) in de achterplaat →
+  **aan/uit-wipschakelaar** → JST-VH J4 op de print, alles bedraad.
+- Ompoolbeveiliging: P-MOSFET AO4407A (−30 V, ~12 mΩ), gate via 10k naar GND, zener BZT52C15 gate-source
+  (Vgs ≤ 15 V). TVS **SMBJ18A** + 100 µF/25 V op de 12 V-bus (VIN).
+- Drie buck-converters **AP64501SP-13** (Diodes, 5 A, 570 kHz, SO-8EP; datasheet DS41980 fig. 1/tabel 1):
+  - **U11 → +5V_P**: LEDs + OLED's (left J7 via J6) en de BLM (polyfuse 0,75 A);
+  - **U12 → +5V**: logica – core J2 (J5), CV-board (J7), dit board, hub, Teensy;
+  - **U13 → +5V_USB**: de 4 USB-hostpoorten (elk begrensd op ~1 A).
+  Elk: 3,3 µH Bourns SRP7028A-3R3M (Isat 12 A), 2× 10 µF/25 V in, 3× 22 µF/10 V uit, R1 118k / R2 22,1k → **5,07 V**,
+  EN-deler 100k/15k → start pas boven **~9 V** (een 5 V-adapter per ongeluk doet niets), BST 100 nF, COMP 15,8k + 2,7 nF,
+  soft-start 10 nF. De thermische pad heeft 4 via's: solderen met hete lucht of van onderen door de via's.
+  De eerste 10 µF zit direct naast VIN (pin 2): korte stroomlus, minder uitstraling.
+- Ruis: 570 kHz met ±6 % frequentiespreiding, ~10 mV rimpel op de 5 V. Het CV-board krijgt de 5 V via een π-filter
+  (~50 dB minder op 570 kHz; geen serieweerstand, de NMA0512 wil ≥ 4,5 V). De LED-stroom (tot ~3 A, PWM) loopt terug
+  via J6: die 2 draden ≥ 20 AWG, getwist en kort houden, anders loopt een deel via de lintkabels en de core terug.
+- Stroombudget op 5 V: LEDs ~2,5–3,5 A (helderheid begrensd), OLED's 0,7 A, logica ~0,5 A + Teensy 0,1 A, BLM 0,75 A,
+  USB 4 × 1 A → ~5,5 A op 12 V maximaal ~3,5 A (bij 85–90 % rendement).
 
 ### MIDI (poort 1–4 via UART, J11E)
 Schakeling 1-op-1 volgens ucapps **MBHP_MIDI_IO** (`mbhp_midi_io.pdf`), dat direct op J11E hoort:
@@ -65,16 +79,34 @@ Schakeling 1-op-1 volgens ucapps **MBHP_MIDI_IO** (`mbhp_midi_io.pdf`), dat dire
   PIC16F88-I/P (DIP-18, in voetje) – **CONTROLEREN** bij het bestellen.
 - Advies: eerst poort 1–4 bouwen en de IIC-plekken op de print voorzien; de PIC's later bestukken.
 
-### USB
+### USB-host (4× USB-C, voor class-compliant MIDI: masterkeyboards, synths, controllers)
+- **Teensy 4.1** als USB-host (bibliotheek USBHost_t36: hub + meerdere MIDI-apparaten), praat met de core als
+  **IIC-MIDI-slave op adres 0x18/0x1A/0x1C/0x1E** (= IIC-MIDI-poort 5–8; poort 1–4 zijn de PIC's op 0x10–0x16) via
+  BSS138-niveauomzetters naar de 5 V-IIC-bus. In de SEQ verschijnen ze als 4 extra MIDI-poorten (IN en OUT).
+- De Teensy ligt laag: gesoldeerd op pinheaders met 2,5 mm plastic (of een laag voetje), anders raakt hij de connectoren
+  onder de column-prints. Alleen VIN (+5V), GND, 3.3V, pin 18 (SDA) en 19 (SCL) zijn verbonden – pinout **CONTROLEREN**
+  met de PJRC-kaart. **VIN-VUSB-pad op de Teensy doorsnijden** (anders voeden de SEQ en de computer elkaar bij het flashen).
+- Hub **TI TUSB2046B** (LQFP-32, full speed 12 Mbit/s, ruim genoeg voor MIDI), zelfgevoed, per-poort-overstroom,
+  6 MHz-kristal (27 pF, Rd 1,5k), 27 Ω in elke D+/D−, 15k pull-downs per poort, 1,5k pull-up op de upstream-D+, 3,3 V
+  uit een AP2112K. Upstream via J19 en een kort kabeltje naar de 5 hostpinnen van de Teensy.
+- Per poort: USB-C GCT USB4085 (zelfde als de computerpoort), **Rp 56k** naar 5 V op CC1/CC2 (Type-C "default power"),
+  VBUS pas aan als een apparaat is ingestoken (74LVC1G08: een CC laag → TPS2552 aan; "cold socket", zo voedt de SEQ nooit
+  een computer of een andere voeding), **TPS2552** stroombegrenzer 24,9k = ~1,0 A met FAULT naar de hub, USBLC6-2SC6
+  ESD, 47 µF op VBUS. Firmware (Teensy + SEQ-poorten) volgt in de emulator.
+
+### USB (computer)
+- **Galvanisch gescheiden** met een **ADuM4160** (full speed 12 Mbit/s = wat de STM32 gebruikt, 5 kV): de massa van de
+  computer (GND_ISO, alleen rond J1, geen GND-vlak eronder) raakt de SEQ-massa nergens → geen bromlus via de computer naar
+  de CV-uitgangen. Computerkant gevoed uit de VBUS van de computer, SEQ-kant uit +5V; PDEN/SPU aan VDD1, SPD/PIN aan VDD2,
+  24 Ω in elke D-lijn aan beide kanten, CC1/CC2 5,1k en de mantel (1M ∥ 4,7 nF) naar GND_ISO. VBUS gaat niet naar de
+  Discovery (MIOS32 gebruikt geen VBUS-detectie): J8 pin 1 blijft open.
 - USB-C (GCT USB4085-GF-A, Digi-Key 2073-USB4085-GF-ACT-ND, volledig doorsteek) op de print, alleen data (USB 2.0).
-  CC1/CC2 elk 5,1 kΩ naar GND, anders werken C-naar-C-kabels niet. Mantel via 1 MΩ ∥ 4,7 nF naar GND, niet direct
-  (geen aardlus via de computer naar de CV-uitgangen). De mond steekt 2,5 mm over de printrand en zit
-  gelijk met de buitenkant van de achterplaat. VBUS gaat mee naar de Discovery (USB-detectie), maar **J17 blijft open**, dus de
-  computer voedt de SEQ niet en de SEQ voedt de computer niet.
+  De mond steekt 2,5 mm over de printrand en zit gelijk met de buitenkant van de achterplaat. De computer voedt de SEQ
+  niet en de SEQ voedt de computer niet.
 
 ### DC-ingang
-- Same Sky **PJ-005A** (al besteld), paneelmontage: schroefdraad 5/16"-32, gat **8,2 mm** in de achterplaat, moer en
-  ring aan de buitenkant. Bedraad, niet op de print: middenpen (1, +5 V) → aan/uit-schakelaar → **J4.1**, huls (2, GND)
+- Same Sky **PJ-005A** (al besteld, 5 A / 24 V), paneelmontage: schroefdraad 5/16"-32, gat **8,2 mm** in de achterplaat, moer en
+  ring aan de buitenkant. Bedraad, niet op de print: middenpen (1, +12 V) → aan/uit-schakelaar → **J4.1**, huls (2, GND)
   → **J4.2**; pin 3 (schakelcontact) blijft los. J4 = JST-VH, 2 draden ≥ 20 AWG (5 A).
 
 ### SD
@@ -83,15 +115,12 @@ Schakeling 1-op-1 volgens ucapps **MBHP_MIDI_IO** (`mbhp_midi_io.pdf`), dat dire
   MIOS32 klokt de kaart op de F4 met 10,5 MHz).
   Vervangt de Adafruit 4682 (die kan als noodoplossing blijven).
 
-### Footswitch, LEDs, reset (eigen schuifregisters, keten na column 4)
+### Footswitch, reset (eigen schuifregisters, keten na column 4)
 - 1× **74HC165** = DIN SR 16: footswitch-jack 6,3 mm (tip naar GND schakelt, pull-up 10k) + 7 vrije ingangen
   (bv. later een Gate-/clock-in). `BUTTON_FOOTSWITCH 16 0` in `MBSEQ_HW.V4`.
   Let op: sommige sustainpedalen zijn "normaal gesloten" – firmware kijkt alleen naar indrukken/loslaten.
-- 1× **74HC595** = DOUT SR 3: LEDs. Firmware kent `LED_MIDI_IN_COMBINED`, `LED_MIDI_OUT_COMBINED` (en `LED_BEAT`).
-  Een "SD-LED" bestaat niet. Voorstel: **Power** (vast aan 5 V), **MIDI in**, **MIDI out**, **Beat** (of reserve).
-- LEDs: vierkant 5×5 mm met plat front, Kingbright L-1553 (MIDI out geel YDT, MIDI in rood IDT, Beat oranje EDT,
-  Power groen GDT), liggend met de pootjes 90° gebogen, front gelijk met de buitenkant van de achterplaat (gat 5,3 mm
-  vierkant, steek 8,5 mm). 330 Ω (~9 mA): het zijn oudere GaP-LEDs, **CONTROLEREN** of ze fel genoeg zijn.
+- 1× **74HC595** = DOUT SR 3, blijft in de keten (dan blijven de gates DOUT SR 4); de 8 uitgangen liggen vrij op J18
+  (de LEDs op de achterwand zijn vervallen voor de USB-hostpoorten).
 - Footswitch-jack: de chromen ring steekt door de achterplaat, gelijk met de buitenkant.
 - Reset: haakse tactschakelaar, verzonken (met een pen indrukken), naar NRST.
 - SRIO-uitgang (2×5) door naar het CV-board.
@@ -162,13 +191,13 @@ Schakeling 1-op-1 volgens ucapps **MBHP_MIDI_IO** (`mbhp_midi_io.pdf`), dat dire
 5. Stappen in de soldeergids.
 
 ## Stand layout IO-board (build_io.py, ../route.sh io)
-- Print 452,7 × 52 mm, 2 lagen, connectorposities uit `case/rear_layout.json` (zelfde bron als het kastmodel).
+- Print 462,7 × 62 mm (vanaf kast-X 10), 2 lagen, connectorposities uit `case/rear_layout.json` (zelfde bron als het kastmodel).
 - Achterrand: alle connectoren steken 0,5 mm over de rand tot tegen de achterplaat. DIN-5/DIN-8 als eigen footprints
   uit het Same Sky-datasheet (SDS-50J / SDF-80J). Daarachter per poort de onderdelen; vooraan liggende 2×5-headers
   (kabel naar de core loopt over de voorrand omlaag) en de voedingsaansluitingen.
-- Voeding: DC-paneeljack PJ-005A → aan/uit-wipschakelaar → JST-VH J4 (bedraad) → P-MOSFET AO4407A (ompoolbeveiliging)
-  → **+5V_P** (voedingsbus, 2 mm sporen) → JST-VH naar left-PCB J7, header naar core J2, header naar het CV-board,
-  polyfuse naar de BLM. De logica-+5V van het IO-board via ferriet FB1. TVS SMBJ5.0A + 470 µF op de bus.
+- Voeding: 12 V-paneeljack → wipschakelaar → J4 → AO4407A → **VIN** (2 mm sporen) → 3× AP64501 (zie Voeding): U11/U12
+  rechts vooraan, U13 links bij de USB-poorten. Voorrand: alle 2×5-headers liggen tussen de achterconnectoren van de
+  column-prints (de stekkers steken ~9 mm voor de rand uit).
 - J11E-pin 2 en J4A-pin 10 (+5 V van de core) zijn bewust niet aangesloten: dit board heeft zijn eigen +5 V.
 - IIC-MIDI: PIC's rechtop achter hun DIN, adres via twee soldeerjumpers per PIC (dicht = 0): IIC1 beide dicht, IIC2 ID0
   open, IIC3 ID1 open, IIC4 beide open. Bevestigd in de firmware (iic.asm: RB6 hoog = +0x02, RB7 hoog = +0x04, basis
@@ -177,5 +206,4 @@ Schakeling 1-op-1 volgens ucapps **MBHP_MIDI_IO** (`mbhp_midi_io.pdf`), dat dire
 - BLM: de vrije pinnen (1, 3, 6, 7, 8) van beide DIN-8's, +5V_BLM, GND en de IN4-opto-ingang komen op J17 (2×8) – met
   draadbruggen instellen zodra de midiphy-pinout bekend is.
 - Reset: J10 → draadje naar NRST (SK1 pin 6 aan de onderkant van de core). USB: J8 → kort kabeltje met micro-B-stekker.
-- Footswitch: tip op DIN SR 16 D0 (U9 pin 11), 7 reserve-ingangen op J13. LEDs: 595 QA/QB/QC = MIDI uit / in / beat,
-  Power-LED vast op +5V.
+- Footswitch: tip op DIN SR 16 D0 (U9 pin 11), 7 reserve-ingangen op J13; 595 QA–QH vrij op J18.

@@ -317,12 +317,23 @@
         "via_drill": 0.4
       },
       {
-        "clearance": 0.3,
+        "clearance": 0.2,
         "name": "PowerBus",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": -1,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 2.0,
+        "track_width": 1.2,
+        "tuning_profile": "",
+        "via_diameter": 1.0,
+        "via_drill": 0.5
+      },
+      {
+        "clearance": 0.2,
+        "name": "PowerBus1",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": -1,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 1.0,
         "tuning_profile": "",
         "via_diameter": 1.0,
         "via_drill": 0.5
@@ -361,6 +372,38 @@
       {
         "netclass": "BLM",
         "pattern": "+5V_BLM"
+      },
+      {
+        "netclass": "PowerBus1",
+        "pattern": "+5V_USB"
+      },
+      {
+        "netclass": "PowerBus1",
+        "pattern": "BK1_SW"
+      },
+      {
+        "netclass": "PowerBus1",
+        "pattern": "BK2_SW"
+      },
+      {
+        "netclass": "PowerBus1",
+        "pattern": "BK3_SW"
+      },
+      {
+        "netclass": "BLM",
+        "pattern": "VBH1"
+      },
+      {
+        "netclass": "BLM",
+        "pattern": "VBH2"
+      },
+      {
+        "netclass": "BLM",
+        "pattern": "VBH3"
+      },
+      {
+        "netclass": "BLM",
+        "pattern": "VBH4"
       }
     ]
   },

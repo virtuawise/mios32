@@ -14,9 +14,9 @@
 2, CL31A476MPHNNNE, CV C99 47uF 10V X5R 1206 (1 + 1)
 15, CC0603KRX7R9BB102, CV C gate edge filter 1nF 0603 (8 + 7)
 15, CC0603JRNPO9BN101, CV 100pF C0G 0603 (9 + 6)
-5, CC0603KRX7R7BB105, CV C22 1uF 0603 (1 + 4)
+8, CC0603KRX7R7BB105, 1uF 0603: CV C22 + IO LDO + 4 isolator (6 + 2)
 3, GRM21BR61E475KA12L, CV C4 REF 4.7uF 25V 0805 (1 + 2)
-6, BLM21PG601SN1D, ferrite 600R 0805: CV FB1-3 + IO FB1 (4 + 2)
+5, BLM21PG601SN1D, ferrite 600R 0805: CV FB1-3 + IO FB4 CV-supply filter (4 + 1)
 3, 74HC595D,118, IO U10 + CV U4 SOIC-16 (2 + 1)
 2, 74HC165D,653, IO U9 SOIC-16 (1 + 1)
 4, 74HC14D,653, jack board U1-U3 gate LED drivers SOIC-14 (3 + 1)
@@ -29,29 +29,28 @@
 5, ECS-200-20-4X, IO Y1-Y4 20 MHz crystal HC-49/US (4 + 1)
 11, CP-2350-ND, IO DIN-5 SDS-50J: MIDI IN1-3 / OUT1-3 + IIC OUT1-4 (10 + 1)
 2, CP-7080-ND, IO DIN-8 SDF-80J: IN4/PWR + OUT4/BLM
-2, 2073-USB4085-GF-ACT-ND, IO J1 USB-C GCT USB4085-GF-A (1 + 1)
+6, 2073-USB4085-GF-ACT-ND, IO J1 + J21-J24 USB-C GCT USB4085-GF-A (5 + 1)
 1, H125734-ND, IO J2 full-size SD Hirose DM1AA-SF-PEJ(72)
 1, NMJ6HCD2, IO J9 footswitch jack Neutrik 6.35 mm
 2, CKN9094-ND, IO SW1 reset PTS645VL31-2 LFS angled (1 + 1)
 2, AO4407A, IO Q1 P-MOSFET reverse protection SO-8 (1 + 1)
-2, SMBJ5.0A, IO D5 TVS (1 + 1)
+2, SMBJ18A, IO D5 TVS on the 12 V bus SMB (1 + 1)
 2, MF-MSMF075-2, IO F1 PTC 0.75 A 1812 BLM supply (1 + 1)
 20, 1N4148W-7-F, IO D1-D4 + jack board D17-24 SOD-123 (12 + 8)
-2, PCE3780CT-ND, IO C99 470uF 10V SMD elco 8x10.5 EEE-FK1A471P (1 + 1)
+2, EEE-FK1E101P, IO C99 100uF 25V SMD elco 8x10.5 (1 + 1)
 2, B2P-VH(LF)(SN), IO J4 J6 JST VH 2-pin header
 4, VHR-2N, JST VH housing for the J4 / J6 wires (+2)
 10, SVH-21T-P1.1, JST VH crimp contacts
-40, CC0603KRX7R9BB104, 100nF 0603: IO 11 + CV 10 + jack board 11 (+8)
+55, CC0603KRX7R9BB104, 100nF 0603: IO 26 + CV 10 + jack board 11 (+8)
 10, CC0603JRNPO9BN150, IO 15pF C0G crystal caps (8 + 2)
-5, CC0603KRX7R9BB472, IO C21 4.7nF USB shield (1 + 4)
+5, CC0603KRX7R9BB472, IO 4.7nF USB shields (2 + 3)
 15, GRM21BR61E106KA73L, 10uF 25V 0805: IO 6 + CV 5 + jack board 1 (+3)
 35, RC0603FR-07220RL, 220R: IO 20 + jack board 8 (+7)
-30, RC0603FR-0710KL, 10k: IO 18 + jack board 8 gate inputs (+4)
+37, RC0603FR-0710KL, 10k: IO 25 + jack board 8 gate inputs (+4)
 35, RC0603FR-071KL, 1k: IO 4 + CV 17 + jack board 8 (+6)
 20, RC0603FR-074K7L, 4.7k: IO 4 + CV 1 + jack board 8 CV LEDs (+7)
 5, RC0603FR-075K1L, IO 5.1k USB CC (2 + 3)
-10, RC0603FR-07330RL, IO 330R LEDs (4 + 6)
-5, RC0603FR-071ML, IO 1M USB shield (1 + 4)
+5, RC0603FR-071ML, IO 1M USB shields (2 + 3)
 5, RC0603FR-0733RL, IO 33R SD CLK (1 + 4)
 5, 732-2098-ND, IO J11 J12 J14 J15 J16 box header 2x5 right angle Wurth 61201021721
 2, 61201021621, CV J1 J2 box header 2x5 vertical
@@ -59,8 +58,40 @@
 12, 61201023021, IDC socket 2x5 for 6 ribbons: IO-core J11E, J4A, J16, col4-IO SRIO, IO-CV SRIO, core J19-CV
 3, 732-5448-ND, IDC socket 2x20 Wurth 61204023021 for the CV-jack ribbon (2 + 1)
 5, 61300211121, pin header 1x2: IO J5 J7 J10 + CV J3 (+1)
-1, 61300511121, pin header 1x5: IO J8 USB cable
+2, 61300511121, pin header 1x5: IO J8 USB cable + J19 Teensy host cable
 1, 61300811121, pin header 1x8: IO J13 DIN EXT
 1, 61301621121, pin header 2x8: IO J17 BLM config
 10, RC0603FR-07470KL, jack board 470k pulse stretcher (8 + 2)
 5, RC0603FR-072K2L, CV 2.2k LM4040 10 V feed (1 + 4)
+
+# --- IO: 12 V input, 3 x 5 V buck, 4 x USB-C host (added 2026-12-09) ---
+4, AP64501SP-13, IO U11-U13 5 A buck SO-8EP Diodes (3 + 1)
+4, SRP7028A-3R3M, IO L1-L3 3.3 uH Isat 12 A Bourns (3 + 1)
+8, CL31A106KAHNNNE, IO buck input 10uF 25V X5R 1206 (6 + 2)
+12, CL31A226KPHNNNE, IO buck output 22uF 10V X5R 1206 (9 + 3)
+7, CL31A476MPHNNNE, IO USB host VBUS + CV-supply filter 47uF 10V X5R 1206 (5 + 2)
+5, RC0603FR-07118KL, IO buck R1 118k (3 + 2)
+5, RC0603FR-0722K1L, IO buck R2 22.1k (3 + 2)
+5, RC0603FR-07100KL, IO buck EN 100k (3 + 2)
+15, RC0603FR-0715KL, IO buck EN 15k + USB 15k pull-downs (11 + 4)
+5, RC0603FR-0715K8L, IO buck COMP 15.8k (3 + 2)
+5, CC0603KRX7R9BB272, IO buck COMP 2.7nF (3 + 2)
+5, CC0603KRX7R9BB103, IO buck soft-start 10nF (3 + 2)
+2, BZT52C15-7-F, IO D6 15 V zener FET gate SOD-123 (1 + 1)
+5, TPS2552DBVR, IO U21-U24 USB power switch ~1 A SOT-23-6 (4 + 1)
+5, SN74LVC1G08DBVR, IO U31-U34 AND gate CC detect SOT-23-5 (4 + 1)
+5, USBLC6-2SC6, IO U41-U44 USB ESD SOT-23-6 (4 + 1)
+2, TUSB2046BVFR, IO U14 4-port USB hub LQFP-32 (1 + 1)
+2, AP2112K-3.3TRG1, IO U15 3.3 V LDO for the hub SOT-23-5 (1 + 1)
+2, XC1571-ND, IO Y5 6 MHz crystal ECS-60-20-4VX HC-49/US 20 pF (1 + 1)
+5, CC0603JRNPO9BN270, IO 27pF C0G hub crystal (2 + 3)
+15, RC0603FR-0727RL, IO 27R USB series (10 + 5)
+5, RC0603FR-0724K9L, IO 24.9k TPS2552 ILIM (4 + 1)
+10, RC0603FR-0756KL, IO 56k USB-C Rp (8 + 2)
+5, RC0603FR-071K5L, IO 1.5k hub upstream pull-up + crystal Rd (2 + 3)
+4, BSS138, IO Q2 Q3 IIC level shifter SOT-23 (2 + 2)
+1, 61300911121, pin header 1x9: IO J18 DOUT EXT
+2, 61302411121, pin header 1x24 for the Teensy 4.1 (2.5 mm plastic: Teensy soldered low)
+2, ADUM4160BRWZ, IO U16 USB isolator full speed 5 kV SOIC-16W (1 + 1)
+10, RC0603FR-0724RL, IO 24R USB isolator series (4 + 6)
+# Teensy 4.1 itself: PJRC / Kiwi Electronics / Antratek (not at Digi-Key) - see bestellen_overig_io_cv.md

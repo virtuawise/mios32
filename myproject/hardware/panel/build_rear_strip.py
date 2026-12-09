@@ -1,6 +1,6 @@
 # Rear connector plate and CV strip: black FR4 panels from JLCPCB (black solder mask, white legends, no copper), built
 # from the case model's numbers (../case/rear_layout.json, ../case/cv_layout.json written by gen_solidcraft.py).
-#   rear.kicad_pcb  - 2.0 mm, seen from OUTSIDE (behind the case: case X runs right -> left), inside the rear wall,
+#   rear.kicad_pcb  - 2.0 mm (also the drawing for a metal rear panel), seen from OUTSIDE (behind the case: case X runs right -> left), inside the rear wall,
 #                     screwed to the wall from the inside (M3 pan heads); every connector passes through its hole.
 #   strip.kicad_pcb - 2.0 mm, seen from above (player at the bottom edge); jacks (6.2), LEDs (3.1), uni/bi switch slots,
 #                     5 M3 holes to the jack board standoffs and 2 x 2 M2 holes in the end tabs: COUNTERSINK all of
@@ -46,7 +46,7 @@ R = pcbnew.BOARD()
 bx = lambda x: X1 - x                              # seen from outside: high case X on the left
 by = lambda z: Z1 - z
 rect(R, 0, 0, X1 - X0, Z1 - Z0)
-LABEL = {"Power": "POWER", "DC 5V": "5V DC", "USB": "USB", "SD": "SD CARD", "IN4 PWR": "IN 4 / BLM", "OUT4 BLM": "OUT 4 / BLM",
+LABEL = {"Power": "POWER", "DC 12V": "12V DC", "USB": "USB", "SD": "SD CARD", "USBH1": "HOST 1", "USBH2": "HOST 2", "USBH3": "HOST 3", "USBH4": "HOST 4", "IN4 PWR": "IN 4 / BLM", "OUT4 BLM": "OUT 4 / BLM",
          "Footswitch": "FOOTSW.", "Reset": "RESET", "LED MIDI out": "OUT", "LED MIDI in": "IN", "LED Beat": "BEAT", "LED Power": "PWR"}
 for it in RL["items"]:
     x, z, h = bx(it["x"]), by(it["z"]), it["hole"]

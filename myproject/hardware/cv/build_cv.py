@@ -173,7 +173,7 @@ idc("J1", 5, 95.0, {"1": "GND", "2": "GND", "6": "DAC_DIN", "7": "DAC_SCLK", "8"
 
 # ---------------------------------------------------------------------------------------------------------------------
 # mounting: the IO posts that stand on this board + one more corner (M3, floor standoffs 5 mm under every hole)
-holes = [(round(20.0 + hx - X0, 3), round(Y1 - (RL["io_rear_y"] - hy), 3)) for hx, hy in RL["io_holes"]]
+holes = [(round(RL["io_x0"] + hx - X0, 3), round(Y1 - (RL["io_rear_y"] - hy), 3)) for hx, hy in RL["io_holes"]]
 holes = [(x, y) for x, y in holes if 0 < x < W and 0 < y < H] + [(4.0, 4.0)]
 for i, (hx, hy) in enumerate(holes):
     P("MountingHole", "MountingHole_3.2mm_M3", "H%d" % (i + 1), hx, hy, value="M3")

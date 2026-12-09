@@ -13,13 +13,19 @@ assert pcbnew.ImportSpecctraSES(b, SES), "SES import failed"
 # Freerouting sometimes leaves a via whose tracks are all on one layer (useless, DRC "via_dangling"): remove it
 def ends_at(t, p):
     return t.GetStart() == p or t.GetEnd() == p
-vias = [t for t in b.GetTracks() if t.Type() == pcbnew.PCB_VIA_T and not t.IsLocked()]
+# (vias of nets that have their own zone, e.g. GND_ISO, are kept: the zone is their second layer)
+zone_nets = {z.GetNetCode() for z in b.Zones() if not z.GetIsRuleArea()}
+vias = [t for t in b.GetTracks() if t.Type() == pcbnew.PCB_VIA_T and not t.IsLocked() and t.GetNetCode() not in zone_nets]
 trs = [t for t in b.GetTracks() if t.Type() == pcbnew.PCB_TRACE_T]
-dangling = 0
+dangling, gone = 0, []                          # keep the removed items referenced (SWIG crashes otherwise)
 for v in vias:
     layers = {t.GetLayer() for t in trs if t.GetNetCode() == v.GetNetCode() and ends_at(t, v.GetPosition())}
+    for f in b.GetFootprints():                 # a via right in an SMD pad joins the pad's layer too
+        for pd in f.Pads():
+            if pd.GetNetCode() == v.GetNetCode() and pd.HitTest(v.GetPosition()):
+                layers |= {l for l in (pcbnew.F_Cu, pcbnew.B_Cu) if pd.IsOnLayer(l)}
     if len(layers) < 2:
-        b.Remove(v); dangling += 1
+        b.Remove(v); gone.append(v); dangling += 1
 print("removed one-layer vias", dangling)
 for t in b.GetTracks():               # Freerouting necks tracks down at some pads (0.125 mm): 0.127 mm = 5 mil fab minimum
     if t.Type() == pcbnew.PCB_TRACE_T and t.GetWidth() < pcbnew.FromMM(0.127):
@@ -46,7 +52,7 @@ while True:
     if not bad:
         break
     for t in bad:
-        b.Remove(t); stubs += 1
+        b.Remove(t); gone.append(t); stubs += 1
 print("removed dangling stubs", stubs)
 gnd = b.FindNet("GND")
 
@@ -123,7 +129,7 @@ def links_in(o):
     return n
 extra = 0
 for _ in range(3):
-    planes = {z.GetLayer(): z.GetFilledPolysList(z.GetLayer()) for z in b.Zones() if not z.GetIsRuleArea()}
+    planes = {z.GetLayer(): z.GetFilledPolysList(z.GetLayer()) for z in b.Zones() if not z.GetIsRuleArea() and z.GetNetCode() == gnd.GetNetCode()}
     added = 0
     for l, poly in planes.items():
         other = planes[pcbnew.B_Cu if l == pcbnew.F_Cu else pcbnew.F_Cu]
@@ -160,12 +166,12 @@ for _ in range(3):
     filler.Fill(b.Zones())
 n += extra
 # drop stitching vias that do not land in the plane on both layers (dangling), then fill again
-planes = {z.GetLayer(): z.GetFilledPolysList(z.GetLayer()) for z in b.Zones() if not z.GetIsRuleArea()}
+planes = {z.GetLayer(): z.GetFilledPolysList(z.GetLayer()) for z in b.Zones() if not z.GetIsRuleArea() and z.GetNetCode() == gnd.GetNetCode()}
 drop = [t for t in b.GetTracks() if t.Type() == pcbnew.PCB_VIA_T and not t.IsLocked() and t.GetNetCode() == gnd.GetNetCode()
         and not all(pl.Contains(t.GetPosition()) for pl in planes.values())
         and not any(o.HitTest(t.GetPosition(), pcbnew.FromMM(0.31)) for o in b.GetTracks() if o.Type() == pcbnew.PCB_TRACE_T and o.GetNetCode() == gnd.GetNetCode())]
 for t in drop:
-    b.Remove(t)
+    b.Remove(t); gone.append(t)
 n -= len(drop)
 if drop:
     filler.Fill(b.Zones())

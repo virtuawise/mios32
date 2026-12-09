@@ -95,12 +95,12 @@ class Board:
                 return False
         return True
 
-    def gnd_fanout(self):
+    def gnd_fanout(self, name="GND"):
         """every SMD GND pad gets its own short track + via to the GND planes (decoupling best practice)"""
-        gnd, fan = self.nets["GND"], 0
+        gnd, fan = self.nets[name], 0
         for f in self.b.GetFootprints():
             for pd in f.Pads():
-                if pd.GetNetname() != "GND" or pd.GetAttribute() != pcbnew.PAD_ATTRIB_SMD:
+                if pd.GetNetname() != name or pd.GetAttribute() != pcbnew.PAD_ATTRIB_SMD:
                     continue
                 c = pd.GetPosition()
                 layer = pcbnew.F_Cu if pd.IsOnLayer(pcbnew.F_Cu) else pcbnew.B_Cu
@@ -114,7 +114,7 @@ class Board:
                         break
                 else:
                     print("no room for a GND via at", f.GetReference(), pd.GetNumber())
-        print("GND fan-out vias", fan)
+        print(name, "fan-out vias", fan)
 
     def save(self, path):
         ds = self.b.GetDesignSettings(); ds.m_CopperEdgeClearance = pcbnew.FromMM(0.3)

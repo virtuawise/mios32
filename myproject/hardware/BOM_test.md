@@ -40,7 +40,7 @@ Quantities counted from the board files (`column/column.kicad_pcb`, `left/left.k
 | B17 | Small key | 3FTH965 / 3FTH940 / 3FTH980 | own footprint | – | 8 / 4 / 1 | 13 |
 | B18 | Cap 1T frosted white | APEM 1T | – | – | 13 | 13 |
 | B19 | Encoder | EC11E with push, H20 | | 4 | 1 | 5 |
-| B20 | LED 3 mm red (beat) + LED spacer 5 mm | | LED_D3.0mm | – | 1 | 1 |
+| B20 | LED 3 mm red (beat), no spacer (collar filed to ~3 mm) | | LED_D3.0mm | – | 1 | 1 |
 | B21 | Box header 2x5, 2.54 mm, vertical (shrouded) | | IDC 2x5 | 4 | 4 | 8 |
 | B22 | Box header 2x8, 2.54 mm, vertical (core J15A) | | IDC 2x8 | – | 1 | 1 |
 | B23 | Pin header 1x3, 2.54 mm | | 1x03 | 2 | 1 | 3 |

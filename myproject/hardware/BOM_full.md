@@ -49,7 +49,7 @@ Paste `digikey_bulk_full.txt` into DigiKey's Bulk Add.
 | 19 | Alps EC11E15244G1 (vertical, 20 mm shaft, push) + 19 knobs | DigiKey 0 in stock; TME had it |
 | 5 | APEM 1T16 frosted white cap | RS 495-2501 (select keys S9-S13: Solo/Metr./Loop/Rec./Live) |
 | 5 | LED 2x3x4 mm rectangular THT (4 yellow, 1 red) for the lit 3FTH9 keys | not sourced yet |
-| 1 | 3 mm red LED (beat) + 5 mm spacer | any |
+| 1 | 3 mm red LED (beat), no spacer (collar filed to ~3 mm, see README stack heights) | any |
 | 1 | 5 V supply, at least 4 A | for 53 LEDs + 4 OLEDs |
 | 1 | switch plate (FR4 1.5 mm) and front plate (aluminium) | `panel/` files |
 | - | M1.6 x 10 screws, 2.5 mm pin spacers for the OLED pins | |
