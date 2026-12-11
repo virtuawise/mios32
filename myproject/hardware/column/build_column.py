@@ -35,10 +35,10 @@ def place(lib, name, ref, x, y, rot=0.0, padnets=None, back=False, value=""):
     f.SetReference(ref)
     f.SetValue(value or name)
     board.Add(f)
-    if "0603" in name:          # dense 0603 blocks: reference on the assembly (Fab) layer, not on the silkscreen
-        f.Reference().SetLayer(pcbnew.B_Fab if back else pcbnew.F_Fab)
     if back:
         f.Flip(f.GetPosition(), pcbnew.FLIP_DIRECTION_TOP_BOTTOM if hasattr(pcbnew, "FLIP_DIRECTION_TOP_BOTTOM") else False)
+    if "0603" in name:          # dense 0603 blocks: reference on the assembly (Fab) layer, not on the silkscreen (after the flip)
+        f.Reference().SetLayer(pcbnew.B_Fab if back else pcbnew.F_Fab)
     f.SetOrientationDegrees(rot)
     f.SetPosition(pcbnew.VECTOR2I_MM(OX + x, OY + y))
     for p in f.Pads():
@@ -105,17 +105,19 @@ for u, d in inputs.items():
     q7, ds = chain[u]
     pn = {"1": "RC2", "2": "SC", "3": d[4], "4": d[5], "5": d[6], "6": d[7], "7": None, "8": "GND",
           "9": q7, "10": ds, "11": d[0], "12": d[1], "13": d[2], "14": d[3], "15": "GND", "16": "+5V"}
-    place("Package_SO", "SOIC-16_3.9x9.9mm_P1.27mm", u, ux[u], 20.0, padnets=pn, value="74HC165")
-    place("Capacitor_SMD", "C_0603_1608Metric", "C%s" % u[1], ux[u], 27.5, padnets={"1": "+5V", "2": "GND"}, value="100nF")
+    place("Package_SO", "SOIC-16_3.9x9.9mm_P1.27mm", u, ux[u], 20.0, padnets=pn, back=True, value="74HC165")
+    place("Capacitor_SMD", "C_0603_1608Metric", "C%s" % u[1], ux[u], 27.5, padnets={"1": "+5V", "2": "GND"}, back=True, value="100nF")
     for i, sig in enumerate(d):          # 10k pull-up on every input (as MBHP_DINX4)
         r += 1
         place("Resistor_SMD", "R_0603_1608Metric", "R%d" % r, ux[u] - 4.5 + (i % 4) * 3.0, 31.0 + (i // 4) * 4.0, rot=90,
-              padnets={"1": "+5V", "2": sig}, value="10k")
+              padnets={"1": "+5V", "2": sig}, back=True, value="10k")
 r += 1
-place("Resistor_SMD", "R_0603_1608Metric", "R%d" % r, 60.6, 12.5, rot=90, padnets={"1": "+5V", "2": "SI_DN"}, value="10k")
-place("Capacitor_SMD", "C_0805_2012Metric", "C4", 18.0, 20.0, rot=90, padnets={"1": "+5V", "2": "GND"}, value="10uF")
-place("Capacitor_SMD", "C_0805_2012Metric", "C5", 72.0, 9.0, rot=90, padnets={"1": "+3V3", "2": "GND"}, value="10uF")
-place("Capacitor_SMD", "C_0805_2012Metric", "C6", 76.0, 40.0, rot=90, padnets={"1": "VLED", "2": "GND"}, value="22uF")
+# R25 = pull-up of the chain input: keeps the last column's open J2 at "not pressed" (without it the open SI input floats and
+# reads random key presses of the columns that are not there). Fit it on EVERY column.
+place("Resistor_SMD", "R_0603_1608Metric", "R%d" % r, 60.6, 12.5, rot=90, padnets={"1": "+5V", "2": "SI_DN"}, back=True, value="10k")
+place("Capacitor_SMD", "C_0805_2012Metric", "C4", 18.0, 20.0, rot=90, padnets={"1": "+5V", "2": "GND"}, back=True, value="10uF")
+place("Capacitor_SMD", "C_0805_2012Metric", "C5", 72.0, 9.0, rot=90, padnets={"1": "+3V3", "2": "GND"}, back=True, value="10uF")
+place("Capacitor_SMD", "C_0805_2012Metric", "C6", 70.0, 41.0, rot=90, padnets={"1": "VLED", "2": "GND"}, back=True, value="22uF")  # clear of the J4 shroud
 
 # ---- connectors (bottom side) ----
 # SRIO, same pinout as core J8/J9: 1/2 GND, 3/4 +5V, 5 SI (left col = J9), 6 SO, 7/8 SC, 9 RC2, 10 RC1
@@ -128,14 +130,14 @@ obus = {"1": "GND", "2": "+3V3", "3": "OLED_SCLK", "4": "OLED_SDIN", "5": "OLED_
 place("Connector_IDC", "IDC-Header_2x05_P2.54mm_Vertical", "J3", 9.0, 39.5, padnets=obus, back=True, value="OLED_BUS_IN")
 place("Connector_IDC", "IDC-Header_2x05_P2.54mm_Vertical", "J4", 79.0, 39.5, padnets=obus, back=True, value="OLED_BUS_OUT")
 # LED chain + LED supply: 1 VLED, 2 data, 3 GND
-place("Connector_PinHeader_2.54mm", "PinHeader_1x03_P2.54mm_Vertical", "J5", 24.0, 38.0, rot=90,
+place("Connector_PinHeader_2.54mm", "PinHeader_1x03_P2.54mm_Vertical", "J5", 24.0, 39.0, rot=90,
       padnets={"1": "VLED", "2": "LED_IN", "3": "GND"}, back=True, value="LED_IN")
-place("Connector_PinHeader_2.54mm", "PinHeader_1x03_P2.54mm_Vertical", "J6", 62.0, 38.0, rot=90,
+place("Connector_PinHeader_2.54mm", "PinHeader_1x03_P2.54mm_Vertical", "J6", 62.0, 39.0, rot=90,
       padnets={"1": "VLED", "2": "LED_OUT", "3": "GND"}, back=True, value="LED_OUT")
 # CS select: solder exactly one of JP1..JP4 (board position 1..4)
 for i in range(4):
     place("Jumper", "SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm", "JP%d" % (i + 1), 35.0 + i * 5.0, 9.0, rot=90,
-          padnets={"1": "CS%d" % i, "2": "OLED_CS"}, value="CS%d" % i)
+          padnets={"1": "CS%d" % i, "2": "OLED_CS"}, back=True, value="CS%d" % i)
 
 # ---- OLED: Newhaven NHD-3.12-25664UCY2 soldered on its 1x20 pins, 4-wire SPI (datasheet p. 4-8) ----
 # Power: jumper option #1 (datasheet p. 6/7): logic VDD (pin 2) 3.3 V (200 uA), boost converter BC_VDD (pin 3) from the 5 V LED
