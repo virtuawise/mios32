@@ -59,6 +59,8 @@
 #include "seq_file_bm.h"
 #include "seq_file_presets.h"
 #include "seq_file_hw.h"
+#include "seq_oled_hw.h"
+#include "seq_oled.h"
 
 #include "seq_ui.h"
 
@@ -889,6 +891,30 @@ s32 SEQ_TERMINAL_ParseLine(char *input, void *_output_function)
 	out("Screen Saver has been disabled in UTIL->OPT - please set delay to >= 1 minute!");
       }
 #endif
+    } else if( strcmp(parameter, "oledrestart") == 0 ) {
+      SEQ_OLED_HwRestart();
+      out("OLEDs will be initialised again and redrawn");
+    } else if( strcmp(parameter, "oledtest") == 0 ) {
+      char *arg = strtok_r(NULL, separators, &brkt);
+      int mask = arg ? get_dec(arg) : -1;
+      if( mask < 0 || mask > 15 ) {
+        out("Usage: oledtest <0..15>  (bit n = display n+1 all pixels on; 'reset' to restore)");
+      } else if( SEQ_OLED_HW_AllOn(mask, 0xff) < 0 ) {
+        out("OLED init failed");
+      } else {
+        out("All pixels on for mask %d - type 'reset' to restore", mask);
+      }
+    } else if( strcmp(parameter, "oledcs") == 0 ) {
+      char *arg = strtok_r(NULL, separators, &brkt);
+      int mask = arg ? get_dec(arg) : -1;
+      if( mask < 0 || mask > 15 ) {
+        out("Usage: oledcs <0..15>  (bit n = CSn low; OLED output stops until 'reset')");
+      } else if( SEQ_OLED_HW_CsHold(mask) < 0 ) {
+        out("J15 not available");
+      } else {
+        out("OLED CS lines held: CS0=%s CS1=%s CS2=%s CS3=%s - type 'reset' to restore",
+            (mask & 1) ? "LOW" : "high", (mask & 2) ? "LOW" : "high", (mask & 4) ? "LOW" : "high", (mask & 8) ? "LOW" : "high");
+      }
     } else if( strcmp(parameter, "reset") == 0 ) {
       MIOS32_SYS_Reset();
     } else {
@@ -926,6 +952,9 @@ s32 SEQ_TERMINAL_PrintHelp(void *_output_function)
   out("  set router <node> <in-port> <off|channel|all> <out-port> <off|channel|all>: change router setting");
   out("  set mclk_in  <in-port>  <on|off>: change MIDI IN Clock setting");
   out("  set mclk_out <out-port> <on|off>: change MIDI OUT Clock setting");
+  out("  oledtest <0..15>: all pixels on for the OLEDs in the mask (hardware test)");
+  out("  oledcs <0..15>: hold the OLED CS lines (bit n = CSn low) for measuring");
+  out("  oledrestart: initialise the OLEDs again and redraw");
   out("  set din_testmode <on|off>: change DIN (button/encoder) testmode (current: %s)", app_din_testmode ? "on" : "off");
   out("  set blm_port <off|in-port>: change BLM input port (same port is used for output)");
   out("  set rec_quantisation <1..100>: change record quantisation (default: 10%%, current: %d%%)\n", seq_record_quantize);

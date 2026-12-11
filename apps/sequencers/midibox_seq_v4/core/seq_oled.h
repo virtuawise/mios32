@@ -8,6 +8,7 @@
 
 extern s32 SEQ_OLED_Init(u32 mode);
 extern u8  SEQ_OLED_MenuButtonGet(void);   // GP button (0-15) of the current menu page, 0x7f = none
+extern s32 SEQ_OLED_HwRestart(void);  // test: re-init the real OLEDs and redraw
 extern s32 SEQ_OLED_Handler(void);   // aanroepen elke ms (laagste prioriteit); doet zelf rate-limiting
 
 #endif /* _SEQ_OLED_H */

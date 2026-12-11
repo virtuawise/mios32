@@ -661,28 +661,28 @@ BUTTON_BEH_SIMPLIFIED_ANTILOG_FRONTPANEL 0
 ##################################################
 
 #              SR  Pin  Type
-ENC_DATAWHEEL                              3   0   DETENTED3
+ENC_DATAWHEEL                              3   0   DETENTED1
 
 # the speed value for the datawheel which is used when the "FAST" button is activated:
 ENC_DATAWHEEL_FAST_SPEED 3
 
 #        SR  Pin  Type
-ENC_GP1                                    6   0   DETENTED3
-ENC_GP2                                    6   2   DETENTED3
-ENC_GP3                                    6   4   DETENTED3
-ENC_GP4                                    6   6   DETENTED3
-ENC_GP5                                    9   0   DETENTED3
-ENC_GP6                                    9   2   DETENTED3
-ENC_GP7                                    9   4   DETENTED3
-ENC_GP8                                    9   6   DETENTED3
-ENC_GP9                                   12   0   DETENTED3
-ENC_GP10                                  12   2   DETENTED3
-ENC_GP11                                  12   4   DETENTED3
-ENC_GP12                                  12   6   DETENTED3
-ENC_GP13                                  15   0   DETENTED3
-ENC_GP14                                  15   2   DETENTED3
-ENC_GP15                                  15   4   DETENTED3
-ENC_GP16                                  15   6   DETENTED3
+ENC_GP1                                    6   1   DETENTED1
+ENC_GP2                                    6   3   DETENTED1
+ENC_GP3                                    6   5   DETENTED1
+ENC_GP4                                    6   7   DETENTED1
+ENC_GP5                                    9   1   DETENTED1
+ENC_GP6                                    9   3   DETENTED1
+ENC_GP7                                    9   5   DETENTED1
+ENC_GP8                                    9   7   DETENTED1
+ENC_GP9                                   12   1   DETENTED1
+ENC_GP10                                  12   3   DETENTED1
+ENC_GP11                                  12   5   DETENTED1
+ENC_GP12                                  12   7   DETENTED1
+ENC_GP13                                  15   1   DETENTED1
+ENC_GP14                                  15   3   DETENTED1
+ENC_GP15                                  15   5   DETENTED1
+ENC_GP16                                  15   7   DETENTED1
 
 # the speed value for GP encoders which is used when the "FAST" button is activated:
 ENC_GP_FAST_SPEED 3
@@ -693,7 +693,7 @@ ENC_AUTO_FAST        1
 
 # optional BPM encoder
 #              SR  Pin  Type
-ENC_BPM                                    0   0   DETENTED3
+ENC_BPM                                    0   0   DETENTED1
 
 # the speed value for the BPM encoder which is used when the "FAST" function is activated
 ENC_BPM_FAST_SPEED 3

@@ -13,5 +13,7 @@ extern u8 seq_oled_hw_active;                                          // 1 = J1
 extern s32 SEQ_OLED_HW_Init(u8 num_displays, u8 contrast);
 extern s32 SEQ_OLED_HW_WriteCell(u8 disp, u8 cell, const u8 *buf2048);   // 64x64 px, 4 bit, row-major, high nibble = left pixel
 extern s32 SEQ_OLED_HW_Contrast(u8 contrast);
+extern s32 SEQ_OLED_HW_AllOn(u8 mask, u8 contrast);                     // test: all pixels on for displays in mask
+extern s32 SEQ_OLED_HW_CsHold(u8 mask);                                 // test: hold CS lines (bit n = CSn active)
 
 #endif /* _SEQ_OLED_HW_H */

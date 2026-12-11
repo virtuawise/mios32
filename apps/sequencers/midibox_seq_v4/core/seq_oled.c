@@ -816,6 +816,9 @@ u8 SEQ_OLED_MenuButtonGet(void)
   }
 }
 
+// hardware test (terminal "oledrestart"): initialise the real OLEDs again at the next handler call and redraw everything
+s32 SEQ_OLED_HwRestart(void) { hw_state = 0; return 0; }
+
 s32 SEQ_OLED_Handler(void)
 {
   // targets: the virtual panel (remote server mode, USB) and/or the real SSD1322 OLEDs (hwcfg OLED_SSD1322)

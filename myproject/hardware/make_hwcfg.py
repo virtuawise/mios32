@@ -23,7 +23,7 @@ for col in range(4):                                     # column k: SR 4+3k (GP
         btn["DIRECT_TRACK%d" % n] = (s1, 4 + i)
         btn[fn[4 * col + i]] = (s2, i)
         btn["ENC%d" % n] = (s2, 4 + i)
-        enc["GP%d" % n] = (s3, 2 * i)
+        enc["GP%d" % n] = (s3, 2 * i + 1)   # odd pin = A/B swapped (mios32_enc.c): tested on column 3, even pin turned the wrong way
 # ---- DOUT: SR 1/2 = the two 74HC595 of the left PCB (DOUT pin 0 = QH ... pin 7 = QA, MIOS32 shifts MSB first) ----
 led = {}
 for q, n in enumerate(["STEP_VIEW", "TRACK_SEL", "PAR_LAYER_SEL", "TRG_LAYER_SEL", "INS_SEL", "MUTE", "PHRASE", "BOOKMARK"]):
@@ -48,7 +48,7 @@ for line in open(SRC, newline="").read().replace("\r\n", "\n").split("\n"):
         table = {"BUTTON": btn, "LED": led, "ENC": enc}[kind]
         sr, pin = table.get(name, (0, 0))
         seen.add((kind, name))
-        line = "%s_%-36s %3d %3d%s" % (kind, name, sr, pin, "   DETENTED3" if kind == "ENC" else "")
+        line = "%s_%-36s %3d %3d%s" % (kind, name, sr, pin, "   DETENTED1" if kind == "ENC" else "")  # Alps EC11E15244: 15 pulses / 30 detents -> DETENTED1 = 1 step per detent (DETENTED3 = 1 per 2)
     elif k and k.group(1) in gp:
         line = "%-16s %d" % (k.group(1), gp[k.group(1)])
     elif k and k.group(1) == "SRIO_NUM_SR":

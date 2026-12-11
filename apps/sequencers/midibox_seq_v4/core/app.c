@@ -96,12 +96,32 @@ static s32 NOTIFY_MIDI_Rx(mios32_midi_port_t port, u8 byte);
 static s32 NOTIFY_MIDI_Tx(mios32_midi_port_t port, mios32_midi_package_t package);
 static s32 NOTIFY_MIDI_TimeOut(mios32_midi_port_t port);
 
+// own extension (new core): some SD cards fail at a COLD boot (no FAT / card not answering) but always work after a
+// warm reset, where the card keeps its supply. The reset cause is read once at startup: after a power-on/pin reset
+// a failing SD card triggers ONE software reset; after a software reset this is not done again (no reset loop).
+static u8 app_boot_by_sw_reset;
+static void APP_SDCardRetryReset(void)
+{
+#if defined(MIOS32_FAMILY_STM32F4xx)
+  if( !app_boot_by_sw_reset ) {
+    DEBUG_MSG("SD Card failed after cold boot - one warm reset to try again\n");
+    MIOS32_SYS_Reset();
+  }
+#endif
+}
+
 
 /////////////////////////////////////////////////////////////////////////////
 // This hook is called after startup to initialize the application
 /////////////////////////////////////////////////////////////////////////////
 void APP_Init(void)
 {
+#if defined(MIOS32_FAMILY_STM32F4xx)
+  // reset cause: SFTRSTF = software reset (MIOS32_SYS_Reset); clear the flags so that the next boot is judged anew
+  app_boot_by_sw_reset = (RCC->CSR & RCC_CSR_SFTRSTF) ? 1 : 0;
+  RCC->CSR |= RCC_CSR_RMVF;
+#endif
+
 #if !defined(MIOS32_DONT_USE_BOARD_LED)
   // initialize all LEDs
   MIOS32_BOARD_LED_Init(0xffffffff);
@@ -653,6 +673,7 @@ void SEQ_TASK_Period1S(void)
       SEQ_UI_Msg(SEQ_UI_MSG_SDCARD, 2000, "  No SD Card found  ", "        :-(");
 #endif
       DEBUG_MSG("SD Card not found\n");
+      APP_SDCardRetryReset();
       SEQ_FILE_HW_LockConfig(); // lock configuration
       wait_boot_ctr = -1;
     } else if( !FILE_VolumeAvailable() ) {
@@ -660,6 +681,7 @@ void SEQ_TASK_Period1S(void)
       SEQ_UI_Msg(SEQ_UI_MSG_SDCARD, 2000, "!! SD Card Error !!!", "!! Invalid FAT !!!!!");
 #endif
       DEBUG_MSG("ERROR: SD Card contains invalid FAT!\n");
+      APP_SDCardRetryReset();
       SEQ_FILE_HW_LockConfig(); // lock configuration
       wait_boot_ctr = -1;
     } else {

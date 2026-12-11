@@ -55,6 +55,11 @@ s32 SEQ_OLED_HW_Init(u8 num_displays, u8 contrast)
   }
   num_disp = num_displays;
   seq_oled_hw_active = 1;
+  // First deselect all displays: the SSD1322 resets its serial bit counter only on a rising /CS. At boot the MIOS32 LCD
+  // driver has already clocked character-LCD bytes over the same J15 pins, and the last byte left D0 = CS0 low, so
+  // display 1 stayed selected with a half-received byte and ignored the whole init (only display 1 stayed black).
+  sel(0);
+  MIOS32_DELAY_Wait_uS(10);
   sel((1 << num_disp) - 1);
 
   cmd(0xfd); dat(0x12);                  // unlock commands
@@ -88,6 +93,45 @@ s32 SEQ_OLED_HW_Init(u8 num_displays, u8 contrast)
       shift(0x00);
   }
   cmd(0xaf);                             // display on
+  sel(0);
+  MUTEX_LCD_GIVE;
+  return 0;
+}
+
+/////////////////////////////////////////////////////////////////////////////
+// Hardware test (terminal "oledcs <mask>"): stop the OLED output and hold the CS lines statically, so that each CS0..3
+// line can be measured with a multimeter (bit n set = CSn low/active). "reset" brings the OLEDs back.
+/////////////////////////////////////////////////////////////////////////////
+s32 SEQ_OLED_HW_CsHold(u8 mask)
+{
+  if( MIOS32_BOARD_J15_PortInit(0) < 0 )
+    return -1;
+  MUTEX_LCD_TAKE;
+  seq_oled_hw_active = 0;
+  sel(mask & 0x0f);
+#if defined(MIOS32_BOARD_MBHP_CORE_STM32F4) && !defined(MIOS32_FAMILY_EMULATION)
+  SDIN(0);                               // RW = OE# of the CS 74HC595: keep the outputs enabled
+#endif
+  MUTEX_LCD_GIVE;
+  return 0;
+}
+
+// Hardware test (terminal "oledtest <mask>"): stop the OLED output, initialise only the displays in <mask> again and switch
+// all their pixels on (0xa5), independent of the RAM content. Shows whether a display receives commands at all.
+s32 SEQ_OLED_HW_AllOn(u8 mask, u8 contrast)
+{
+  u8 n = num_disp ? num_disp : 4;
+  s32 status;
+  num_disp = 4;
+  status = SEQ_OLED_HW_Init(4, contrast);
+  num_disp = n;
+  if( status < 0 )
+    return status;
+  MUTEX_LCD_TAKE;
+  seq_oled_hw_active = 0;
+  sel(mask & 0x0f);
+  cmd(0xaf);
+  cmd(0xa5);                             // entire display on (all pixels at full grey level)
   sel(0);
   MUTEX_LCD_GIVE;
   return 0;
