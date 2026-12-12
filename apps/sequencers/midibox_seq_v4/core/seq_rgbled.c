@@ -7,7 +7,8 @@
  * Chain order (hardware/README.md): left PCB D1..D5 = Rew, Fwd, Stop, Play, Pause; then column 1..4, each 12 LEDs:
  * GP 1-4, select 1-4, function key 1-4 of that column.
  * Palette (front panel rules): amber #FFB547 = active/selection, warm white #FFF0DA = current track / play position /
- * menu key, sage green #9FD89A = play. Own extension (branch four-screens-usb).
+ * menu key, sage green #9FD89A = play. These are the colours as SEEN; the LED drive values are calibrated by eye
+ * through the smoked keycaps with 'ledtest' (amber = 0xFF6000 at brightness 16). Own extension (branch four-screens-usb).
  */
 #include <mios32.h>
 #include <ws2812.h>
@@ -27,7 +28,7 @@ static s16 test_bright = -1;   // >= 0: terminal 'ledtest' active, the handler l
 
 typedef struct { u8 r, g, b; } rgb_t;
 static const rgb_t C_OFF = {0x00, 0x00, 0x00};
-static const rgb_t C_AMBER = {0xff, 0xb5, 0x47};
+static const rgb_t C_AMBER = {0xff, 0x60, 0x00};   // LED drive value: looks like panel amber #FFB547 through the smoke caps (ledtest, 2026-12-12)
 static const rgb_t C_WHITE = {0xff, 0xf0, 0xda};
 static const rgb_t C_GREEN = {0x9f, 0xd8, 0x9a};
 

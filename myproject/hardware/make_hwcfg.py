@@ -72,7 +72,7 @@ head = """##################################################
 OLED_SSD1322     4
 OLED_CONTRAST    159
 RGBLED_ENABLED   1
-RGBLED_BRIGHTNESS 64
+RGBLED_BRIGHTNESS 16
 """
 open(OUT, "w", newline="").write((head + "\n".join(out)).replace("\n", "\r\n"))
 used = {}

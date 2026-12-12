@@ -909,7 +909,7 @@ s32 SEQ_TERMINAL_ParseLine(char *input, void *_output_function)
     } else if( strcmp(parameter, "ledtest") == 0 ) {
       // colours: panel palette (white = warm white, amber, green = sage) + plain names, 6-digit hex RRGGBB, or "rgb"
       static const struct { const char *name; u32 rgb; } cols[] = {
-        {"white", 0xfff0da}, {"amber", 0xffb547}, {"green", 0x9fd89a}, {"red", 0xff0000}, {"pgreen", 0x00ff00},
+        {"white", 0xfff0da}, {"amber", 0xff6000}, {"green", 0x9fd89a}, {"red", 0xff0000}, {"pgreen", 0x00ff00},
         {"blue", 0x0000ff}, {"cyan", 0x00ffff}, {"magenta", 0xff00ff}, {"yellow", 0xffff00}, {"orange", 0xff6000},
         {"purple", 0x8000ff}, {"pink", 0xff4080}, {"fullwhite", 0xffffff}, {"rgb", SEQ_RGBLED_TEST_PATTERN} };
       char *arg = strtok_r(NULL, separators, &brkt);
