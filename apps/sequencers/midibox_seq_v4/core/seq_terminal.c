@@ -931,14 +931,16 @@ s32 SEQ_TERMINAL_ParseLine(char *input, void *_output_function)
       }
       if( b < -1 || b > 255 || !ok ) {
         out("Usage: ledtest <0..255> [colour]  or  ledtest off");
-        out("  colour: white amber green (panel), red pgreen blue cyan magenta yellow orange purple pink fullwhite,");
-        out("          rgb (red/green/blue/white along the chain) or hex RRGGBB, e.g. ledtest 64 ff0080");
+        out("  panel: white amber green");
+        out("  other: red pgreen blue cyan magenta yellow orange purple pink fullwhite");
+        out("  rgb = red/green/blue/white along the chain");
+        out("  hex RRGGBB, e.g. ledtest 64 ff0080");
       } else if( SEQ_RGBLED_Test(b, rgb) < 0 ) {
         out("SK6812 init failed");
       } else if( b < 0 ) {
         out("LED test off - the SEQ drives the key LEDs again");
       } else {
-        out("All key LEDs %s at brightness %d/255 (RGBLED_BRIGHTNESS is %d) - 'ledtest off' to end",
+        out("LEDs %s at %d/255 (hwcfg brightness %d) - 'ledtest off' to end",
             cname, b, seq_hwcfg_rgbled.brightness);
       }
     } else if( strcmp(parameter, "oledcs") == 0 ) {
@@ -992,7 +994,7 @@ s32 SEQ_TERMINAL_PrintHelp(void *_output_function)
   out("  oledtest <0..15>: all pixels on for the OLEDs in the mask (hardware test)");
   out("  oledcs <0..15>: hold the OLED CS lines (bit n = CSn low) for measuring");
   out("  oledrestart: initialise the OLEDs again and redraw");
-  out("  ledtest <0..255> [colour|RRGGBB|rgb] | off: all SK6812 key LEDs on (hardware test, 'ledtest' lists colours)");
+  out("  ledtest <0..255> [colour] | off: all key LEDs on (test)");
   out("  set din_testmode <on|off>: change DIN (button/encoder) testmode (current: %s)", app_din_testmode ? "on" : "off");
   out("  set blm_port <off|in-port>: change BLM input port (same port is used for output)");
   out("  set rec_quantisation <1..100>: change record quantisation (default: 10%%, current: %d%%)\n", seq_record_quantize);
