@@ -26,6 +26,9 @@ from manifold3d import Manifold
 
 H = 3.5
 HOLE = 3.2                                    # prints ~3.0: M2.5 + room for 0.3-0.5 % PETG shrink over 83.6 mm
+CL_FITTED = False                             # the CL 100 nF caps of the key PCBs are not fitted in the LED-board
+                                              # build (each LED board has its own): solid walls, no pockets.
+                                              # True = 1.3 mm bridges over the CL caps.
 
 COLUMN = dict(
     X0=100.0, X1=190.8, Y0=158.4, Y1=226.0,  # 0.2 mm gap to the next column's frame (pitch 91.0)
@@ -72,7 +75,7 @@ def frame(b):
         m = c if m is None else m + c
     for x, y in b["HOLES"]:
         m = m - Manifold.cylinder(H + 2, HOLE / 2, HOLE / 2, 64).translate([x, y, -1])
-    for x0, y0, x1, y1, h in b["POCKETS"]:
+    for x0, y0, x1, y1, h in (b["POCKETS"] if CL_FITTED else []):
         m = m - Manifold.cube([x1 - x0, y1 - y0, h + 1]).translate([x0, y0, -1])
     # y down (KiCad) -> y up, origin at the frame corner; flip upside down for printing (PCB side up, pockets open)
     m = m.translate([-b["X0"], -b["Y1"], 0]).scale([1, -1, 1])
