@@ -60,7 +60,8 @@ LEFT = dict(
         (197.2, 100.2, 200.3, 226.0),         # right strip (J2/J4 pin tail pads to 196.39: 0.81 mm; MX housing 196.25)
         (100.0, 223.5, 200.3, 226.0),         # bottom strip
         (100.0, 181.5, 200.3, 186.9),         # bar between 3FTH9 row 2 and 3, through H3/H4
-        (100.0, 198.3, 200.3, 204.7),         # bar between 3FTH9 row 3 and the MX row, through H5/H6
+        (100.0, 198.3, 200.3, 208.6),         # bar between 3FTH9 row 3 and the MX row, through H5/H6 (MX housings from 209.01)
+        (158.0, 186.9, 200.3, 198.3),         # filled block right of the 3 keys of 3FTH9 row 3 (S13 courtyard ends x 157.44)
         (100.0, 149.7, 200.3, 153.5),         # stiffening bar above 3FTH9 row 1 (courtyards from 154.01; J1/J4/J5 pin tail pads end 148.85: 0.85 mm)
     ] + [(122.525 + 19.05 * k - 1.5, 204.7, 122.525 + 19.05 * k + 1.5, 223.5) for k in range(4)],
     # ^ walls between the 5 MX keys only (housings 120.05 | 125.0): every RGB key its own cell. The MEC 3FTH9 keys
