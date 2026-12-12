@@ -14,7 +14,7 @@
 # LEFT (left.kicad_pcb): the plate covers the whole board; its right edge faces the open pocket next to column 1.
 #   - J3 / J1 (core cables, B side) pin tails at x 104.15-108.39, y 105.4-124.9 / 137.0-148.9 -> left strip only to 103.7
 #   - J2 / J4 pin tails up to x 196.39 -> right strip from 196.8; CL5 (0603, x 197.95-199.5, y 219.6-222.65) -> pocket
-#   - MEC 3FTH9 area left free (H3/H4 keep loose tubes), row 3 ends 197.88 and MX row starts 209.01 (bar through
+#   - 3FTH9 rows end y 181.29 / start 187.19 (bar through H3/H4), row 3 ends 197.88 and MX row starts 209.01 (bar through
 #     H5/H6); U1-U5 start y 107.25 (top strip with H1/H2), MX housings x 105.95-196.25, bottom CL1-5 end y 222.65
 # Print in black PETG, layer 0.25 (first layer 0.25 too: exactly 3.5 mm), 4 walls + 100 % infill so it is light-tight.
 # Needs: pip install manifold3d numpy.
@@ -51,16 +51,17 @@ LEFT = dict(
     BARS=[
         (109.3, 100.2, 200.3, 106.8),         # top strip with H1/H2 (U1-U5 start 107.25)
         (100.0, 100.2, 109.3, 104.5),         # ... lower over the J3 pin tails (pads from 105.37: 0.87 mm)
-        (100.0, 100.2, 103.3, 199.0),         # left strip (J3/J1 pin tail pads from x 104.15: 0.85 mm)
-        (197.2, 100.2, 200.3, 199.0),         # right strip (J2/J4 pin tail pads to 196.39: 0.81 mm)
-        (100.0, 199.0, 200.3, 226.0),         # MX row: solid from 1.1 mm below 3FTH9 row 3 (197.88) down to the PCB edge, through H5/H6 ...
+        (100.0, 100.2, 103.3, 198.3),         # left strip (J3/J1 pin tail pads from x 104.15: 0.85 mm)
+        (197.2, 100.2, 200.3, 198.3),         # right strip (J2/J4 pin tail pads to 196.39: 0.81 mm)
+        (100.0, 149.7, 200.3, 153.5),         # stiffening bar above 3FTH9 row 1 (courtyards from 154.01; J1/J4/J5 pin tail pads end 148.85: 0.85 mm)
+        (100.0, 181.5, 200.3, 186.9),         # bar between 3FTH9 row 2 and 3, through H3/H4
+        (158.0, 186.9, 200.3, 198.3),         # filled block right of the 3 keys of 3FTH9 row 3 (S13 courtyard ends x 157.44)
+        (100.0, 198.3, 200.3, 226.0),         # MX row: solid from 3FTH9 row 3 down to the PCB edge, through H5/H6 ...
     ],
     CUTS=[(x - MXC, 216.06 - MXC, x + MXC, 216.06 + MXC)   # ... with a 16.1 mm opening per MX switch
           for x in (113.0, 132.05, 151.1, 170.15, 189.2)],
-    # The MEC 3FTH9 area is left alone (LED inside the switch, no RGB LED below): only the outer strips.
-    HOLES=[(124.0, 103.5), (186.0, 103.5), (104.5, 201.5), (195.8, 201.5)],
-    # H3/H4 (122.53 | 179.68, 184.25) lie between the MEC 3FTH9 rows: the frame stays out of the MEC area,
-    # so those two keep a loose 3.5 mm stack tube (+ the 1.6 mm ring under the head)
+    # The MEC 3FTH9 keys have their LED inside the switch and no RGB LED below them: no walls there.
+    HOLES=[(124.0, 103.5), (186.0, 103.5), (122.53, 184.25), (179.68, 184.25), (104.5, 201.5), (195.8, 201.5)],
     POCKETS=[(122.53 + 19.05 * k - 1.0, 219.37, 122.53 + 19.05 * k + 1.0, 222.87, 1.3) for k in range(5)],  # CL1-5
 )
 
