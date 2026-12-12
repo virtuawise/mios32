@@ -10,6 +10,7 @@ where the ordered PCBs will have it.
 | `front_left.stl`, `front_column1.stl` | front panel section (cut-outs; legends are only print on the real panel) | 1.6 mm |
 | `spacer_3.5mm.stl` | PCB -> plate (print 4 per section) | |
 | `spacer_5.0mm.stl` | plate -> front panel (the 5 mm Würth standoff) | |
+| `stack_frames_all5.stl` (`make_stack_frame.py`, manifold3d) | **black stack frames** PCB -> plate, 3.5 mm, replace the stack tubes and stop the key LED light leaking out of the PCB-plate gap towards the OLEDs: 4 x column + 1 x left on one 256 mm bed (187 x 246 mm); also `stack_frame_column(_4x).stl`, `stack_frame_left.stl`. Drawings `stack_frame_column.png`, `stack_frame_left.png` | black PETG, layer + first layer 0.25, 4 walls, 100 % infill, as exported (PCB side up), no supports |
 
 Sections: left block (panel x 0-103.2 mm) and column 1 (x 103.2-194.2 mm), cut in the gaps between the groups.
 Stack: PCB stand-in, 3.5 mm spacers, plate, 5.0 mm spacers, front panel, held with M2 screws (or pins) through the
