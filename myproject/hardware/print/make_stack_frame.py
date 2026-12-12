@@ -58,10 +58,9 @@ LEFT = dict(
         (100.0, 223.5, 200.3, 226.0),         # bottom strip
         (100.0, 181.5, 200.3, 186.9),         # bar between 3FTH9 row 2 and 3, through H3/H4
         (100.0, 198.3, 200.3, 204.7),         # bar between 3FTH9 row 3 and the MX row, through H5/H6
-        (100.0, 149.5, 200.3, 153.5),         # bar above 3FTH9 row 1 (courtyards from 154.01, pin tails end 148.85)
-        (100.0, 165.2, 200.3, 170.1),         # bar between 3FTH9 row 1 and 2 (164.71 | 170.6)
-    ] + [(122.525 + 19.05 * k - 1.5, 149.5, 122.525 + 19.05 * k + 1.5, 226.0) for k in range(4)],
-    # ^ walls between the 3FTH9 and MX columns (3F 119.34 | 125.7, MX housings 120.05 | 125.0): every key its own cell
+    ] + [(122.525 + 19.05 * k - 1.5, 204.7, 122.525 + 19.05 * k + 1.5, 223.5) for k in range(4)],
+    # ^ walls between the 5 MX keys only (housings 120.05 | 125.0): every RGB key its own cell. The MEC 3FTH9 keys
+    #   have their LED inside the switch and no RGB LED below them, so no walls there.
     HOLES=[(124.0, 103.5), (186.0, 103.5), (122.53, 184.25), (179.68, 184.25), (104.5, 201.5), (195.8, 201.5)],
     POCKETS=[(197.75, 219.4, 199.7, 222.85, 1.3)]    # CL5 0603 (0.9 mm high) -> bridge, 1.3 mm free
     + [(122.53 + 19.05 * k - 1.0, 219.37, 122.53 + 19.05 * k + 1.0, 222.87, 1.3) for k in range(4)],   # CL1-4
