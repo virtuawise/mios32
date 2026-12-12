@@ -8,8 +8,25 @@
 | ~2 m | flatkabel 10-aderig, 1,27 mm | Digi-Key / TME | 6 SRIO/SPI/MIDI-kabels |
 | ~0,5 m | flatkabel 40-aderig, 1,27 mm | Digi-Key / TME | CV-board → jackprint |
 | 1 | aan/uit-wipschakelaar (KCD1-klasse, 13 × 19,2 mm uitsparing) | – | achterwand |
-| 20 + 20 | **M2,5 × 12 cilinderkop (DIN 912) + moeren M2,5 (DIN 934)** – NOG NIET BESTELD | TME / Amazon / bouwmarkt-assortiment | 4 OLED-modules op de column-PCB (4 per display) |
-| – | M3 afstandsbussen: 5 mm (vloer → CV-board), lange palen (CV-board/vloer → IO-board op 44 mm), 5× binnen-binnen ~10–10,5 mm (jackprint → strook, **CONTROLEREN** met de 518MA) + 5 zwarte verzonken M3 | – | montage |
+
+## Schroeven en moeren (alles RVS of zwart verzinkt, cilinderkop DIN 912 tenzij anders)
+**Nu – testopbouw zonder front (moertje bovenop de plate i.p.v. busje in het front):**
+| Aantal | Wat | Waarvoor |
+|---|---|---|
+| 50 | **M2,5 × 12** DIN 912 | 22 stackpunten (LED-board/ring + PCB + buisje 3,5 + plate = 8,2 mm + moer 2,0) + 16 OLED (module 1,6 + afstandhouder 4,5 + PCB 1,6 + moer 2,0) + reserve |
+| 50 | **moer M2,5** DIN 934 (SW 5, 2 mm) | idem; past op de plate overal (≥ 4,9 mm tot een uitsparing, paren 7,4 mm uit elkaar) |
+| – | (print) 25 buisjes 3,5 mm `print/stack_tubes_25x_3.5mm_M2.5.stl` + 4 ringen 1,6 mm (`spacers_25x_3.5mm.stl`) + 16 OLED-afstandhouders 4,5 mm | PETG |
+
+**Later – metalen kast (`case/METAAL.md`, busjes en moeren perst de leverancier in):**
+| Aantal | Wat | Waarvoor |
+|---|---|---|
+| 25 | **M2,5 × 10** DIN 912 | 22 stackpunten → blind busje M2,5 × 5 in het front (moertjes eraf) |
+| 10 | **M2,5 × 5** DIN 912 | 8 randgaten plate → busje |
+| 12 + 12 | **M3 × 5 bolkop zwart** ISO 7380 + ring M3 | kap → bak, 5 per kant (+2) |
+| 25 | **M3 × 6** DIN 912 | core (4), CV-board (1), IO-board op de palen (9), jackprint op het CV-vlak (5), + reserve |
+| 9 + 1 | **M3-zeskantbus binnen/buiten**, lengte zo dat het IO-board op 44 mm komt (bodembus + bus) – **maat volgt** uit de bodembussen van de leverancier | IO-posten |
+| 4 | schroef passend bij de voetjes (meestal M3 × 8 of M4) | rubberen voetjes |
+| 1 + 2 | moer M4 + 2 tandringen + kabelschoen M4 | massapunt (M4-draadeind in de bodem) |
 
 | 1 | **Teensy 4.1** (zonder Ethernet-chip is genoeg; geen pinnen nodig, die zitten in de Digi-Key-lijst) | PJRC, Kiwi Electronics (NL), Antratek (NL) | USB-host voor de 4 USB-C-hostpoorten |
 | 1 | **12 V-adapter ≥ 5 A (60 W)**, plug 5,5 × 2,1 mm plus in het midden, bv. **Mean Well GST60A12-P1J** (+ C14-netsnoer) | Digi-Key (zoek op GST60A12-P1J) / Reichelt / Conrad | de hele SEQ (de 3 bucks op het IO-board maken er 5 V van) |
@@ -18,6 +35,10 @@ Al besteld/in huis: PJ-005A DC-jack (5 A, ook goed voor 12 V), K150-programmer. 
 digikey_bulk_core.txt is voor de nieuwe 12 V-ingang **niet meer geschikt** (de bucks starten pas boven ~9 V): hou hem voor
 op de werkbank (bv. de core los testen).
 
+Alleen voor de FR4-achterplaat/-strook (vervallen met de metalen kap, alleen als pasmodel):
+
+| Aantal | Wat | Waar | Waarvoor |
+|---|---|---|---|
 | 14 + 2 | M3 × 8 bolkop/cilinderkop + passende bevestiging in de achterwand (houtschroef M3-vervanger, inzetmoer of moer – hangt van het kastmateriaal af) | – | achterplaat van binnen tegen de wand |
 | 5 + 1 | M3 × 6 **verzonken, zwart** (DIN 7991) | – | CV-strook → afstandsbussen jackprint |
 | 4 + 2 | M2 **verzonken, zwart** (DIN 7991) + bevestiging in de kast | – | eindlippen CV-strook |
