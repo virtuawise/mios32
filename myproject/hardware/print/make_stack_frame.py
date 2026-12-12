@@ -15,7 +15,7 @@ import numpy as np
 from manifold3d import Manifold
 
 H = 3.5
-HOLE = 3.0                                    # prints ~2.8-2.9: M2.5 goes through
+HOLE = 3.2                                    # prints ~3.0: M2.5 + room for 0.3-0.5 % PETG shrink over 83.6 mm
 X0, X1 = 100.0, 190.8                         # 0.2 mm gap to the next column's frame (pitch 91.0)
 Y0, Y1 = 158.1, 226.0                         # top: just inside the plate edge (158.02); bottom: PCB edge
 BARS = [                                      # (x0, y0, x1, y1)
