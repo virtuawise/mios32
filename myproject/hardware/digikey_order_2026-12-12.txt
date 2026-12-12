@@ -40,7 +40,7 @@
 2	EEE-FK1E101P	IO C99 100uF 25V SMD elco 8x10.5 (1 + 1)
 2	B2P-VH(LF)(SN)	IO J4 J6 JST VH 2-pin header
 4	VHR-2N	JST VH housing for the J4 / J6 wires
-10	SVH-21T-P1.1	JST VH crimp contacts
+100	455-1133-100-ND	JST VH crimp SVH-21T-P1.1 strip of 100 (min)
 55	CC0603KRX7R9BB104	100nF 0603: IO 26 + CV 10 + jack board 1
 10	CC0603JRNPO9BN150	IO 15pF C0G crystal caps (8 + 2)
 5	CC0603KRX7R9BB472	IO 4.7nF USB shields (2 + 3)
