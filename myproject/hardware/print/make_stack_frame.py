@@ -51,10 +51,10 @@ COLUMN = dict(
 LEFT = dict(
     X0=100.0, X1=200.3, Y0=100.2, Y1=226.0,  # 0.4 mm gap to the column 1 frame
     BARS=[
-        (108.9, 100.2, 200.3, 106.8),         # top strip with H1/H2 (U1-U5 start 107.25)
-        (100.0, 100.2, 108.9, 104.9),         # ... lower over the J3 pin tails (from 105.37)
-        (100.0, 100.2, 103.7, 226.0),         # left strip (J3/J1 pin tails from x 104.15)
-        (196.8, 100.2, 200.3, 226.0),         # right strip (J2/J4 pins to 196.39, MX housing to 196.25)
+        (109.3, 100.2, 200.3, 106.8),         # top strip with H1/H2 (U1-U5 start 107.25)
+        (100.0, 100.2, 109.3, 104.5),         # ... lower over the J3 pin tails (pads from 105.37: 0.87 mm)
+        (100.0, 100.2, 103.3, 226.0),         # left strip (J3/J1 pin tail pads from x 104.15: 0.85 mm)
+        (197.2, 100.2, 200.3, 226.0),         # right strip (J2/J4 pin tail pads to 196.39: 0.81 mm; MX housing 196.25)
         (100.0, 223.5, 200.3, 226.0),         # bottom strip
         (100.0, 181.5, 200.3, 186.9),         # bar between 3FTH9 row 2 and 3, through H3/H4
         (100.0, 198.3, 200.3, 204.7),         # bar between 3FTH9 row 3 and the MX row, through H5/H6
