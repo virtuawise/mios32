@@ -28,7 +28,8 @@ layout-bestanden van de boards blijven ongewijzigd). Renders: `render_metal_*.pn
 ## Bevestiging
 - Key-PCB's + switchplate → frontpaneel: M2,5 × 10 door PCB, buisje 3,5 mm en plate (22×), M2,5 × 5 in de randen (8×).
   Stapelgaten 2,7 mm in key-PCB's, LED-boards en plate (ontwerp sinds 12-12-2026; eerste batch met de hand opgeboord), geen koper binnen 2,5 mm.
-- Kap → bak: 5 per kant, zwarte bolkop M3 × 5 (ISO 7380) + ring, door sleufgaten 3,4 × 5 in de zijkanten.
+- Kap → bak: 5 per kant, zwarte bolkop M3 × 6 (ISO 7380-1) + ring DIN 125-A, door sleufgaten 3,4 × 5 in de zijkanten
+  (ring 0,5 + bak 2,0 + speling 0,75 = 3,25 mm, 2,75 mm draad in de inpersmoer, ~1 mm steekt binnen uit; × 5 is niet leverbaar).
   Speling lipjes ↔ zijkant 0,75 mm per kant (zettolerantie + lak).
 - IO-posten: M3-zeskantbussen op de bodembussen tot 44 mm; 3 gaan door de gaten van het CV-board.
 

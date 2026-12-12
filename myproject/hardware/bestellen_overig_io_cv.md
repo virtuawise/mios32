@@ -22,7 +22,7 @@
 |---|---|---|
 | 25 | **M2,5 × 10 cilinderkop inbus** DIN 912 / ISO 4762 | 22 stackpunten → blind busje M2,5 × 5 in het front (moertjes eraf) |
 | 10 | **M2,5 × 5 cilinderkop inbus** DIN 912 / ISO 4762 | 8 randgaten plate → busje |
-| 12 + 12 | **M3 × 5 bolkop inbus zwart** ISO 7380-1 (inbus 2 mm) + **sluitring M3** DIN 125-A / ISO 7089 (Ø 7 × 0,5) | kap → bak, 5 per kant (+2) |
+| 12 + 12 | **M3 × 6 bolkop inbus zwart** ISO 7380-1 (inbus 2 mm) + **sluitring M3** DIN 125-A / ISO 7089 (Ø 7 × 0,5) | kap → bak, 5 per kant (+2) |
 | 25 | **M3 × 6 cilinderkop inbus** DIN 912 / ISO 4762 (inbus 2,5 mm) | core (4), CV-board (1), IO-board op de palen (9), jackprint op het CV-vlak (5), + reserve |
 | 9 + 1 | **M3-zeskantafstandsbus binnen/buitendraad** (SW 5,5, messing vernikkeld; geen DIN-norm), lengte zo dat het IO-board op 44 mm komt (bodembus + bus) – **maat volgt** uit de bodembussen van de leverancier | IO-posten |
 | 4 | schroef passend bij de voetjes (meestal M3 × 8 DIN 912 / ISO 4762 of M4 × 10) | rubberen voetjes |
