@@ -30,25 +30,20 @@ CL_FITTED = False                             # the CL 100 nF caps of the key PC
                                               # build (each LED board has its own): solid walls, no pockets.
                                               # True = 1.3 mm bridges over the CL caps.
 
+MXC = 7.05 + 0.4                              # MX housing 14.1 mm square (silkscreen) + 0.4 mm free all round
+
 COLUMN = dict(
     X0=100.0, X1=190.8, Y0=157.6, Y1=226.0,  # 0.2 mm gap to the next column's frame (pitch 91.0)
-    BARS=[                                    # (x0, y0, x1, y1)
-        (100.0, 158.65, 190.8, 160.7),        # top strip, plate edge at 158.02, MX housing 161.07 ...
-    ] + [(xa, 157.6, xb, 158.65) for xa, xb in  # ... widened to 0.5 mm from the encoder bodies (157.08), with notches
-         ((100.0, 114.3), (119.1, 133.35), (138.15, 152.4), (157.2, 171.45), (176.25, 190.8))] + [
-        # ^ notches 0.8 mm around the encoder MP lug pads (x 115.12-118.33 + 19.05 k, y to 157.82)
-        (100.0, 223.5, 190.8, 226.0),         # bottom strip (housing ends 223.11, CL9-12 end 222.65)
-        (100.0, 157.6, 107.0, 226.0),         # left strip with H5/H7 (housing starts 109.67)
-        (184.5, 157.6, 190.8, 226.0),         # right strip with H6/H8 (CL4/8/12 end 184.18)
-        (100.0, 178.0, 190.8, 182.0),         # bar between row 1 and 2, through H5/H6 (housings 175.17 / 185.04)
-        (100.0, 202.0, 190.8, 206.0),         # bar between row 2 and 3, through H7/H8 (199.14 / 209.01)
-        (100.0, 176.5, 108.5, 183.5), (100.0, 200.5, 108.5, 207.5),          # bosses around the holes
-        (181.6, 176.5, 190.8, 183.5), (181.6, 200.5, 190.8, 207.5),
-    ] + [(126.245 + 19.05 * k - 1.5, 158.4, 126.245 + 19.05 * k + 1.5, 226.0) for k in range(3)],
-    # ^ walls between the MX columns (housings 123.77 | 128.72): every key in its own cell
+    BARS=[                                    # (x0, y0, x1, y1): solid under the whole plate area ...
+        (100.0, 158.65, 190.8, 226.0),        # plate edge at 158.02, MX housings from 161.07
+    ] + [(xa, 157.6, xb, 158.65) for xa, xb in  # ... top edge 0.5 mm from the encoder bodies (157.08), with notches
+         ((100.0, 114.3), (119.1, 133.35), (138.15, 152.4), (157.2, 171.45), (176.25, 190.8))],
+    # ^ notches 0.8 mm around the encoder MP lug pads (x 115.12-118.33 + 19.05 k, y to 157.82)
+    CUTS=[(x - MXC, y - MXC, x + MXC, y + MXC)  # ... with a 14.9 mm opening per MX switch: every key its own cell
+          for x in (116.72, 135.77, 154.82, 173.87) for y in (168.12, 192.09, 216.06)],
     HOLES=[(103.5, 180.0), (103.5, 204.0), (187.1, 180.0), (187.1, 204.0)],
     POCKETS=[(126.25 + 19.05 * k - 1.0, y - 1.75, 126.25 + 19.05 * k + 1.0, y + 1.75, 1.3)
-             for k in range(3) for y in (173.2, 197.17, 221.12)],   # CL1-3/5-7/9-11 0603 under the walls
+             for k in range(4) for y in (173.2, 197.17, 221.12)],   # CL1-12 0603 (only if fitted)
 )
 
 LEFT = dict(
@@ -56,19 +51,18 @@ LEFT = dict(
     BARS=[
         (109.3, 100.2, 200.3, 106.8),         # top strip with H1/H2 (U1-U5 start 107.25)
         (100.0, 100.2, 109.3, 104.5),         # ... lower over the J3 pin tails (pads from 105.37: 0.87 mm)
-        (100.0, 100.2, 103.3, 226.0),         # left strip (J3/J1 pin tail pads from x 104.15: 0.85 mm)
-        (197.2, 100.2, 200.3, 226.0),         # right strip (J2/J4 pin tail pads to 196.39: 0.81 mm; MX housing 196.25)
-        (100.0, 223.5, 200.3, 226.0),         # bottom strip
-        (100.0, 181.5, 200.3, 186.9),         # bar between 3FTH9 row 2 and 3, through H3/H4
-        (100.0, 198.3, 200.3, 208.6),         # bar between 3FTH9 row 3 and the MX row, through H5/H6 (MX housings from 209.01)
-        (158.0, 186.9, 200.3, 198.3),         # filled block right of the 3 keys of 3FTH9 row 3 (S13 courtyard ends x 157.44)
+        (100.0, 100.2, 103.3, 198.3),         # left strip (J3/J1 pin tail pads from x 104.15: 0.85 mm)
+        (197.2, 100.2, 200.3, 198.3),         # right strip (J2/J4 pin tail pads to 196.39: 0.81 mm)
         (100.0, 149.7, 200.3, 153.5),         # stiffening bar above 3FTH9 row 1 (courtyards from 154.01; J1/J4/J5 pin tail pads end 148.85: 0.85 mm)
-    ] + [(122.525 + 19.05 * k - 1.5, 204.7, 122.525 + 19.05 * k + 1.5, 223.5) for k in range(4)],
-    # ^ walls between the 5 MX keys only (housings 120.05 | 125.0): every RGB key its own cell. The MEC 3FTH9 keys
-    #   have their LED inside the switch and no RGB LED below them, so no walls there.
+        (100.0, 181.5, 200.3, 186.9),         # bar between 3FTH9 row 2 and 3, through H3/H4
+        (158.0, 186.9, 200.3, 198.3),         # filled block right of the 3 keys of 3FTH9 row 3 (S13 courtyard ends x 157.44)
+        (100.0, 198.3, 200.3, 226.0),         # MX row: solid from 3FTH9 row 3 down to the PCB edge, through H5/H6 ...
+    ],
+    CUTS=[(x - MXC, 216.06 - MXC, x + MXC, 216.06 + MXC)   # ... with a 14.9 mm opening per MX switch
+          for x in (113.0, 132.05, 151.1, 170.15, 189.2)],
+    # The MEC 3FTH9 keys have their LED inside the switch and no RGB LED below them: no walls there.
     HOLES=[(124.0, 103.5), (186.0, 103.5), (122.53, 184.25), (179.68, 184.25), (104.5, 201.5), (195.8, 201.5)],
-    POCKETS=[(197.75, 219.4, 199.7, 222.85, 1.3)]    # CL5 0603 (0.9 mm high) -> bridge, 1.3 mm free
-    + [(122.53 + 19.05 * k - 1.0, 219.37, 122.53 + 19.05 * k + 1.0, 222.87, 1.3) for k in range(4)],   # CL1-4
+    POCKETS=[(122.53 + 19.05 * k - 1.0, 219.37, 122.53 + 19.05 * k + 1.0, 222.87, 1.3) for k in range(5)],  # CL1-5
 )
 
 
@@ -77,6 +71,8 @@ def frame(b):
     for x0, y0, x1, y1 in b["BARS"]:
         c = Manifold.cube([x1 - x0, y1 - y0, H]).translate([x0, y0, 0])
         m = c if m is None else m + c
+    for x0, y0, x1, y1 in b["CUTS"]:
+        m = m - Manifold.cube([x1 - x0, y1 - y0, H + 2]).translate([x0, y0, -1])
     for x, y in b["HOLES"]:
         m = m - Manifold.cylinder(H + 2, HOLE / 2, HOLE / 2, 64).translate([x, y, -1])
     for x0, y0, x1, y1, h in (b["POCKETS"] if CL_FITTED else []):
