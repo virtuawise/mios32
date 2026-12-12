@@ -15,7 +15,7 @@ Y_ENC, Y_GP, Y_SEL, Y_FN = 51.22, 68.12, 92.09, 116.04            # encoder shaf
 OLED_L = 45.3 - 44.6                                               # left edge of the 89.2 mm Newhaven PCB
 OLED_PIN1 = (OLED_L + 20.47 + 48.26, 2.5)                          # 1x20 header, pin 1 at the right (front view), 2.5 mm from top
 OLED_HOLES = [(OLED_L + 3.0, 3.0), (OLED_L + 86.2, 3.0), (OLED_L + 3.0, 41.0), (OLED_L + 86.2, 41.0)]  # 83.2 x 38.0 mm
-STACK_HOLES = [(3.5, 80.0), (W - 3.5, 80.0), (3.5, 104.0), (W - 3.5, 104.0)]                       # M1.6 through-bolts: PCB -> switch plate -> front panel
+STACK_HOLES = [(3.5, 80.0), (W - 3.5, 80.0), (3.5, 104.0), (W - 3.5, 104.0)]                       # M2.5 through-bolts: PCB -> switch plate -> front panel
 
 board = pcbnew.BOARD()
 nets = {}
@@ -158,9 +158,9 @@ for rot in (0, 90, 180, 270):            # orientation: pin 1 at the right, pins
     if p["2"].x < p["1"].x and abs(p["2"].y - p["1"].y) < 1000:
         break
 for i, (x, y) in enumerate(OLED_HOLES + STACK_HOLES):
-    lib, nm = ("MountingHole", "MountingHole_2.7mm_M2.5") if i < 4 else ("MountingHole", "MountingHole_2.2mm_M2")
-    place(lib, nm, "H%d" % (i + 1), x, y)
-    if i >= 4:        # M1.6 through-bolt of the panel stack: no copper within 2.5 mm (the screw never touches GND)
+    lib, nm = ("MountingHole", "MountingHole_2.7mm_M2.5")                                     # OLED holes and stack holes
+    place(lib, nm, "H%d" % (i + 1), x, y, value="M2.5 stack" if i >= 4 else "")
+    if i >= 4:        # M2.5 through-bolt of the panel stack: no copper within 2.5 mm (the screw never touches GND)
         import math
         z = pcbnew.ZONE(board)
         z.SetIsRuleArea(True); z.SetDoNotAllowTracks(True); z.SetDoNotAllowVias(True); z.SetDoNotAllowZoneFills(True)

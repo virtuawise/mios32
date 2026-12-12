@@ -76,9 +76,9 @@ class Board:
         self.b.Add(z)
 
     def stack_hole(self, ref, x, y):
-        """M1.6 through-bolt of the panel stack (PCB -> spacer -> switch plate -> blind standoff on the front panel):
-        unplated 2.2 mm hole, no copper within 2.5 mm, so the screw never touches GND (no ground tie between boards)"""
-        self.place("MountingHole", "MountingHole_2.2mm_M2", ref, x, y, value="M1.6 stack")
+        """M2.5 through-bolt of the panel stack (PCB -> spacer -> switch plate -> standoff on the front panel):
+        unplated 2.7 mm hole, no copper within 2.5 mm (M2.5 head d 4.5 fits), so the screw never touches GND"""
+        self.place("MountingHole", "MountingHole_2.7mm_M2.5", ref, x, y, value="M2.5 stack")
         self.keepout(x, y, 2.5, 2.5, nofill=True, round_=True)
 
     def _free(self, pt, r, own):

@@ -89,1906 +89,14 @@
 	)
 	(footprint "Wuerth_WA-SMSI_M1.6_BottomClosed"
 		(layer "B.Cu")
-		(uuid "098ff345-f46f-4379-b41f-403062043e67")
-		(at 128.670161 108.662903)
-		(descr "Wuerth WA-SMSI M1.6 bottom closed SMT spacer, 3.3 mm OD, pad 4.0 mm, no hole")
-		(property "Reference" "ST1"
-			(at 0 3 180)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "25dc2551-bdd9-4227-9d71-d7e93d07bb82")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Value" "97730506330R"
-			(at 0 -3 180)
-			(layer "B.Fab")
-			(uuid "141c1c7e-140e-4623-ad78-d3c567209888")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "ac15dac0-3695-4368-b133-7071c0125b89")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "ab45669c-4feb-4d4c-a5cc-c77fc2d805b1")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 2.3 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.CrtYd")
-			(uuid "8edb49e1-cc0e-483b-a368-1ffd04959e52")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1.65 0)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.Fab")
-			(uuid "61d11096-bdfa-4c33-9bce-5eb4293d0b9e")
-		)
-		(pad "1" smd circle
-			(at 0 0)
-			(size 4 4)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(uuid "1ab94a3c-03fd-412f-8536-bbbcad7e24b7")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "Wuerth_WA-SMSI_M1.6_BottomClosed"
-		(layer "B.Cu")
-		(uuid "0f45a461-1705-45fc-9399-48e39428c070")
-		(at 474.512903 209.162903)
-		(descr "Wuerth WA-SMSI M1.6 bottom closed SMT spacer, 3.3 mm OD, pad 4.0 mm, no hole")
-		(property "Reference" "ST18"
-			(at 0 3 180)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "cda7da4f-3101-446a-9bfc-e6d11e24c1e8")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Value" "97730506330R"
-			(at 0 -3 180)
-			(layer "B.Fab")
-			(uuid "e68f9160-28fa-4586-a4d7-d058cdac72f6")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "fde80958-d4bc-43c3-aede-17356da7cf1a")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "346a5ef5-55d6-447f-9082-ed2eaa11450c")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 2.3 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.CrtYd")
-			(uuid "b94a541e-3e91-4cde-a5ce-3b8890038698")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1.65 0)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.Fab")
-			(uuid "ad663ae2-b67b-4b28-ac7b-b2616e088f1b")
-		)
-		(pad "1" smd circle
-			(at 0 0)
-			(size 4 4)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(uuid "fadf2638-7e88-4ee0-b884-fd8e2129e3e0")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "Wuerth_WA-SMSI_M1.6_BottomClosed"
-		(layer "B.Cu")
-		(uuid "12b4fb8f-3f9b-4190-8a0a-cd248f1851c0")
-		(at 572.913709 202)
-		(descr "Wuerth WA-SMSI M1.6 bottom closed SMT spacer, 3.3 mm OD, pad 4.0 mm, no hole")
-		(property "Reference" "ST30"
-			(at 0 3 180)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "b7c2681e-e1f8-473d-9169-b8bf240a6199")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Value" "97730506330R"
-			(at 0 -3 180)
-			(layer "B.Fab")
-			(uuid "cd161c7a-d2b9-4df9-af59-4aeb6fdcabe2")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "6ac0c891-839a-46dd-bb6e-388d010e9ca4")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "4e2ad872-b4a4-43d9-a566-c3b8fb681991")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 2.3 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.CrtYd")
-			(uuid "1adadfc4-583c-443a-897b-e27528cf6993")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1.65 0)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.Fab")
-			(uuid "e15ec893-846c-4a85-bf44-6763c258c824")
-		)
-		(pad "1" smd circle
-			(at 0 0)
-			(size 4 4)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(uuid "5e49a07c-f1b9-4c7c-8bf3-5e6aa3b6530a")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "Wuerth_WA-SMSI_M1.6_BottomClosed"
-		(layer "B.Cu")
-		(uuid "14d9f176-1f4f-418e-a1f0-829de3ed40a9")
-		(at 184.345161 189.412903)
-		(descr "Wuerth WA-SMSI M1.6 bottom closed SMT spacer, 3.3 mm OD, pad 4.0 mm, no hole")
-		(property "Reference" "ST4"
-			(at 0 3 180)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "c14907a0-c6b6-433e-9e97-4e903410cbea")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Value" "97730506330R"
-			(at 0 -3 180)
-			(layer "B.Fab")
-			(uuid "32713318-7905-486d-b357-640fa361d3dd")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "0dfc771e-f163-4984-8fc4-ae3c373bdc2d")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "5b78a15c-b14c-4e7f-affc-5181b28bc092")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 2.3 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.CrtYd")
-			(uuid "ea8fe2c3-5e4e-4e0b-9814-844bdaa5f159")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1.65 0)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.Fab")
-			(uuid "f2aa16d1-7e7e-46ee-be65-1278eb9b6a99")
-		)
-		(pad "1" smd circle
-			(at 0 0)
-			(size 4 4)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(uuid "4c6e16bd-94ad-4cb2-ada7-528b49da98d1")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "Wuerth_WA-SMSI_M1.6_BottomClosed"
-		(layer "B.Cu")
-		(uuid "1b0bd24d-3635-4576-8afb-09e68eecb65c")
-		(at 200.470161 206.662903)
-		(descr "Wuerth WA-SMSI M1.6 bottom closed SMT spacer, 3.3 mm OD, pad 4.0 mm, no hole")
-		(property "Reference" "ST6"
-			(at 0 3 180)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "f9264152-e351-404d-adb9-25b241e4ce15")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Value" "97730506330R"
-			(at 0 -3 180)
-			(layer "B.Fab")
-			(uuid "80f7efe0-cfa7-43d2-8af4-6d95cbb9e14f")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "a9f5c857-e7e5-4ec4-8f6f-9ecad0926d5d")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "323f534c-3136-4620-9877-d7be8864dae3")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 2.3 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.CrtYd")
-			(uuid "294250f2-aea9-47ec-acd3-9a3747f7d4f6")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1.65 0)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.Fab")
-			(uuid "0c17ccd9-d1c7-4415-a355-91975c233d69")
-		)
-		(pad "1" smd circle
-			(at 0 0)
-			(size 4 4)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(uuid "ffe5300b-b1e1-4653-9a9a-1dcb2a046ac3")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "Wuerth_WA-SMSI_M1.6_BottomClosed"
-		(layer "B.Cu")
-		(uuid "1bbd82c9-d0d3-4661-a8e5-30d868d4186b")
-		(at 390.912903 209.162903)
-		(descr "Wuerth WA-SMSI M1.6 bottom closed SMT spacer, 3.3 mm OD, pad 4.0 mm, no hole")
-		(property "Reference" "ST17"
-			(at 0 3 180)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "976bfbf2-bf43-4723-a653-a3b3326330c1")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Value" "97730506330R"
-			(at 0 -3 180)
-			(layer "B.Fab")
-			(uuid "a305958b-d98b-411b-9f74-eb898b4fe27f")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "be2fdb7a-0e5d-48b6-b0fa-6d39e9b86075")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "8282c11b-bbb9-41a1-8053-61fa682d5fcf")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 2.3 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.CrtYd")
-			(uuid "4373edab-6ae9-40bd-85e2-5834eab31986")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1.65 0)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.Fab")
-			(uuid "0f4a6d76-8c56-4196-aaa9-b08ac3145c66")
-		)
-		(pad "1" smd circle
-			(at 0 0)
-			(size 4 4)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(uuid "a5ecd8fa-e3a5-4a12-9f2f-8775ed3dd53b")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "Wuerth_WA-SMSI_M1.6_BottomClosed"
-		(layer "B.Cu")
-		(uuid "28540dc8-10ff-4db5-b987-a81e928ba4b1")
-		(at 572.913709 182)
-		(descr "Wuerth WA-SMSI M1.6 bottom closed SMT spacer, 3.3 mm OD, pad 4.0 mm, no hole")
-		(property "Reference" "ST29"
-			(at 0 3 180)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "b6e92255-dbf3-45d5-bf62-e38635782de3")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Value" "97730506330R"
-			(at 0 -3 180)
-			(layer "B.Fab")
-			(uuid "6a92d4e6-447e-4c75-bcd9-d0143b2ada75")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "ebf11763-677c-4f1b-a12f-73d25f22da23")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "b9b3e7fb-55aa-40fd-8ee2-61fd9a4ea62a")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 2.3 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.CrtYd")
-			(uuid "b1c750d2-3d91-4c2c-92e2-72447d413bb7")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1.65 0)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.Fab")
-			(uuid "11d6b1fc-b7be-4c30-bd29-e00b0fb4b862")
-		)
-		(pad "1" smd circle
-			(at 0 0)
-			(size 4 4)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(uuid "bb31593a-cb46-4507-9510-e0545205601b")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "Wuerth_WA-SMSI_M1.6_BottomClosed"
-		(layer "B.Cu")
-		(uuid "344cb9c2-de83-40da-b60a-1121dc43f0b2")
-		(at 481.912903 209.162903)
-		(descr "Wuerth WA-SMSI M1.6 bottom closed SMT spacer, 3.3 mm OD, pad 4.0 mm, no hole")
-		(property "Reference" "ST21"
-			(at 0 3 180)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "93f15fde-ad3e-4b34-93d2-1092fd3883fd")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Value" "97730506330R"
-			(at 0 -3 180)
-			(layer "B.Fab")
-			(uuid "6fcc83be-13b5-4365-9e07-f9499a845e36")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "9a18230d-f2af-467c-89cb-5ab66fd1bcca")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "61c88c88-71d0-40e0-a281-5c229f0a07da")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 2.3 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.CrtYd")
-			(uuid "44fa0132-5de3-43b2-9a92-9a2fb5e73a21")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1.65 0)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.Fab")
-			(uuid "91f80498-23d0-4614-815b-fb529ef842f8")
-		)
-		(pad "1" smd circle
-			(at 0 0)
-			(size 4 4)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(uuid "c5b586ee-8cb7-4a04-8302-7c531f9ea1c4")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "Wuerth_WA-SMSI_M1.6_BottomClosed"
-		(layer "B.Cu")
-		(uuid "376d8f4a-17e1-4a3d-8161-7a8a08610881")
-		(at 114 238.787096)
-		(descr "Wuerth WA-SMSI M1.6 bottom closed SMT spacer, 3.3 mm OD, pad 4.0 mm, no hole")
-		(property "Reference" "ST23"
-			(at 0 3 180)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "ca66225f-05af-4c01-924a-6c43ae79158d")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Value" "97730506330R"
-			(at 0 -3 180)
-			(layer "B.Fab")
-			(uuid "75abb01b-3535-4ce3-916f-cbc22f56e378")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "fac195a3-de30-4083-b749-1f7d04ab0015")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "147cb3ff-14e3-4b42-8c71-da5af6e758fe")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 2.3 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.CrtYd")
-			(uuid "c76f403a-4e31-4d43-b237-39c528bebf74")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1.65 0)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.Fab")
-			(uuid "9dfa6561-e5f9-4474-a9a4-ebbb63728378")
-		)
-		(pad "1" smd circle
-			(at 0 0)
-			(size 4 4)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(uuid "bf03c6ff-daaf-433e-aa53-8c98857a66aa")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "Wuerth_WA-SMSI_M1.6_BottomClosed"
-		(layer "B.Cu")
-		(uuid "385e89ea-6db9-4144-89ae-cfdd585f4d62")
-		(at 565.512903 185.162903)
-		(descr "Wuerth WA-SMSI M1.6 bottom closed SMT spacer, 3.3 mm OD, pad 4.0 mm, no hole")
-		(property "Reference" "ST20"
-			(at 0 3 180)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "7d285672-ae98-4285-bcf7-bf5b60812642")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Value" "97730506330R"
-			(at 0 -3 180)
-			(layer "B.Fab")
-			(uuid "f532082f-579c-4646-be7f-f206f0e604b5")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "5ebaf985-6724-49c1-a529-4fc690297fea")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "c63d6605-ee5c-4185-90e0-f8f018befdd4")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 2.3 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.CrtYd")
-			(uuid "9c31f185-6ee2-4e60-ba46-5d6939b9674c")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1.65 0)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.Fab")
-			(uuid "82770cdb-e340-4e5b-a6b9-61fdccb7fd2d")
-		)
-		(pad "1" smd circle
-			(at 0 0)
-			(size 4 4)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(uuid "ea590965-7e93-4cfa-a483-8d6c110687c9")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "Wuerth_WA-SMSI_M1.6_BottomClosed"
-		(layer "B.Cu")
-		(uuid "3fbac951-1cc4-4939-a19e-d8e90fd32c43")
-		(at 299.912903 209.162903)
-		(descr "Wuerth WA-SMSI M1.6 bottom closed SMT spacer, 3.3 mm OD, pad 4.0 mm, no hole")
-		(property "Reference" "ST13"
-			(at 0 3 180)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "fcb0e354-d934-484c-83ed-b659527befd0")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Value" "97730506330R"
-			(at 0 -3 180)
-			(layer "B.Fab")
-			(uuid "3d6c5fc5-9b9d-4418-9d4d-bcf34464e1e1")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "272479b1-7a5e-4592-af1a-b5b4d0a83015")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "d939f691-f6e3-48a6-b7b5-58a3b9f721f6")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 2.3 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.CrtYd")
-			(uuid "d2ac3925-5155-428e-8457-c061c2688dba")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1.65 0)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.Fab")
-			(uuid "25109d35-9adf-40fd-ad1a-3136336bf4d8")
-		)
-		(pad "1" smd circle
-			(at 0 0)
-			(size 4 4)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(uuid "7411365e-90a2-4428-9a91-f820168f10e8")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "Wuerth_WA-SMSI_M1.6_BottomClosed"
-		(layer "B.Cu")
-		(uuid "47f78906-a376-44c9-b08b-4d1052dacaf2")
-		(at 478.2 238.787096)
-		(descr "Wuerth WA-SMSI M1.6 bottom closed SMT spacer, 3.3 mm OD, pad 4.0 mm, no hole")
-		(property "Reference" "ST27"
-			(at 0 3 180)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "25b8f64b-188f-4e37-8335-22c55051a412")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Value" "97730506330R"
-			(at 0 -3 180)
-			(layer "B.Fab")
-			(uuid "9a76a439-71d0-484b-ac10-7e55996b02fc")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "300c091a-d027-484f-851c-ed422db9a6d6")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "9c543609-a76d-4480-80b9-eac2e1dc6f9d")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 2.3 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.CrtYd")
-			(uuid "1788da1a-925c-45f6-9423-5588ca320f3c")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1.65 0)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.Fab")
-			(uuid "ffc4a902-8bc4-4904-9d86-8f4e8714b97e")
-		)
-		(pad "1" smd circle
-			(at 0 0)
-			(size 4 4)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(uuid "483cb441-5878-4774-92a3-1fc9d24e6b1c")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "Wuerth_WA-SMSI_M1.6_BottomClosed"
-		(layer "B.Cu")
-		(uuid "4ca855fb-5f68-4f9a-9fc5-1b9493554033")
-		(at 474.512903 185.162903)
-		(descr "Wuerth WA-SMSI M1.6 bottom closed SMT spacer, 3.3 mm OD, pad 4.0 mm, no hole")
-		(property "Reference" "ST16"
-			(at 0 3 180)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "e215931d-6ee1-459b-804a-67b793d00216")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Value" "97730506330R"
-			(at 0 -3 180)
-			(layer "B.Fab")
-			(uuid "9024de4b-7149-49f6-98f9-bf83f4fb7e34")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "3f8720af-3f6a-4ac1-9ceb-e7fa5a629da4")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "97bb49be-2cb0-41ea-b631-e19019c36810")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 2.3 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.CrtYd")
-			(uuid "d1ef9746-9b0b-490b-9500-8bcffc0f8e5e")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1.65 0)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.Fab")
-			(uuid "af550b69-3027-444c-b44a-10ab15cfcb8f")
-		)
-		(pad "1" smd circle
-			(at 0 0)
-			(size 4 4)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(uuid "15786759-8308-4a71-b8cf-a2ca82116078")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "Wuerth_WA-SMSI_M1.6_BottomClosed"
-		(layer "B.Cu")
-		(uuid "5e098b6e-7e45-42cd-98c3-e6dcfcd1a1cf")
-		(at 292.512903 209.162903)
-		(descr "Wuerth WA-SMSI M1.6 bottom closed SMT spacer, 3.3 mm OD, pad 4.0 mm, no hole")
-		(property "Reference" "ST10"
-			(at 0 3 180)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "6b22737d-2186-4efc-922b-43d7e65ecef1")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Value" "97730506330R"
-			(at 0 -3 180)
-			(layer "B.Fab")
-			(uuid "7a189793-0d40-4d6d-a95c-eb60a0cb98cb")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "8dac377c-e60e-40e3-a4cd-0ec0d95b25d4")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "4e947cac-2045-49a9-9e06-2e51009f0dd2")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 2.3 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.CrtYd")
-			(uuid "e5713211-4061-4af8-af74-a42e3bffbb34")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1.65 0)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.Fab")
-			(uuid "db70aff9-d918-4220-a502-7c46d9bb1421")
-		)
-		(pad "1" smd circle
-			(at 0 0)
-			(size 4 4)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(uuid "835d054a-5343-4895-b02f-1513cdfac2ea")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "Wuerth_WA-SMSI_M1.6_BottomClosed"
-		(layer "B.Cu")
-		(uuid "66ee6a68-afab-4580-8ca7-d901ad5c83df")
-		(at 190.670161 108.662903)
-		(descr "Wuerth WA-SMSI M1.6 bottom closed SMT spacer, 3.3 mm OD, pad 4.0 mm, no hole")
-		(property "Reference" "ST2"
-			(at 0 3 180)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "4dfc4960-c73b-439d-97ab-af326166ceff")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Value" "97730506330R"
-			(at 0 -3 180)
-			(layer "B.Fab")
-			(uuid "922e93ac-1aef-48d3-a7cc-e018e662d1b0")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "3389d4d5-83c8-4a7a-aca8-c324200ac7dd")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "467fd86c-d5be-4a69-a8c1-8c4a3efb5579")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 2.3 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.CrtYd")
-			(uuid "477f7ddc-0cf3-404a-b2ee-769457863dca")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1.65 0)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.Fab")
-			(uuid "22dd5b30-30bc-4f91-a617-def70dcc48fa")
-		)
-		(pad "1" smd circle
-			(at 0 0)
-			(size 4 4)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(uuid "0a2a615a-55e3-4ff6-99bc-72d35176967b")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "Wuerth_WA-SMSI_M1.6_BottomClosed"
-		(layer "B.Cu")
-		(uuid "76ac8adc-6026-47ee-a993-fac0c978fc34")
-		(at 208.912903 209.162903)
-		(descr "Wuerth WA-SMSI M1.6 bottom closed SMT spacer, 3.3 mm OD, pad 4.0 mm, no hole")
-		(property "Reference" "ST9"
-			(at 0 3 180)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "71f37f24-1854-4559-97ec-c498300e3a50")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Value" "97730506330R"
-			(at 0 -3 180)
-			(layer "B.Fab")
-			(uuid "481ef518-1daf-473d-91f8-53dcf38260a4")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "f2219a85-665e-42a8-922c-811de1117a43")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "b7120846-b8ab-4673-8445-435e3a84d616")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 2.3 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.CrtYd")
-			(uuid "18f95eac-c3ea-4f33-b40e-de87dd12f0c7")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1.65 0)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.Fab")
-			(uuid "f69d4ebe-45a0-4774-a2fb-1161ad4fef22")
-		)
-		(pad "1" smd circle
-			(at 0 0)
-			(size 4 4)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(uuid "9eec45ff-9e19-44aa-aa17-99fe22522f06")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "Wuerth_WA-SMSI_M1.6_BottomClosed"
-		(layer "B.Cu")
-		(uuid "81901983-31e1-4a21-95c0-958559461099")
-		(at 296.2 238.787096)
-		(descr "Wuerth WA-SMSI M1.6 bottom closed SMT spacer, 3.3 mm OD, pad 4.0 mm, no hole")
-		(property "Reference" "ST25"
-			(at 0 3 180)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "f464c47c-5558-4152-828f-1eaa104caa0f")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Value" "97730506330R"
-			(at 0 -3 180)
-			(layer "B.Fab")
-			(uuid "52e60274-d521-4710-8c90-191aca9bba4e")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "81763ebf-20c4-48a2-ab7f-279ec23e8b94")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "703fa0d8-3069-429d-8c18-9c7cd65d8206")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 2.3 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.CrtYd")
-			(uuid "1f9600ab-fb33-4d17-9d96-ef34ba2e3964")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1.65 0)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.Fab")
-			(uuid "4c9bb54c-96de-4886-9135-f24117e87f4a")
-		)
-		(pad "1" smd circle
-			(at 0 0)
-			(size 4 4)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(uuid "1024f352-3afe-43a0-9f05-01182e7b4dc7")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "Wuerth_WA-SMSI_M1.6_BottomClosed"
-		(layer "B.Cu")
-		(uuid "831720ae-361e-490c-9f6a-7c9c97142f6c")
-		(at 565.512903 209.162903)
-		(descr "Wuerth WA-SMSI M1.6 bottom closed SMT spacer, 3.3 mm OD, pad 4.0 mm, no hole")
-		(property "Reference" "ST22"
-			(at 0 3 180)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "8648afc8-a849-4345-a750-a5cbf0bb40b0")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Value" "97730506330R"
-			(at 0 -3 180)
-			(layer "B.Fab")
-			(uuid "2e4832b3-9a0c-4603-9bc7-13e4e857f524")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "41f0d620-d3b8-4644-bc4c-41f21c340eaf")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "3361c0c8-52ae-46ec-a511-99c34ce2ee7c")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 2.3 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.CrtYd")
-			(uuid "49f8b108-6f1a-4a4b-a6ae-395d701aa9fe")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1.65 0)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.Fab")
-			(uuid "da845d10-3482-4838-86dc-6813bb1884a4")
-		)
-		(pad "1" smd circle
-			(at 0 0)
-			(size 4 4)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(uuid "dc29c030-8449-4873-a904-e7154fea5335")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "Wuerth_WA-SMSI_M1.6_BottomClosed"
-		(layer "B.Cu")
-		(uuid "a0cb6759-3303-4a8e-b892-aca0e6f5859c")
-		(at 387.2 238.787096)
-		(descr "Wuerth WA-SMSI M1.6 bottom closed SMT spacer, 3.3 mm OD, pad 4.0 mm, no hole")
-		(property "Reference" "ST26"
-			(at 0 3 180)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "7638c85c-56e6-48f6-a479-91f424c98ebd")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Value" "97730506330R"
-			(at 0 -3 180)
-			(layer "B.Fab")
-			(uuid "30ed025c-2bbc-4712-a676-f001a42e4b4d")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "d1544380-e1b5-4a38-bb86-1efd464c1aaf")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "6cb82854-17bd-4d64-a238-3209c582d0f6")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 2.3 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.CrtYd")
-			(uuid "a12e954c-edfe-4ad8-9c95-642e080ed2e2")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1.65 0)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.Fab")
-			(uuid "6454205f-a5ed-4447-b874-14501b3df732")
-		)
-		(pad "1" smd circle
-			(at 0 0)
-			(size 4 4)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(uuid "4f216552-bdfe-45c7-9fa0-cda9fd918ecf")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "Wuerth_WA-SMSI_M1.6_BottomClosed"
-		(layer "B.Cu")
-		(uuid "a34984a8-3298-481d-8da3-1bf71416db0d")
-		(at 299.912903 185.162903)
-		(descr "Wuerth WA-SMSI M1.6 bottom closed SMT spacer, 3.3 mm OD, pad 4.0 mm, no hole")
-		(property "Reference" "ST11"
-			(at 0 3 180)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "78365fa7-5b53-4605-a17b-b627fed4db38")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Value" "97730506330R"
-			(at 0 -3 180)
-			(layer "B.Fab")
-			(uuid "423cdcff-d6f7-4232-91be-7c943c04f6ca")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "1d853950-3930-4220-87da-aa4af1119727")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "b0e08a6f-f1e7-47c4-9336-6e64202e5c09")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 2.3 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.CrtYd")
-			(uuid "989be787-8b9f-496d-8982-c1f66afe980d")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1.65 0)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.Fab")
-			(uuid "82e003e7-a9b6-43fb-8f52-32a817733921")
-		)
-		(pad "1" smd circle
-			(at 0 0)
-			(size 4 4)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(uuid "5996e9ac-4574-4add-91de-97c547b99093")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "Wuerth_WA-SMSI_M1.6_BottomClosed"
-		(layer "B.Cu")
-		(uuid "b9f823fe-339d-4ba5-8686-7250002722e7")
-		(at 208.912903 185.162903)
-		(descr "Wuerth WA-SMSI M1.6 bottom closed SMT spacer, 3.3 mm OD, pad 4.0 mm, no hole")
-		(property "Reference" "ST7"
-			(at 0 3 180)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "a899fd34-033e-4b79-b476-5b9fb7c01a8d")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Value" "97730506330R"
-			(at 0 -3 180)
-			(layer "B.Fab")
-			(uuid "7183cbb8-32e8-472a-ad02-74ef8b665243")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "9c20e0c8-fd01-4da4-8460-5f73ce65336e")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "7da3338f-51e5-4640-b79d-337fc806e0da")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 2.3 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.CrtYd")
-			(uuid "bfdfb6d9-254a-4b7d-95f8-14fb5daeb7ab")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1.65 0)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.Fab")
-			(uuid "ebbc679b-d1b1-4cac-838a-12f4409ad4f8")
-		)
-		(pad "1" smd circle
-			(at 0 0)
-			(size 4 4)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(uuid "4abf4b68-fdeb-4108-b035-02df55eecfc1")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "Wuerth_WA-SMSI_M1.6_BottomClosed"
-		(layer "B.Cu")
-		(uuid "c69dfe0e-3182-49ab-b3d5-dbc8cdb4b843")
-		(at 127.195161 189.412903)
-		(descr "Wuerth WA-SMSI M1.6 bottom closed SMT spacer, 3.3 mm OD, pad 4.0 mm, no hole")
-		(property "Reference" "ST3"
-			(at 0 3 180)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "fc1febd0-8169-42ce-aa84-f5c8c193e2a3")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Value" "97730506330R"
-			(at 0 -3 180)
-			(layer "B.Fab")
-			(uuid "9ab7d466-c7d8-4c84-8078-5d93c410887f")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "141b9bd7-bed8-4c75-bf27-249c2e55af72")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "2a2b6b40-b220-4394-bac6-af402b79ad88")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 2.3 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.CrtYd")
-			(uuid "8cb13f22-65ae-4d82-b97b-9f38826e010a")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1.65 0)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.Fab")
-			(uuid "848515bb-9b3e-413c-b136-ea90e4d6c729")
-		)
-		(pad "1" smd circle
-			(at 0 0)
-			(size 4 4)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(uuid "0a195339-f44e-4027-8c38-b09818701323")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "Wuerth_WA-SMSI_M1.6_BottomClosed"
-		(layer "B.Cu")
-		(uuid "c8a90394-cb1f-44ef-ac3d-3ad3bdd79e99")
+		(uuid "1d6e28e4-a358-47ca-889a-2af5b71c8bf0")
 		(at 390.912903 185.162903)
 		(descr "Wuerth WA-SMSI M1.6 bottom closed SMT spacer, 3.3 mm OD, pad 4.0 mm, no hole")
 		(property "Reference" "ST15"
 			(at 0 3 180)
 			(layer "B.SilkS")
 			(hide yes)
-			(uuid "5bec44c9-e7f2-4eda-96d1-b03a944deaae")
+			(uuid "09ee3612-f24c-4178-9c4b-2c41ef8c07ca")
 			(effects
 				(font
 					(size 0.8 0.8)
@@ -2000,7 +108,7 @@
 		(property "Value" "97730506330R"
 			(at 0 -3 180)
 			(layer "B.Fab")
-			(uuid "4dc70279-20e9-46d8-91b1-d57ac9fa4e7b")
+			(uuid "995b68a0-0251-4151-a741-ee24cdde653c")
 			(effects
 				(font
 					(size 0.8 0.8)
@@ -2013,7 +121,7 @@
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "be87aa5c-b9f7-4c69-8b66-5a45a0983679")
+			(uuid "881c18dc-97f8-4a7a-ad11-b1cb1a7ee285")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2025,7 +133,7 @@
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "f5dd7622-d1ff-4416-bf1f-237c7bfb9150")
+			(uuid "5ed77189-e943-47ce-bac2-b8e02034d108")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2044,7 +152,7 @@
 			)
 			(fill no)
 			(layer "B.CrtYd")
-			(uuid "65ad4a3a-e239-454d-8132-0d81cc668117")
+			(uuid "4208cf6c-2bf7-4970-a904-c63ca5fe77b9")
 		)
 		(fp_circle
 			(center 0 0)
@@ -2055,26 +163,26 @@
 			)
 			(fill no)
 			(layer "B.Fab")
-			(uuid "6028d76d-976e-4644-ad7c-abb5b4a28f6d")
+			(uuid "200d2974-f57e-4d55-9236-43f3b96f0895")
 		)
 		(pad "1" smd circle
 			(at 0 0)
 			(size 4 4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(uuid "b79646d6-2680-4a11-a5b8-6dc02bfcd3f2")
+			(uuid "25c1a344-22f4-45c8-92e8-165be49bd4f9")
 		)
 		(embedded_fonts no)
 	)
 	(footprint "Wuerth_WA-SMSI_M1.6_BottomClosed"
 		(layer "B.Cu")
-		(uuid "cab4cb81-1b86-4ef9-8be3-935fd3fd184b")
-		(at 202 238.787096)
+		(uuid "28abb487-f2c1-4588-8ddd-3480195aa6d8")
+		(at 114 238.787096)
 		(descr "Wuerth WA-SMSI M1.6 bottom closed SMT spacer, 3.3 mm OD, pad 4.0 mm, no hole")
-		(property "Reference" "ST24"
+		(property "Reference" "ST23"
 			(at 0 3 180)
 			(layer "B.SilkS")
 			(hide yes)
-			(uuid "6f9c7fa1-0f1a-42fc-b4d7-88b1f5f4c281")
+			(uuid "7f05f7b8-9d7d-4f43-bedb-13cf51a07933")
 			(effects
 				(font
 					(size 0.8 0.8)
@@ -2086,7 +194,7 @@
 		(property "Value" "97730506330R"
 			(at 0 -3 180)
 			(layer "B.Fab")
-			(uuid "c5df27bd-c627-4893-9393-3d3ed3d8147f")
+			(uuid "c25a070c-50cb-4239-8e89-9ea1bc844207")
 			(effects
 				(font
 					(size 0.8 0.8)
@@ -2099,7 +207,7 @@
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "4147ab25-994e-4756-85ae-99f8d5e1f731")
+			(uuid "d5e1bf0b-ecd5-48ee-8a82-bf0158d4e9e2")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2111,7 +219,7 @@
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "d21a881e-de98-4112-a238-05f6bbd7a0ea")
+			(uuid "f388908e-c665-471b-8e1a-e6f73a7cd9ea")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2130,7 +238,7 @@
 			)
 			(fill no)
 			(layer "B.CrtYd")
-			(uuid "94072ab4-1ba0-408f-9c9b-4b3c7df47d7e")
+			(uuid "ab3874e1-ef69-44a1-9c87-b8efaf7f6f24")
 		)
 		(fp_circle
 			(center 0 0)
@@ -2141,26 +249,26 @@
 			)
 			(fill no)
 			(layer "B.Fab")
-			(uuid "5d2a80fc-382a-4c92-8c3e-a4d272c133a2")
+			(uuid "9f84d7c2-ed6a-4e56-a512-5affc1665e27")
 		)
 		(pad "1" smd circle
 			(at 0 0)
 			(size 4 4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(uuid "ba5c656e-3a10-4e6f-8c8f-0b436039b7bb")
+			(uuid "9314b720-0a5e-43f9-ae1c-6ca1b792fb23")
 		)
 		(embedded_fonts no)
 	)
 	(footprint "Wuerth_WA-SMSI_M1.6_BottomClosed"
 		(layer "B.Cu")
-		(uuid "d07f8df4-2d93-4058-b168-0afbbb3fbafe")
-		(at 383.512903 185.162903)
+		(uuid "2eefc6c6-34f4-4da5-ab67-7f67a2383b75")
+		(at 299.912903 209.162903)
 		(descr "Wuerth WA-SMSI M1.6 bottom closed SMT spacer, 3.3 mm OD, pad 4.0 mm, no hole")
-		(property "Reference" "ST12"
+		(property "Reference" "ST13"
 			(at 0 3 180)
 			(layer "B.SilkS")
 			(hide yes)
-			(uuid "55adb765-668c-4132-8bf6-9db61225b5c1")
+			(uuid "e15c171f-e800-4ab0-ab35-7ee0bea48018")
 			(effects
 				(font
 					(size 0.8 0.8)
@@ -2172,7 +280,7 @@
 		(property "Value" "97730506330R"
 			(at 0 -3 180)
 			(layer "B.Fab")
-			(uuid "d2a625a0-765b-46a9-aa86-6217a1864329")
+			(uuid "8c8845bb-b54a-4fed-9cbd-974863dc6c3d")
 			(effects
 				(font
 					(size 0.8 0.8)
@@ -2185,7 +293,7 @@
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "091696de-9750-441f-9e80-46501a1ddf87")
+			(uuid "5714ac04-6f3d-4e4c-8b03-359ab8e1ff40")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2197,7 +305,7 @@
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "63f7d0ea-2c6f-4e4a-953e-6f1171bf4c65")
+			(uuid "bf103b4b-df25-47ec-8f4d-c99837be54bc")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2216,7 +324,7 @@
 			)
 			(fill no)
 			(layer "B.CrtYd")
-			(uuid "558db1b7-11ce-41b0-a164-1e08e67102f8")
+			(uuid "6ac00f51-1485-4d0c-847a-c5d220360a34")
 		)
 		(fp_circle
 			(center 0 0)
@@ -2227,26 +335,26 @@
 			)
 			(fill no)
 			(layer "B.Fab")
-			(uuid "edceac49-f600-4674-ad0a-acef4435ea10")
+			(uuid "fcf5c8d3-2dc6-448f-9edd-72c62bf7673c")
 		)
 		(pad "1" smd circle
 			(at 0 0)
 			(size 4 4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(uuid "14cb0ef8-bfe0-4bdd-a6c7-e0625f8ce484")
+			(uuid "4cd6ace3-3d29-4a13-8b14-ee6b714233a2")
 		)
 		(embedded_fonts no)
 	)
 	(footprint "Wuerth_WA-SMSI_M1.6_BottomClosed"
 		(layer "B.Cu")
-		(uuid "e17e810b-a8f4-46d7-94a6-e2404719ab80")
-		(at 383.512903 209.162903)
+		(uuid "37825ab4-7a74-48b7-8602-d300286e96d1")
+		(at 572.913709 202)
 		(descr "Wuerth WA-SMSI M1.6 bottom closed SMT spacer, 3.3 mm OD, pad 4.0 mm, no hole")
-		(property "Reference" "ST14"
+		(property "Reference" "ST30"
 			(at 0 3 180)
 			(layer "B.SilkS")
 			(hide yes)
-			(uuid "79880ef6-c0f3-457e-85f2-d3fbfde380c7")
+			(uuid "0911538a-7e08-482b-9dcf-473302c2d992")
 			(effects
 				(font
 					(size 0.8 0.8)
@@ -2258,7 +366,7 @@
 		(property "Value" "97730506330R"
 			(at 0 -3 180)
 			(layer "B.Fab")
-			(uuid "3499ec71-981a-414c-9a9b-95ac5d5f5327")
+			(uuid "eac44708-917e-4c79-9421-9dec65561b44")
 			(effects
 				(font
 					(size 0.8 0.8)
@@ -2271,7 +379,7 @@
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "d0e621e9-cc57-44e5-95a0-ef593d20c194")
+			(uuid "e15a265d-915d-4aba-a161-43e15a5fe141")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2283,7 +391,7 @@
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "d0b78267-77c4-495d-82ee-476e8815357d")
+			(uuid "23187827-2ede-4756-af99-f46943253799")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2302,7 +410,7 @@
 			)
 			(fill no)
 			(layer "B.CrtYd")
-			(uuid "493f7681-0d8b-4c07-8065-8d3531411d4d")
+			(uuid "18f6469d-cacf-43de-bde2-8c0d48955ebe")
 		)
 		(fp_circle
 			(center 0 0)
@@ -2313,112 +421,26 @@
 			)
 			(fill no)
 			(layer "B.Fab")
-			(uuid "1f46e8d8-af4b-458c-8b9f-8d412940ad78")
+			(uuid "10bf712a-e067-4c33-aba2-c8325f423816")
 		)
 		(pad "1" smd circle
 			(at 0 0)
 			(size 4 4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(uuid "3f48aefb-19cf-4313-af80-2ad1aa110b75")
+			(uuid "edecddcc-c84c-44fe-8072-0be2722da1c3")
 		)
 		(embedded_fonts no)
 	)
 	(footprint "Wuerth_WA-SMSI_M1.6_BottomClosed"
 		(layer "B.Cu")
-		(uuid "e5aaced5-0a2c-4d8c-aae7-9037017fceb8")
-		(at 292.512903 185.162903)
-		(descr "Wuerth WA-SMSI M1.6 bottom closed SMT spacer, 3.3 mm OD, pad 4.0 mm, no hole")
-		(property "Reference" "ST8"
-			(at 0 3 180)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "4fda6b4a-d43f-4ea3-951d-0118d0302f21")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Value" "97730506330R"
-			(at 0 -3 180)
-			(layer "B.Fab")
-			(uuid "97517317-5dba-4036-9f40-7a845e8b599a")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "6a74668e-2b11-4850-a9d2-a361e7c7edd0")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "8a1aeee6-13d6-4440-be47-d35256fe5228")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 2.3 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.CrtYd")
-			(uuid "5056f90e-bca0-4813-97a6-bb4c4f5a96fc")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1.65 0)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.Fab")
-			(uuid "8fcd8e01-fd03-4bd4-8905-e6216d03032b")
-		)
-		(pad "1" smd circle
-			(at 0 0)
-			(size 4 4)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(uuid "22274463-8d2f-49f5-835d-27942eba3936")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "Wuerth_WA-SMSI_M1.6_BottomClosed"
-		(layer "B.Cu")
-		(uuid "ec0cf8b8-62cd-47e5-8331-035948e0bfce")
+		(uuid "37c31ffe-813e-4d7e-9767-fff3e694dd7a")
 		(at 109.170161 206.662903)
 		(descr "Wuerth WA-SMSI M1.6 bottom closed SMT spacer, 3.3 mm OD, pad 4.0 mm, no hole")
 		(property "Reference" "ST5"
 			(at 0 3 180)
 			(layer "B.SilkS")
 			(hide yes)
-			(uuid "0574f651-7d2e-4281-acce-c711e41d8666")
+			(uuid "3590c8f7-08d9-46f3-9cc7-55d4f1b3be09")
 			(effects
 				(font
 					(size 0.8 0.8)
@@ -2430,7 +452,7 @@
 		(property "Value" "97730506330R"
 			(at 0 -3 180)
 			(layer "B.Fab")
-			(uuid "a6c69bfd-4c0f-4593-9539-159a907c8da1")
+			(uuid "efd6587a-58b9-4c1e-a8be-673bf189dd6c")
 			(effects
 				(font
 					(size 0.8 0.8)
@@ -2443,7 +465,7 @@
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "84e385fb-8674-4f0e-b2ed-9f05276fa5a7")
+			(uuid "7a67907d-e624-418d-b62e-f4900ef4e40b")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2455,7 +477,7 @@
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "247e7f44-cad9-4e62-a20c-26263b10e27c")
+			(uuid "110bf5c0-b2aa-4503-888a-46e77ac955e4")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2474,7 +496,7 @@
 			)
 			(fill no)
 			(layer "B.CrtYd")
-			(uuid "b8698091-70d4-4019-a369-c77af107e410")
+			(uuid "18fa869e-5e2d-42e3-85a1-4bc97bda49cf")
 		)
 		(fp_circle
 			(center 0 0)
@@ -2485,26 +507,26 @@
 			)
 			(fill no)
 			(layer "B.Fab")
-			(uuid "17ba4776-2c27-40dd-8c08-4e8e375669d8")
+			(uuid "d942bcbb-9663-4c10-9287-8a6db179e581")
 		)
 		(pad "1" smd circle
 			(at 0 0)
 			(size 4 4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(uuid "5e74dff3-ac22-442f-a0c5-d0337474fd6d")
+			(uuid "3b98944e-e2eb-451c-9787-1c606385ec42")
 		)
 		(embedded_fonts no)
 	)
 	(footprint "Wuerth_WA-SMSI_M1.6_BottomClosed"
 		(layer "B.Cu")
-		(uuid "f85d65c2-317a-4ca8-a063-81d224cfd2f9")
-		(at 564 238.787096)
+		(uuid "38c3b78f-0aa4-4ced-90f8-0f7075097aaf")
+		(at 474.512903 185.162903)
 		(descr "Wuerth WA-SMSI M1.6 bottom closed SMT spacer, 3.3 mm OD, pad 4.0 mm, no hole")
-		(property "Reference" "ST28"
+		(property "Reference" "ST16"
 			(at 0 3 180)
 			(layer "B.SilkS")
 			(hide yes)
-			(uuid "a32cd2e0-0dcf-42b5-bf9f-7e70941e8ef7")
+			(uuid "9b828f15-7b86-4264-8010-965ddc993363")
 			(effects
 				(font
 					(size 0.8 0.8)
@@ -2516,7 +538,7 @@
 		(property "Value" "97730506330R"
 			(at 0 -3 180)
 			(layer "B.Fab")
-			(uuid "8e667574-8fc8-46b5-a69d-e7ff16b3002e")
+			(uuid "d0913686-7198-4835-8080-79d0136751f5")
 			(effects
 				(font
 					(size 0.8 0.8)
@@ -2529,7 +551,7 @@
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "6c554d06-097b-4ab9-9fa3-cbcdb9c5421d")
+			(uuid "cd6a7bad-4e9c-4d40-9830-a44d360548c9")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2541,7 +563,7 @@
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "a40d19a3-3e06-4b0e-bcf4-e04ca3713b28")
+			(uuid "fb7a3629-f57c-44b5-87bc-45f3a769c331")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2560,7 +582,7 @@
 			)
 			(fill no)
 			(layer "B.CrtYd")
-			(uuid "2364df63-645f-40b2-88b0-89a00695c7bd")
+			(uuid "6b7571f1-14cc-4a6b-a3a2-356836851d3a")
 		)
 		(fp_circle
 			(center 0 0)
@@ -2571,26 +593,628 @@
 			)
 			(fill no)
 			(layer "B.Fab")
-			(uuid "2c23b714-237f-4b7b-b1f6-b4a6315e86ad")
+			(uuid "4b5d2bac-1d48-40a3-86ac-e3a8b2f0e027")
 		)
 		(pad "1" smd circle
 			(at 0 0)
 			(size 4 4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(uuid "045a09d4-9571-43c7-b689-8c4f6550467a")
+			(uuid "2b24888f-106f-4853-a042-99015d81dc58")
 		)
 		(embedded_fonts no)
 	)
 	(footprint "Wuerth_WA-SMSI_M1.6_BottomClosed"
 		(layer "B.Cu")
-		(uuid "faf606a8-f96c-4086-81c4-948d30f9c692")
+		(uuid "3fa21dcd-7507-40bd-be2b-08eb0fa74db4")
+		(at 387.2 238.787096)
+		(descr "Wuerth WA-SMSI M1.6 bottom closed SMT spacer, 3.3 mm OD, pad 4.0 mm, no hole")
+		(property "Reference" "ST26"
+			(at 0 3 180)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "396d9e42-09dd-4668-a5b9-1e596b7864e9")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "97730506330R"
+			(at 0 -3 180)
+			(layer "B.Fab")
+			(uuid "67fdd022-3bfa-4843-b98f-7fe6ea1363ea")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "fa795e35-47b9-47f2-9d72-d05a37457099")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "c443b7f6-931f-4b0f-a6e5-52faef4e724e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 2.3 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "114e8aee-f0a6-4f79-988c-e53e5aefa90e")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1.65 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "5c65ce8e-94a6-42c3-ab3d-99c68737f720")
+		)
+		(pad "1" smd circle
+			(at 0 0)
+			(size 4 4)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(uuid "6cc56be9-8319-4f0b-8fa6-293e5a94c824")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "Wuerth_WA-SMSI_M1.6_BottomClosed"
+		(layer "B.Cu")
+		(uuid "453f59a6-a5a1-40cc-88ec-4651f0455b3c")
+		(at 127.195161 189.412903)
+		(descr "Wuerth WA-SMSI M1.6 bottom closed SMT spacer, 3.3 mm OD, pad 4.0 mm, no hole")
+		(property "Reference" "ST3"
+			(at 0 3 180)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "753bf6b2-f22e-43a8-8a4e-565f0ec176ae")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "97730506330R"
+			(at 0 -3 180)
+			(layer "B.Fab")
+			(uuid "c0de7830-36e2-44a6-a33e-3a9155a6bfa0")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "526ee14b-e718-4af3-968e-7c0a0d79276a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "af9d6389-0add-4a10-8d25-a05ab850d846")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 2.3 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "657b0669-6240-49b9-9fb3-1f567b52a0e5")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1.65 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "6ba46d13-375e-4823-97e6-0a5874e24b8a")
+		)
+		(pad "1" smd circle
+			(at 0 0)
+			(size 4 4)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(uuid "562d83c1-3f87-4991-badf-ef2ef2de5694")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "Wuerth_WA-SMSI_M1.6_BottomClosed"
+		(layer "B.Cu")
+		(uuid "5357867f-63cb-4301-a2d7-3141cda885a9")
+		(at 383.512903 209.162903)
+		(descr "Wuerth WA-SMSI M1.6 bottom closed SMT spacer, 3.3 mm OD, pad 4.0 mm, no hole")
+		(property "Reference" "ST14"
+			(at 0 3 180)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "725da2ff-4907-4e0c-bbe5-480d063d0a0b")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "97730506330R"
+			(at 0 -3 180)
+			(layer "B.Fab")
+			(uuid "4fcb5fd8-1687-483c-888c-689cd9c72a69")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "20501a15-71c8-4509-aeb7-a758c53ce3d0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "e6dd7d1d-ca51-4052-9136-25eee43594ba")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 2.3 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "3f61a6ac-1290-42d7-aa3c-d1dac2a434f1")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1.65 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "f7a21fb2-344d-4c69-b167-bbd99349d017")
+		)
+		(pad "1" smd circle
+			(at 0 0)
+			(size 4 4)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(uuid "9ba28b9e-9d94-40e3-a44f-f5f6367b88e1")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "Wuerth_WA-SMSI_M1.6_BottomClosed"
+		(layer "B.Cu")
+		(uuid "5617e770-1cb3-487e-878b-507fa4e06243")
+		(at 383.512903 185.162903)
+		(descr "Wuerth WA-SMSI M1.6 bottom closed SMT spacer, 3.3 mm OD, pad 4.0 mm, no hole")
+		(property "Reference" "ST12"
+			(at 0 3 180)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "cc35a40d-22a2-40ae-874f-a65b85a6c17d")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "97730506330R"
+			(at 0 -3 180)
+			(layer "B.Fab")
+			(uuid "1c17bff8-2809-42c5-ada3-5a81db9d8869")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "fc00ed9b-fa2e-41b7-a179-8070ce17939a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "6a8f369f-b553-46da-b22b-516acb4ff088")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 2.3 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "f63ae079-4dc2-4e6b-8f39-9e4f0b94e693")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1.65 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "74cd2033-0a8a-49fb-a258-aea2e70bd6ab")
+		)
+		(pad "1" smd circle
+			(at 0 0)
+			(size 4 4)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(uuid "76ec1707-b84f-4990-b997-045b73ce58ae")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "Wuerth_WA-SMSI_M1.6_BottomClosed"
+		(layer "B.Cu")
+		(uuid "57ba37df-682f-4b9c-8190-19fabfbfd0c9")
+		(at 296.2 238.787096)
+		(descr "Wuerth WA-SMSI M1.6 bottom closed SMT spacer, 3.3 mm OD, pad 4.0 mm, no hole")
+		(property "Reference" "ST25"
+			(at 0 3 180)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "e8ce0bed-c506-4aae-9a48-43d57fc3c208")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "97730506330R"
+			(at 0 -3 180)
+			(layer "B.Fab")
+			(uuid "1b76f613-4f6a-4c2f-a1b9-9e51f8cfda6c")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "ca8e61a2-f7a1-462b-93aa-b89e43986fe2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "bf8dfb6e-ae6b-4ac8-8f65-b2c8977e8292")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 2.3 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "19cef33f-c0e6-44ec-8464-d09d459e2784")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1.65 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "2a45488e-2f60-42bf-8e26-93dc3ffbc3c3")
+		)
+		(pad "1" smd circle
+			(at 0 0)
+			(size 4 4)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(uuid "476b3e4b-756a-4853-a0ba-a38bd716413c")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "Wuerth_WA-SMSI_M1.6_BottomClosed"
+		(layer "B.Cu")
+		(uuid "6d43f781-c207-46df-84f7-992051bd21b6")
+		(at 565.512903 209.162903)
+		(descr "Wuerth WA-SMSI M1.6 bottom closed SMT spacer, 3.3 mm OD, pad 4.0 mm, no hole")
+		(property "Reference" "ST22"
+			(at 0 3 180)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "c1fc42f4-06d1-485c-8382-38bcc5ca0a7e")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "97730506330R"
+			(at 0 -3 180)
+			(layer "B.Fab")
+			(uuid "845d412e-9a78-427b-a4d2-80d3f2eef068")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "3971ae32-d4cb-4000-a5fd-9f187f3a4ff9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "598d6146-d3a8-460a-91e9-3c402d80b80f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 2.3 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "e7fdcb3c-2d7b-4b8b-96b2-c4e74a9eeb02")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1.65 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "e5f3eea0-3fb5-4806-a5c3-68de087bb595")
+		)
+		(pad "1" smd circle
+			(at 0 0)
+			(size 4 4)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(uuid "df75127b-b379-41df-8c5f-2db6cb2ce936")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "Wuerth_WA-SMSI_M1.6_BottomClosed"
+		(layer "B.Cu")
+		(uuid "7667fc0c-e949-4ff7-8d6f-39789780fe88")
+		(at 481.912903 209.162903)
+		(descr "Wuerth WA-SMSI M1.6 bottom closed SMT spacer, 3.3 mm OD, pad 4.0 mm, no hole")
+		(property "Reference" "ST21"
+			(at 0 3 180)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "13888692-40b6-4505-bae9-63a5a04e5db9")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "97730506330R"
+			(at 0 -3 180)
+			(layer "B.Fab")
+			(uuid "8aa59f81-527c-4d9c-a9b3-c064ed688caf")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "f82aeea0-8d75-4b68-981a-bf772892fed8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "e1ce3ee8-1fb5-43bc-8dec-f1baf5985274")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 2.3 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "95befd07-2471-42ee-b4fc-8ea2f7026555")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1.65 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "f06b0206-0f1f-4d57-b716-e15924626115")
+		)
+		(pad "1" smd circle
+			(at 0 0)
+			(size 4 4)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(uuid "b953c8db-cbf7-48cc-9281-8c2f42966967")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "Wuerth_WA-SMSI_M1.6_BottomClosed"
+		(layer "B.Cu")
+		(uuid "7826ae5f-b0b4-44a7-8752-48d5f0d6a4a9")
 		(at 481.912903 185.162903)
 		(descr "Wuerth WA-SMSI M1.6 bottom closed SMT spacer, 3.3 mm OD, pad 4.0 mm, no hole")
 		(property "Reference" "ST19"
 			(at 0 3 180)
 			(layer "B.SilkS")
 			(hide yes)
-			(uuid "5c4a1f44-d0e5-4c04-803e-ab08042bf385")
+			(uuid "61f1887f-1081-4743-bcd1-630d2346d59a")
 			(effects
 				(font
 					(size 0.8 0.8)
@@ -2602,7 +1226,7 @@
 		(property "Value" "97730506330R"
 			(at 0 -3 180)
 			(layer "B.Fab")
-			(uuid "8c1b2efb-af04-4d5a-966f-617f097605b1")
+			(uuid "5daa1527-9b33-48fb-87c3-e735e12cd5a2")
 			(effects
 				(font
 					(size 0.8 0.8)
@@ -2615,7 +1239,7 @@
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "4a7abae2-102b-4e45-b934-74f4f83b91b2")
+			(uuid "004614c7-b222-4618-b72e-1e9524b057f2")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2627,7 +1251,7 @@
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "1e6c39dc-29cb-4ffa-ac17-633b73654f25")
+			(uuid "48a56247-1e12-48d5-9812-b8b5f97546a5")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2646,7 +1270,7 @@
 			)
 			(fill no)
 			(layer "B.CrtYd")
-			(uuid "82ce3b72-8fb8-472c-9f59-444dff819b71")
+			(uuid "563e07b3-7152-470c-976c-518d0efbd4bd")
 		)
 		(fp_circle
 			(center 0 0)
@@ -2657,13 +1281,1389 @@
 			)
 			(fill no)
 			(layer "B.Fab")
-			(uuid "1f50707b-e958-4ab0-b6d6-77fcd5bbbbae")
+			(uuid "ee5cea65-6774-46b6-843f-7dfcd4db3e6a")
 		)
 		(pad "1" smd circle
 			(at 0 0)
 			(size 4 4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(uuid "3f746cda-e940-4c42-90e4-75ce50d3ab2f")
+			(uuid "7f73f396-487d-46a9-b43d-692230934844")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "Wuerth_WA-SMSI_M1.6_BottomClosed"
+		(layer "B.Cu")
+		(uuid "7bcbbb31-2a03-40eb-89c7-c5638f34cd98")
+		(at 200.470161 206.662903)
+		(descr "Wuerth WA-SMSI M1.6 bottom closed SMT spacer, 3.3 mm OD, pad 4.0 mm, no hole")
+		(property "Reference" "ST6"
+			(at 0 3 180)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "5afdc25e-1db1-4a91-9290-49e0058a0804")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "97730506330R"
+			(at 0 -3 180)
+			(layer "B.Fab")
+			(uuid "b693a5e7-f3a9-46e4-bd08-8002f2769fac")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "cd226189-b275-4904-8e04-172a2db48c92")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "5f3b6963-8ecf-451a-837a-1d5680d82fe4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 2.3 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "e2c65e1f-11fb-4b12-af66-eeb34a429583")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1.65 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "c20a44fe-3ff2-4c5a-a13f-5d09b7c403f3")
+		)
+		(pad "1" smd circle
+			(at 0 0)
+			(size 4 4)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(uuid "7716ad3a-9d30-4aee-a248-22b895cfe9d6")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "Wuerth_WA-SMSI_M1.6_BottomClosed"
+		(layer "B.Cu")
+		(uuid "7d2bfd6c-1530-48e5-ade1-d4eec51f2c73")
+		(at 390.912903 209.162903)
+		(descr "Wuerth WA-SMSI M1.6 bottom closed SMT spacer, 3.3 mm OD, pad 4.0 mm, no hole")
+		(property "Reference" "ST17"
+			(at 0 3 180)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "5c375dc1-626e-4762-9408-af1314d354af")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "97730506330R"
+			(at 0 -3 180)
+			(layer "B.Fab")
+			(uuid "130d7740-2510-4308-b696-893933efa3f0")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "b79f1601-97e4-497e-9877-cbde3341d995")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "f4e7d6ad-3203-4922-b724-639a88fadff5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 2.3 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "4430944e-dbc0-4526-b64a-3ffd33581153")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1.65 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "bdd76450-4031-4c57-bfe0-1600aafa2d75")
+		)
+		(pad "1" smd circle
+			(at 0 0)
+			(size 4 4)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(uuid "4b717237-f5b2-40e3-94fc-26bd91eca9b1")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "Wuerth_WA-SMSI_M1.6_BottomClosed"
+		(layer "B.Cu")
+		(uuid "85cd7efa-f0da-495b-ac9a-69df22a1b16e")
+		(at 299.912903 185.162903)
+		(descr "Wuerth WA-SMSI M1.6 bottom closed SMT spacer, 3.3 mm OD, pad 4.0 mm, no hole")
+		(property "Reference" "ST11"
+			(at 0 3 180)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "e12a4d7c-5741-4334-a3cb-73438c8de73d")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "97730506330R"
+			(at 0 -3 180)
+			(layer "B.Fab")
+			(uuid "66fad47c-992d-431e-b319-0c9a75b5590c")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "2c3e90c9-678f-446e-bfec-40f9de2a49d6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "530f29f6-8fb2-4122-8750-22da7e64c6eb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 2.3 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "e6bf9fd8-cb09-49d3-ad08-043df51e45af")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1.65 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "89241efb-cfe7-40e4-8f70-9552e5abb206")
+		)
+		(pad "1" smd circle
+			(at 0 0)
+			(size 4 4)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(uuid "b9bee7d7-3a3b-4ff7-a87d-72f05dd19b37")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "Wuerth_WA-SMSI_M1.6_BottomClosed"
+		(layer "B.Cu")
+		(uuid "880a81c5-25ec-4795-803d-f2106121da14")
+		(at 184.345161 189.412903)
+		(descr "Wuerth WA-SMSI M1.6 bottom closed SMT spacer, 3.3 mm OD, pad 4.0 mm, no hole")
+		(property "Reference" "ST4"
+			(at 0 3 180)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "423c6fbd-a6f3-4a10-80da-d4595835bbff")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "97730506330R"
+			(at 0 -3 180)
+			(layer "B.Fab")
+			(uuid "3ec8ddf8-b88a-42be-bf7d-75eadf790a92")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "1be21303-b35a-4c71-afa7-2759efd97e2f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "22eea657-6e0d-4a2b-9285-24ed48407c79")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 2.3 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "1182541b-4bae-4641-b16c-49ff9dbcad27")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1.65 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "908c8f31-76b3-4e4d-b2b4-f7f4b8eced2f")
+		)
+		(pad "1" smd circle
+			(at 0 0)
+			(size 4 4)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(uuid "cca0848a-1d98-40df-a8f2-ec17415cfca1")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "Wuerth_WA-SMSI_M1.6_BottomClosed"
+		(layer "B.Cu")
+		(uuid "9442c735-67ca-4af5-82f8-ee635f49563a")
+		(at 202 238.787096)
+		(descr "Wuerth WA-SMSI M1.6 bottom closed SMT spacer, 3.3 mm OD, pad 4.0 mm, no hole")
+		(property "Reference" "ST24"
+			(at 0 3 180)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "48953bcd-b0b5-4eec-977e-708f8ab75e0f")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "97730506330R"
+			(at 0 -3 180)
+			(layer "B.Fab")
+			(uuid "09f9b7ba-e622-44d6-83f9-6e0027470a82")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "56501b0e-3500-44ea-b51c-f1bf81376481")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "719a5c2b-48a9-4eab-95a6-97bcc1d80182")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 2.3 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "90d8c28b-ace5-4c69-aef5-48e0802863db")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1.65 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "41f9a8ea-4a7c-43e6-ae6b-cc739fcc62e8")
+		)
+		(pad "1" smd circle
+			(at 0 0)
+			(size 4 4)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(uuid "079a3389-6952-481e-8ac1-259dcadef308")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "Wuerth_WA-SMSI_M1.6_BottomClosed"
+		(layer "B.Cu")
+		(uuid "a3e5bc25-ee5f-40ec-b8dd-f2b87a27d7e3")
+		(at 572.913709 182)
+		(descr "Wuerth WA-SMSI M1.6 bottom closed SMT spacer, 3.3 mm OD, pad 4.0 mm, no hole")
+		(property "Reference" "ST29"
+			(at 0 3 180)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "ff5ac2dd-abe6-4426-a58e-445a7b89173d")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "97730506330R"
+			(at 0 -3 180)
+			(layer "B.Fab")
+			(uuid "dbdd3d86-7b55-4c8c-9a95-2fc7ca784145")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "77801007-9b5c-42c4-b943-f1dfef3742e7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "a6be49df-8e17-4dab-b2aa-95440f010c23")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 2.3 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "f085d3bf-e71e-47ad-83f8-0072a7b42783")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1.65 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "34c1c593-ab20-43b2-97b7-2aa4bb7eb757")
+		)
+		(pad "1" smd circle
+			(at 0 0)
+			(size 4 4)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(uuid "307458c8-b8a6-4894-aed4-bc8ca0123f4a")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "Wuerth_WA-SMSI_M1.6_BottomClosed"
+		(layer "B.Cu")
+		(uuid "af104c6e-b6a7-49d8-b529-afb56477e1a9")
+		(at 478.2 238.787096)
+		(descr "Wuerth WA-SMSI M1.6 bottom closed SMT spacer, 3.3 mm OD, pad 4.0 mm, no hole")
+		(property "Reference" "ST27"
+			(at 0 3 180)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "ef7c8d5c-38a1-40c8-9078-e16e773cc6ef")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "97730506330R"
+			(at 0 -3 180)
+			(layer "B.Fab")
+			(uuid "d341b543-edab-46b6-ae28-7a1d8fda6f13")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "41b2e50f-0eae-460d-87d5-8b42948673f5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "8dd5faf4-dd83-42b2-a3d8-365af0694fc1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 2.3 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "6b7bc773-922f-4b03-b284-b3519fe5e64b")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1.65 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "fbc6ff82-6d83-43ab-baf6-c49b0a475240")
+		)
+		(pad "1" smd circle
+			(at 0 0)
+			(size 4 4)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(uuid "3ea91701-ac5b-403f-a7b6-6ccd3e51f3c0")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "Wuerth_WA-SMSI_M1.6_BottomClosed"
+		(layer "B.Cu")
+		(uuid "b040b990-a087-4f75-bb78-ed4bbee02e8e")
+		(at 208.912903 185.162903)
+		(descr "Wuerth WA-SMSI M1.6 bottom closed SMT spacer, 3.3 mm OD, pad 4.0 mm, no hole")
+		(property "Reference" "ST7"
+			(at 0 3 180)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "170c697f-0bf1-4c8d-a196-57080a179351")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "97730506330R"
+			(at 0 -3 180)
+			(layer "B.Fab")
+			(uuid "2f74acc8-36c8-4e3c-903c-f7a43da8687d")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "44b2c455-ae7b-4b52-baf3-8227507612a7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "40e831a4-6b8b-4993-9d69-2d4d464447ba")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 2.3 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "48b9905f-0757-4dd6-84a0-de7e09558fb0")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1.65 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "ff227e15-664f-4801-b856-9ddf7aa5c3e2")
+		)
+		(pad "1" smd circle
+			(at 0 0)
+			(size 4 4)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(uuid "d5859637-d245-4be1-b11f-f7e136a22b1b")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "Wuerth_WA-SMSI_M1.6_BottomClosed"
+		(layer "B.Cu")
+		(uuid "b4afe0c0-6152-4dc1-a697-2a8a273f9460")
+		(at 208.912903 209.162903)
+		(descr "Wuerth WA-SMSI M1.6 bottom closed SMT spacer, 3.3 mm OD, pad 4.0 mm, no hole")
+		(property "Reference" "ST9"
+			(at 0 3 180)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "60bcbd53-59fd-49d6-8466-04c46fccb035")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "97730506330R"
+			(at 0 -3 180)
+			(layer "B.Fab")
+			(uuid "1ed41089-dc19-443d-8be3-5b6097cb3be7")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "7f4bd136-0c7c-459c-87dc-399215de2b45")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "74cbaf2c-c021-4cc7-b3e9-c8b8355cfcfa")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 2.3 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "90671fa3-119d-4c64-a3cb-8153266a71ac")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1.65 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "9c8a6306-a1fc-4d3b-99be-7aec2251dad0")
+		)
+		(pad "1" smd circle
+			(at 0 0)
+			(size 4 4)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(uuid "16183b8c-a4e8-453f-8937-d97292d6ba3d")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "Wuerth_WA-SMSI_M1.6_BottomClosed"
+		(layer "B.Cu")
+		(uuid "ba8008cc-df82-46f5-b85f-effc2bd4d533")
+		(at 564 238.787096)
+		(descr "Wuerth WA-SMSI M1.6 bottom closed SMT spacer, 3.3 mm OD, pad 4.0 mm, no hole")
+		(property "Reference" "ST28"
+			(at 0 3 180)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "b7693e60-482d-4e89-90ff-a8d5c730b37a")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "97730506330R"
+			(at 0 -3 180)
+			(layer "B.Fab")
+			(uuid "4fa9637b-bc47-4c3a-b59f-64a56dd94cec")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "b17d14bd-549e-4c18-a62a-9582fbf89e5e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "60b4f740-9a25-4f48-930e-3670901fd2b3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 2.3 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "7f383522-d5b7-4a9a-bd43-b555b0ecf822")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1.65 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "4dac17c6-f4d2-4f9d-b5b9-279d1718a327")
+		)
+		(pad "1" smd circle
+			(at 0 0)
+			(size 4 4)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(uuid "13fa1709-2ec6-444c-95e9-79bea5e028f9")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "Wuerth_WA-SMSI_M1.6_BottomClosed"
+		(layer "B.Cu")
+		(uuid "c61612e4-741e-40aa-a405-67252c0580e6")
+		(at 128.670161 108.662903)
+		(descr "Wuerth WA-SMSI M1.6 bottom closed SMT spacer, 3.3 mm OD, pad 4.0 mm, no hole")
+		(property "Reference" "ST1"
+			(at 0 3 180)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "9a2d0e2b-0a3c-431a-9c7a-27e890d2e75b")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "97730506330R"
+			(at 0 -3 180)
+			(layer "B.Fab")
+			(uuid "b07e9330-225d-48f3-8f9d-c1bfc0452fad")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "f340f5c0-0f50-4230-b262-0cee6a7cd71c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "ebfb952a-1bc2-4664-9f0d-02b7cf90d8de")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 2.3 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "19cab77d-a9be-4ac9-88c6-8306cc6af589")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1.65 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "c6966362-4d99-4305-9e05-320c1b67a768")
+		)
+		(pad "1" smd circle
+			(at 0 0)
+			(size 4 4)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(uuid "5761ee88-5f44-4ea4-9523-5f2313e6fe3a")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "Wuerth_WA-SMSI_M1.6_BottomClosed"
+		(layer "B.Cu")
+		(uuid "cc3c80ac-0766-475b-9284-ea6deb4b9c6f")
+		(at 474.512903 209.162903)
+		(descr "Wuerth WA-SMSI M1.6 bottom closed SMT spacer, 3.3 mm OD, pad 4.0 mm, no hole")
+		(property "Reference" "ST18"
+			(at 0 3 180)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "ee3f5734-a42d-4dc1-b1b9-c0dfdd508db1")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "97730506330R"
+			(at 0 -3 180)
+			(layer "B.Fab")
+			(uuid "9e7ee401-267c-42c8-9a71-c68e2ac3d8b9")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "042b6aeb-ff8b-4d51-b477-2858cad92080")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "69365581-3695-4529-aac7-574a636e6f9a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 2.3 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "9ab5123e-9ffb-46d2-9905-b70b242539ef")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1.65 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "e50093de-f1f1-42b2-bccf-da9d4e43b374")
+		)
+		(pad "1" smd circle
+			(at 0 0)
+			(size 4 4)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(uuid "2808418e-a5db-4699-a829-ead9d7df8ad4")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "Wuerth_WA-SMSI_M1.6_BottomClosed"
+		(layer "B.Cu")
+		(uuid "cd396974-7eb7-4717-84e5-4836f8da3834")
+		(at 565.512903 185.162903)
+		(descr "Wuerth WA-SMSI M1.6 bottom closed SMT spacer, 3.3 mm OD, pad 4.0 mm, no hole")
+		(property "Reference" "ST20"
+			(at 0 3 180)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "46ad7b81-8e94-493c-9bc4-1563d3bc0704")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "97730506330R"
+			(at 0 -3 180)
+			(layer "B.Fab")
+			(uuid "1c163baa-35a8-4be7-9d57-da29afb37875")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "267e0f9f-9b98-435a-924c-0cf4eb8b23ee")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "833cc35d-fab4-4e1c-b9b1-8d62b6e0e82e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 2.3 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "82af9da1-6a2a-435e-9b2f-008bf6cc8b29")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1.65 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "d4bad234-880f-429b-afae-0a83cb77d520")
+		)
+		(pad "1" smd circle
+			(at 0 0)
+			(size 4 4)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(uuid "5dfc9f91-4cb0-466b-ac1d-ade64d19e4a4")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "Wuerth_WA-SMSI_M1.6_BottomClosed"
+		(layer "B.Cu")
+		(uuid "d2919707-9539-4628-8674-d60e06629f43")
+		(at 292.512903 209.162903)
+		(descr "Wuerth WA-SMSI M1.6 bottom closed SMT spacer, 3.3 mm OD, pad 4.0 mm, no hole")
+		(property "Reference" "ST10"
+			(at 0 3 180)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "719dc89b-b6b0-4e76-8f7b-b5d4442abd08")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "97730506330R"
+			(at 0 -3 180)
+			(layer "B.Fab")
+			(uuid "db52678d-e996-40cb-9a34-6d636fa96a88")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "b42fd826-015a-479d-9185-f545c33b2e4c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "0e79e889-5d47-4b33-bc41-a91e2aa657ce")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 2.3 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "e3d7accc-6afa-4fef-ac10-f74ef1255a9f")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1.65 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "8bafc5a8-3724-42c8-badf-e63651099196")
+		)
+		(pad "1" smd circle
+			(at 0 0)
+			(size 4 4)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(uuid "385c9516-3220-4604-a3e5-82838cac0060")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "Wuerth_WA-SMSI_M1.6_BottomClosed"
+		(layer "B.Cu")
+		(uuid "e323c2c7-d805-4fbe-989f-5210a097910b")
+		(at 190.670161 108.662903)
+		(descr "Wuerth WA-SMSI M1.6 bottom closed SMT spacer, 3.3 mm OD, pad 4.0 mm, no hole")
+		(property "Reference" "ST2"
+			(at 0 3 180)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "0b5053bd-ff15-4cac-b1ac-54eca7cde9a8")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "97730506330R"
+			(at 0 -3 180)
+			(layer "B.Fab")
+			(uuid "531c6223-48bd-445a-ba66-6e5def21ab94")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "bc5d618a-dc0f-474f-bc2d-b8887bd434ce")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "797452ff-545c-4ecf-93cc-d30e4a1c2c99")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 2.3 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "ba852cd5-1e74-49ee-9357-50a1c743b748")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1.65 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "fe809eb4-5c4c-498e-ae0a-845c2c170f09")
+		)
+		(pad "1" smd circle
+			(at 0 0)
+			(size 4 4)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(uuid "295d81d1-afd7-4942-b466-04ee95b0062f")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "Wuerth_WA-SMSI_M1.6_BottomClosed"
+		(layer "B.Cu")
+		(uuid "f898546a-37fa-4504-b37c-195a01558e29")
+		(at 292.512903 185.162903)
+		(descr "Wuerth WA-SMSI M1.6 bottom closed SMT spacer, 3.3 mm OD, pad 4.0 mm, no hole")
+		(property "Reference" "ST8"
+			(at 0 3 180)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "b78c455e-15ff-4098-83cf-bf766a8c6761")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "97730506330R"
+			(at 0 -3 180)
+			(layer "B.Fab")
+			(uuid "e1563bde-0f73-4503-a7b8-7d1dc89f21bf")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "e1aa63f8-70eb-4da1-8637-888106099798")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "b6673574-49e5-4103-8544-1fa823bad843")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 2.3 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "ec825d86-c6de-4cef-8921-c13fc2c915c0")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1.65 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "1f5afcfe-2279-4c7d-ac7e-9e0a49250bef")
+		)
+		(pad "1" smd circle
+			(at 0 0)
+			(size 4 4)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(uuid "60c5e578-bbb5-46d6-8771-d6391386f984")
 		)
 		(embedded_fonts no)
 	)
@@ -2677,7 +2677,7 @@
 		)
 		(fill yes)
 		(layer "F.SilkS")
-		(uuid "530886c0-61ea-4df7-9890-9fb8bfda2989")
+		(uuid "dc38b64a-db50-4a13-b803-f1d75635dcc5")
 	)
 	(gr_poly
 		(pts
@@ -2689,7 +2689,7 @@
 		)
 		(fill yes)
 		(layer "F.SilkS")
-		(uuid "c21be287-79f1-48ca-80cc-fe1cab19ac86")
+		(uuid "064620eb-f11d-4264-986d-973d454dd377")
 	)
 	(gr_poly
 		(pts
@@ -2701,7 +2701,7 @@
 		)
 		(fill yes)
 		(layer "F.SilkS")
-		(uuid "aef38ddb-5b51-4e41-bd08-8df1a8e82f1d")
+		(uuid "2a3b7e97-7645-4dfe-8da8-166d84895081")
 	)
 	(gr_poly
 		(pts
@@ -2713,7 +2713,7 @@
 		)
 		(fill yes)
 		(layer "F.SilkS")
-		(uuid "cadc3893-a551-4f0a-ac30-2882efeb0f9a")
+		(uuid "704c3179-da38-4584-b2e9-7451b99702c8")
 	)
 	(gr_poly
 		(pts
@@ -2725,7 +2725,7 @@
 		)
 		(fill yes)
 		(layer "F.SilkS")
-		(uuid "8429b0d8-2c6b-4300-9e15-a5a1c99ba1de")
+		(uuid "20bd3cb6-fe5e-41eb-82d7-80dced19a746")
 	)
 	(gr_poly
 		(pts
@@ -2737,7 +2737,7 @@
 		)
 		(fill yes)
 		(layer "F.SilkS")
-		(uuid "4324ee6b-9358-43a2-a954-6e966c3dedca")
+		(uuid "d3145744-06ae-46be-8b17-00d66fc21838")
 	)
 	(gr_poly
 		(pts
@@ -2749,7 +2749,7 @@
 		)
 		(fill yes)
 		(layer "F.SilkS")
-		(uuid "e2ff7ca7-b9b6-430a-851d-aa10c506fc37")
+		(uuid "4d588910-38c2-4cf0-9c9f-ec9305229dd9")
 	)
 	(gr_poly
 		(pts
@@ -2761,7 +2761,7 @@
 		)
 		(fill yes)
 		(layer "F.SilkS")
-		(uuid "09c7b27c-f2e6-4631-b83b-0121201a1869")
+		(uuid "31e6ea67-1572-4ae4-ab18-57664b04bb3e")
 	)
 	(gr_arc
 		(start 100 103.687096)
@@ -2772,7 +2772,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "9e9b8647-9bdd-41ae-a63a-686c52c55138")
+		(uuid "f6575ce6-5d6a-424c-9e25-21e280b5d58d")
 	)
 	(gr_line
 		(start 100 244.724193)
@@ -2782,7 +2782,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "b8f985ed-b117-44d5-9d50-fb85e32f5d22")
+		(uuid "b5ad8a45-32fd-4089-9369-5ac6ee8a89bd")
 	)
 	(gr_line
 		(start 103.687096 100)
@@ -2792,7 +2792,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "ca325327-ae2e-4c6b-a309-469da4a5e0e9")
+		(uuid "c220bbf7-ee24-426c-8bbc-2dc786935a87")
 	)
 	(gr_arc
 		(start 103.687096 248.41129)
@@ -2803,7 +2803,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "89205416-167d-4fce-ba57-fcce437ae07b")
+		(uuid "f7ca8026-ad0b-4259-8022-1da04c7e368d")
 	)
 	(gr_arc
 		(start 107.670161 212.216129)
@@ -2814,7 +2814,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "adaad1fb-b5f7-4c8f-90ee-788e7b479e7e")
+		(uuid "f6c8262d-9246-4dd9-addd-99e5d5693b0d")
 	)
 	(gr_line
 		(start 107.670161 230.216129)
@@ -2824,7 +2824,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "77c675eb-0691-4a3b-936b-552ac9f90ff4")
+		(uuid "57139097-cc10-486c-b46a-bee5de260ee6")
 	)
 	(gr_line
 		(start 108.670161 211.216129)
@@ -2834,7 +2834,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "e3ba8587-b2bc-4f9b-b5a0-fb9f3c7a8385")
+		(uuid "9a5c5719-6639-48af-9237-08b54b8ea386")
 	)
 	(gr_arc
 		(start 108.670161 231.216129)
@@ -2845,7 +2845,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "2621b315-1385-43c7-857e-ef058c34cc13")
+		(uuid "37f9b055-8b83-4e45-8dca-1f8731fce470")
 	)
 	(gr_arc
 		(start 112.170161 159.527016)
@@ -2856,7 +2856,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "131a2069-6f09-4574-91f6-181f991c1bd7")
+		(uuid "79e8aa50-9444-45e8-9e5d-4bd936d2c4fe")
 	)
 	(gr_line
 		(start 112.170161 169.527016)
@@ -2866,7 +2866,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "45238a89-d29c-4387-a787-b07a7367e3a6")
+		(uuid "fadb9390-e40f-4129-9011-a0eebcf630e4")
 	)
 	(gr_arc
 		(start 112.170161 176.118951)
@@ -2877,7 +2877,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "7e3bed8a-fa3b-4846-bf6f-3618a5885364")
+		(uuid "d66a781e-fb8f-44bf-81df-ab09f201e6d1")
 	)
 	(gr_line
 		(start 112.170161 186.118951)
@@ -2887,7 +2887,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "eca4e2be-db64-4c1d-9e20-c0b323bb879b")
+		(uuid "1459cf11-f899-4d69-b526-6096de8089e3")
 	)
 	(gr_arc
 		(start 112.170161 192.710887)
@@ -2898,7 +2898,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "cf4548e0-29cb-42f3-b433-05588ba32ce1")
+		(uuid "68336797-d195-464e-8fcf-af3bc084245d")
 	)
 	(gr_line
 		(start 112.170161 202.710887)
@@ -2908,7 +2908,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "26742810-1672-4623-b021-6b3f44e009f0")
+		(uuid "014a502c-0c87-4728-bb83-e1ae289d6be3")
 	)
 	(gr_line
 		(start 112.670161 159.027016)
@@ -2918,7 +2918,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "ba0af076-97f2-442f-9fb4-48f8e959040c")
+		(uuid "c88a9791-1831-42e3-aee9-7f90bad60841")
 	)
 	(gr_arc
 		(start 112.670161 170.027016)
@@ -2929,7 +2929,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "8ea29deb-4af8-44db-a63c-7069c5cbeb08")
+		(uuid "c88ee4b9-6f42-4434-bc8a-965892ef3565")
 	)
 	(gr_line
 		(start 112.670161 175.618951)
@@ -2939,7 +2939,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "d70e4ba4-1d40-43d7-8c9c-a32c24c63049")
+		(uuid "1c62b2d3-2138-427a-8ae0-e1b891f3ab25")
 	)
 	(gr_arc
 		(start 112.670161 186.618951)
@@ -2950,7 +2950,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "9a9b8d8c-749a-40c8-941b-bf204a295db6")
+		(uuid "a155557f-92c9-4eb2-bce0-83bbb0ca46f0")
 	)
 	(gr_line
 		(start 112.670161 192.210887)
@@ -2960,7 +2960,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "f7b56891-23f7-4a84-aaba-ca596907957a")
+		(uuid "dcd87355-d496-4392-a508-b47087485721")
 	)
 	(gr_arc
 		(start 112.670161 203.210887)
@@ -2971,7 +2971,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "4f77466e-87e8-414d-8b28-b261687781f9")
+		(uuid "08f673ef-7394-4b9a-ac88-82c2d8b209d8")
 	)
 	(gr_arc
 		(start 122.670161 159.027016)
@@ -2982,7 +2982,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "f79c94e0-2756-4e7e-83d0-a1d512ee23be")
+		(uuid "f049100c-5686-40f8-be42-b4281e352b77")
 	)
 	(gr_line
 		(start 122.670161 170.027016)
@@ -2992,7 +2992,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "b540d739-38b3-4523-9a5c-a9da1498a60a")
+		(uuid "61e281f1-b288-45d7-afea-4d4876cb108e")
 	)
 	(gr_arc
 		(start 122.670161 175.618951)
@@ -3003,7 +3003,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "06f567ee-061a-4584-b177-a0bfa5d7bbaa")
+		(uuid "3c5ac62f-4f47-4ea3-b6d8-77d00155192e")
 	)
 	(gr_line
 		(start 122.670161 186.618951)
@@ -3013,7 +3013,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "5286eae0-687d-426c-b7a0-531dae125351")
+		(uuid "38251dc0-b089-41bb-b1ca-152d54ff98e9")
 	)
 	(gr_arc
 		(start 122.670161 192.210887)
@@ -3024,7 +3024,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "30b229fb-f9bc-4e89-a1d8-f31c293affb7")
+		(uuid "da79aead-7168-4698-9414-85da2b85fce9")
 	)
 	(gr_line
 		(start 122.670161 203.210887)
@@ -3034,7 +3034,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "87b31875-1998-4165-a1bb-c63751556f97")
+		(uuid "435b58fa-2ca6-4a93-bcd1-b45c29b75568")
 	)
 	(gr_line
 		(start 123.170161 159.527016)
@@ -3044,7 +3044,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "116fa2c7-5ada-44cc-8e7e-8417527cb1e9")
+		(uuid "bcea099e-4c59-4a3f-9329-5bc2a116040a")
 	)
 	(gr_arc
 		(start 123.170161 169.527016)
@@ -3055,7 +3055,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "31f8b823-b8cb-4fac-bf6a-778dc201a0d9")
+		(uuid "949a5ba1-9e98-4e38-af81-c48ce92ef84b")
 	)
 	(gr_line
 		(start 123.170161 176.118951)
@@ -3065,7 +3065,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "10d435e6-6697-4f2c-aa9e-270097f6e1e9")
+		(uuid "67d89bb8-c5ad-4a60-9e32-56c3ba2efbdd")
 	)
 	(gr_arc
 		(start 123.170161 186.118951)
@@ -3076,7 +3076,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "d7a21df1-2c14-4cc5-92a8-ad66fdb9cb20")
+		(uuid "e7442818-6a13-4761-87e8-b648ed917b15")
 	)
 	(gr_line
 		(start 123.170161 192.710887)
@@ -3086,7 +3086,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "4ecba547-f935-42b3-9cfa-0dc35b325c41")
+		(uuid "6478a346-668c-4838-b20d-656f3aef02d4")
 	)
 	(gr_arc
 		(start 123.170161 202.710887)
@@ -3097,7 +3097,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "eb672692-624c-4345-adac-d59bc537537e")
+		(uuid "e66c3aeb-225c-4550-bcb0-a64f105b5272")
 	)
 	(gr_arc
 		(start 131.220161 159.527016)
@@ -3108,7 +3108,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "f7e09061-b22a-46d2-8754-a5d7933eda41")
+		(uuid "e2336ec8-b165-4207-b700-c4aef4fce2bb")
 	)
 	(gr_line
 		(start 131.220161 169.527016)
@@ -3118,7 +3118,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "cdb97583-58b4-4cf0-9d8b-2f83c3c25cd1")
+		(uuid "b935f592-1535-4ca9-9a3a-bba794984e11")
 	)
 	(gr_arc
 		(start 131.220161 176.118951)
@@ -3129,7 +3129,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "88ba518a-c13a-40df-b8b8-279321ff2b1b")
+		(uuid "f8db23b0-9a0f-4eee-9baf-9dfe14097b1d")
 	)
 	(gr_line
 		(start 131.220161 186.118951)
@@ -3139,7 +3139,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "3dab3dbe-cac7-496d-9040-8026d38c0a23")
+		(uuid "b86ce8ee-ef8f-4065-ac5e-dfa75035e436")
 	)
 	(gr_arc
 		(start 131.220161 192.710887)
@@ -3150,7 +3150,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "3ff19112-0e17-474b-b27e-77996a160bac")
+		(uuid "7149b1aa-5725-44c5-bf6f-a0a5ebc8cf2b")
 	)
 	(gr_line
 		(start 131.220161 202.710887)
@@ -3160,7 +3160,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "d4a76650-784a-494e-a1ad-363d9b90266a")
+		(uuid "21629e90-9f5e-4987-9b92-10eaddf99e4b")
 	)
 	(gr_line
 		(start 131.720161 159.027016)
@@ -3170,7 +3170,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "48253301-d392-4537-bc5f-e33620fd4a4d")
+		(uuid "f457c029-aa2d-4307-907d-0880a5cf6266")
 	)
 	(gr_arc
 		(start 131.720161 170.027016)
@@ -3181,7 +3181,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "3d071e28-6775-4ba7-bf57-e200d00ce340")
+		(uuid "d0a0d3e1-6ed1-4b01-9847-4f35b9cccd53")
 	)
 	(gr_line
 		(start 131.720161 175.618951)
@@ -3191,7 +3191,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "bd2f049c-8694-4a9a-a108-e19c94e995fb")
+		(uuid "e6bd34b8-7d5c-4653-9e3b-148becb5b1b2")
 	)
 	(gr_arc
 		(start 131.720161 186.618951)
@@ -3202,7 +3202,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "35326388-2021-41da-b2b6-b9644f885349")
+		(uuid "45679f89-5199-4dab-a91a-166eca52b572")
 	)
 	(gr_line
 		(start 131.720161 192.210887)
@@ -3212,7 +3212,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "0a9b02f1-7bda-44e8-b6f5-d615010fadba")
+		(uuid "6f4c045e-8b61-401a-a63f-eb6aff270978")
 	)
 	(gr_arc
 		(start 131.720161 203.210887)
@@ -3223,7 +3223,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "ebc0e4d3-585c-44a4-a4e2-ebf5b6eac0c8")
+		(uuid "c0b6d2d1-d5f9-4c53-b1f5-db124eb2e2b2")
 	)
 	(gr_arc
 		(start 141.720161 159.027016)
@@ -3234,7 +3234,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "8a867740-b2f4-4135-a56b-868935c0fc6e")
+		(uuid "7111357b-f165-496c-8603-3a75f821fba1")
 	)
 	(gr_line
 		(start 141.720161 170.027016)
@@ -3244,7 +3244,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "f5313bfc-7388-4a26-a3d7-59ef51e22e4a")
+		(uuid "7b87d848-2348-4931-94c4-9b9d3c02ac73")
 	)
 	(gr_arc
 		(start 141.720161 175.618951)
@@ -3255,7 +3255,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "a60e611a-2bed-4157-ba72-df25453f4d93")
+		(uuid "7ef8f0a0-717b-4b2e-8c94-7a65d9790192")
 	)
 	(gr_line
 		(start 141.720161 186.618951)
@@ -3265,7 +3265,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "85cca58c-69d0-47ee-9e38-06d1747e50e0")
+		(uuid "375d1cb9-041d-4828-b13a-c31d234c3843")
 	)
 	(gr_arc
 		(start 141.720161 192.210887)
@@ -3276,7 +3276,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "0b3e2887-b66f-4394-acf2-e425917ce8d2")
+		(uuid "5c2388cd-3c3e-42bf-b6c3-20f63c04c679")
 	)
 	(gr_line
 		(start 141.720161 203.210887)
@@ -3286,7 +3286,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "7396d964-9f9d-4e9a-9535-bee66eca2dba")
+		(uuid "0162e023-57ad-430b-9ca8-90f5617e4e50")
 	)
 	(gr_line
 		(start 142.220161 159.527016)
@@ -3296,7 +3296,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "6203b78a-7ee7-4d63-aa87-5bc8fe6606bf")
+		(uuid "a16ea354-d27a-41a5-a59a-06cc7f5e24d8")
 	)
 	(gr_arc
 		(start 142.220161 169.527016)
@@ -3307,7 +3307,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "4169324a-db68-4a7e-a10f-309aa55d5de6")
+		(uuid "211ba95f-5dd8-44a0-9027-c971b54b267d")
 	)
 	(gr_line
 		(start 142.220161 176.118951)
@@ -3317,7 +3317,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "59974fa8-f52f-491c-92c5-9f0251d77ef5")
+		(uuid "5563e3a8-2b27-46cc-beae-d7497e570389")
 	)
 	(gr_arc
 		(start 142.220161 186.118951)
@@ -3328,7 +3328,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "527d86f9-24cc-41ab-9cbc-99147c95a663")
+		(uuid "7980b5e1-175c-4c20-88c6-35d7bfe91581")
 	)
 	(gr_line
 		(start 142.220161 192.710887)
@@ -3338,7 +3338,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "230bd70a-111b-4eec-b21b-9e301096a5a3")
+		(uuid "29f7bc82-0293-4b5e-b908-04e6a2eb7651")
 	)
 	(gr_arc
 		(start 142.220161 202.710887)
@@ -3349,7 +3349,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "c87e7561-0def-424b-9bed-807be987364a")
+		(uuid "fbfee00d-5db2-492a-9724-9d6ce6f76b62")
 	)
 	(gr_arc
 		(start 150.270161 159.527016)
@@ -3360,7 +3360,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "072eab51-269a-40d0-9305-89ee1a1f357c")
+		(uuid "f0041556-be30-4eae-ab73-528e643d8143")
 	)
 	(gr_line
 		(start 150.270161 169.527016)
@@ -3370,7 +3370,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "6237de43-e196-4b77-ad95-36f7639ebada")
+		(uuid "e8b9d8bb-b7bf-4eaa-9698-5272e8642fde")
 	)
 	(gr_arc
 		(start 150.270161 176.118951)
@@ -3381,7 +3381,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "a2bb8259-1a17-43b2-9cea-f76cfa4177e6")
+		(uuid "e4978f81-3d4d-422c-9aa8-b8ec48bc5120")
 	)
 	(gr_line
 		(start 150.270161 186.118951)
@@ -3391,7 +3391,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "3f5713b7-c06e-44b6-9e31-8ea7d2c74f02")
+		(uuid "744ccab3-037f-4593-ad30-adca106eb104")
 	)
 	(gr_arc
 		(start 150.270161 192.710887)
@@ -3402,7 +3402,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "b052c872-10a7-4149-a9a0-499143d41d4f")
+		(uuid "4c49f283-c85e-4414-a8b1-e7df88fa98dc")
 	)
 	(gr_line
 		(start 150.270161 202.710887)
@@ -3412,7 +3412,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "22321b1e-2217-4378-a678-bec43e35e4b7")
+		(uuid "a9035252-a8aa-4974-8d3f-9c5adb66e5d8")
 	)
 	(gr_line
 		(start 150.770161 159.027016)
@@ -3422,7 +3422,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "16c4c4a5-28a7-4451-bcc3-6c2a0a956a65")
+		(uuid "c1071aeb-bd92-4a59-a519-44e7e38f18b7")
 	)
 	(gr_arc
 		(start 150.770161 170.027016)
@@ -3433,7 +3433,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "e1c17a12-97ad-4761-8dd2-77a533ca8b3f")
+		(uuid "25a98cef-e474-41ed-86b5-b9574e810a31")
 	)
 	(gr_line
 		(start 150.770161 175.618951)
@@ -3443,7 +3443,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "086d019c-9e12-411a-b641-2bc717055659")
+		(uuid "43dad5eb-12bb-4a78-9488-8a62fe08ece1")
 	)
 	(gr_arc
 		(start 150.770161 186.618951)
@@ -3454,7 +3454,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "c9651025-ac81-4f95-9642-0c7f1958791e")
+		(uuid "2abbb212-8c59-42ed-8324-f508b27c8390")
 	)
 	(gr_line
 		(start 150.770161 192.210887)
@@ -3464,7 +3464,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "17cb9f3f-12f3-4b38-b085-8e2ceab1f550")
+		(uuid "7cac6804-98fe-4db1-ba31-9a806b3a9a0d")
 	)
 	(gr_arc
 		(start 150.770161 203.210887)
@@ -3475,7 +3475,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "5f3c7f89-ea05-49d9-a785-b2abd2de2b7a")
+		(uuid "58889f56-fb7a-49bc-9f64-763b7eaa02cd")
 	)
 	(gr_circle
 		(center 156.691935 125.351612)
@@ -3486,7 +3486,7 @@
 		)
 		(fill no)
 		(layer "Edge.Cuts")
-		(uuid "40d78c92-b919-4eb1-85f9-b69076142e22")
+		(uuid "1ddc1cc5-64fa-4866-9937-dfc77672667f")
 	)
 	(gr_arc
 		(start 160.770161 159.027016)
@@ -3497,7 +3497,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "92b308ae-38bc-4fdf-ae67-d48453ab5309")
+		(uuid "e817be93-7e62-4966-84e0-95859d6d3204")
 	)
 	(gr_line
 		(start 160.770161 170.027016)
@@ -3507,7 +3507,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "957803d0-f45e-4a0f-8fbd-b35daa6ec8a4")
+		(uuid "9fbc72cd-7581-411b-869e-71fecd345ad9")
 	)
 	(gr_arc
 		(start 160.770161 175.618951)
@@ -3518,7 +3518,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "dc48a246-e171-488c-8d62-ee98204985c0")
+		(uuid "82db9531-3a62-4871-be7b-64c354376151")
 	)
 	(gr_line
 		(start 160.770161 186.618951)
@@ -3528,7 +3528,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "dc118c8c-bafa-4ccb-9271-a31378ceab9a")
+		(uuid "bfcd4e48-ff5b-495d-bc02-7b35249cfe17")
 	)
 	(gr_arc
 		(start 160.770161 192.210887)
@@ -3539,7 +3539,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "2aaf6cb8-f8a7-413e-88ab-55d0aac968ec")
+		(uuid "b892c5eb-6f08-45ca-9ef9-f1dab5ffeef4")
 	)
 	(gr_line
 		(start 160.770161 203.210887)
@@ -3549,7 +3549,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "60c7ef58-10db-4216-860b-7489f41a8b4d")
+		(uuid "9c875a55-d43d-475f-bd2d-0072ad140805")
 	)
 	(gr_line
 		(start 161.270161 159.527016)
@@ -3559,7 +3559,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "75331ef6-32b9-4799-b040-e60e9e264e69")
+		(uuid "00bc9753-a825-4f31-b1c8-a91b74a934ae")
 	)
 	(gr_arc
 		(start 161.270161 169.527016)
@@ -3570,7 +3570,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "3785b932-24a1-4d11-87f6-655406e729ca")
+		(uuid "fac6434c-e569-491d-a734-091813317848")
 	)
 	(gr_line
 		(start 161.270161 176.118951)
@@ -3580,7 +3580,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "7b91a6f0-155b-4169-bc35-0aacfd8a6c88")
+		(uuid "11fad292-c466-4344-a563-6a3521924cf4")
 	)
 	(gr_arc
 		(start 161.270161 186.118951)
@@ -3591,7 +3591,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "9c253ffb-8b8e-4a4f-8bf7-7f9b9331fe57")
+		(uuid "b9e09b63-d147-4a73-86f3-4029686aa731")
 	)
 	(gr_line
 		(start 161.270161 192.710887)
@@ -3601,7 +3601,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "3a792271-e18b-4c97-ae1c-eff951c29910")
+		(uuid "768a926b-ae3a-4da3-a164-ab6da0800e54")
 	)
 	(gr_arc
 		(start 161.270161 202.710887)
@@ -3612,7 +3612,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "9369673b-23f4-4ef8-a9eb-b5ac980c9514")
+		(uuid "3b7a9481-c842-4322-ae49-b1c6b34dddbd")
 	)
 	(gr_arc
 		(start 169.320161 159.527016)
@@ -3623,7 +3623,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "34acab33-5caf-49a4-9558-cc6798289986")
+		(uuid "555eaa76-c620-4bfe-a829-b6bc04065792")
 	)
 	(gr_line
 		(start 169.320161 169.527016)
@@ -3633,7 +3633,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "6aeb2ab7-d975-437c-af31-789b37696547")
+		(uuid "cf287ee1-7efd-406e-b2a5-218acd21da73")
 	)
 	(gr_arc
 		(start 169.320161 176.118951)
@@ -3644,7 +3644,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "ef42d063-5f0d-4beb-a416-62c013c74af4")
+		(uuid "04c6d4f2-1fb2-47ff-8c5c-493621b1998f")
 	)
 	(gr_line
 		(start 169.320161 186.118951)
@@ -3654,7 +3654,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "d35ca02a-c3b9-4533-b99f-864a56e5a7a9")
+		(uuid "b5dea63d-3395-4e97-8f47-5ef72ea3e3f0")
 	)
 	(gr_line
 		(start 169.820161 159.027016)
@@ -3664,7 +3664,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "33acfc4d-b856-4f83-a079-87d7e4dc8f55")
+		(uuid "c599e38c-acf6-4726-a91e-732752f1398f")
 	)
 	(gr_arc
 		(start 169.820161 170.027016)
@@ -3675,7 +3675,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "b0c3f542-e675-4d5a-9c0b-197afd42bc90")
+		(uuid "12b0cd9d-fb2b-42a3-a85a-f16357e42d54")
 	)
 	(gr_line
 		(start 169.820161 175.618951)
@@ -3685,7 +3685,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "6f6e26ea-0f5d-4158-bbb7-7263ce5730d8")
+		(uuid "ecaddcc3-c347-41f3-b09f-05e50d795dff")
 	)
 	(gr_arc
 		(start 169.820161 186.618951)
@@ -3696,7 +3696,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "c954bae2-7f0e-4a89-8e33-d07f6bab1bb8")
+		(uuid "d93283b1-a05b-4529-bd4f-23ce07c65040")
 	)
 	(gr_arc
 		(start 179.820161 159.027016)
@@ -3707,7 +3707,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "c256fcbe-b27f-4e8d-848e-20b7dabb23de")
+		(uuid "d152af6d-f4f0-4814-8122-0d169b158bc4")
 	)
 	(gr_line
 		(start 179.820161 170.027016)
@@ -3717,7 +3717,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "3cf173ce-96ca-40f2-868e-3123494e3548")
+		(uuid "4e0d490b-a76d-4c0d-ab96-3bafa6fb5438")
 	)
 	(gr_arc
 		(start 179.820161 175.618951)
@@ -3728,7 +3728,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "a9714048-ab09-4ae3-9f05-f0d9582af1ea")
+		(uuid "941a1346-8200-4f64-9877-5d88f9652a96")
 	)
 	(gr_line
 		(start 179.820161 186.618951)
@@ -3738,7 +3738,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "8b10f7f0-3839-4b41-b83c-3fac5d2a8c15")
+		(uuid "060a2e91-fdd3-49b4-86f7-e7e50d90cc07")
 	)
 	(gr_line
 		(start 180.320161 159.527016)
@@ -3748,7 +3748,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "1f43aef9-1358-4483-81b7-f216e7d3d417")
+		(uuid "c32ff603-aa6b-43b2-b6e3-a035387de165")
 	)
 	(gr_arc
 		(start 180.320161 169.527016)
@@ -3759,7 +3759,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "1096c73b-58b9-478d-8e9d-41a8b1b940ce")
+		(uuid "ade65e3d-845b-4a17-85be-a460d55d27ac")
 	)
 	(gr_line
 		(start 180.320161 176.118951)
@@ -3769,7 +3769,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "72000834-b5d7-4217-8f7d-91a2a6ad5c55")
+		(uuid "e08fab7b-e827-4e64-94c5-c70bf1cd34e3")
 	)
 	(gr_arc
 		(start 180.320161 186.118951)
@@ -3780,7 +3780,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "f5d68d2a-60e4-4e3d-9904-ba3ef3414a74")
+		(uuid "3dee21b6-30e0-494b-ab7c-2111d388ec06")
 	)
 	(gr_circle
 		(center 186.495967 125.044354)
@@ -3791,7 +3791,7 @@
 		)
 		(fill no)
 		(layer "Edge.Cuts")
-		(uuid "2d42949a-fdf3-47a7-8b65-b65c14ebb7ab")
+		(uuid "51e16f68-e504-425e-97e5-bd396c88e607")
 	)
 	(gr_arc
 		(start 188.370161 159.527016)
@@ -3802,7 +3802,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "0a00e8f2-28ed-4ad5-ab52-9cefc0b6a75f")
+		(uuid "4f5a03a8-a318-4182-b9ab-d8507c6902d1")
 	)
 	(gr_line
 		(start 188.370161 169.527016)
@@ -3812,7 +3812,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "69bc1074-8b7c-4cbc-b7fa-8dcdcdb0c81c")
+		(uuid "92100a88-9013-43eb-af8f-8772e5572916")
 	)
 	(gr_arc
 		(start 188.370161 176.118951)
@@ -3823,7 +3823,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "639971b8-0606-4447-a612-27ddcb373c95")
+		(uuid "f1ab4605-5a50-46fb-bf34-d9c1fac1df73")
 	)
 	(gr_line
 		(start 188.370161 186.118951)
@@ -3833,7 +3833,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "65837178-beed-4886-a2dc-dce5bef65641")
+		(uuid "76e44dff-3067-4827-8983-38223e84b215")
 	)
 	(gr_line
 		(start 188.870161 159.027016)
@@ -3843,7 +3843,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "f2b9302c-1f62-4fcb-8a8c-e61a60d62822")
+		(uuid "a32a5cb7-d96c-4a29-9a9f-73f191009f96")
 	)
 	(gr_arc
 		(start 188.870161 170.027016)
@@ -3854,7 +3854,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "dca3d844-6d3c-42e1-80bb-356ff852a673")
+		(uuid "6e9828f9-ca16-4b9d-ba6d-ac2ea9dc7f7d")
 	)
 	(gr_line
 		(start 188.870161 175.618951)
@@ -3864,7 +3864,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "38cedec4-84ce-47d5-a63d-29a9b3d97e45")
+		(uuid "68af4840-a247-4511-93fe-64b90650ba23")
 	)
 	(gr_arc
 		(start 188.870161 186.618951)
@@ -3875,7 +3875,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "889d7e33-6f83-4ece-8aaa-37bc8550f531")
+		(uuid "f10d03ba-7c27-40a0-a5c9-3c7c152679ed")
 	)
 	(gr_arc
 		(start 198.870161 159.027016)
@@ -3886,7 +3886,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "7fdd44f0-3b54-44a7-923b-2f7463bfbe1d")
+		(uuid "0a4940a2-f321-4eba-973d-5247e0c7b706")
 	)
 	(gr_line
 		(start 198.870161 170.027016)
@@ -3896,7 +3896,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "1eeb7d1b-785b-49ac-8497-c905879575d9")
+		(uuid "90fe8732-6ccf-41b4-8b60-f9cce6230d10")
 	)
 	(gr_arc
 		(start 198.870161 175.618951)
@@ -3907,7 +3907,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "33db1c45-b71d-45a9-97df-104b4ed272bf")
+		(uuid "687dd2fd-e29b-4f49-b939-1ff3a4a5aaae")
 	)
 	(gr_line
 		(start 198.870161 186.618951)
@@ -3917,7 +3917,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "7e0cf715-dfe8-4015-b725-c45ecfcb916d")
+		(uuid "638c741e-cb09-4057-ab99-892476ad02fe")
 	)
 	(gr_line
 		(start 199.370161 159.527016)
@@ -3927,7 +3927,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "33103f5d-d733-48dd-9b67-6493fd0cfa99")
+		(uuid "0c2efa3b-a2f4-4f41-a484-0cdad3173a09")
 	)
 	(gr_arc
 		(start 199.370161 169.527016)
@@ -3938,7 +3938,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "a4da30f7-f729-49fc-8740-b03dae96beae")
+		(uuid "044c934b-71a8-47f1-9634-5b6dc80089a7")
 	)
 	(gr_line
 		(start 199.370161 176.118951)
@@ -3948,7 +3948,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "027a86f4-4da5-4a04-b587-8be606757b29")
+		(uuid "521641dd-09ca-42d0-92cc-d835e238476e")
 	)
 	(gr_arc
 		(start 199.370161 186.118951)
@@ -3959,7 +3959,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "c1814165-ac98-4de5-a594-efaf34637801")
+		(uuid "bc0a07b6-33ee-4193-aad2-d0be7522edf1")
 	)
 	(gr_arc
 		(start 202.870161 211.216129)
@@ -3970,7 +3970,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "1f67bfaa-005e-4fd4-96fb-f4977853857b")
+		(uuid "2950c5df-2951-485c-9b8b-f0a91b2e64bd")
 	)
 	(gr_line
 		(start 202.870161 231.216129)
@@ -3980,7 +3980,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "c613f128-c287-487e-b068-c7bc667d8f74")
+		(uuid "1e93641b-f587-4837-9780-3cb961ef9f61")
 	)
 	(gr_line
 		(start 203.870161 212.216129)
@@ -3990,7 +3990,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "8242db6a-2bcc-478d-a0af-863618df3f10")
+		(uuid "e46da0a4-2d0d-4918-bbcb-43617726c921")
 	)
 	(gr_arc
 		(start 203.870161 230.216129)
@@ -4001,7 +4001,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "9cfef7c7-828a-4485-bad7-c5e2c0c341c1")
+		(uuid "81d23846-3181-4ea7-8487-7a007c0dc217")
 	)
 	(gr_arc
 		(start 210.712903 117.452903)
@@ -4012,7 +4012,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "4bfe857c-6341-4dc9-8eb5-fce0bab21ebb")
+		(uuid "0d1fd93b-1c6c-497f-b9d0-88bbdf91e16f")
 	)
 	(gr_line
 		(start 210.712903 136.452903)
@@ -4022,7 +4022,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "d573dee8-689c-4086-b4b3-e58e8b64fe30")
+		(uuid "ca3724ee-b141-4933-bef6-627bf64f2f6c")
 	)
 	(gr_line
 		(start 211.712903 116.452903)
@@ -4032,7 +4032,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "7d1a87ad-5206-4146-b000-a149b7ee0d30")
+		(uuid "fe5795c5-8236-4e93-a1e5-b5c3dd762045")
 	)
 	(gr_arc
 		(start 211.712903 137.452903)
@@ -4043,7 +4043,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "b4c92be3-0960-4d29-9aa6-3f0c753ced82")
+		(uuid "c2861b6b-9142-404e-b7c4-5911c2627586")
 	)
 	(gr_arc
 		(start 212.137903 164.28387)
@@ -4054,7 +4054,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "41e040f0-92f0-4ebb-8969-0dbb2c260b8d")
+		(uuid "68dc8aa9-a6e1-4d1e-9cb9-96de17b848d5")
 	)
 	(gr_line
 		(start 212.137903 182.28387)
@@ -4064,7 +4064,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "1bcc29f3-dd7f-445b-a0bb-3fc4b8f77615")
+		(uuid "11b7b2b4-39e6-4717-9d9a-3c2ad133d83f")
 	)
 	(gr_arc
 		(start 212.137903 188.25)
@@ -4075,7 +4075,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "dc043daa-d188-4553-a22b-db9566c5dd10")
+		(uuid "dfb4cc26-1cb2-41f2-a582-e758c8840a26")
 	)
 	(gr_line
 		(start 212.137903 206.25)
@@ -4085,7 +4085,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "8f71dfa9-01e6-4ea5-a552-6bd8e8e43b7b")
+		(uuid "54744704-f26f-4ab5-9e69-d50f4c68f040")
 	)
 	(gr_arc
 		(start 212.137903 212.216129)
@@ -4096,7 +4096,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "8c2f072a-8013-45a9-80e2-fac1a2a7dbda")
+		(uuid "5646ad7e-14a7-477a-8a22-1bb462e084bd")
 	)
 	(gr_line
 		(start 212.137903 230.216129)
@@ -4106,7 +4106,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "14a0c63c-efdf-451f-aba6-fffea908d725")
+		(uuid "0c531e21-d701-4032-a782-986f52ec333d")
 	)
 	(gr_line
 		(start 213.137903 163.28387)
@@ -4116,7 +4116,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "48d0d4fd-44f9-4040-85c8-da07fdf5701a")
+		(uuid "837eda78-dfb9-402e-9d9d-f0cff3fb97a1")
 	)
 	(gr_arc
 		(start 213.137903 183.28387)
@@ -4127,7 +4127,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "243822d5-a357-41ee-a34d-bea266a6d352")
+		(uuid "40723c0b-72d4-4b15-b15f-bb8e16e78615")
 	)
 	(gr_line
 		(start 213.137903 187.25)
@@ -4137,7 +4137,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "71dcf50a-7d23-48cc-ab4d-1a62774aadb9")
+		(uuid "81dc3574-f62f-4bac-92f0-ffcfce666c9b")
 	)
 	(gr_arc
 		(start 213.137903 207.25)
@@ -4148,7 +4148,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "8a8546ce-affb-4816-8361-94ae08f6037d")
+		(uuid "95dbd2db-c656-4478-a187-328cd84c9646")
 	)
 	(gr_line
 		(start 213.137903 211.216129)
@@ -4158,7 +4158,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "36d5e0c1-e1e7-4eb9-ad19-ae6f36cd2cc9")
+		(uuid "98dd555c-b9b2-4d9d-aed3-ca8e4688842f")
 	)
 	(gr_arc
 		(start 213.137903 231.216129)
@@ -4169,7 +4169,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "7887fd99-269f-46d5-a098-a0e24a86a891")
+		(uuid "bed4656d-43e2-4669-8844-879982213b43")
 	)
 	(gr_circle
 		(center 222.137903 156.384677)
@@ -4180,7 +4180,7 @@
 		)
 		(fill no)
 		(layer "Edge.Cuts")
-		(uuid "e4cf8275-ddf6-4afb-8e1e-b0a62f25b46f")
+		(uuid "ceeadfee-6d88-4567-9f1e-af7f69a97acb")
 	)
 	(gr_circle
 		(center 241.187903 156.384677)
@@ -4191,7 +4191,7 @@
 		)
 		(fill no)
 		(layer "Edge.Cuts")
-		(uuid "3a518d5f-6042-47e4-9f99-22dac3040ed2")
+		(uuid "d88e13ff-1b27-4399-b681-21c5b376d10e")
 	)
 	(gr_circle
 		(center 260.237903 156.384677)
@@ -4202,7 +4202,7 @@
 		)
 		(fill no)
 		(layer "Edge.Cuts")
-		(uuid "6c62ec18-dbbd-47f1-824c-1d72e9ccad79")
+		(uuid "5c4e473c-29b7-46da-a12e-701431de8914")
 	)
 	(gr_circle
 		(center 279.287903 156.384677)
@@ -4213,7 +4213,7 @@
 		)
 		(fill no)
 		(layer "Edge.Cuts")
-		(uuid "7fe08598-99a6-487a-b5aa-0bebb34d9dd2")
+		(uuid "b4169571-79c8-4503-8643-626833e907b7")
 	)
 	(gr_arc
 		(start 288.287903 163.28387)
@@ -4224,7 +4224,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "8ae53e38-6428-4ab0-9d54-52792f9f2d0b")
+		(uuid "eed0f6a3-f441-4932-bcbc-7249289027ac")
 	)
 	(gr_line
 		(start 288.287903 183.28387)
@@ -4234,7 +4234,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "ef6c6d7f-9656-426d-9c17-e15de6a73d4b")
+		(uuid "db474011-fef2-4b48-b5a2-c9ae0ba636c3")
 	)
 	(gr_arc
 		(start 288.287903 187.25)
@@ -4245,7 +4245,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "43660660-56de-4317-9fd8-76729ec6851a")
+		(uuid "d4467b41-1b39-4622-b2bc-8f759f7de241")
 	)
 	(gr_line
 		(start 288.287903 207.25)
@@ -4255,7 +4255,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "e49d4ff7-53d2-43d6-a814-0128571ddd71")
+		(uuid "ea8e5b6f-38a4-4c31-afa4-29f6afb8170e")
 	)
 	(gr_arc
 		(start 288.287903 211.216129)
@@ -4266,7 +4266,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "887a2300-264d-4c1c-a1fc-6e7676fe5d3a")
+		(uuid "99a91184-2f6d-4446-8b60-3e9df68dfe8b")
 	)
 	(gr_line
 		(start 288.287903 231.216129)
@@ -4276,7 +4276,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "dce9b443-6e7f-4def-b26f-1930fdf62679")
+		(uuid "dfba5287-7812-4d1f-acb3-d6e08a526c79")
 	)
 	(gr_line
 		(start 289.287903 164.28387)
@@ -4286,7 +4286,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "8135209e-c22e-481f-be92-30e5bb95b080")
+		(uuid "1c97b732-07b4-4404-b545-bd83d15c3e02")
 	)
 	(gr_arc
 		(start 289.287903 182.28387)
@@ -4297,7 +4297,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "9700fbee-b207-47a9-b13a-c006816c749c")
+		(uuid "dfbb5fda-46d6-4832-8dd1-c1c7176f7287")
 	)
 	(gr_line
 		(start 289.287903 188.25)
@@ -4307,7 +4307,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "eedd4abf-356b-43ef-baa6-e53a8bac0c81")
+		(uuid "186aebb3-db58-4ec4-9901-02690e3874e9")
 	)
 	(gr_arc
 		(start 289.287903 206.25)
@@ -4318,7 +4318,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "bd4ba703-bf56-4559-bd85-8e36cad89845")
+		(uuid "a189721d-6dc9-4846-be0d-5461f8fe95e6")
 	)
 	(gr_line
 		(start 289.287903 212.216129)
@@ -4328,7 +4328,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "433ffe91-0b15-477f-97d5-7eff796b7598")
+		(uuid "d188423b-146d-4ff0-ba41-eda4bfd2378e")
 	)
 	(gr_arc
 		(start 289.287903 230.216129)
@@ -4339,7 +4339,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "39c5878e-7c41-46e9-bee3-5159cb69bd35")
+		(uuid "baffb25c-9174-4632-9ffb-2652e9976d50")
 	)
 	(gr_arc
 		(start 289.712903 116.452903)
@@ -4350,7 +4350,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "e421a226-c1f3-4c55-b6fc-d4ed34e34c36")
+		(uuid "c2048237-320a-49ee-a7c8-3ea4b1d08e51")
 	)
 	(gr_line
 		(start 289.712903 137.452903)
@@ -4360,7 +4360,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "121c0996-4a1c-4897-ac3e-ef75f8d7dc65")
+		(uuid "c8091b50-caef-4853-bf92-a97033355d29")
 	)
 	(gr_line
 		(start 290.712903 117.452903)
@@ -4370,7 +4370,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "f5a55c10-3f3c-4bba-bb91-e6ed92414f1c")
+		(uuid "70587138-0258-4b87-a1b1-60a0515549fd")
 	)
 	(gr_arc
 		(start 290.712903 136.452903)
@@ -4381,7 +4381,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "04f110f2-2b6d-4ab9-bb69-69846baa86b5")
+		(uuid "4ae1f8d0-2937-476c-b277-e870438703ab")
 	)
 	(gr_arc
 		(start 301.712903 117.452903)
@@ -4392,7 +4392,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "0f73297d-eedd-40fd-8830-c69c4db55a82")
+		(uuid "7760ed8e-cdd0-4a8b-b996-340a773bf446")
 	)
 	(gr_line
 		(start 301.712903 136.452903)
@@ -4402,7 +4402,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "ba9c49f3-f852-43a5-93b1-576acd41e996")
+		(uuid "53dae903-97c2-4764-80cc-7e79a7b6ab92")
 	)
 	(gr_line
 		(start 302.712903 116.452903)
@@ -4412,7 +4412,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "8aac0816-937e-42f8-ac64-d42455bd2620")
+		(uuid "9f41a9f9-ab77-4d4a-8a64-308a635372b4")
 	)
 	(gr_arc
 		(start 302.712903 137.452903)
@@ -4423,7 +4423,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "85cb1bbc-6169-4d28-bdfd-e52ae9afeec5")
+		(uuid "0fb2d2e2-61d0-4c9d-9f4a-8b320a38608b")
 	)
 	(gr_arc
 		(start 303.137903 164.28387)
@@ -4434,7 +4434,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "1aaa95c6-6670-42c1-85c3-9e04a86a9cb8")
+		(uuid "f2650def-58ab-4105-92ff-0016d8f5d8c0")
 	)
 	(gr_line
 		(start 303.137903 182.28387)
@@ -4444,7 +4444,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "343e4401-a23d-44dc-ba96-2fae08af3ab2")
+		(uuid "221f1f34-f2e5-4c42-9047-67e010111726")
 	)
 	(gr_arc
 		(start 303.137903 188.25)
@@ -4455,7 +4455,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "85322c58-290f-4b4c-b8c6-9d896ad0af81")
+		(uuid "d336e0b8-02c0-4146-aced-756cae533016")
 	)
 	(gr_line
 		(start 303.137903 206.25)
@@ -4465,7 +4465,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "9db81127-3718-41ab-8752-55549b8b73ea")
+		(uuid "b12cc52c-84a1-477b-9b27-0f5877ec9620")
 	)
 	(gr_arc
 		(start 303.137903 212.216129)
@@ -4476,7 +4476,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "307d0d80-bdfc-43f0-95d9-1a275b5563f1")
+		(uuid "231645db-4f57-4935-ac97-1519faee0198")
 	)
 	(gr_line
 		(start 303.137903 230.216129)
@@ -4486,7 +4486,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "dfc36336-87d6-4251-b565-cefcacab0cc5")
+		(uuid "ab5813e8-33a2-496d-9b7d-5c0f29535905")
 	)
 	(gr_line
 		(start 304.137903 163.28387)
@@ -4496,7 +4496,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "1710e34d-16b6-470f-bfc1-c37832ee0b35")
+		(uuid "8aa8bfe8-f956-4627-983f-026f04abeefb")
 	)
 	(gr_arc
 		(start 304.137903 183.28387)
@@ -4507,7 +4507,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "975a1d1d-1123-4bc0-b5cf-3c6d2c222aab")
+		(uuid "5aea9ac5-e0f2-417c-b51d-c99e8a19bf65")
 	)
 	(gr_line
 		(start 304.137903 187.25)
@@ -4517,7 +4517,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "0cefe89f-0a9c-4cf8-a8ee-59a6c4dae0a7")
+		(uuid "13696897-be71-4526-b9de-1ef33983051c")
 	)
 	(gr_arc
 		(start 304.137903 207.25)
@@ -4528,7 +4528,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "9e1e80d2-dbfa-4e0f-9c67-5e14a9959440")
+		(uuid "467de7b9-d413-4d04-b0bf-a2e98ceaa26d")
 	)
 	(gr_line
 		(start 304.137903 211.216129)
@@ -4538,7 +4538,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "e0145606-f7ec-42c3-8ece-da513a229ca8")
+		(uuid "18f620e0-4617-4439-a4d3-dfa962abca1b")
 	)
 	(gr_arc
 		(start 304.137903 231.216129)
@@ -4549,7 +4549,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "f80d3379-128e-4173-ae52-7eef53d551ed")
+		(uuid "7e4a488f-9e99-4b18-893f-fe18c37aa86c")
 	)
 	(gr_circle
 		(center 313.137903 156.384677)
@@ -4560,7 +4560,7 @@
 		)
 		(fill no)
 		(layer "Edge.Cuts")
-		(uuid "03c5f413-7a09-480e-bf80-4cb3a3dc2c94")
+		(uuid "a4e33f50-fe70-47d8-9192-9a2ad8d24f6b")
 	)
 	(gr_circle
 		(center 332.187903 156.384677)
@@ -4571,7 +4571,7 @@
 		)
 		(fill no)
 		(layer "Edge.Cuts")
-		(uuid "9dc8495a-4be0-487e-930e-e90640964448")
+		(uuid "6adbf2c7-1c1d-4443-8967-b72d2c1cb0aa")
 	)
 	(gr_circle
 		(center 351.237903 156.384677)
@@ -4582,7 +4582,7 @@
 		)
 		(fill no)
 		(layer "Edge.Cuts")
-		(uuid "b186d858-feb0-4f26-8b04-4b606421fd3b")
+		(uuid "2bb71d1d-35f8-4b0e-ae0c-3995c92ee873")
 	)
 	(gr_circle
 		(center 370.287903 156.384677)
@@ -4593,7 +4593,7 @@
 		)
 		(fill no)
 		(layer "Edge.Cuts")
-		(uuid "b348b4b2-4eda-4d63-8c2d-7c65b9767942")
+		(uuid "4018fc95-843a-43f5-8f33-1e4840f77897")
 	)
 	(gr_arc
 		(start 379.287903 163.28387)
@@ -4604,7 +4604,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "c416a8e5-7999-40f1-96ff-c3acae40a6ae")
+		(uuid "c33a48d7-2906-4ee1-bb0f-636321621dd2")
 	)
 	(gr_line
 		(start 379.287903 183.28387)
@@ -4614,7 +4614,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "16b6200e-1299-43f3-8b61-f403cb632ec5")
+		(uuid "65e98c73-05cd-484b-9937-98e79b5a9926")
 	)
 	(gr_arc
 		(start 379.287903 187.25)
@@ -4625,7 +4625,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "2bb26036-582c-4c14-8465-a1df883c6145")
+		(uuid "cb6b9b83-c374-4fd3-8ef1-d3eeb47a1111")
 	)
 	(gr_line
 		(start 379.287903 207.25)
@@ -4635,7 +4635,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "db7c81f6-3373-4207-a4f2-831b048936b9")
+		(uuid "a0b38e86-f23a-4696-b05a-9e8501891c05")
 	)
 	(gr_arc
 		(start 379.287903 211.216129)
@@ -4646,7 +4646,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "a642eac1-0eac-4f72-a3e0-cec7f9a09d35")
+		(uuid "d0ae4bb3-b238-446d-81c4-eb5269b27ad0")
 	)
 	(gr_line
 		(start 379.287903 231.216129)
@@ -4656,7 +4656,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "9ce4ba14-f3b0-4e43-9d1c-af21c2e61fe8")
+		(uuid "6fd781c0-bae6-4d53-bbc8-6b0d45278584")
 	)
 	(gr_line
 		(start 380.287903 164.28387)
@@ -4666,7 +4666,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "ef63fae7-db42-44fb-89ba-f07302d6f571")
+		(uuid "2c2763cc-5c4c-4636-aa92-670cdb16de2d")
 	)
 	(gr_arc
 		(start 380.287903 182.28387)
@@ -4677,7 +4677,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "5cc7421e-893c-465c-98aa-2aba5a6de3c3")
+		(uuid "1ba86f32-8674-4ecf-8719-2c33af55ead9")
 	)
 	(gr_line
 		(start 380.287903 188.25)
@@ -4687,7 +4687,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "3145c14a-b767-443d-b7b5-861208723501")
+		(uuid "eb4f7bdb-5832-407c-97fc-0e3a3fa0f66b")
 	)
 	(gr_arc
 		(start 380.287903 206.25)
@@ -4698,7 +4698,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "b9749438-d7df-4c06-b943-0a69c1dc04ff")
+		(uuid "3d050d9b-72a0-4ab6-8d45-539f051d3bad")
 	)
 	(gr_line
 		(start 380.287903 212.216129)
@@ -4708,7 +4708,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "e72f7fb4-ea30-4fef-adee-f3ca064a1170")
+		(uuid "a521f7b4-70ad-4112-b432-f2c655b69bec")
 	)
 	(gr_arc
 		(start 380.287903 230.216129)
@@ -4719,7 +4719,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "56e0d10f-4e80-4919-8bf2-71fe2353f8ba")
+		(uuid "7a0ef08c-8e13-452b-a2cb-2b6ea6c4d21d")
 	)
 	(gr_arc
 		(start 380.712903 116.452903)
@@ -4730,7 +4730,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "8268ca5e-1272-456e-9779-78e7edf5d4aa")
+		(uuid "2f579b4d-3a26-47a5-998f-51e753670c12")
 	)
 	(gr_line
 		(start 380.712903 137.452903)
@@ -4740,7 +4740,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "81f0ef57-8bb4-4b0b-875c-51f12a4813cb")
+		(uuid "a3743ee9-9462-403c-a050-92cae2263eab")
 	)
 	(gr_line
 		(start 381.712903 117.452903)
@@ -4750,7 +4750,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "900087a9-5079-43cf-a501-dd86afff89bb")
+		(uuid "5831e57a-29cd-4f7b-bf43-9cb1938d8a07")
 	)
 	(gr_arc
 		(start 381.712903 136.452903)
@@ -4761,7 +4761,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "09a0be12-3ddf-4ecf-a322-00c819f98995")
+		(uuid "3b3c3b34-2b58-46a1-9e2c-ac6ac4626de3")
 	)
 	(gr_arc
 		(start 392.712903 117.452903)
@@ -4772,7 +4772,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "38e1d74d-f243-4c51-b2ba-05fbfa338196")
+		(uuid "2db41ff5-d9e8-4c84-9692-0cfecb952623")
 	)
 	(gr_line
 		(start 392.712903 136.452903)
@@ -4782,7 +4782,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "850140a5-9d87-47e3-b874-9e48265c5f61")
+		(uuid "13396dd4-9d80-4cba-9459-df565c88250c")
 	)
 	(gr_line
 		(start 393.712903 116.452903)
@@ -4792,7 +4792,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "854cb65f-9f5a-4a0c-b34b-b3f2cd190e93")
+		(uuid "15e1f497-bc6a-4ea6-968b-0dcd2a1c41af")
 	)
 	(gr_arc
 		(start 393.712903 137.452903)
@@ -4803,7 +4803,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "bcb78b9a-2b04-4d85-bb9e-2e4b234b5e1c")
+		(uuid "b0d6bb72-b847-42e5-8bc0-b5f3c7160dea")
 	)
 	(gr_arc
 		(start 394.137903 164.28387)
@@ -4814,7 +4814,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "e2401f81-3f8c-4b5e-820e-79fb29afa927")
+		(uuid "c6b77660-dc6f-4409-8150-a28e0c09a9e3")
 	)
 	(gr_line
 		(start 394.137903 182.28387)
@@ -4824,7 +4824,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "e280df07-2d6e-454c-830c-4e07fec3faca")
+		(uuid "f6b42ccd-86f3-4a00-890e-11f352318a57")
 	)
 	(gr_arc
 		(start 394.137903 188.25)
@@ -4835,7 +4835,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "eeef6256-b0b7-4fea-bd6b-27eceb3970d3")
+		(uuid "60d36b29-efee-478e-b563-06ecd05513ca")
 	)
 	(gr_line
 		(start 394.137903 206.25)
@@ -4845,7 +4845,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "076ca72c-5615-4561-98d5-650f9ca162c0")
+		(uuid "b8048571-4f19-4f26-b8ee-9de0db8fa456")
 	)
 	(gr_arc
 		(start 394.137903 212.216129)
@@ -4856,7 +4856,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "4aeba6de-edeb-497c-b2f7-aedb8b5357bf")
+		(uuid "f8684f62-4c56-400d-adfe-7a85309d4e56")
 	)
 	(gr_line
 		(start 394.137903 230.216129)
@@ -4866,7 +4866,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "06812b9a-b6d0-44b2-8fef-513ed3cdd7ee")
+		(uuid "798f77b4-0e26-4173-b1ce-faae92c19dd5")
 	)
 	(gr_line
 		(start 395.137903 163.28387)
@@ -4876,7 +4876,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "7acd9b48-64c1-43f4-89aa-8f6e3f72276c")
+		(uuid "729adb8b-009e-4b73-9c87-a8beabba3bc4")
 	)
 	(gr_arc
 		(start 395.137903 183.28387)
@@ -4887,7 +4887,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "b1d50d07-7a15-4b42-b763-eeb66c23e3f1")
+		(uuid "a8e8acd7-c2df-4eeb-b19e-e5fb2d821762")
 	)
 	(gr_line
 		(start 395.137903 187.25)
@@ -4897,7 +4897,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "9ffe5952-8918-427c-a09e-b8ae24d55a88")
+		(uuid "575eab95-bcc0-4fe7-a9b9-2137d0ce3635")
 	)
 	(gr_arc
 		(start 395.137903 207.25)
@@ -4908,7 +4908,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "5446105c-b545-4435-975c-3cc970f7ae35")
+		(uuid "ee68f76e-db6d-4d1f-9fe6-6267dd8e2e44")
 	)
 	(gr_line
 		(start 395.137903 211.216129)
@@ -4918,7 +4918,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "aa41370a-506b-4741-9e5a-81612f2d5be5")
+		(uuid "a53a066f-fcc6-4fa0-b337-df20b8e88f4c")
 	)
 	(gr_arc
 		(start 395.137903 231.216129)
@@ -4929,7 +4929,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "2df23190-772e-4d4c-835e-13b0b658fdc9")
+		(uuid "a97234d1-b486-41d2-a9ef-4b1e12f085c8")
 	)
 	(gr_circle
 		(center 404.137903 156.384677)
@@ -4940,7 +4940,7 @@
 		)
 		(fill no)
 		(layer "Edge.Cuts")
-		(uuid "a7d4e9bf-13bd-4ccf-8dcc-b096d0d5710b")
+		(uuid "9e4a8a38-5325-4c17-8c24-30ac127791f5")
 	)
 	(gr_circle
 		(center 423.187903 156.384677)
@@ -4951,7 +4951,7 @@
 		)
 		(fill no)
 		(layer "Edge.Cuts")
-		(uuid "c43e2ae3-506f-4ade-8e0e-6e0898603a10")
+		(uuid "62c22d0b-9d17-4803-82cd-7f296b87b209")
 	)
 	(gr_circle
 		(center 442.237903 156.384677)
@@ -4962,7 +4962,7 @@
 		)
 		(fill no)
 		(layer "Edge.Cuts")
-		(uuid "de2c86f1-344d-42d0-bd54-a81feb3719ae")
+		(uuid "2294fc43-0b50-484f-a0fe-fcbd88559bfe")
 	)
 	(gr_circle
 		(center 461.287903 156.384677)
@@ -4973,7 +4973,7 @@
 		)
 		(fill no)
 		(layer "Edge.Cuts")
-		(uuid "633ca5d9-5418-40c5-b9dc-69f3311f472e")
+		(uuid "8a98d7dc-4acf-4156-ba71-40e100e883ab")
 	)
 	(gr_arc
 		(start 470.287903 163.28387)
@@ -4984,7 +4984,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "f247e635-1206-46a0-baf6-1396c641f5ac")
+		(uuid "28ff289f-49e0-4613-b86d-01b4415a84a8")
 	)
 	(gr_line
 		(start 470.287903 183.28387)
@@ -4994,7 +4994,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "c638c35c-94e4-480b-9047-670896878b6c")
+		(uuid "41b39589-d7e6-46d1-bacc-3e623fca94cf")
 	)
 	(gr_arc
 		(start 470.287903 187.25)
@@ -5005,7 +5005,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "314d6c13-7b53-45b0-a3db-fd7ca5f81a32")
+		(uuid "99e1c46e-3d49-45c1-aef5-6d9eaff5a50f")
 	)
 	(gr_line
 		(start 470.287903 207.25)
@@ -5015,7 +5015,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "adbc63c1-c6b0-4aa2-80e0-a129279c69b0")
+		(uuid "982667b0-1765-406b-ae24-a8d1ebb2a15a")
 	)
 	(gr_arc
 		(start 470.287903 211.216129)
@@ -5026,7 +5026,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "ef00a3bf-314d-4eb7-8c28-0bd1872a1306")
+		(uuid "b33a17d7-0ba1-4b73-b50c-ea751e0369d2")
 	)
 	(gr_line
 		(start 470.287903 231.216129)
@@ -5036,7 +5036,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "e7889dba-51be-432a-806e-b82aacb0dffe")
+		(uuid "32e4de7e-69e4-4adb-a85a-f465441e366e")
 	)
 	(gr_line
 		(start 471.287903 164.28387)
@@ -5046,7 +5046,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "1f5cc84c-8ed2-4f75-9e04-a551fa5daf23")
+		(uuid "643ff12e-130f-48bf-beea-2fd5f6026562")
 	)
 	(gr_arc
 		(start 471.287903 182.28387)
@@ -5057,7 +5057,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "6d9ad032-498e-47ca-b46b-7dd80a34a64b")
+		(uuid "861ba407-c8b9-4fd3-aedd-a66a50270d9b")
 	)
 	(gr_line
 		(start 471.287903 188.25)
@@ -5067,7 +5067,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "92eaef7b-82dc-4559-a67b-7d08d33200c3")
+		(uuid "de323fbb-4494-494a-bff8-29d065ef3910")
 	)
 	(gr_arc
 		(start 471.287903 206.25)
@@ -5078,7 +5078,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "0c574e1b-8999-4a68-888f-6c38626e083e")
+		(uuid "53de00df-ee30-4966-8cfa-805b7da3b812")
 	)
 	(gr_line
 		(start 471.287903 212.216129)
@@ -5088,7 +5088,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "9ca00cf2-183d-4d2a-b086-6a42da3a7886")
+		(uuid "d0c64da2-e3c2-49ac-b460-7cc6dde52863")
 	)
 	(gr_arc
 		(start 471.287903 230.216129)
@@ -5099,7 +5099,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "9e32fcf9-0cd7-4cc5-b1b5-fa94088ac45a")
+		(uuid "0af9f71a-418c-4c35-bf75-03c806b28de7")
 	)
 	(gr_arc
 		(start 471.712903 116.452903)
@@ -5110,7 +5110,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "344dbf3e-8bc2-4221-8206-cfb9a43e4792")
+		(uuid "eb24d271-0ab5-413a-a97c-460cce62d93b")
 	)
 	(gr_line
 		(start 471.712903 137.452903)
@@ -5120,7 +5120,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "4e39ba70-0af3-4560-9e01-21dc139daaf3")
+		(uuid "5a408bd8-deae-4fc5-96c2-9d26eabb68e8")
 	)
 	(gr_line
 		(start 472.712903 117.452903)
@@ -5130,7 +5130,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "4a09f003-e9df-49e3-ade1-b1bc1b274985")
+		(uuid "f437b7f5-be97-47f7-b1a2-9cf55de13d5b")
 	)
 	(gr_arc
 		(start 472.712903 136.452903)
@@ -5141,7 +5141,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "9c369252-09f1-4cc7-a3cb-3cfad508381c")
+		(uuid "61e83c48-d487-4b7a-b57f-330ea022f801")
 	)
 	(gr_arc
 		(start 483.712903 117.452903)
@@ -5152,7 +5152,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "92d91e3c-9fdf-480c-9a8d-b960106eb570")
+		(uuid "ab47046f-ee75-4024-8556-2d21f092f449")
 	)
 	(gr_line
 		(start 483.712903 136.452903)
@@ -5162,7 +5162,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "df75e125-f422-4c12-92e3-6b69071880b3")
+		(uuid "def5bc7d-f731-4cc6-a9a3-87fa5e679f2c")
 	)
 	(gr_line
 		(start 484.712903 116.452903)
@@ -5172,7 +5172,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "b2a0ee6a-7b80-44ff-b850-4687c625d890")
+		(uuid "4e9f2123-47b6-4033-af75-14187589316e")
 	)
 	(gr_arc
 		(start 484.712903 137.452903)
@@ -5183,7 +5183,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "2b73f3db-a2a5-48d4-be91-217977431ca1")
+		(uuid "8916b3e6-1e14-4408-b305-84eb6753b797")
 	)
 	(gr_arc
 		(start 485.137903 164.28387)
@@ -5194,7 +5194,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "cb353206-8c2c-4ca8-b7b0-94c11e4bf21e")
+		(uuid "7184f2ab-8973-4359-b224-aad27e2f18e9")
 	)
 	(gr_line
 		(start 485.137903 182.28387)
@@ -5204,7 +5204,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "5fc314c0-95b2-463f-83b5-26d53997abf0")
+		(uuid "34677b36-aedc-4bce-bbc7-0b3f60f5e035")
 	)
 	(gr_arc
 		(start 485.137903 188.25)
@@ -5215,7 +5215,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "23676546-65c6-4a3e-87d3-3c6df6bdf94b")
+		(uuid "0982d6b5-5eb1-4c87-bc30-fe3ef4e4aeb7")
 	)
 	(gr_line
 		(start 485.137903 206.25)
@@ -5225,7 +5225,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "f0cf6135-d887-416c-883d-80d9fd113952")
+		(uuid "fcbdbdef-b941-4132-ab0f-8a9752e41b3d")
 	)
 	(gr_arc
 		(start 485.137903 212.216129)
@@ -5236,7 +5236,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "611e7bd3-6eef-4929-9a94-d040c3138e00")
+		(uuid "0458b178-0545-48c9-b06d-f8036cde8843")
 	)
 	(gr_line
 		(start 485.137903 230.216129)
@@ -5246,7 +5246,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "0bb4965a-30a2-4456-994f-697f5a8a5f0b")
+		(uuid "393083db-0653-49fd-adda-d513298ff091")
 	)
 	(gr_line
 		(start 486.137903 163.28387)
@@ -5256,7 +5256,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "9703e1e5-a651-4ea7-a351-7029df1ee685")
+		(uuid "7d5a202e-63ed-4286-b380-76c34678a0ad")
 	)
 	(gr_arc
 		(start 486.137903 183.28387)
@@ -5267,7 +5267,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "9b78d3f6-f00a-4b9e-aa9b-9e9c936ad8f1")
+		(uuid "fa1bd45c-ab93-4a5f-b0cd-fc2975c92966")
 	)
 	(gr_line
 		(start 486.137903 187.25)
@@ -5277,7 +5277,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "70d6f3cc-8b36-404a-b421-2dde769003ed")
+		(uuid "4b238fe3-1144-4a04-932a-9426dc621915")
 	)
 	(gr_arc
 		(start 486.137903 207.25)
@@ -5288,7 +5288,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "7769b354-ff53-4442-b107-19c4e0a9d9af")
+		(uuid "45c270d2-0049-4323-85b7-1f6ae21a6375")
 	)
 	(gr_line
 		(start 486.137903 211.216129)
@@ -5298,7 +5298,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "249c9bcf-b556-4775-8dea-9a36f927d6fc")
+		(uuid "6636116a-33cf-46a7-90a4-df81b3050110")
 	)
 	(gr_arc
 		(start 486.137903 231.216129)
@@ -5309,7 +5309,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "8f793ac7-0176-44ff-97d4-04790e11d3b5")
+		(uuid "d04440f9-ac56-4d7d-8fc4-8ad37932e357")
 	)
 	(gr_circle
 		(center 495.137903 156.384677)
@@ -5320,7 +5320,7 @@
 		)
 		(fill no)
 		(layer "Edge.Cuts")
-		(uuid "b67f5841-c5a6-42d0-96ea-029a3a949f4e")
+		(uuid "075c9b89-bfdd-4931-842b-1049290418bd")
 	)
 	(gr_circle
 		(center 514.187903 156.384677)
@@ -5331,7 +5331,7 @@
 		)
 		(fill no)
 		(layer "Edge.Cuts")
-		(uuid "724f76e1-6c3a-4732-a193-4ae80389a1c9")
+		(uuid "6e0b20e0-a28d-4d66-bd35-71bc6b2a623a")
 	)
 	(gr_circle
 		(center 533.237903 156.384677)
@@ -5342,7 +5342,7 @@
 		)
 		(fill no)
 		(layer "Edge.Cuts")
-		(uuid "7f2889e0-3966-4b95-acba-5a0ab7deb7be")
+		(uuid "11a3db67-0297-425a-8ebb-fcadda69dc5b")
 	)
 	(gr_circle
 		(center 552.287903 156.384677)
@@ -5353,7 +5353,7 @@
 		)
 		(fill no)
 		(layer "Edge.Cuts")
-		(uuid "f0640124-4b98-4bb8-a83e-e066d05abd15")
+		(uuid "770d4ebc-b98a-482e-ae60-87ccf2b340d3")
 	)
 	(gr_arc
 		(start 561.287903 163.28387)
@@ -5364,7 +5364,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "009f5792-6d81-4e98-abbf-357421952b8b")
+		(uuid "4c45184c-1c5b-4039-9a47-dc93a55e05d2")
 	)
 	(gr_line
 		(start 561.287903 183.28387)
@@ -5374,7 +5374,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "7ad7568f-8d14-4d43-ae2e-f9a605d9bdbb")
+		(uuid "b476a33a-cfd9-48c7-9afc-98b95cf6d1ec")
 	)
 	(gr_arc
 		(start 561.287903 187.25)
@@ -5385,7 +5385,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "9168537f-c943-46f5-9b2a-c02345cfadfc")
+		(uuid "8cc7f4e0-085c-4949-ae31-7bd939b8d5c0")
 	)
 	(gr_line
 		(start 561.287903 207.25)
@@ -5395,7 +5395,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "cb662341-3e04-47e1-aa71-d6460499cb38")
+		(uuid "a8162335-3295-43a3-af69-dd2282d77388")
 	)
 	(gr_arc
 		(start 561.287903 211.216129)
@@ -5406,7 +5406,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "a298581b-c8a4-4679-b259-1de1218145f5")
+		(uuid "95508e5b-f4e9-4421-919c-64e7c62fe3a6")
 	)
 	(gr_line
 		(start 561.287903 231.216129)
@@ -5416,7 +5416,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "218ed993-7d26-4f48-9649-8e6d09221ef2")
+		(uuid "a3291232-fbeb-470d-be20-8358ea7b6535")
 	)
 	(gr_line
 		(start 562.287903 164.28387)
@@ -5426,7 +5426,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "cc8edb62-5c85-437d-b552-ac5f6c1e7ff0")
+		(uuid "657e3165-53b6-4602-8910-8783615b55d7")
 	)
 	(gr_arc
 		(start 562.287903 182.28387)
@@ -5437,7 +5437,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "bf948676-8f2c-45da-9a3f-3e777d3ced75")
+		(uuid "75e16819-35ea-4b65-9635-d1f8d96e4801")
 	)
 	(gr_line
 		(start 562.287903 188.25)
@@ -5447,7 +5447,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "469ab842-2f8f-45c2-a2c9-6ebd1ab805aa")
+		(uuid "9a07664e-c575-41ab-ba70-fb05a0dc8e38")
 	)
 	(gr_arc
 		(start 562.287903 206.25)
@@ -5458,7 +5458,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "868b67a8-766f-4f3b-a12c-9652a8000128")
+		(uuid "5497c3c0-4e4f-4efc-8591-d09cb3d0575e")
 	)
 	(gr_line
 		(start 562.287903 212.216129)
@@ -5468,7 +5468,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "c5136b2b-0624-4f0f-877a-7f5753356017")
+		(uuid "d923f124-049c-4df8-964e-b36b276c72e4")
 	)
 	(gr_arc
 		(start 562.287903 230.216129)
@@ -5479,7 +5479,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "d82b0e46-2764-42ab-a443-f7a859d2d575")
+		(uuid "2ecdfe82-f70f-44cb-bb34-ab89836b7928")
 	)
 	(gr_arc
 		(start 562.712903 116.452903)
@@ -5490,7 +5490,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "d454f7b1-a3b9-4369-982f-b23dc7c3ab8b")
+		(uuid "bbdcddd4-b5ae-45f2-b2e8-5baede939077")
 	)
 	(gr_line
 		(start 562.712903 137.452903)
@@ -5500,7 +5500,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "b444abb0-41cc-44c1-b968-1546fd13cb8a")
+		(uuid "63d389d1-e7da-42f8-8819-4088d09778be")
 	)
 	(gr_line
 		(start 563.712903 117.452903)
@@ -5510,7 +5510,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "0e0b311d-dc06-4a02-9551-d255aff3c92b")
+		(uuid "c3ac68ef-9d25-46a9-8242-afbd5b85b0aa")
 	)
 	(gr_arc
 		(start 563.712903 136.452903)
@@ -5521,7 +5521,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "e01302fd-79a4-4ad0-87ad-72c182e09a61")
+		(uuid "cb395df1-4fd0-497e-b59e-f6f347fdfbe5")
 	)
 	(gr_arc
 		(start 575.026612 100)
@@ -5532,7 +5532,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "42b36ab2-683f-48c2-84bc-172548b2cb3e")
+		(uuid "289da47f-860c-477c-b25c-c6125bde0641")
 	)
 	(gr_line
 		(start 575.026612 248.41129)
@@ -5542,7 +5542,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "b4280829-69cf-4f68-9445-7d058a36d1ad")
+		(uuid "c34d0486-df2e-4151-8a66-6cf5b2cc2e1f")
 	)
 	(gr_line
 		(start 578.713709 103.687096)
@@ -5552,7 +5552,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "6b8b9a2d-40de-427a-97d3-832f586fa56c")
+		(uuid "e403514d-051e-489d-92da-900ef2270144")
 	)
 	(gr_arc
 		(start 578.713709 244.724193)
@@ -5563,12 +5563,12 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "a07d9bf0-7915-46de-83d1-c01de18a6039")
+		(uuid "315c0989-9a1d-4d7f-bf51-ebcbf873de8e")
 	)
 	(gr_text "BEAT"
 		(at 186.495967 129.244354 0)
 		(layer "F.SilkS")
-		(uuid "758325f2-90cd-495b-8a3f-ce1c45bdef52")
+		(uuid "8f4aebae-027a-4325-9dd7-b23b7f99c5d8")
 		(effects
 			(font
 				(size 1.4 1.4)
@@ -5579,7 +5579,7 @@
 	(gr_text "STEP"
 		(at 117.670161 172.127016 0)
 		(layer "F.SilkS")
-		(uuid "eab7091d-396d-4883-9545-a0e17e601191")
+		(uuid "4c9a2031-8c2c-4642-98cc-34152446a9dc")
 		(effects
 			(font
 				(size 1.5 1.5)
@@ -5590,7 +5590,7 @@
 	(gr_text "MUTE"
 		(at 117.670161 188.718951 0)
 		(layer "F.SilkS")
-		(uuid "d68e4408-3f71-4ed0-8e4d-8734ae052583")
+		(uuid "e828df69-5110-4f14-b48e-a7f60f16286c")
 		(effects
 			(font
 				(size 1.5 1.5)
@@ -5601,7 +5601,7 @@
 	(gr_text "LOOP"
 		(at 117.670161 205.310887 0)
 		(layer "F.SilkS")
-		(uuid "e63cfde9-877a-40d8-adff-876f54f816a8")
+		(uuid "d8159af7-ef1a-416d-911d-413b63146b49")
 		(effects
 			(font
 				(size 1.5 1.5)
@@ -5612,7 +5612,7 @@
 	(gr_text "TRACK"
 		(at 136.720161 172.127016 0)
 		(layer "F.SilkS")
-		(uuid "19b0efe5-7b26-44a9-809d-cde6e70f6b6d")
+		(uuid "28642c66-2cae-45ae-8843-0626a99b8bf6")
 		(effects
 			(font
 				(size 1.5 1.5)
@@ -5623,7 +5623,7 @@
 	(gr_text "PHRASE"
 		(at 136.720161 188.718951 0)
 		(layer "F.SilkS")
-		(uuid "f32d78c2-2384-4fda-82c7-141b23d8bee7")
+		(uuid "7d1199b3-e6d6-4cb0-9fa2-8a79de42be46")
 		(effects
 			(font
 				(size 1.5 1.5)
@@ -5634,7 +5634,7 @@
 	(gr_text "REC."
 		(at 136.720161 205.310887 0)
 		(layer "F.SilkS")
-		(uuid "cec94038-ee8d-4e23-8f15-bf3e50105320")
+		(uuid "487c0653-a4d4-4d77-87d7-963ea91ba72e")
 		(effects
 			(font
 				(size 1.5 1.5)
@@ -5645,7 +5645,7 @@
 	(gr_text "SELECT MODE"
 		(at 155.770161 156.927016 0)
 		(layer "F.SilkS")
-		(uuid "8d237dca-e20b-4815-9dfd-bae15dd5c9f8")
+		(uuid "636cdac8-a93c-4440-938e-057024505d9d")
 		(effects
 			(font
 				(size 1.5 1.5)
@@ -5656,7 +5656,7 @@
 	(gr_text "PARAM."
 		(at 155.770161 172.127016 0)
 		(layer "F.SilkS")
-		(uuid "01e8ec40-37a3-409a-9e5f-b0830eeab24e")
+		(uuid "53e61857-d331-46fa-bc7d-37d9626e1e38")
 		(effects
 			(font
 				(size 1.5 1.5)
@@ -5667,7 +5667,7 @@
 	(gr_text "BOOKM."
 		(at 155.770161 188.718951 0)
 		(layer "F.SilkS")
-		(uuid "41fa39b3-6f3e-44ac-8fcc-0fa587064e1f")
+		(uuid "8b54f734-db38-4cb7-b2fd-c7f66e980950")
 		(effects
 			(font
 				(size 1.5 1.5)
@@ -5678,7 +5678,7 @@
 	(gr_text "LIVE"
 		(at 155.770161 205.310887 0)
 		(layer "F.SilkS")
-		(uuid "95d0f4e8-90f6-46fe-8132-397346247dda")
+		(uuid "fcf3a010-4740-409c-88a1-94221b6490be")
 		(effects
 			(font
 				(size 1.5 1.5)
@@ -5689,7 +5689,7 @@
 	(gr_text "TRIGGER"
 		(at 174.820161 172.127016 0)
 		(layer "F.SilkS")
-		(uuid "3024c518-0430-4b14-b1af-5c97a26d88e5")
+		(uuid "722258a2-4b29-4a56-9ab9-1532f1fbba64")
 		(effects
 			(font
 				(size 1.5 1.5)
@@ -5700,7 +5700,7 @@
 	(gr_text "SOLO"
 		(at 174.820161 188.718951 0)
 		(layer "F.SilkS")
-		(uuid "9c8d3e36-ced9-41a8-bdd3-75f6ff556bf8")
+		(uuid "8d942c25-25f6-48b8-9da4-c55eb3bb9b27")
 		(effects
 			(font
 				(size 1.5 1.5)
@@ -5711,7 +5711,7 @@
 	(gr_text "INSTR."
 		(at 193.870161 172.127016 0)
 		(layer "F.SilkS")
-		(uuid "43d3d419-89b8-40e6-b30b-1cdafa6689d8")
+		(uuid "7cc2adbc-b7e3-4383-bd12-3a202b80633b")
 		(effects
 			(font
 				(size 1.5 1.5)
@@ -5722,7 +5722,7 @@
 	(gr_text "METR."
 		(at 193.870161 188.718951 0)
 		(layer "F.SilkS")
-		(uuid "5a730e3c-4a5c-4537-8c9f-7378b7330f58")
+		(uuid "b33d9473-a444-4996-a4b6-c5109cbb71ca")
 		(effects
 			(font
 				(size 1.5 1.5)
@@ -5733,7 +5733,7 @@
 	(gr_text "COPY"
 		(at 222.137903 233.216129 0)
 		(layer "F.SilkS")
-		(uuid "0c87fe84-bc8c-4bb9-8559-514d49dbd413")
+		(uuid "8474077c-50b7-405b-bc59-741e94870936")
 		(effects
 			(font
 				(size 1.5 1.5)
@@ -5744,7 +5744,7 @@
 	(gr_text "PASTE"
 		(at 241.187903 233.216129 0)
 		(layer "F.SilkS")
-		(uuid "b4254eed-2ee4-4ac5-a5d0-132ce590adc7")
+		(uuid "f74fe9bf-3e5c-403c-8657-c8c93ee52a47")
 		(effects
 			(font
 				(size 1.5 1.5)
@@ -5755,7 +5755,7 @@
 	(gr_text "CLEAR"
 		(at 260.237903 233.216129 0)
 		(layer "F.SilkS")
-		(uuid "9a3097fc-c9a0-48df-a1ae-c90bdcdf3405")
+		(uuid "f95da745-cae6-4b5c-8f53-165298cbc5ff")
 		(effects
 			(font
 				(size 1.5 1.5)
@@ -5766,7 +5766,7 @@
 	(gr_text "MOVE"
 		(at 279.287903 233.216129 0)
 		(layer "F.SilkS")
-		(uuid "4c3252e2-e8dd-45c9-8c89-02ccd04fae51")
+		(uuid "fecdbf22-689a-4aeb-ae4d-3a4ffd21a195")
 		(effects
 			(font
 				(size 1.5 1.5)
@@ -5777,7 +5777,7 @@
 	(gr_text "SCROLL"
 		(at 313.137903 233.216129 0)
 		(layer "F.SilkS")
-		(uuid "b7877b68-820c-4d43-8606-ce4bb224c22e")
+		(uuid "4a1c0d98-3eb3-4629-96eb-fda178955078")
 		(effects
 			(font
 				(size 1.5 1.5)
@@ -5788,7 +5788,7 @@
 	(gr_text "FAST"
 		(at 332.187903 233.216129 0)
 		(layer "F.SilkS")
-		(uuid "c28d1a3b-601e-4877-ad53-d1ccce0937b2")
+		(uuid "49f8a2be-385c-497c-bba9-24f48047f991")
 		(effects
 			(font
 				(size 1.5 1.5)
@@ -5799,7 +5799,7 @@
 	(gr_text "ALL"
 		(at 351.237903 233.216129 0)
 		(layer "F.SilkS")
-		(uuid "63f95563-a5b1-43e6-a00d-1e777dbf4ad9")
+		(uuid "000e5c70-beb6-4f75-8d99-4868195add5d")
 		(effects
 			(font
 				(size 1.5 1.5)
@@ -5810,7 +5810,7 @@
 	(gr_text "SHIFT"
 		(at 370.287903 233.216129 0)
 		(layer "F.SilkS")
-		(uuid "eb89fbda-14c6-4f73-a86f-7ae25e6b95d5")
+		(uuid "55183f50-e349-4af0-b012-860653d55e2b")
 		(effects
 			(font
 				(size 1.5 1.5)
@@ -5821,7 +5821,7 @@
 	(gr_text "<"
 		(at 404.137903 233.216129 0)
 		(layer "F.SilkS")
-		(uuid "33c0d6b2-04f8-4b9b-a5aa-008c9becf24c")
+		(uuid "d0905129-e0dd-4111-b9ea-d5b5311e34c1")
 		(effects
 			(font
 				(size 1.5 1.5)
@@ -5832,7 +5832,7 @@
 	(gr_text ">"
 		(at 423.187903 233.216129 0)
 		(layer "F.SilkS")
-		(uuid "c747dfba-2ef4-44eb-8c41-5d66c9859a1c")
+		(uuid "946edb29-3d4d-4e8b-93ca-3b7b17d0f315")
 		(effects
 			(font
 				(size 1.5 1.5)
@@ -5843,7 +5843,7 @@
 	(gr_text "EXIT"
 		(at 442.237903 233.216129 0)
 		(layer "F.SilkS")
-		(uuid "cfd5dbf6-1a76-407f-8e2f-9581a12fea81")
+		(uuid "375e9285-f4e9-488c-83a6-069a15a4be1f")
 		(effects
 			(font
 				(size 1.5 1.5)
@@ -5854,7 +5854,7 @@
 	(gr_text "MENU"
 		(at 461.287903 233.216129 0)
 		(layer "F.SilkS")
-		(uuid "f33b3c46-f1e9-4579-a4c3-97ed3671b990")
+		(uuid "6e5174fb-5977-4581-b8f9-3ddd72923474")
 		(effects
 			(font
 				(size 1.5 1.5)
@@ -5865,7 +5865,7 @@
 	(gr_text "EDIT"
 		(at 495.137903 233.216129 0)
 		(layer "F.SilkS")
-		(uuid "93d10eac-0a30-47e2-bb90-586335844e2d")
+		(uuid "062aee5e-f5c2-4927-a605-5d6a2a7b0af8")
 		(effects
 			(font
 				(size 1.5 1.5)
@@ -5876,7 +5876,7 @@
 	(gr_text "PATTERN"
 		(at 514.187903 233.216129 0)
 		(layer "F.SilkS")
-		(uuid "b3594286-30df-4fd2-931f-a73dcd81df21")
+		(uuid "64c4babc-3393-49a4-a1f9-6cf179bcf4b6")
 		(effects
 			(font
 				(size 1.5 1.5)
@@ -5887,7 +5887,7 @@
 	(gr_text "SONG"
 		(at 533.237903 233.216129 0)
 		(layer "F.SilkS")
-		(uuid "7f56253d-5011-4267-9a39-389a07308059")
+		(uuid "e5783dfc-0fb3-47a5-a3f9-3fefbc189901")
 		(effects
 			(font
 				(size 1.5 1.5)
@@ -5898,7 +5898,7 @@
 	(gr_text "UTILITY"
 		(at 552.287903 233.216129 0)
 		(layer "F.SilkS")
-		(uuid "d7d1aca8-8250-45cb-89ed-25e5acd451af")
+		(uuid "313f98f5-db7b-4c05-a45e-c4a9a84fd16f")
 		(effects
 			(font
 				(size 1.5 1.5)
@@ -5909,7 +5909,7 @@
 	(gr_text "DATA"
 		(at 156.691935 142.351612 0)
 		(layer "F.SilkS")
-		(uuid "a62cc558-d296-4488-a65f-377ef53553f7")
+		(uuid "64d69796-067a-4820-b233-08413bf4c6c0")
 		(effects
 			(font
 				(size 1.6 1.6)
@@ -5920,7 +5920,7 @@
 	(gr_text "MIDIBOX SEQ V4+"
 		(at 536.713709 240.41129 0)
 		(layer "F.SilkS")
-		(uuid "a829e0dd-8a3e-40ee-a34c-6ab6cf30c293")
+		(uuid "f787b963-e05b-49d5-9251-2d84740c0295")
 		(effects
 			(font
 				(size 2.2 2.2)

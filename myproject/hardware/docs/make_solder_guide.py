@@ -123,8 +123,8 @@ def column_steps(P):
 
 
 LEDB_MOUNT = ("Pas NA het solderen van de MX-switches op het hoofd-PCB. LED-bordje met de onderdelen naar BENEDEN plat tegen de "
-              "onderkant van het hoofd-PCB: de pinnen van de switches vallen in de gaten. Dezelfde M1.6-schroeven als de stack, "
-              "maar 1,6 mm langer (van onder: LED-bordje → PCB → busje 3,5 mm → plate → standoff in het frontpaneel). ")
+              "onderkant van het hoofd-PCB: de pinnen van de switches vallen in de gaten. De M2.5×10-stackschroeven (gaten 2,7 mm), "
+              "(van onder: LED-bordje → PCB → busje 3,5 mm → plate → standoff in het frontpaneel). ")
 
 def ledboard_steps(P, n, ncap, extra_headers, mount_extra):
     return [

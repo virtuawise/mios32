@@ -25,7 +25,7 @@ Paste `digikey_bulk_full.txt` into DigiKey's Bulk Add.
 | 6 | 1528-5008-ND | smoked DSA caps, 10-pack (53 + spares) | $5.95 | $35.70 | live 24 |
 | 15 | 3FTH9 | MEC 3FTH9 small key (13 + 2) | $2.93 | $44.01 | live 7082 (679-3730-5-ND) |
 | 10 (+4) | 679-2120-ND | MEC 1T09 black cap - 12 needed (all small keys except Rec.), 10 ordered: order 4 more | $0.754 | $7.54 | live 540 |
-| 26 | 97730506330R | Wurth WA-SMSI M1.6 standoff 5 mm (22 stack holes + 4) - CHECK count against the plate stack | $0.81 | $21.06 | live 1428 (732-13685-1-ND) |
+| (0) | 97730506330R | ~~Wurth WA-SMSI M1.6 standoff~~ - obsolete since 2026-12-12: stack is M2.5, the metal hood gets 30 pressed-in M2.5 x 5 blind standoffs (case/METAAL.md) | – | – | – |
 | 22 | 61201021621 | box header 2x5 (20 + 2) | $0.443 | $9.75 | live 58923 |
 | 2 | 61201621621 | box header 2x8, core J15A (1 + 1) | $0.6 | $1.20 | live 6344 |
 | 10 | 61300311121 | pin header 1x3 (9 + 1) | $0.107 | $1.07 | live 199350 |
@@ -52,7 +52,7 @@ Paste `digikey_bulk_full.txt` into DigiKey's Bulk Add.
 | 1 | 3 mm red LED (beat), no spacer (collar filed to ~3 mm, see README stack heights) | any |
 | 1 | 5 V supply, at least 4 A | for 53 LEDs + 4 OLEDs |
 | 1 | switch plate (FR4 1.5 mm) and front plate (aluminium) | `panel/` files |
-| - | M1.6 x 10 screws, 2.5 mm pin spacers for the OLED pins | |
+| - | M2.5 stack screws (see below), 2.5 mm pin spacers for the OLED pins | |
 
 ## Things to check before ordering
 - Kailh 4954: only 9 packs in stock; confirm it is a 10-pack before counting on 53 switches.
@@ -65,10 +65,9 @@ Paste `digikey_bulk_full.txt` into DigiKey's Bulk Add.
 | 30 | CC0603KRX7R9BB104 | 100 nF: LED boards need 53, the 17 CL on the main PCBs are skipped |
 | 4 | GRM21BR61E106KA73L | 10 uF: 1 per LED board |
 | 10 | 61300311121 | 1x3 header: 2 on ledleft, 3 per ledcol |
-| 25 | 906-140-ND | Bivar 906-140 nylon spacer 3.56 x ID 2.2 x OD 3.8 mm, PCB -> plate (22 + 3). DigiKey: not stocked, ~2 weeks; Mouser 749-906-140 stocked |
-| 30 | M1.6 x 10 DIN 912 / ISO 4762 | all 22 stack points (the 4 left points without LED board get a printed 1.6 mm ring under the head, print/spacers_25x_3.5mm.stl); 18 stack points through an LED board (4 x 4 column + 2 left): LED board 1.6 + PCB 1.6 + spacer 3.5 + plate 1.5 = 8.2 mm + max 2 mm thread in the closed WA-SMSI (thread depth 2 mm) — longer bottoms out. Not at DigiKey: TME (Bossard), Amazon, model shop |
-| (0) | M1.6 x 8 | not needed: replaced by M1.6 x 10 + printed 1.6 mm ring (KING has no x8; Conrad Toolcraft 1061795 does) |
-| 10 | M1.6 x 3 DIN 912 / ISO 4762 | 8 margin standoffs, from below the plate (1.5 mm plate + 1.5 mm thread; x4 would bottom out) |
+| 25 | spacer tube 3.5 mm for M2.5 | PCB -> plate (22 + 3): printed `print/spacers_25x_3.5mm.stl` (OD 5, ID 3) or any M2.5 nylon spacer 3.5 mm. (The Bivar 906-140, ID 2.2, was for M1.6 and does not fit M2.5.) |
+| 25 | M2.5 x 10 DIN 912 / ISO 4762 | all 22 stack points (+3): LED board 1.6 + PCB 1.6 + spacer 3.5 + plate 1.5 = 8.2 mm + 1.8 mm thread in the M2.5 x 5 blind standoff; the 4 left points without LED board get a printed 1.6 mm ring under the head (print/spacers_25x_3.5mm.stl). Stack holes 2.7 mm since 2026-12-12 (was M1.6 / 2.2 mm) |
+| 10 | M2.5 x 5 DIN 912 / ISO 4762 | 8 margin standoffs, from below the plate (1.5 mm plate + 3.5 mm thread) |
 | 20 | M2.5 x 12 DIN 912 + 20 nuts M2.5 DIN 934 | OLED modules, 4 per display (module PCB 1.6 + 4.5 mm spacer + column PCB 1.6 + nut 2.0 = 9.7) |
 | 16 | spacer M2.5 x 4.5 mm (ID 2.7-2.9, OD <= 5) | under the OLED module corners (ribbon clears the 74HC165s); printable |
 | (later) | M3 screws + 5 mm standoffs, 4x | core PCB on the case floor - depends on the case |

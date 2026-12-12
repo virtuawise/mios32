@@ -133,7 +133,7 @@ P("Connector_PinHeader_2.54mm", "PinHeader_1x03_P2.54mm_Vertical", "J6", 78.0, 4
 # 5 V supply for LEDs + OLED boost converters (separate PSU, >= 4 A); its GND meets the logic GND here (single point)
 P("Connector_JST", "JST_VH_B2P-VH_1x02_P3.96mm_Vertical", "J7", 28.0, 45.0, back=True, padnets={"1": "VLED", "2": "GND"}, value="5V_LED_IN")
 
-# ---- mounting: M1.6 through-bolts of the panel stack (see ../README.md, Mechanics) ----
+# ---- mounting: M2.5 through-bolts of the panel stack (see ../README.md, Mechanics) ----
 STACK_HOLES = [(24.0, 3.5), (86.0, 3.5), ((KX[0] + KX[1]) / 2, 84.25), ((KX[3] + KX[4]) / 2, 84.25), (4.5, 101.5), (W - 4.5, 101.5)]
 for i, (x, y) in enumerate(STACK_HOLES):
     B.stack_hole("H%d" % (i + 1), x, y)

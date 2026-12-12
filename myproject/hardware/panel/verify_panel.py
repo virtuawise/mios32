@@ -82,7 +82,7 @@ for name, offs in OFF.items():
                 cx, cy = mm((pads["1"].x + pads["2"].x) / 2) + ox, mm(pads["1"].y) + oy
                 if not circ_at(f_circ, cx, cy) or not circ_at(p_circ, cx, cy): fail(name, ref, "beat LED not under its holes")
                 n["led"] += 1
-            elif fp == "MountingHole_2.2mm_M2":
+            elif fp == "MountingHole_2.7mm_M2.5" and f.GetValue() == "M2.5 stack":
                 cx, cy = mm(f.GetPosition().x) + ox, mm(f.GetPosition().y) + oy
                 if not circ_at(p_circ, cx, cy): fail(name, ref, "stack hole without plate hole", cx, cy)
                 if not [s for s in front.GetFootprints() if math.hypot(pmm(s.GetPosition().x) - cx, pmm(s.GetPosition().y) - cy) < 0.05]:

@@ -190,7 +190,7 @@ cut-out, so on F.Cu its lens points **down** into the case (KiCad's 3D model: bo
 lens-up on the top pads is impossible: the mirrored part puts VDD/GND on the data pads in every orientation.
 - **Future boards:** `build_column.py` / `build_left.py` place the LEDs on **B.Cu** (`back=True`), boards re-routed,
   verify + DRC clean, new Gerbers in `fab/column.zip` / `fab/left.zip` (`fab/make_gerbers.sh`).
-- **First batch:** `ledboard/` – a 1.6 mm board screwed flat against the bottom of each key PCB on the same M1.6 stack
+- **First batch:** `ledboard/` – a 1.6 mm board screwed flat against the bottom of each key PCB on the same M2.5 stack
   screws (+1.6 mm longer). LEDs reverse-mounted on its bottom, lens up through its own cut-out and the empty cut-out of
   the key PCB. NPTH clearance holes for every MX pin (+ solder), post and peg; top = VLED plane, bottom = GND + data, all
   parts on the bottom, headers cut flush on top. `ledcol` 90.6 x 66.5 mm (12 LEDs, 4x), `ledleft` 98.3 x 27.5 mm (5 LEDs).
@@ -239,20 +239,23 @@ inside their windows, 22 PCB stack holes with a plate hole and a front standoff 
 plate opening, every standoff >= 1 mm from cut-outs/holes/edge -> **OK**. DRC of both plates clean.
 - **Front panel**: FR4 1.6 mm, **black solder mask, white silkscreen** (printed legends: select-mode/left-block keys, function
   row, transport symbols, DATA, BEAT, logo; no GP/select labels). OLED windows 80.0 x 21.0 mm (bezel opening 82 x 22).
-- **No visible fasteners**: 30 Würth WA-SMSI **M1.6 bottom-closed** SMT spacers 97730506330R (L 5 mm, OD 3.3 mm, Würth only
-  makes the closed version in M1.6; the M3 versions have a through hole or a locating hole) reflowed on the back.
-  22 of them sit above the PCB stack holes: **one M1.6 screw per point from the back of the PCB** through the PCB, a 3.5 mm
-  spacer tube, the switch plate, into the standoff – clamps PCB, plate and front panel at once. 8 more in the free margins
-  (screwed from below the plate). PCB stack holes are unplated 2.2 mm with no copper within 2.5 mm: the screws never touch
-  GND, so the mechanics add no ground connection between boards.
-- **Switch plate**: FR4 1.5 mm, MX 14.0 x 14.0, 3F 10.8 x 10.8, one opening per column for the Newhaven module + encoders,
-  datawheel 13 x 14, beat LED 3.6, 2.2 mm stack holes.
+- **Stack screws M2.5** (since 2026-12-12; first batch drilled out 2.2 -> 2.7 mm by hand: key PCBs, LED boards, plate):
+  30 blind M2.5 x 5 standoffs on the back of the front panel (metal hood: pressed in by the supplier, see
+  `case/METAAL.md`). 22 of them sit above the PCB stack holes: **one M2.5 x 10 screw per point from the back of the PCB**
+  through the (LED board,) PCB, a 3.5 mm spacer tube (`print/make_spacers.py`, OD 5 / ID 3), the switch plate, into the
+  standoff – clamps PCB, plate and front panel at once. 8 more in the free margins (M2.5 x 5 from below the plate).
+  PCB stack holes are unplated 2.7 mm (`MountingHole_2.7mm_M2.5`, value "M2.5 stack") with no copper within 2.5 mm (M2.5
+  head d 4.5 fits): the screws never touch GND, so the mechanics add no ground connection between boards.
+  (The FR4 front of `build_panel.py` still carries the old Würth M1.6 SMT standoffs 97730506330R – test-fit only, the
+  metal hood replaces it.)
+- **Switch plate**: 1.5 mm (FR4 test plate / aluminium), MX 14.0 x 14.0, 3F 10.8 x 10.8, one opening per column for the
+  Newhaven module + encoders, datawheel 13 x 14, beat LED 3.6, 2.7 mm stack holes.
 
 ### Stack heights (z = 0 at the top of the key PCBs)
 | Item | z (mm) | Source | Sticks out above the panel |
 |---|---|---|---|
 | Switch plate | 3.5 – 5.0 | MX plate mount: plate top 5.0 mm above the PCB (Cherry MX drawing) | – |
-| Front panel | 10.0 – 11.6 | plate top + 5.0 mm standoff (97730506330R) + 1.6 mm FR4 | – |
+| Front panel | 10.0 – 11.6 | plate top + 5.0 mm M2.5 standoff + 1.6 mm FR4 | – |
 | 3F + 1T cap (small keys) | top 14.9, travel 1 | APEM: 1T h = 14.9 mm, 3F travel 1 mm | **3.3 mm** (pressed 2.3) |
 | MX housing | top 11.6 | plate + 6.6 mm (Cherry MX) | flush with the panel top |
 | MX + 18 mm cap (big keys) | top ~19-20, travel 4 | cap height depends on the profile – **VERIFY with the sample caps** | ~8 mm (pressed ~4) |

@@ -137,7 +137,7 @@ for r, row in enumerate(SMALL):
 rrect(P, DW[0], DW[1], 13.0, 14.0, 0.5)
 circle(P, BEAT[0], BEAT[1], 3.6)
 for x, y in STACK + MARGIN:
-    circle(P, x, y, 2.2)                                                       # M1.6 clearance
+    circle(P, x, y, 2.7)                                                       # M2.5 clearance
 P.Save(os.path.join(D, "plate.kicad_pcb"))
 set_paper(os.path.join(D, "plate.kicad_pcb"), "A2")
 print("front panel %.1f x %.1f mm, standoffs %d (stack %d, margin %d); plate saved" % (PW, PH, len(STACK + MARGIN), len(STACK), len(MARGIN)))

@@ -1,10 +1,10 @@
-# 25 spacer tubes (PCB -> switch plate at the stack holes): OD 4.0, hole 2.4 (prints ~2.2), height 3.5 mm, plus
-# 6 rings 1.6 mm (OD 4.5) under the M1.6x10 heads at the 4 left stack points without an LED board (replace M1.6x8).
+# 25 spacer tubes (PCB -> switch plate at the stack holes): OD 5.0, hole 3.0 (prints ~2.8, M2.5), height 3.5 mm, plus
+# 6 rings 1.6 mm (OD 5.5, hole 3.0) under the M2.5x10 heads at the 4 left stack points without an LED board.
 # 18 OLED spacers M2.5 x 4.5 mm (OD 5.0, hole 3.0) under the Newhaven module corners: the module is 6.0 mm incl. the
 # folded glass ribbon (2 mm below its PCB), so the ribbon clears the SOIC 74HC165s (1.75 mm) by 0.75 mm, glass top at 8.5.
 # Writes print/spacers_25x_3.5mm.stl (binary STL, mm). Run: python3 make_spacers.py
 import math, os, struct
-OD, ID, H, N, SEG, PITCH = 4.0, 2.4, 3.5, 25, 64, 8.0
+OD, ID, H, N, SEG, PITCH = 5.0, 3.0, 3.5, 25, 64, 8.0
 
 def tube(cx, cy, OD=OD, ID=ID, H=H):
     ro, ri, t = OD / 2, ID / 2, []
@@ -29,12 +29,12 @@ tris = []
 for k in range(N):
     tris += tube((k % 5) * PITCH, (k // 5) * PITCH)
 for k in range(6):                                   # 1.6 mm rings in an extra row
-    tris += tube(k * PITCH, 5 * PITCH, OD=4.5, ID=2.4, H=1.6)
+    tris += tube(k * PITCH, 5 * PITCH, OD=5.5, ID=3.0, H=1.6)
 for k in range(18):                                  # OLED module spacers M2.5: 16 + 2, OD 5.0, hole 3.0 (prints ~2.8), 4.5 mm
     tris += tube((k % 6) * PITCH, (6 + k // 6) * PITCH, OD=5.0, ID=3.0, H=4.5)
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "spacers_25x_3.5mm.stl")
 with open(out, "wb") as f:
-    f.write(b"spacers 25x OD4 ID2.4 H3.5".ljust(80, b" ")); f.write(struct.pack("<I", len(tris)))
+    f.write(b"spacers 25x OD5 ID3.0 H3.5".ljust(80, b" ")); f.write(struct.pack("<I", len(tris)))
     for a, b, c in tris:
         f.write(struct.pack("<12fH", *normal(a, b, c), *a, *b, *c, 0))
 print(out, len(tris), "triangles")

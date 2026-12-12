@@ -1,5 +1,5 @@
 # LED boards for the FIRST batch of column / left PCBs (their SK6812MINI-E footprints were on F.Cu: lens pointing down).
-# A thin board screwed flat against the BOTTOM of the key PCB (gap 0-0.5 mm), sharing the M1.6 stack screws. Its LEDs are
+# A thin board screwed flat against the BOTTOM of the key PCB (gap 0-0.5 mm), sharing the M2.5 stack screws. Its LEDs are
 # reverse-mounted on its own bottom side, lens up; the light goes up through its own cut-out and the (empty) cut-out of the
 # key PCB into the switch. Clearance holes for everything that sticks out of the key PCB (MX pins + solder, post, pegs).
 # Top layer = VLED plane (touches the key PCB's solder mask, nothing else), bottom layer = GND plane + data chain, all parts on

@@ -171,7 +171,7 @@ dwc = P(*DW); bc = P(*BEAT)
 plate_holes = [(x, y) for x, y in col_stack if not (x >= XN and y < YN)]   # columns: only the 2 lower holes of each PCB lie under the plate
 plate_single = left_stack + [(x, y) for x, y in MARGIN if not (x >= XN and y < YN)]
 layer("Plate cut-outs", Z_PLATE1, mx_groups(14.0, 14.0) + small_groups(10.8, 10.8) +
-      [("r", dwc[0], dwc[1], 13.0, 14.0, 1, 0, 1, 0), ("c", bc[0], bc[1], 3.6, 1, 0, 1, 0)] + holes(plate_holes, plate_single, 2.2))
+      [("r", dwc[0], dwc[1], 13.0, 14.0, 1, 0, 1, 0), ("c", bc[0], bc[1], 3.6, 1, 0, 1, 0)] + holes(plate_holes, plate_single, 2.7))
 s("solid.extrude", sketch="Plate cut-outs", distance=Z_PLATE1 - Z_PLATE0, direction="negative", operation="cut", targets=["Switch plate"], name="Plate cut")
 
 # ---------------- key PCBs ----------------
@@ -184,7 +184,7 @@ for d in range(4):
     x0, y0, x1, y1 = board_rect(COL_X[d], 90.6)
     n = "Column PCB %d" % (d + 1)
     box(n, x0, y0, Z_PCB - T_PCB, x1, y1, Z_PCB, body_name=n, operation="new"); pcbs.append(n)
-layer("PCB stack holes", Z_PCB, holes(col_stack, left_stack, 2.2))
+layer("PCB stack holes", Z_PCB, holes(col_stack, left_stack, 2.7))
 s("solid.extrude", sketch="PCB stack holes", distance=T_PCB, direction="negative", operation="cut", targets=pcbs, name="PCB holes")
 
 # connectors on the back of the key PCBs (KiCad footprint positions, B.Cu mirrored)
@@ -261,9 +261,9 @@ part("OLED boards", 2.5, [("r", oc[0], oc[1], 88.0, 27.8, 4, COLP, 1, 0)], 1.6, 
 part("OLED glass", 4.1, [("r", oc[0], oc[1], 82.0, 24.0, 4, COLP, 1, 0)], 8.5 - 4.1, "OLED glass")
 part("OLED active", 8.5, [("r", oc[0], oc[1], 76.78, 19.18, 4, COLP, 1, 0)], 0.05, "OLED active area")
 part("Beat LED", 5.0, [("c", bc[0], bc[1], 3.0, 1, 0, 1, 0)], 5.3, "Beat LED")
-# stack: 3.5 mm spacer tubes PCB -> plate, Wuerth 5 mm standoffs plate -> front panel
-part("Spacer tubes", Z_PCB, holes(col_stack, left_stack, 3.5), Z_PLATE0 - Z_PCB, "Spacer tubes")
-part("Standoffs", Z_PLATE1, holes(col_stack, left_stack + MARGIN, 3.3), Z_FRONT0 - Z_PLATE1, "Standoffs")
+# stack (M2.5): 3.5 mm spacer tubes (OD 5) PCB -> plate, pressed-in M2.5 blind standoffs (OD 4.2) plate -> front panel
+part("Spacer tubes", Z_PCB, holes(col_stack, left_stack, 5.0), Z_PLATE0 - Z_PCB, "Spacer tubes")
+part("Standoffs", Z_PLATE1, holes(col_stack, left_stack + MARGIN, 4.2), Z_FRONT0 - Z_PLATE1, "Standoffs")
 
 
 # ---------------- tilt the panel stack, then the wedge case around it ----------------
