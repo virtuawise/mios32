@@ -37,7 +37,7 @@
 "2","AO4407A","IO Q1 P-MOSFET reverse protection SO-8"
 "2","SMBJ18A","IO D5 TVS on the 12 V bus SMB (1 + 1)"
 "2","MF-MSMF075-2","IO F1 PTC 0.75 A 1812 BLM supply (1 + 1)"
-"20","1N4148WTPMSCT-ND","1N4148W-TP SOD-123 IO D1-D4 + jack board D17-24 SOD-123"
+"20","1N4148W-7-F-W","IO D1-D4 + jack board D17-24 SOD-123"
 "2","EEE-FK1E101P","IO C99 100uF 25V SMD elco 8x10.5 (1 + 1)"
 "2","B2P-VH(LF)(SN)","IO J4 J6 JST VH 2-pin header"
 "4","VHR-2N","JST VH housing for the J4 / J6 wires"
