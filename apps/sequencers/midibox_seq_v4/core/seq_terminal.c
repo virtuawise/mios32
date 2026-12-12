@@ -943,6 +943,24 @@ s32 SEQ_TERMINAL_ParseLine(char *input, void *_output_function)
         out("LEDs %s at %d/255 (hwcfg brightness %d) - 'ledtest off' to end",
             cname, b, seq_hwcfg_rgbled.brightness);
       }
+    } else if( strcmp(parameter, "ledset") == 0 ) {
+      // ledset <first LED 0..52> <RRGGBB> [RRGGBB ...]: raw colours, silent on success (fast host animations)
+      char *arg = strtok_r(NULL, separators, &brkt);
+      int first = arg ? get_dec(arg) : -1;
+      u32 rgb[14];
+      int n = 0;
+      char *col;
+      while( n < 14 && (col = strtok_r(NULL, separators, &brkt)) ) {
+        char *end;
+        rgb[n] = strtoul(col, &end, 16);
+        if( strlen(col) != 6 || *end ) { n = -1; break; }
+        ++n;
+      }
+      if( first < 0 || n <= 0 ) {
+        out("Usage: ledset <first LED> <RRGGBB> [RRGGBB ...]  ('ledtest off' to end)");
+      } else if( SEQ_RGBLED_Set(first, rgb, n) < 0 ) {
+        out("SK6812 init failed");
+      }
     } else if( strcmp(parameter, "oledcs") == 0 ) {
       char *arg = strtok_r(NULL, separators, &brkt);
       int mask = arg ? get_dec(arg) : -1;
@@ -995,6 +1013,7 @@ s32 SEQ_TERMINAL_PrintHelp(void *_output_function)
   out("  oledcs <0..15>: hold the OLED CS lines (bit n = CSn low) for measuring");
   out("  oledrestart: initialise the OLEDs again and redraw");
   out("  ledtest <0..255> [colour] | off: all key LEDs on (test)");
+  out("  ledset <first> <RRGGBB> [...]: raw colour per key LED (host animations)");
   out("  set din_testmode <on|off>: change DIN (button/encoder) testmode (current: %s)", app_din_testmode ? "on" : "off");
   out("  set blm_port <off|in-port>: change BLM input port (same port is used for output)");
   out("  set rec_quantisation <1..100>: change record quantisation (default: 10%%, current: %d%%)\n", seq_record_quantize);

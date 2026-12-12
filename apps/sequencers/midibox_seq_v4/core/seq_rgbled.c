@@ -76,6 +76,24 @@ s32 SEQ_RGBLED_Test(s16 brightness, u32 rgb)
   return 0;
 }
 
+// terminal 'ledset': raw colours 0xRRGGBB (no brightness scaling) for n LEDs from 'first' on, so the host can play
+// per-LED animations; like 'ledtest' the SEQ stops driving the LEDs until 'ledtest off'
+s32 SEQ_RGBLED_Set(int first, const u32 *rgb, int n)
+{
+  if( !enabled && SEQ_RGBLED_Init(bright) < 0 )
+    return -1;
+  test_bright = 255;
+  int i;
+  for(i=0; i<n && first+i < RGB_NUM_LEDS; ++i) {
+    if( first + i < 0 )
+      continue;
+    WS2812_LED_SetRGB(first+i, 0, (rgb[i] >> 16) & 0xff);
+    WS2812_LED_SetRGB(first+i, 1, (rgb[i] >>  8) & 0xff);
+    WS2812_LED_SetRGB(first+i, 2,  rgb[i]        & 0xff);
+  }
+  return 0;
+}
+
 s32 SEQ_RGBLED_Handler(void)
 {
   if( !enabled || test_bright >= 0 || (++ctr % RGB_PERIOD_MS) != 0 )
