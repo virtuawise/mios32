@@ -30,7 +30,7 @@ CL_FITTED = False                             # the CL 100 nF caps of the key PC
                                               # build (each LED board has its own): solid walls, no pockets.
                                               # True = 1.3 mm bridges over the CL caps.
 
-MXC = 7.05 + 0.4                              # MX housing 14.1 mm square (silkscreen) + 0.4 mm free all round
+MXC = 7.05 + 1.0                              # MX housing 14.1 mm square (silkscreen) + 1.0 mm slack all round
 
 COLUMN = dict(
     X0=100.0, X1=190.8, Y0=157.6, Y1=226.0,  # 0.2 mm gap to the next column's frame (pitch 91.0)
@@ -39,7 +39,7 @@ COLUMN = dict(
     ] + [(xa, 157.6, xb, 158.65) for xa, xb in  # ... top edge 0.5 mm from the encoder bodies (157.08), with notches
          ((100.0, 114.3), (119.1, 133.35), (138.15, 152.4), (157.2, 171.45), (176.25, 190.8))],
     # ^ notches 0.8 mm around the encoder MP lug pads (x 115.12-118.33 + 19.05 k, y to 157.82)
-    CUTS=[(x - MXC, y - MXC, x + MXC, y + MXC)  # ... with a 14.9 mm opening per MX switch: every key its own cell
+    CUTS=[(x - MXC, y - MXC, x + MXC, y + MXC)  # ... with a 16.1 mm opening per MX switch: every key its own cell
           for x in (116.72, 135.77, 154.82, 173.87) for y in (168.12, 192.09, 216.06)],
     HOLES=[(103.5, 180.0), (103.5, 204.0), (187.1, 180.0), (187.1, 204.0)],
     POCKETS=[(126.25 + 19.05 * k - 1.0, y - 1.75, 126.25 + 19.05 * k + 1.0, y + 1.75, 1.3)
@@ -58,7 +58,7 @@ LEFT = dict(
         (158.0, 186.9, 200.3, 198.3),         # filled block right of the 3 keys of 3FTH9 row 3 (S13 courtyard ends x 157.44)
         (100.0, 198.3, 200.3, 226.0),         # MX row: solid from 3FTH9 row 3 down to the PCB edge, through H5/H6 ...
     ],
-    CUTS=[(x - MXC, 216.06 - MXC, x + MXC, 216.06 + MXC)   # ... with a 14.9 mm opening per MX switch
+    CUTS=[(x - MXC, 216.06 - MXC, x + MXC, 216.06 + MXC)   # ... with a 16.1 mm opening per MX switch
           for x in (113.0, 132.05, 151.1, 170.15, 189.2)],
     # The MEC 3FTH9 keys have their LED inside the switch and no RGB LED below them: no walls there.
     HOLES=[(124.0, 103.5), (186.0, 103.5), (122.53, 184.25), (179.68, 184.25), (104.5, 201.5), (195.8, 201.5)],
