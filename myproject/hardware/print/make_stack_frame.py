@@ -38,9 +38,11 @@ COLUMN = dict(
         (100.0, 202.0, 190.8, 206.0),         # bar between row 2 and 3, through H7/H8 (199.14 / 209.01)
         (100.0, 176.5, 108.5, 183.5), (100.0, 200.5, 108.5, 207.5),          # bosses around the holes
         (181.6, 176.5, 190.8, 183.5), (181.6, 200.5, 190.8, 207.5),
-    ],
+    ] + [(126.245 + 19.05 * k - 1.5, 158.4, 126.245 + 19.05 * k + 1.5, 226.0) for k in range(3)],
+    # ^ walls between the MX columns (housings 123.77 | 128.72): every key in its own cell
     HOLES=[(103.5, 180.0), (103.5, 204.0), (187.1, 180.0), (187.1, 204.0)],
-    POCKETS=[],
+    POCKETS=[(126.25 + 19.05 * k - 1.0, y - 1.75, 126.25 + 19.05 * k + 1.0, y + 1.75, 1.3)
+             for k in range(3) for y in (173.2, 197.17, 221.12)],   # CL1-3/5-7/9-11 0603 under the walls
 )
 
 LEFT = dict(
@@ -53,9 +55,13 @@ LEFT = dict(
         (100.0, 223.5, 200.3, 226.0),         # bottom strip
         (100.0, 181.5, 200.3, 186.9),         # bar between 3FTH9 row 2 and 3, through H3/H4
         (100.0, 198.3, 200.3, 204.7),         # bar between 3FTH9 row 3 and the MX row, through H5/H6
-    ],
+        (100.0, 149.5, 200.3, 153.5),         # bar above 3FTH9 row 1 (courtyards from 154.01, pin tails end 148.85)
+        (100.0, 165.2, 200.3, 170.1),         # bar between 3FTH9 row 1 and 2 (164.71 | 170.6)
+    ] + [(122.525 + 19.05 * k - 1.5, 149.5, 122.525 + 19.05 * k + 1.5, 226.0) for k in range(4)],
+    # ^ walls between the 3FTH9 and MX columns (3F 119.34 | 125.7, MX housings 120.05 | 125.0): every key its own cell
     HOLES=[(124.0, 103.5), (186.0, 103.5), (122.53, 184.25), (179.68, 184.25), (104.5, 201.5), (195.8, 201.5)],
-    POCKETS=[(197.75, 219.4, 199.7, 222.85, 1.3)],   # CL5 0603 (0.9 mm high) -> bridge, 1.3 mm free
+    POCKETS=[(197.75, 219.4, 199.7, 222.85, 1.3)]    # CL5 0603 (0.9 mm high) -> bridge, 1.3 mm free
+    + [(122.53 + 19.05 * k - 1.0, 219.37, 122.53 + 19.05 * k + 1.0, 222.87, 1.3) for k in range(4)],   # CL1-4
 )
 
 
