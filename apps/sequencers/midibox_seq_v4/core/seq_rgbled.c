@@ -23,6 +23,7 @@ extern void SEQ_UI_SelLedsGet(u16 *green, u16 *red);
 static u8 enabled = 0;
 static u8 bright = 64;
 static u32 ctr = 0;
+static s16 test_bright = -1;   // >= 0: terminal 'ledtest' active, the handler leaves the LEDs alone
 
 typedef struct { u8 r, g, b; } rgb_t;
 static const rgb_t C_OFF = {0x00, 0x00, 0x00};
@@ -52,9 +53,29 @@ s32 SEQ_RGBLED_Init(u8 brightness)
   return 0;
 }
 
+// terminal hardware test: all LEDs of the chain in one colour at an absolute brightness (0..255, not scaled by
+// RGBLED_BRIGHTNESS); brightness < 0 ends the test and the SEQ drives the LEDs again. colour: 0 = warm white, 1 = amber,
+// 2 = green. The ws2812 DMA runs circular, so the buffer is sent continuously without the handler.
+s32 SEQ_RGBLED_Test(s16 brightness, u8 colour)
+{
+  if( !enabled && SEQ_RGBLED_Init(bright) < 0 )
+    return -1;
+  test_bright = brightness;
+  if( brightness < 0 )
+    return 0;
+  const rgb_t c = (colour == 1) ? C_AMBER : (colour == 2) ? C_GREEN : C_WHITE;
+  int i;
+  for(i=0; i<RGB_NUM_LEDS; ++i) {
+    WS2812_LED_SetRGB(i, 0, ((u16)c.r * brightness) / 255);
+    WS2812_LED_SetRGB(i, 1, ((u16)c.g * brightness) / 255);
+    WS2812_LED_SetRGB(i, 2, ((u16)c.b * brightness) / 255);
+  }
+  return 0;
+}
+
 s32 SEQ_RGBLED_Handler(void)
 {
-  if( !enabled || (++ctr % RGB_PERIOD_MS) != 0 )
+  if( !enabled || test_bright >= 0 || (++ctr % RGB_PERIOD_MS) != 0 )
     return 0;
 
   // transport (left PCB)
