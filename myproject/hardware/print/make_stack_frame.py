@@ -31,12 +31,15 @@ CL_FITTED = False                             # the CL 100 nF caps of the key PC
                                               # True = 1.3 mm bridges over the CL caps.
 
 COLUMN = dict(
-    X0=100.0, X1=190.8, Y0=158.4, Y1=226.0,  # 0.2 mm gap to the next column's frame (pitch 91.0)
+    X0=100.0, X1=190.8, Y0=157.6, Y1=226.0,  # 0.2 mm gap to the next column's frame (pitch 91.0)
     BARS=[                                    # (x0, y0, x1, y1)
-        (100.0, 158.4, 190.8, 160.7),         # top strip under the plate edge 158.02 (housing 161.07, EN courtyard 158.37)
+        (100.0, 158.65, 190.8, 160.7),        # top strip, plate edge at 158.02, MX housing 161.07 ...
+    ] + [(xa, 157.6, xb, 158.65) for xa, xb in  # ... widened to 0.5 mm from the encoder bodies (157.08), with notches
+         ((100.0, 114.3), (119.1, 133.35), (138.15, 152.4), (157.2, 171.45), (176.25, 190.8))] + [
+        # ^ notches 0.8 mm around the encoder MP lug pads (x 115.12-118.33 + 19.05 k, y to 157.82)
         (100.0, 223.5, 190.8, 226.0),         # bottom strip (housing ends 223.11, CL9-12 end 222.65)
-        (100.0, 158.4, 107.0, 226.0),         # left strip with H5/H7 (housing starts 109.67)
-        (184.5, 158.4, 190.8, 226.0),         # right strip with H6/H8 (CL4/8/12 end 184.18)
+        (100.0, 157.6, 107.0, 226.0),         # left strip with H5/H7 (housing starts 109.67)
+        (184.5, 157.6, 190.8, 226.0),         # right strip with H6/H8 (CL4/8/12 end 184.18)
         (100.0, 178.0, 190.8, 182.0),         # bar between row 1 and 2, through H5/H6 (housings 175.17 / 185.04)
         (100.0, 202.0, 190.8, 206.0),         # bar between row 2 and 3, through H7/H8 (199.14 / 209.01)
         (100.0, 176.5, 108.5, 183.5), (100.0, 200.5, 108.5, 207.5),          # bosses around the holes
