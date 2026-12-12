@@ -17,6 +17,7 @@
 
 #include <mios32.h>
 #include <string.h>
+#include <stdlib.h>
 
 #include <seq_midi_out.h>
 #include <blm_scalar_master.h>
@@ -906,19 +907,39 @@ s32 SEQ_TERMINAL_ParseLine(char *input, void *_output_function)
         out("All pixels on for mask %d - type 'reset' to restore", mask);
       }
     } else if( strcmp(parameter, "ledtest") == 0 ) {
+      // colours: panel palette (white = warm white, amber, green = sage) + plain names, 6-digit hex RRGGBB, or "rgb"
+      static const struct { const char *name; u32 rgb; } cols[] = {
+        {"white", 0xfff0da}, {"amber", 0xffb547}, {"green", 0x9fd89a}, {"red", 0xff0000}, {"pgreen", 0x00ff00},
+        {"blue", 0x0000ff}, {"cyan", 0x00ffff}, {"magenta", 0xff00ff}, {"yellow", 0xffff00}, {"orange", 0xff6000},
+        {"purple", 0x8000ff}, {"pink", 0xff4080}, {"fullwhite", 0xffffff}, {"rgb", SEQ_RGBLED_TEST_PATTERN} };
       char *arg = strtok_r(NULL, separators, &brkt);
       char *col = strtok_r(NULL, separators, &brkt);
-      u8 colour = !col ? 0 : (strcmp(col, "amber") == 0) ? 1 : (strcmp(col, "green") == 0) ? 2 : 0;
       int b = !arg ? -2 : (strcmp(arg, "off") == 0) ? -1 : (get_dec(arg) < 0) ? -2 : get_dec(arg);
-      if( b < -1 || b > 255 ) {
-        out("Usage: ledtest <0..255> [white|amber|green]  or  ledtest off");
-      } else if( SEQ_RGBLED_Test(b, colour) < 0 ) {
+      u32 rgb = 0xfff0da;
+      const char *cname = "white";
+      int ok = 1;
+      if( col ) {
+        int i, n = sizeof(cols)/sizeof(cols[0]);
+        for(i=0; i<n && strcmp(col, cols[i].name) != 0; ++i);
+        if( i < n ) {
+          rgb = cols[i].rgb; cname = cols[i].name;
+        } else {
+          char *end;
+          rgb = strtoul(col, &end, 16); cname = col;
+          ok = (strlen(col) == 6 && *end == 0);
+        }
+      }
+      if( b < -1 || b > 255 || !ok ) {
+        out("Usage: ledtest <0..255> [colour]  or  ledtest off");
+        out("  colour: white amber green (panel), red pgreen blue cyan magenta yellow orange purple pink fullwhite,");
+        out("          rgb (red/green/blue/white along the chain) or hex RRGGBB, e.g. ledtest 64 ff0080");
+      } else if( SEQ_RGBLED_Test(b, rgb) < 0 ) {
         out("SK6812 init failed");
       } else if( b < 0 ) {
         out("LED test off - the SEQ drives the key LEDs again");
       } else {
         out("All key LEDs %s at brightness %d/255 (RGBLED_BRIGHTNESS is %d) - 'ledtest off' to end",
-            (colour == 1) ? "amber" : (colour == 2) ? "green" : "warm white", b, seq_hwcfg_rgbled.brightness);
+            cname, b, seq_hwcfg_rgbled.brightness);
       }
     } else if( strcmp(parameter, "oledcs") == 0 ) {
       char *arg = strtok_r(NULL, separators, &brkt);
@@ -971,7 +992,7 @@ s32 SEQ_TERMINAL_PrintHelp(void *_output_function)
   out("  oledtest <0..15>: all pixels on for the OLEDs in the mask (hardware test)");
   out("  oledcs <0..15>: hold the OLED CS lines (bit n = CSn low) for measuring");
   out("  oledrestart: initialise the OLEDs again and redraw");
-  out("  ledtest <0..255> [white|amber|green] | off: all SK6812 key LEDs on (hardware test)");
+  out("  ledtest <0..255> [colour|RRGGBB|rgb] | off: all SK6812 key LEDs on (hardware test, 'ledtest' lists colours)");
   out("  set din_testmode <on|off>: change DIN (button/encoder) testmode (current: %s)", app_din_testmode ? "on" : "off");
   out("  set blm_port <off|in-port>: change BLM input port (same port is used for output)");
   out("  set rec_quantisation <1..100>: change record quantisation (default: 10%%, current: %d%%)\n", seq_record_quantize);

@@ -53,22 +53,24 @@ s32 SEQ_RGBLED_Init(u8 brightness)
   return 0;
 }
 
-// terminal hardware test: all LEDs of the chain in one colour at an absolute brightness (0..255, not scaled by
-// RGBLED_BRIGHTNESS); brightness < 0 ends the test and the SEQ drives the LEDs again. colour: 0 = warm white, 1 = amber,
-// 2 = green. The ws2812 DMA runs circular, so the buffer is sent continuously without the handler.
-s32 SEQ_RGBLED_Test(s16 brightness, u8 colour)
+// terminal hardware test: all LEDs of the chain in one colour (0xRRGGBB) at an absolute brightness (0..255, not
+// scaled by RGBLED_BRIGHTNESS); rgb = SEQ_RGBLED_TEST_PATTERN gives red, green, blue, white repeating along the chain
+// (checks the colour order). brightness < 0 ends the test and the SEQ drives the LEDs again.
+// The ws2812 DMA runs circular, so the buffer is sent continuously without the handler.
+s32 SEQ_RGBLED_Test(s16 brightness, u32 rgb)
 {
   if( !enabled && SEQ_RGBLED_Init(bright) < 0 )
     return -1;
   test_bright = brightness;
   if( brightness < 0 )
     return 0;
-  const rgb_t c = (colour == 1) ? C_AMBER : (colour == 2) ? C_GREEN : C_WHITE;
+  static const u32 pattern[4] = { 0xff0000, 0x00ff00, 0x0000ff, 0xffffff };
   int i;
   for(i=0; i<RGB_NUM_LEDS; ++i) {
-    WS2812_LED_SetRGB(i, 0, ((u16)c.r * brightness) / 255);
-    WS2812_LED_SetRGB(i, 1, ((u16)c.g * brightness) / 255);
-    WS2812_LED_SetRGB(i, 2, ((u16)c.b * brightness) / 255);
+    u32 c = (rgb == SEQ_RGBLED_TEST_PATTERN) ? pattern[i % 4] : rgb;
+    WS2812_LED_SetRGB(i, 0, (((c >> 16) & 0xff) * brightness) / 255);
+    WS2812_LED_SetRGB(i, 1, (((c >>  8) & 0xff) * brightness) / 255);
+    WS2812_LED_SetRGB(i, 2, (( c        & 0xff) * brightness) / 255);
   }
   return 0;
 }

@@ -9,6 +9,7 @@
 extern s32 SEQ_RGBLED_Init(u8 brightness);
 extern s32 SEQ_RGBLED_Handler(void);     // call every ms (low prio); updates every 20 ms
 
-extern s32 SEQ_RGBLED_Test(s16 brightness, u8 colour); // terminal 'ledtest': all LEDs on (<0 = off)
+#define SEQ_RGBLED_TEST_PATTERN 0xffffffff  // red, green, blue, white along the chain
+extern s32 SEQ_RGBLED_Test(s16 brightness, u32 rgb); // terminal 'ledtest': all LEDs in colour 0xRRGGBB (<0 = off)
 
 #endif /* _SEQ_RGBLED_H */
