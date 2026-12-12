@@ -49,3 +49,14 @@ with open(out, "wb") as f:
     for a, b, c in tris:
         f.write(struct.pack("<12fH", *normal(a, b, c), *a, *b, *c, 0))
 print(out, len(tris), "triangles")
+
+# only the 25 stack spacer tubes (M2.5, PCB -> switch plate, 3.5 mm) as a separate file
+tris = []
+for k in range(N):
+    tris += tube((k % 5) * PITCH, (k // 5) * PITCH)
+out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "stack_tubes_25x_3.5mm_M2.5.stl")
+with open(out, "wb") as f:
+    f.write(b"stack tubes 25x OD5 ID3 H3.5 (M2.5)".ljust(80, b" ")); f.write(struct.pack("<I", len(tris)))
+    for a, b, c in tris:
+        f.write(struct.pack("<12fH", *normal(a, b, c), *a, *b, *c, 0))
+print(out, len(tris), "triangles")
