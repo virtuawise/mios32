@@ -18,7 +18,7 @@ import os, struct
 import numpy as np
 from manifold3d import Manifold
 
-H, LOW_H = 5.0, 2.0
+H, LOW_H = 4.9, 2.0                              # 4.9 in the 5.0 gap: the standoffs carry the panel, <= 0.1 mm left
 M_FRONT = 0.5                                     # frame edge back from the front panel cut-outs
 MX_CELL = 15.6 + 2 * 1.0                          # MX housing above the plate + 1 mm slack
 SO_HOLE = 4.6
