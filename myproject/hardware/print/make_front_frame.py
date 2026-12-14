@@ -7,7 +7,7 @@
 #     (+ 0.5 mm all round) and the plate cut-outs that are bigger (datawheel 13 x 14);
 #   - inside each MX row slot a LOW grid (LOW_H) with one cell per switch: housing above the plate 15.6 mm + 1.0 mm slack.
 #     A pressed cap stays ~3 mm above the plate (measured), so LOW_H = 2.0 leaves ~1 mm.
-#   - MEC 3FTH9 small keys, beat LED: just open (front cut-out + 0.5);
+#   - MEC 3FTH9 small keys: 13.5 x 13.5 open (the 1T cap's skirt is wider than the 11 x 11 front cut-out); beat LED open;
 #   - holes 4.6 mm at every standoff (OD 4.2: the standoff closes the hole, the bars between the rows stay tight).
 # Outline: metal plate (2 mm narrower each side than the panel) inset 0.5 mm at the sides and 2 mm front/rear (bend radii
 # of the hood), plate notch for the OLEDs/encoders kept exactly.
@@ -22,6 +22,7 @@ H, LOW_H = 4.9, 2.0                              # 4.9 in the 5.0 gap: the stand
 M_FRONT = 0.5                                     # frame edge back from the front panel cut-outs
 MX_CELL = 15.6 + 2 * 1.0                          # MX housing above the plate + 1 mm slack
 SO_HOLE = 4.6
+MEC_HOLE = 13.5                                   # 1T cap: 10.6 top, skirt at the bottom up to ~12.7 (datasheet min. spacing 12.7 x 12.3)
 SPLIT = (194.2, 376.2); SPLIT_GAP = 0.2
 
 # ---- panel geometry (copied from case/gen_solidcraft.py) ----
@@ -72,7 +73,7 @@ for xs, y in slots:
         body -= rect_c(x, y, MX_CELL, MX_CELL)
 for r, n in enumerate(SMALL_N):                    # MEC 3FTH9: front 11 x 11
     for c in range(n):
-        body -= rect_c(LXc[c], SROW[r], 11.0 + 2 * M_FRONT, 11.0 + 2 * M_FRONT)
+        body -= rect_c(LXc[c], SROW[r], MEC_HOLE, MEC_HOLE)
 body -= rect_c(DW[0], DW[1], 13.0 + 2 * M_FRONT, 14.0 + 2 * M_FRONT)   # datawheel: plate cut-out 13 x 14 (front 7.5)
 body -= Manifold.cylinder(H + 2, 3.6 / 2 + M_FRONT, 3.6 / 2 + M_FRONT, 48).translate([BEAT[0], BEAT[1], -1])
 for x, y in STACK + MARGIN:
