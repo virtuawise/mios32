@@ -20,13 +20,15 @@ layout-bestanden van de boards blijven ongewijzigd). Renders: `render_metal_*.pn
 ## Inpersen (door de dienst, vóór het coaten)
 | Waar | Wat |
 |---|---|
-| Frontpaneel | 30 blinde busjes M2,5 × 5 (22 stapelpunten + 8 randen) |
+| Frontpaneel | 30 blinde busjes M2,5 × 5, bv. PEM BSO-M2.5-5 (Ø4,2, gesloten kop, draad ≥ 4 mm diep) (22 stapelpunten + 8 randen) |
 | CV-vlak | afstandsbussen voor de jackprint |
 | Zijlippen/lipjes kap | 10 inpersmoeren M3 |
 | Bodem | afstandsbussen core (4), CV-board (1), IO-posten (9); 4 moeren voetjes; M4-draadeind massa |
 
 ## Bevestiging
-- Key-PCB's + switchplate → frontpaneel: M2,5 × 10 door PCB, buisje 3,5 mm en plate (22×), M2,5 × 5 in de randen (8×).
+- Key-PCB's + switchplate → frontpaneel: M2,5 × 12 door LED-board (of ring 1,6), key-PCB, stackframe 3,5 mm en plate (22×;
+  8,2 mm onder de kop, 3,8 mm in het busje: draaddiepte busje ≥ 4 mm), M2,5 × 5 in de randen (8×).
+  Tussen plate en frontpaneel ligt het zwarte lichtframe (4,9 mm, `print/front_frame_*`), gaten 4,6 mm om de busjes.
   Stapelgaten 2,7 mm in key-PCB's, LED-boards en plate (ontwerp sinds 12-12-2026; eerste batch met de hand opgeboord), geen koper binnen 2,5 mm.
 - Kap → bak: 5 per kant, zwarte bolkop M3 × 6 (ISO 7380-1) + ring DIN 125-A, door sleufgaten 3,4 × 5 in de zijkanten
   (ring 0,5 + bak 2,0 + speling 0,75 = 3,25 mm, 2,75 mm draad in de inpersmoer, ~1 mm steekt binnen uit; × 5 is niet leverbaar).
