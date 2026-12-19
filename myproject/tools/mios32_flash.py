@@ -107,7 +107,7 @@ def main():
     info = identify(out, inp)
     print("Core:", info)
     if args[0] == "query":
-        os._exit(0)
+        sys.stdout.flush(); os._exit(0)
 
     hexfile = args[1]
     mem, blocks = parse_hex(hexfile)
@@ -173,7 +173,7 @@ def main():
     send(out, HDR + [0x00, 0x00, 0x7F])
     time.sleep(3)
     print("Klaar. Poorten:", mido.get_output_names())
-    os._exit(0)
+    sys.stdout.flush(); os._exit(0)
 
 
 if __name__ == "__main__":
