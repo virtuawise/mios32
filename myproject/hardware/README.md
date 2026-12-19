@@ -121,8 +121,9 @@ U3 D0/D1 encoder 1 A/B ... D6/D7 encoder 4 A/B. CS select: solder one of JP1..JP
 `left/build_left.py` -> `left/left.kicad_pcb`, routed with `./route.sh left` (same pipeline as the column: build -> Specctra ->
 Freerouting -> `route_board.py` (GND planes, stitching, no one-layer vias) -> `verify_left.py` -> DRC).
 Result: **366 pads + 140 datasheet rules OK**, DRC 0 unconnected, only the 5 intended LED-under-switch courtyard overlaps.
-- **Small keys: APEM Multimec 3FTH9xx** – the LED is fitted by APEM, the colour is in the part number (65 white, 40 yellow
-  for the amber keys, 80 red for Rec.). Own footprint `lib/seq4oled.pretty/SW_MEC_3FTH9_LED` from the datasheet
+- **Small keys: APEM Multimec 3FTH9** (plain, no factory LED: the 3FTH965/940/980 are not stocked) with a 2x3x4 mm LED
+  pre-bent in `print/ledbuigmal` and pushed into the switch before soldering (long leg = anode = round pad), as midiphy.
+  All 13 keys lit (2026-12-19): 8 warm white (Step..Bookm.), 4 yellow (Solo, Metr., Loop, Live), 1 red (Rec.), frosted 1T16 caps. Own footprint `lib/seq4oled.pretty/SW_MEC_3FTH9_LED` from the datasheet
   (MEC-MULTIMEC3F-2203 p. 3, "TH illuminated"): contact 1/2 to 3/4 on a 10.16 x 7.62 mm grid, LED K in the left column 2.54 mm
   below pin 2, LED A in the right column 2.54 mm above pin 3. **VERIFY** the LED pin positions with a real switch (read from
   the drawing, no table) and the PCB thickness (datasheet 1.4 +- 0.2 mm -> order 1.6 mm).
@@ -238,7 +239,8 @@ centred in 14.0 mm plate cut-outs with >= 0.9 mm free around every 18 mm cap in 
 inside their windows, 22 PCB stack holes with a plate hole and a front standoff above them, every tall top-side part under a
 plate opening, every standoff >= 1 mm from cut-outs/holes/edge -> **OK**. DRC of both plates clean.
 - **Front panel**: FR4 1.6 mm, **black solder mask, white silkscreen** (printed legends: select-mode/left-block keys, function
-  row, transport symbols, DATA, BEAT, logo; no GP/select labels). OLED windows 80.0 x 21.0 mm (bezel opening 82 x 22).
+  row, transport symbols, DATA, BEAT, logo; no GP/select labels). OLED windows 80.0 x 24.0 mm (since 2026-12-19, was 21.0: the
+  edge pixel rows disappeared when seen at an angle; bezel opening 82 x 22, the black bezel shows 1 mm top and bottom).
 - **Stack screws M2.5** (since 2026-12-12; first batch drilled out 2.2 -> 2.7 mm by hand: key PCBs, LED boards, plate):
   30 blind M2.5 x 5 standoffs on the back of the front panel (metal hood: pressed in by the supplier, see
   `case/METAAL.md`). 22 of them sit above the PCB stack holes: **one M2.5 x 10 screw per point from the back of the PCB**

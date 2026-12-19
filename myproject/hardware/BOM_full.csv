@@ -17,7 +17,7 @@ Qty,Part,Description,Unit USD,Total USD,Stock check
 6,1528-4954-ND,"Kailh MX brown, pack (53 needed + spares) - CHECK pack size",6.95,41.70,live only 9 in stock
 6,1528-5008-ND,"smoked DSA caps, 10-pack (53 + spares)",5.95,35.70,live 24
 15,3FTH9,MEC 3FTH9 small key (13 + 2),2.93,44.01,live 7082 (679-3730-5-ND)
-10,679-2120-ND,MEC 1T09 black cap (8 select-mode keys + 2),0.754,7.54,live 540
+0,679-2120-ND,MEC 1T09 black cap - obsolete 2026-12-19 (all keys get 1T16 from RS 495-2501),0,0,-
 22,61201021621,box header 2x5 (20 + 2),0.443,9.75,live 58923
 2,61201621621,"box header 2x8, core J15A (1 + 1)",0.6,1.20,live 6344
 10,61300311121,pin header 1x3 (9 + 1),0.107,1.07,live 199350

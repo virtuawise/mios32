@@ -1,0 +1,332 @@
+{
+ "commands": [
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 22,
+    "width": 22,
+    "height": 8,
+    "center": [
+     0,
+     0,
+     4
+    ],
+    "operation": "new",
+    "name": "Basis",
+    "body_name": "Basis"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 2.3,
+    "width": 3.3,
+    "height": 5.01,
+    "center": [
+     0,
+     0,
+     5.505
+    ],
+    "operation": "cut",
+    "name": "Ledkuil",
+    "targets": [
+     "Basis"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 1.6,
+    "height": 3.2,
+    "base": [
+     0,
+     0,
+     -0.1
+    ],
+    "operation": "cut",
+    "name": "Uitdrukgat",
+    "targets": [
+     "Basis"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 10.0,
+    "width": 0.7,
+    "height": 0.8,
+    "center": [
+     5.0,
+     1.27,
+     8.0
+    ],
+    "operation": "cut",
+    "name": "Basis_groef_plus",
+    "targets": [
+     "Basis"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 10.0,
+    "width": 0.7,
+    "height": 0.8,
+    "center": [
+     -5.0,
+     -1.27,
+     8.0
+    ],
+    "operation": "cut",
+    "name": "Basis_groef_min",
+    "targets": [
+     "Basis"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 9.6,
+    "width": 5.0,
+    "height": 4.0,
+    "center": [
+     30.0,
+     0,
+     2.0
+    ],
+    "operation": "new",
+    "name": "Vormer",
+    "body_name": "Vormer"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 4.5,
+    "height": 14,
+    "base": [
+     30.0,
+     0,
+     4.0
+    ],
+    "operation": "join",
+    "name": "Handvat",
+    "targets": [
+     "Vormer"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 5.0,
+    "width": 0.7,
+    "height": 1.0,
+    "center": [
+     32.3,
+     1.27,
+     0
+    ],
+    "operation": "cut",
+    "name": "Groef_plus",
+    "targets": [
+     "Vormer"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 5.0,
+    "width": 0.7,
+    "height": 1.0,
+    "center": [
+     27.7,
+     -1.27,
+     0
+    ],
+    "operation": "cut",
+    "name": "Groef_min",
+    "targets": [
+     "Vormer"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 26,
+    "width": 18,
+    "height": 2,
+    "center": [
+     58.0,
+     0,
+     1
+    ],
+    "operation": "new",
+    "name": "Testplaat",
+    "body_name": "Testplaat"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 1.4,
+    "height": 2.2,
+    "base": [
+     63.08,
+     3.81,
+     -0.1
+    ],
+    "operation": "cut",
+    "name": "Pingat_0",
+    "targets": [
+     "Testplaat"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 1.4,
+    "height": 2.2,
+    "base": [
+     52.92,
+     3.81,
+     -0.1
+    ],
+    "operation": "cut",
+    "name": "Pingat_1",
+    "targets": [
+     "Testplaat"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 1.4,
+    "height": 2.2,
+    "base": [
+     63.08,
+     -3.81,
+     -0.1
+    ],
+    "operation": "cut",
+    "name": "Pingat_2",
+    "targets": [
+     "Testplaat"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 1.4,
+    "height": 2.2,
+    "base": [
+     52.92,
+     -3.81,
+     -0.1
+    ],
+    "operation": "cut",
+    "name": "Pingat_3",
+    "targets": [
+     "Testplaat"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 1.2,
+    "height": 2.2,
+    "base": [
+     63.08,
+     -1.27,
+     -0.1
+    ],
+    "operation": "cut",
+    "name": "Ledgat_A",
+    "targets": [
+     "Testplaat"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 1.2,
+    "height": 2.2,
+    "base": [
+     52.92,
+     1.27,
+     -0.1
+    ],
+    "operation": "cut",
+    "name": "Ledgat_K",
+    "targets": [
+     "Testplaat"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 2.6,
+    "width": 0.7,
+    "height": 0.6,
+    "center": [
+     67.5,
+     -1.27,
+     2.3
+    ],
+    "operation": "join",
+    "name": "Plus_h",
+    "targets": [
+     "Testplaat"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 0.7,
+    "width": 2.6,
+    "height": 0.6,
+    "center": [
+     67.5,
+     -1.27,
+     2.3
+    ],
+    "operation": "join",
+    "name": "Plus_v",
+    "targets": [
+     "Testplaat"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 2.6,
+    "width": 0.7,
+    "height": 0.6,
+    "center": [
+     48.5,
+     1.27,
+     2.3
+    ],
+    "operation": "join",
+    "name": "Min_h",
+    "targets": [
+     "Testplaat"
+    ]
+   }
+  }
+ ]
+}

@@ -16,7 +16,6 @@
 6, 1528-4954-ND, Kailh MX brown
 6, 1528-5008-ND, smoked DSA caps
 15, 3FTH9, MEC 3FTH9 small key
-10, 679-2120-ND, MEC 1T09 black cap
 22, 61201021621, box header 2x5
 2, 61201621621, box header 2x8
 10, 61300311121, pin header 1x3

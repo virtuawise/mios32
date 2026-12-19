@@ -24,7 +24,7 @@ Paste `digikey_bulk_full.txt` into DigiKey's Bulk Add.
 | 6 | 1528-4954-ND | Kailh MX brown, pack (53 needed + spares) - CHECK pack size | $6.95 | $41.70 | live only 9 in stock |
 | 6 | 1528-5008-ND | smoked DSA caps, 10-pack (53 + spares) | $5.95 | $35.70 | live 24 |
 | 15 | 3FTH9 | MEC 3FTH9 small key (13 + 2) | $2.93 | $44.01 | live 7082 (679-3730-5-ND) |
-| 10 (+4) | 679-2120-ND | MEC 1T09 black cap - 12 needed (all small keys except Rec.), 10 ordered: order 4 more | $0.754 | $7.54 | live 540 |
+| (0) | 679-2120-ND | ~~MEC 1T09 black cap~~ - obsolete since 2026-12-19: all 13 small keys get the frosted 1T16 with LED (the 10 already ordered are spares) | – | – | – |
 | (0) | 97730506330R | ~~Wurth WA-SMSI M1.6 standoff~~ - obsolete since 2026-12-12: stack is M2.5, the metal hood gets 30 pressed-in M2.5 x 5 blind standoffs (case/METAAL.md) | – | – | – |
 | 22 | 61201021621 | box header 2x5 (20 + 2) | $0.443 | $9.75 | live 58923 |
 | 2 | 61201621621 | box header 2x8, core J15A (1 + 1) | $0.6 | $1.20 | live 6344 |
@@ -38,7 +38,7 @@ Paste `digikey_bulk_full.txt` into DigiKey's Bulk Add.
 | 10 ft | 19-3365/10100-DS-ND | 3M 3365/10 ribbon cable 10-way gray (length assumed, adjust) | $0.64/ft | $6.40 | live 11680 ft |
 | 10 ft | 19-3365/16100-DS-ND | 3M 3365/16 ribbon cable 16-way gray (length assumed, adjust) | $0.834/ft | $8.34 | live 222 ft |
 
-**Total about $388** (excl. shipping and tax).
+**Total about $381** (1T09 caps removed 2026-12-19) (excl. shipping and tax).
 
 ## Totals per function
 - 15 x 74HC165 (3 per column PCB x 4 + 3 on the left), 2 x 74HC595, 53 x SK6812MINI-E, 53 x MX switch + cap, 17 x EC11E encoder (4 per column x 4 + datawheel), 13 x 3FTH9, 4 x OLED.
@@ -47,8 +47,8 @@ Paste `digikey_bulk_full.txt` into DigiKey's Bulk Add.
 | Qty | Part | Where / remark |
 |---|---|---|
 | 19 | Alps EC11E15244G1 (vertical, 20 mm shaft, push) + 19 knobs | DigiKey 0 in stock; TME had it |
-| 5 | APEM 1T16 frosted white cap | RS 495-2501 (select keys S9-S13: Solo/Metr./Loop/Rec./Live) |
-| 5 | LED 2x3x4 mm rectangular THT (4 yellow, 1 red) for the lit 3FTH9 keys | not sourced yet |
+| 13 (+2) | APEM 1T16 frosted white cap, all 13 small keys S1-S13 (2026-12-19) | **RS 495-2501: in stock (+180 from 21-12-2026), 2 packs of 10 = EUR 12.60 excl. VAT (checked 2026-12-19).** DigiKey 679-2121-ND 0 until 19-04-2027; SOS Electronic 141412 MOQ 100. **NOT 1TS16 (679-2566-ND): looks the same but fits only the 5G series (APEM)** |
+| 13 (+spares) | LED 2x3x4 mm rectangular THT for all 13 3FTH9 keys: 8 warm white (S1-S8 Step..Bookm.), 4 yellow (Solo/Metr./Loop/Live), 1 red (Rec.) | not sourced yet; bend first with `print/ledbuigmal` |
 | 1 | 3 mm red LED (beat), no spacer (collar filed to ~3 mm, see README stack heights) | any |
 | 1 | 5 V supply, at least 4 A | for 53 LEDs + 4 OLEDs |
 | 1 | switch plate (FR4 1.5 mm) and front plate (aluminium) | `panel/` files |
@@ -57,7 +57,7 @@ Paste `digikey_bulk_full.txt` into DigiKey's Bulk Add.
 ## Things to check before ordering
 - Kailh 4954: only 9 packs in stock; confirm it is a 10-pack before counting on 53 switches.
 - Standoffs: 22 assumes one per stack hole (6 on the left PCB, 4 per column PCB).
-- R26-R33 on the left PCB are left unfitted (select keys without LED), so the LED holes stay empty there.
+- All 13 small-key LED resistors (680 R, U4 + U5 outputs, incl. R26-R33) are already soldered on the left PCB (user, 2026-12-19); only the 2x3x4 mm LEDs and 1T16 caps are still needed.
 
 ## Extra order (2026-12-04): LED boards + stack parts — `digikey_bulk_extra.txt`
 | Qty | Part | Note |

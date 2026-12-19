@@ -170,3 +170,8 @@ Black/red caps dropped again (opaque). **1T16 frosted white**: DigiKey 0 in stoc
 - All 13 small keys: plain 3FTH9 **without LED**; caps **1T09 black** (12x, 679-2120-ND) + **1T08 red** for Rec. (S12, 679-2119-ND).
   10 x 1T09 were ordered -> order 2-4 more black + 1-2 red.
 - Leave out R25-R37 (small-key LED resistors) and all 2x3x4 mm LEDs; R38 (beat LED) stays. U4/U5 stay (U5 drives the beat LED).
+
+### Cap choice 2026-12-19: all 13 small keys frosted white 1T16 with LED
+Supersedes the 5 + 8 split above: S1-S13 all get a **1T16** (RS 495-2501, 2 packs of 10) and a 2x3x4 mm LED
+(8 warm white, 4 yellow, 1 red). All 13 LED resistors (680 R, incl. R26-R33) were already soldered on the left PCB. The 1T09 black caps are no longer needed.
+Availability 2026-12-19: DigiKey 679-2121-ND 0 (100 on 19-04-2027), RS stock unclear, SOS Electronic 141412 MOQ 100.
