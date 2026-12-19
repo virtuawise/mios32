@@ -123,7 +123,7 @@ def row_cut(xs, y):
     c = P((x0 + x1) / 2, y); rect(c[0], c[1], x1 - x0, CAP + 2 * CUT_M)
 for d in range(4):
     for y in ROWS: row_cut(CX[4 * d:4 * d + 4], y)
-    c = P(*OLED_C[d]); rect(c[0], c[1], 80.0, 21.0)
+    c = P(*OLED_C[d]); rect(c[0], c[1], 80.0, 24.0)    # OLED window 80 x 24 (2026-12-19, was 21)
 row_cut(LXc, TR_Y)
 for r, n in enumerate(SMALL_N):
     for c_ in range(n): c = P(LXc[c_], SROW[r]); rect(c[0], c[1], 11.0, 11.0)
@@ -491,7 +491,7 @@ CVB = (10.0, 117.0, Y_F - 62.0, Y_F - 2.0)         # CV board X0, X1, Y0, Y1 (se
 for k, (hx, hy) in enumerate(IO_HOLES):
     px, py = IO_X0 + hx, IO_Y1 - hy
     z0 = FLOOR + 5.0 + T_PCB if CVB[0] < px < CVB[1] and CVB[2] < py < CVB[3] else FLOOR
-    s("solid.cylinder", base=[round(px, 3), round(py, 3), round(z0, 3)], diameter=5.5, height=round(IO_Z - z0, 3), operation="new", body_name="IO standoffs", name="IO standoff %d" % k)
+    s("solid.cylinder", base=[round(px, 3), round(py, 3), round(z0, 3)], diameter=5.5, height=round(IO_Z - z0, 3), operation="new", body_name="IO standoff %d" % (k + 1), name="IO standoff %d" % k)
 # CV: 16 jacks in ONE row on the flat top behind the panel, each one straight behind its GP key (CV n / Gate n
 # alternate: GP1 = CV1, GP2 = Gate1, ...). Black FR4 strip flush in a window of the wood; Thonkiconn PJ398SM on a narrow
 # jack board under it. The DAC / op-amp / +-12 V electronics sit on the CV board on the floor next to the core (ribbon).

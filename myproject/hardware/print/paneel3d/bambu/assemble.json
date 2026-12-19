@@ -1,0 +1,142 @@
+{
+ "plates": [
+  {
+   "plate_name": "Paneel L",
+   "need_arrange": false,
+   "objects": [
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/print/paneel3d/out/Paneel_L.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "assemble_index": [
+      1
+     ],
+     "object_name": "Paneel_L",
+     "pos_x": [
+      77.2
+     ],
+     "pos_y": [
+      11.9993
+     ],
+     "pos_z": [
+      0
+     ]
+    },
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/print/paneel3d/out/Tekst_L.stl",
+     "count": 1,
+     "filaments": [
+      2
+     ],
+     "assemble_index": [
+      1
+     ],
+     "object_name": "Tekst_L",
+     "pos_x": [
+      77.2
+     ],
+     "pos_y": [
+      11.9993
+     ],
+     "pos_z": [
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "plate_name": "Paneel M",
+   "need_arrange": false,
+   "objects": [
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/print/paneel3d/out/Paneel_M.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "assemble_index": [
+      1
+     ],
+     "object_name": "Paneel_M",
+     "pos_x": [
+      -66.4
+     ],
+     "pos_y": [
+      11.9993
+     ],
+     "pos_z": [
+      0
+     ]
+    },
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/print/paneel3d/out/Tekst_M.stl",
+     "count": 1,
+     "filaments": [
+      2
+     ],
+     "assemble_index": [
+      1
+     ],
+     "object_name": "Tekst_M",
+     "pos_x": [
+      -66.4
+     ],
+     "pos_y": [
+      11.9993
+     ],
+     "pos_z": [
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "plate_name": "Paneel R",
+   "need_arrange": false,
+   "objects": [
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/print/paneel3d/out/Paneel_R.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "assemble_index": [
+      1
+     ],
+     "object_name": "Paneel_R",
+     "pos_x": [
+      -252.9569
+     ],
+     "pos_y": [
+      11.9993
+     ],
+     "pos_z": [
+      0
+     ]
+    },
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/print/paneel3d/out/Tekst_R.stl",
+     "count": 1,
+     "filaments": [
+      2
+     ],
+     "assemble_index": [
+      1
+     ],
+     "object_name": "Tekst_R",
+     "pos_x": [
+      -252.9569
+     ],
+     "pos_y": [
+      11.9993
+     ],
+     "pos_z": [
+      0
+     ]
+    }
+   ]
+  }
+ ]
+}

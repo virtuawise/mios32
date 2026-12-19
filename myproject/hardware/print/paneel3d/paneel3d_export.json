@@ -1,0 +1,136 @@
+{
+ "commands": [
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Paneel_L",
+     "Tekst_L",
+     "Paneel_M",
+     "Tekst_M",
+     "Paneel_R",
+     "Tekst_R"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "180 deg",
+    "translate": [
+     0,
+     0,
+     1.5
+    ],
+    "name": "Printstand"
+   }
+  },
+  {
+   "command": "file.save_mesh",
+   "params": {
+    "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/print/paneel3d/out/paneel3d_L.3mf",
+    "format": "3mf",
+    "bodies": [
+     "Paneel_L",
+     "Tekst_L"
+    ],
+    "quality": "fine"
+   }
+  },
+  {
+   "command": "file.save_mesh",
+   "params": {
+    "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/print/paneel3d/out/Paneel_L.stl",
+    "format": "stl",
+    "bodies": [
+     "Paneel_L"
+    ],
+    "quality": "fine"
+   }
+  },
+  {
+   "command": "file.save_mesh",
+   "params": {
+    "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/print/paneel3d/out/Tekst_L.stl",
+    "format": "stl",
+    "bodies": [
+     "Tekst_L"
+    ],
+    "quality": "fine"
+   }
+  },
+  {
+   "command": "file.save_mesh",
+   "params": {
+    "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/print/paneel3d/out/paneel3d_M.3mf",
+    "format": "3mf",
+    "bodies": [
+     "Paneel_M",
+     "Tekst_M"
+    ],
+    "quality": "fine"
+   }
+  },
+  {
+   "command": "file.save_mesh",
+   "params": {
+    "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/print/paneel3d/out/Paneel_M.stl",
+    "format": "stl",
+    "bodies": [
+     "Paneel_M"
+    ],
+    "quality": "fine"
+   }
+  },
+  {
+   "command": "file.save_mesh",
+   "params": {
+    "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/print/paneel3d/out/Tekst_M.stl",
+    "format": "stl",
+    "bodies": [
+     "Tekst_M"
+    ],
+    "quality": "fine"
+   }
+  },
+  {
+   "command": "file.save_mesh",
+   "params": {
+    "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/print/paneel3d/out/paneel3d_R.3mf",
+    "format": "3mf",
+    "bodies": [
+     "Paneel_R",
+     "Tekst_R"
+    ],
+    "quality": "fine"
+   }
+  },
+  {
+   "command": "file.save_mesh",
+   "params": {
+    "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/print/paneel3d/out/Paneel_R.stl",
+    "format": "stl",
+    "bodies": [
+     "Paneel_R"
+    ],
+    "quality": "fine"
+   }
+  },
+  {
+   "command": "file.save_mesh",
+   "params": {
+    "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/print/paneel3d/out/Tekst_R.stl",
+    "format": "stl",
+    "bodies": [
+     "Tekst_R"
+    ],
+    "quality": "fine"
+   }
+  }
+ ]
+}

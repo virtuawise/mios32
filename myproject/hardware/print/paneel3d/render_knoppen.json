@@ -1,0 +1,328 @@
+{
+ "commands": [
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 30,
+    "height": 14,
+    "base": [
+     54.692,
+     -23.352,
+     2.5
+    ],
+    "operation": "new",
+    "body_name": "Datawheel",
+    "name": "Datawheel"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      69.692,
+      -23.352,
+      16.5
+     ]
+    ],
+    "radius": 1.5,
+    "name": "Datawheel_rand"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 8,
+    "height": 3,
+    "base": [
+     63.692,
+     -23.352,
+     15.3
+    ],
+    "operation": "cut",
+    "targets": [
+     "Datawheel"
+    ],
+    "name": "Vingerkuiltje"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 12.5,
+    "height": 15,
+    "base": [
+     120.138,
+     -54.385,
+     2.5
+    ],
+    "operation": "new",
+    "body_name": "Knop_1",
+    "name": "Knop_1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 12.5,
+    "height": 15,
+    "base": [
+     139.188,
+     -54.385,
+     2.5
+    ],
+    "operation": "new",
+    "body_name": "Knop_2",
+    "name": "Knop_2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 12.5,
+    "height": 15,
+    "base": [
+     158.238,
+     -54.385,
+     2.5
+    ],
+    "operation": "new",
+    "body_name": "Knop_3",
+    "name": "Knop_3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 12.5,
+    "height": 15,
+    "base": [
+     177.288,
+     -54.385,
+     2.5
+    ],
+    "operation": "new",
+    "body_name": "Knop_4",
+    "name": "Knop_4"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 12.5,
+    "height": 15,
+    "base": [
+     211.138,
+     -54.385,
+     2.5
+    ],
+    "operation": "new",
+    "body_name": "Knop_5",
+    "name": "Knop_5"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 12.5,
+    "height": 15,
+    "base": [
+     230.188,
+     -54.385,
+     2.5
+    ],
+    "operation": "new",
+    "body_name": "Knop_6",
+    "name": "Knop_6"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 12.5,
+    "height": 15,
+    "base": [
+     249.238,
+     -54.385,
+     2.5
+    ],
+    "operation": "new",
+    "body_name": "Knop_7",
+    "name": "Knop_7"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 12.5,
+    "height": 15,
+    "base": [
+     268.288,
+     -54.385,
+     2.5
+    ],
+    "operation": "new",
+    "body_name": "Knop_8",
+    "name": "Knop_8"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 12.5,
+    "height": 15,
+    "base": [
+     302.138,
+     -54.385,
+     2.5
+    ],
+    "operation": "new",
+    "body_name": "Knop_9",
+    "name": "Knop_9"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 12.5,
+    "height": 15,
+    "base": [
+     321.188,
+     -54.385,
+     2.5
+    ],
+    "operation": "new",
+    "body_name": "Knop_10",
+    "name": "Knop_10"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 12.5,
+    "height": 15,
+    "base": [
+     340.238,
+     -54.385,
+     2.5
+    ],
+    "operation": "new",
+    "body_name": "Knop_11",
+    "name": "Knop_11"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 12.5,
+    "height": 15,
+    "base": [
+     359.288,
+     -54.385,
+     2.5
+    ],
+    "operation": "new",
+    "body_name": "Knop_12",
+    "name": "Knop_12"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 12.5,
+    "height": 15,
+    "base": [
+     393.138,
+     -54.385,
+     2.5
+    ],
+    "operation": "new",
+    "body_name": "Knop_13",
+    "name": "Knop_13"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 12.5,
+    "height": 15,
+    "base": [
+     412.188,
+     -54.385,
+     2.5
+    ],
+    "operation": "new",
+    "body_name": "Knop_14",
+    "name": "Knop_14"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 12.5,
+    "height": 15,
+    "base": [
+     431.238,
+     -54.385,
+     2.5
+    ],
+    "operation": "new",
+    "body_name": "Knop_15",
+    "name": "Knop_15"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 12.5,
+    "height": 15,
+    "base": [
+     450.288,
+     -54.385,
+     2.5
+    ],
+    "operation": "new",
+    "body_name": "Knop_16",
+    "name": "Knop_16"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Datawheel"
+    ],
+    "color": "#2b2b2d"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Knop_1",
+     "Knop_2",
+     "Knop_3",
+     "Knop_4",
+     "Knop_5",
+     "Knop_6",
+     "Knop_7",
+     "Knop_8",
+     "Knop_9",
+     "Knop_10",
+     "Knop_11",
+     "Knop_12",
+     "Knop_13",
+     "Knop_14",
+     "Knop_15",
+     "Knop_16"
+    ],
+    "color": "#c8a04a",
+    "pbr": {
+     "metallic": 1,
+     "roughness": 0.35,
+     "dielectric_ior": 1.5
+    }
+   }
+  }
+ ]
+}
