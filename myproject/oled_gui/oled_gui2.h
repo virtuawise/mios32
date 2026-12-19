@@ -140,6 +140,19 @@ typedef struct {
   char text[164];      // TEXT box content (one TEXT box per page), lines separated by '|'
 } og2_page_t;
 extern void OG2_RenderPageCell(u8 *out2048, int cell, const og2_page_t *p);
+
+// ---- overlay over every page: popup for the temporary UI messages (SEQ_UI_Msg, ~1 s) and status tags
+#define OG2_TAG_REC  0x01
+#define OG2_TAG_LIVE 0x02
+#define OG2_TAG_LOOP 0x04
+typedef struct {
+  u8 msg_on;            // 1 = popup visible
+  u8 msg_scr;           // screen 0-3
+  char msg[2][31];      // two lines (trimmed and upper-cased by the renderer)
+  u8 tags;              // OG2_TAG_*: shown top right on screen 4
+} og2_overlay_t;
+extern void OG2_OverlayCell(u8 *out2048, int cell, const og2_overlay_t *o);   // draws over an already rendered cell
+extern int OG2_OverlayTouches(int cell, const og2_overlay_t *o);               // 1 if the overlay draws in this cell
 extern void OG2_PageInit(og2_page_t *p);                                          // clears the page
 extern og2_col_t *OG2_PageCol(og2_page_t *p, int k, u8 kind, int span, const char *label);   // sets up column k (and SPAN columns)
 

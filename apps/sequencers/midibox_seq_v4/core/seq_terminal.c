@@ -961,6 +961,15 @@ s32 SEQ_TERMINAL_ParseLine(char *input, void *_output_function)
       } else if( SEQ_RGBLED_Set(first, rgb, n) < 0 ) {
         out("SK6812 init failed");
       }
+    } else if( strcmp(parameter, "oledeq") == 0 ) {
+      char *arg = strtok_r(NULL, separators, &brkt);
+      int on = arg ? get_on_off(arg) : -1;
+      if( on < 0 ) {
+        out("Usage: oledeq on|off  (equalizer show on the OLEDs, currently %s)", SEQ_OLED_EqGet() ? "on" : "off");
+      } else {
+        SEQ_OLED_EqSet(on);
+        out("OLED equalizer %s", on ? "on" : "off");
+      }
     } else if( strcmp(parameter, "oledcs") == 0 ) {
       char *arg = strtok_r(NULL, separators, &brkt);
       int mask = arg ? get_dec(arg) : -1;
@@ -1012,6 +1021,7 @@ s32 SEQ_TERMINAL_PrintHelp(void *_output_function)
   out("  oledtest <0..15>: all pixels on for the OLEDs in the mask (hardware test)");
   out("  oledcs <0..15>: hold the OLED CS lines (bit n = CSn low) for measuring");
   out("  oledrestart: initialise the OLEDs again and redraw");
+  out("  oledeq on|off: equalizer show on the OLEDs");
   out("  ledtest <0..255> [colour] | off: all key LEDs on (test)");
   out("  ledset <first> <RRGGBB> [...]: raw colour per key LED (host animations)");
   out("  set din_testmode <on|off>: change DIN (button/encoder) testmode (current: %s)", app_din_testmode ? "on" : "off");

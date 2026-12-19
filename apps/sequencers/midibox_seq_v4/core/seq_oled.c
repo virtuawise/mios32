@@ -27,6 +27,7 @@
 #include "seq_file_hw.h"
 #include "seq_hwcfg.h"
 #include "seq_oled_hw.h"
+#include "seq_record.h"
 
 #include "oled_gui2.h"
 
@@ -603,6 +604,7 @@ static u8 last_menu_button = 0xff;
 static u32 last_beat_no = 0xffffffff;
 static u8 cell_buf[2048];
 static u8 rle_buf[2112];
+static og2_overlay_t ovl;               // message popup + REC/LIVE/LOOP tags over every page
 
 s32 SEQ_OLED_Init(u32 mode)
 {
@@ -819,6 +821,90 @@ u8 SEQ_OLED_MenuButtonGet(void)
 // hardware test (terminal "oledrestart"): initialise the real OLEDs again at the next handler call and redraw everything
 s32 SEQ_OLED_HwRestart(void) { hw_state = 0; return 0; }
 
+/////////////////////////////////////////////////////////////////////////////
+// Equalizer show (terminal "oledeq on|off"): 64 animated bars over the 4 OLEDs, peak dots that fall back slowly; the low
+// bars kick on the beat (sequencer tempo when it runs, else 120 BPM). Just for fun, the normal pages are drawn again on off.
+/////////////////////////////////////////////////////////////////////////////
+#define EQ_BARS 64
+static u8 eq_on = 0;
+static u16 eq_val[EQ_BARS];             // 0..1023 (64 px * 16)
+static u16 eq_peak[EQ_BARS];
+static u8 eq_peak_hold[EQ_BARS];
+static u32 eq_rand = 12345;
+static u32 eq_t = 0;
+
+static u32 eq_rnd(void) { eq_rand = eq_rand * 1103515245u + 12345u; return eq_rand >> 16; }
+
+s32 SEQ_OLED_EqSet(u8 on)
+{
+  int c;
+  eq_on = on ? 1 : 0;
+  for(c=0; c<OLED_NUM_CELLS; ++c) {     // redraw everything (eq frames or the normal page afterwards)
+    hw_valid[c] = 0;
+    sent_valid[c] = 0;
+  }
+  return 0;
+}
+
+u8 SEQ_OLED_EqGet(void) { return eq_on; }
+
+// one step of the fake spectrum (every OLED_PERIOD_MS)
+static void eq_step(void)
+{
+  int i;
+  ++eq_t;
+  u32 beat_phase;                        // 0..255 within a quarter note
+  if( SEQ_BPM_IsRunning() ) {
+    u32 ppqn = SEQ_BPM_PPQN_Get();
+    if( ppqn < 4 ) ppqn = 96;
+    beat_phase = ((SEQ_BPM_TickGet() % ppqn) * 256) / ppqn;
+  } else {
+    beat_phase = (eq_t * 20 * 256 / 500) & 0xff;   // 120 BPM = 500 ms per beat, eq_step every 20 ms
+  }
+  u32 kick = beat_phase < 40 ? (40 - beat_phase) * 22 : 0;   // 0..880, decays within ~80 ms
+  for(i=0; i<EQ_BARS; ++i) {
+    // spectrum shape: more energy in the low bars, slow waves + noise, kick on the lowest 16 bars
+    s32 base = 560 - i * 6;
+    s32 target = base / 5 + (s32)(eq_rnd() % (u32)(base + 1)) - 120;
+    if( i < 16 ) target += (s32)(kick * (16 - i) / 16);
+    if( (eq_rnd() & 63) == 0 ) target += 450;        // a random hi-hat / snare spike
+    if( target < 0 ) target = 0;
+    if( target > 1023 ) target = 1023;
+    // fast attack, slower release
+    if( target > eq_val[i] ) eq_val[i] = (eq_val[i] + 3 * target) / 4;
+    else eq_val[i] = (eq_val[i] * 7 + target) / 8;
+    if( eq_val[i] >= eq_peak[i] ) { eq_peak[i] = eq_val[i]; eq_peak_hold[i] = 25; }
+    else if( eq_peak_hold[i] ) --eq_peak_hold[i];
+    else eq_peak[i] = eq_peak[i] > 24 ? eq_peak[i] - 24 : 0;
+  }
+}
+
+// cell c (64x64, 4 bit, row-major, high nibble = left pixel): 4 bars of 12 px wide with a 4 px gap, blocks of 3 px + 1 gap
+static void eq_render_cell(u8 *buf, int c)
+{
+  int b, x, y;
+  memset(buf, 0, 2048);
+  for(b=0; b<4; ++b) {
+    int bar = c * 4 + b;
+    int h = eq_val[bar] >> 4;            // 0..63 px
+    int pk = eq_peak[bar] >> 4;
+    int x0 = b * 16 + 2;
+    for(y=0; y<64; ++y) {
+      int from_bottom = 63 - y;
+      u8 g = 0;
+      if( (from_bottom & 3) != 3 ) {     // block gaps
+        if( from_bottom < h ) g = 3 + (from_bottom * 12) / 63;   // brighter towards the top
+        else if( from_bottom >= pk - 2 && from_bottom <= pk && pk > 2 ) g = 15;
+      }
+      if( !g ) continue;
+      for(x=x0; x<x0+12; ++x) {
+        u8 *p = &buf[y * 32 + x / 2];
+        if( x & 1 ) *p |= g; else *p |= g << 4;
+      }
+    }
+  }
+}
+
 s32 SEQ_OLED_Handler(void)
 {
   // targets: the virtual panel (remote server mode, USB) and/or the real SSD1322 OLEDs (hwcfg OLED_SSD1322)
@@ -836,6 +922,23 @@ s32 SEQ_OLED_Handler(void)
 
   ++ctr;
   ++resend_ctr;
+
+  if( eq_on ) {
+    if( (ctr % OLED_PERIOD_MS) == 0 )
+      eq_step();
+    if( (ctr % OLED_SEND_TICK_MS) == 1 ) {
+      u8 c = next_cell;
+      next_cell = (next_cell + 1) % OLED_NUM_CELLS;
+      eq_render_cell(cell_buf, c);
+      if( hw_on )
+	SEQ_OLED_HW_WriteCell(c / 4, c % 4, cell_buf);
+      if( remote_on ) {
+	int n = rle_encode(cell_buf, sizeof(cell_buf), rle_buf);
+	SEQ_MIDI_SYSEX_REMOTE_Server_SendOLEDCell(c / 4, c % 4, rle_buf, n);
+      }
+    }
+    return 0;
+  }
 
   if( (ctr % OLED_PERIOD_MS) == 0 ) {
     int c;
@@ -857,6 +960,11 @@ s32 SEQ_OLED_Handler(void)
     else if( cur_mode == 8 )
       SEQ_UI_TRKMODE_OledGet(&mod);
     // mode 9: column page (pg was filled when the mode was chosen)
+    // overlay: temporary message (the LCD popup) and status tags
+    memset(&ovl, 0, sizeof(ovl));
+    ovl.msg_on = SEQ_UI_MsgGet(ovl.msg[0], ovl.msg[1], &ovl.msg_scr) > 0;
+    ovl.tags = (seq_record_state.ENABLED ? OG2_TAG_REC : 0) | (seq_record_options.FWD_MIDI ? OG2_TAG_LIVE : 0) |
+               (seq_core_state.LOOP ? OG2_TAG_LOOP : 0);
     // mode 6: Event page in its own layout (evt was filled when the mode was chosen)
     if( resend_ctr >= OLED_RESEND_MS ) {
       resend_ctr = 0;
@@ -894,6 +1002,8 @@ s32 SEQ_OLED_Handler(void)
       u8 flags[3] = { play_step == c, trail_step == c, cur_kind };
       h = fnv(h, flags, 3);
       h = fnv(h, (const u8 *)cur_layer_name, 4);
+      if( OG2_OverlayTouches(c, &ovl) ) h = fnv(h, (const u8 *)&ovl, sizeof(ovl));
+      else h = fnv(h, (const u8 *)"-", 1);
       cur_hash[c] = h;
       dirty[c] = remote_on && (!sent_valid[c] || sent_hash[c] != h);
       hw_dirty[c] = hw_on && (c / 4) < seq_hwcfg_oled.ssd1322_num && (!hw_valid[c] || hw_hash[c] != h);
@@ -954,6 +1064,7 @@ s32 SEQ_OLED_Handler(void)
 	  OG2_RenderPageCell(cell_buf, c, &pg);
 	else
 	  OG2_RenderCell(cell_buf, c, &steps[c], range_lo, range_hi, play_step == c, trail_step == c, cur_layer_name, cur_kind);
+	OG2_OverlayCell(cell_buf, c, &ovl);
 	if( hw_dirty[c] && SEQ_OLED_HW_WriteCell(c / 4, c % 4, cell_buf) >= 0 ) {
 	  hw_hash[c] = cur_hash[c];
 	  hw_valid[c] = 1;

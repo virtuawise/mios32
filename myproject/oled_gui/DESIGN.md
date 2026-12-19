@@ -29,3 +29,13 @@ Decisions taken with the user: boxes in "Elektron style"; velocity as a number i
 - Column page filled in `seq_oled.c` from LCD columns + fixed labels: Track Instrument, Euclid, MIDI monitor, Disk, messages.
 - Anything else (and dialogs): generic LCD converter `lcd_generic_fill()` – boxes per GP column, joined where a word crosses a column border; a title over several single-word columns becomes a ROW box (one text above each GP button, marked choice filled); a value that blinks on the LCD is the selection.
 - Box types: VALUE, TOGGLE, CHOICE, ACTION, TEXT, GRAPH, METER, KEYS, ROW.
+
+## Overlay: message popup + status tags (2026-12-19)
+- `SEQ_UI_Msg` messages (e.g. "Live Recording on", "Loop Mode on", "Hold for 2 seconds") were only written to the old
+  2x40 LCD buffer and were invisible on the OLEDs. `OG2_OverlayCell()` now draws them over every page for as long as the
+  message lasts (~1 s): black box with a double frame, two bold upper-case lines, centred on the screen where the LCD
+  showed it (SD card: screen 1, left-LCD messages: screen 2, right-LCD (`_R`) messages: screen 3).
+- Status tags top right on screen 4 (end of the dotted header line), filled = on: **REC** (white, record enabled),
+  **LIVE** (live forwarding), **LOOP** (loop mode). In the step view they cover the repeated layer name of step 16 (15).
+- State comes from `SEQ_UI_MsgGet()` (seq_ui.c), `seq_record_state`, `seq_record_options.FWD_MIDI`, `seq_core_state.LOOP`;
+  the overlay is part of the cell hash in `seq_oled.c`, so a popup appearing/disappearing redraws only the touched cells.

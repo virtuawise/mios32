@@ -1119,3 +1119,69 @@ void OG2_RenderSteps(og2_frame_t *f, const og2_step_t st[16], u8 play_step, u8 t
       f->gray[d][y][k*64+x] = (x & 1) ? (c[y*32+x/2] & 15) : (c[y*32+x/2] >> 4);
   }
 }
+
+// ---- overlay: message popup + status tags (drawn over the cell that was just rendered)
+static void ov_trim(char *o, const char *s)          // strip leading/trailing spaces, upper case
+{
+  while( *s == ' ' ) ++s;
+  int n = 0; while( s[n] && n < 30 ) { char ch = s[n]; o[n] = (ch >= 'a' && ch <= 'z') ? ch - 32 : ch; ++n; }
+  while( n > 0 && o[n-1] == ' ' ) --n;
+  o[n] = 0;
+}
+static void ov_box(const og2_overlay_t *o, int *x, int *y, int *w, int *h, char l[2][31])
+{
+  ov_trim(l[0], o->msg[0]); ov_trim(l[1], o->msg[1]);
+  int tw0 = tw(GLCD_FONT_NORMAL, l[0], 1), tw1 = tw(GLCD_FONT_NORMAL, l[1], 1);
+  int m = tw0 > tw1 ? tw0 : tw1;
+  *w = m + 28; if( *w < 128 ) *w = 128; if( *w > 248 ) *w = 248;
+  *h = l[1][0] ? 38 : 26;
+  *x = o->msg_scr * 256 + (256 - *w) / 2;
+  *y = 14 + (38 - *h) / 2;
+}
+static const char *const ov_tag_txt[3] = { "REC", "LIVE", "LOOP" };
+static int ov_tags_x0(const og2_overlay_t *o)       // left edge of the tag row (screen 4, top right)
+{
+  int x = 3*256 + 251;
+  for(int i=2; i>=0; --i) if( o->tags & (1 << i) ) x -= tw(GLCD_FONT_NORMAL, ov_tag_txt[i], 1) + 6 + 3;
+  return x;
+}
+int OG2_OverlayTouches(int cell, const og2_overlay_t *o)
+{
+  int c0 = cell * 64, c1 = c0 + 64;
+  if( o->msg_on ) {
+    char l[2][31]; int x, y, w, h; ov_box(o, &x, &y, &w, &h, l);
+    if( x - 2 < c1 && x + w + 2 > c0 ) return 1;
+  }
+  if( o->tags && cell >= 12 && ov_tags_x0(o) - 3 < c1 ) return 1;
+  return 0;
+}
+void OG2_OverlayCell(u8 *out, int cell, const og2_overlay_t *o)
+{
+  static u8 tmp[OG2_H][CW];
+  if( !OG2_OverlayTouches(cell, o) ) return;
+  for(int y=0; y<OG2_H; ++y) for(int x=0; x<CW; x+=2) { u8 b = out[y*32 + x/2]; tmp[y][x] = b >> 4; tmp[y][x+1] = b & 15; }
+  u8 (*d)[CW] = tmp;
+  ox_shift = cell * 64;
+  if( o->tags ) {                                    // filled chips (on = filled), cover the dotted header line
+    int x = ov_tags_x0(o);
+    rect(d, x - 3, 0, 3*256 + 256 - (x - 3), 10, 0);
+    for(int i=0; i<3; ++i) if( o->tags & (1 << i) ) {
+      int w = tw(GLCD_FONT_NORMAL, ov_tag_txt[i], 1) + 6;
+      rect(d, x, 0, w, 10, i == 0 ? 15 : 11);
+      text(d, GLCD_FONT_NORMAL, x + 3, 1, ov_tag_txt[i], 1, 0);
+      x += w + 3;
+    }
+  }
+  if( o->msg_on ) {                                  // popup: black box with double frame, two bold centred lines
+    char l[2][31]; int x, y, w, h; ov_box(o, &x, &y, &w, &h, l);
+    rect(d, x - 2, y - 2, w + 4, h + 4, 0);
+    frame_box(d, x, y, w, h, 15);
+    frame_box(d, x + 2, y + 2, w - 4, h - 4, 9);
+    for(int k=0; k<2; ++k) if( l[k][0] ) {
+      int cx = x + w/2 - tw(GLCD_FONT_NORMAL, l[k], 1)/2, ty = y + 9 + k*13;
+      text(d, GLCD_FONT_NORMAL, cx, ty, l[k], 1, 15); text(d, GLCD_FONT_NORMAL, cx + 1, ty, l[k], 1, 15);
+    }
+  }
+  ox_shift = 0;
+  tile_pack(out, tmp);
+}

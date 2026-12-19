@@ -4381,6 +4381,27 @@ s32 SEQ_UI_Msg(seq_ui_msg_type_t msg_type, u16 delay, char *line1, char *line2)
 }
 
 /////////////////////////////////////////////////////////////////////////////
+// Current temporary message for the OLED popup (the LCD shows it in SEQ_UI_LCD_Update)
+// returns 1 if a message is visible; screen: 0-3 where the 2x40 LCD would show it
+/////////////////////////////////////////////////////////////////////////////
+s32 SEQ_UI_MsgGet(char *line1, char *line2, u8 *screen)
+{
+  if( !ui_msg_ctr )
+    return 0;
+  if( (ui_msg_type == SEQ_UI_MSG_DELAYED_ACTION || ui_msg_type == SEQ_UI_MSG_DELAYED_ACTION_R) && ui_delayed_action_callback == NULL )
+    return 0; // button has been depressed before the delay
+  switch( ui_msg_type ) {
+    case SEQ_UI_MSG_SDCARD:           *screen = 0; break;
+    case SEQ_UI_MSG_USER_R:
+    case SEQ_UI_MSG_DELAYED_ACTION_R: *screen = 2; break;
+    default:                          *screen = 1; break;
+  }
+  strncpy(line1, (char *)ui_msg[0], UI_MSG_MAX_CHAR-1); line1[UI_MSG_MAX_CHAR-1] = 0;
+  strncpy(line2, (char *)ui_msg[1], UI_MSG_MAX_CHAR-1); line2[UI_MSG_MAX_CHAR-1] = 0;
+  return 1;
+}
+
+/////////////////////////////////////////////////////////////////////////////
 // Stops temporary message if no SD card warning
 /////////////////////////////////////////////////////////////////////////////
 s32 SEQ_UI_MsgStop(void)
