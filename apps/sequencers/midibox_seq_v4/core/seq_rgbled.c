@@ -30,7 +30,7 @@ typedef struct { u8 r, g, b; } rgb_t;
 static const rgb_t C_OFF = {0x00, 0x00, 0x00};
 static const rgb_t C_AMBER = {0xff, 0x60, 0x00};   // LED drive value: looks like panel amber #FFB547 through the smoke caps (ledtest, 2026-12-12)
 static const rgb_t C_WHITE = {0xff, 0xf0, 0xda};
-static const rgb_t C_GREEN = {0x9f, 0xd8, 0x9a};
+static const rgb_t C_GREEN = {0x00, 0xff, 0x40};   // LED drive value for sage green: 0x9fd89a looked white through the smoke caps; 0x00a020 raw was right (ledset, 2026-12-19)
 
 static void set(int led, rgb_t c)
 {
