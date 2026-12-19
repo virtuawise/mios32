@@ -1,0 +1,165 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "breed",
+    "expression": "12 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "voet_b",
+    "expression": "80 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "voet_t",
+    "expression": "5 mm"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "Profiel"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      28.6025,
+      -27.1362
+     ],
+     [
+      22.9456,
+      -32.7931
+     ],
+     [
+      20.8243,
+      -30.6718
+     ],
+     [
+      22.9456,
+      -28.5504
+     ],
+     [
+      12.1976,
+      -17.8024
+     ],
+     [
+      -12.7279,
+      -42.7279
+     ],
+     [
+      -14.8492,
+      -40.6066
+     ],
+     [
+      -38.8909,
+      -64.6482
+     ],
+     [
+      -36.7696,
+      -66.7696
+     ],
+     [
+      -46.669,
+      -76.669
+     ],
+     [
+      -48.7904,
+      -74.5477
+     ],
+     [
+      -55.1543,
+      -80.9117
+     ],
+     [
+      -59.397,
+      -76.669
+     ],
+     [
+      -59.397,
+      -0.0
+     ],
+     [
+      30.0,
+      -0.0
+     ],
+     [
+      30.0,
+      -5.0
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Profiel",
+    "distance": "breed",
+    "operation": "new",
+    "body_name": "Standaard",
+    "name": "Standaard"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 140.0,
+    "width": "voet_b",
+    "height": "voet_t",
+    "corner": [
+     -110.0,
+     "breed/2 - voet_b/2",
+     0
+    ],
+    "operation": "join",
+    "targets": [
+     "Standaard"
+    ],
+    "name": "Voet"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      -110.0,
+      -34.0,
+      2.5
+     ],
+     [
+      -110.0,
+      46.0,
+      2.5
+     ],
+     [
+      30.0,
+      -34.0,
+      2.5
+     ],
+     [
+      30.0,
+      46.0,
+      2.5
+     ]
+    ],
+    "radius": 8,
+    "name": "Voethoeken"
+   }
+  }
+ ]
+}
