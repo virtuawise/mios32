@@ -121,6 +121,18 @@ static u16 ws2812_state_ctr;
 // RGB values for all LEDs
 static u8 ws2812_rgb_values[WS2812_NUM_LEDS][3];
 
+// WS2812_FULL_FRAME (set it in mios32_config.h): the whole frame (reset + all LEDs) lies in one circular DMA buffer and
+// SetRGB writes the PWM values directly, so no interrupt is needed. The double-buffer method above needs the DMA IRQ
+// every 30 uS; when it comes too late (USB MIDI bursts), a stale half is sent again and all following LEDs get shifted
+// bits (red/blue flashes in an amber animation). Costs (RESET_CYCLES + NUM_LEDS) * 48 bytes of RAM.
+#ifndef WS2812_FULL_FRAME
+#define WS2812_FULL_FRAME 0
+#endif
+#if WS2812_FULL_FRAME
+#define WS2812_FRAME_LEN ((WS2812_RESET_CYCLES + WS2812_NUM_LEDS) * 24)
+static u16 ws2812_frame[WS2812_FRAME_LEN];
+#endif
+
 
 /////////////////////////////////////////////////////////////////////////////
 // Local Prototypes
@@ -151,6 +163,10 @@ s32 WS2812_Init(u32 mode)
       ws2812_rgb_values[i][1] = 0;
       ws2812_rgb_values[i][2] = 0;
     }
+#if WS2812_FULL_FRAME
+    for(i=0; i<WS2812_FRAME_LEN; ++i)
+      ws2812_frame[i] = (i < WS2812_RESET_CYCLES*24) ? WS2812_TIM_CC_RESET : WS2812_TIM_CC_LOW;
+#endif
   }
 
   if( mode == 0 ) {
@@ -205,8 +221,13 @@ s32 WS2812_Init(u32 mode)
       DMA_InitStructure.DMA_Channel = WS2812_DMA_CHN;
       DMA_InitStructure.DMA_Mode = DMA_Mode_Circular;
       DMA_InitStructure.DMA_DIR = DMA_DIR_MemoryToPeripheral;
+#if WS2812_FULL_FRAME
+      DMA_InitStructure.DMA_Memory0BaseAddr = (u32)&ws2812_frame[0];
+      DMA_InitStructure.DMA_BufferSize = WS2812_FRAME_LEN;
+#else
       DMA_InitStructure.DMA_Memory0BaseAddr = (u32)&ws2812_send_double_buffer[0];
       DMA_InitStructure.DMA_BufferSize = 2*24;
+#endif
       DMA_InitStructure.DMA_PeripheralBaseAddr = (u32)&WS2812_TIM_CCR;
       DMA_InitStructure.DMA_PeripheralInc = DMA_PeripheralInc_Disable;
       DMA_InitStructure.DMA_MemoryInc = DMA_MemoryInc_Enable;
@@ -215,11 +236,13 @@ s32 WS2812_Init(u32 mode)
       DMA_InitStructure.DMA_Priority = DMA_Priority_VeryHigh;
       DMA_Init(WS2812_DMA_PTR, &DMA_InitStructure);
 
+#if !WS2812_FULL_FRAME
       // trigger interrupt when transfer half complete/complete
       DMA_ITConfig(WS2812_DMA_PTR, DMA_IT_HT | DMA_IT_TC, ENABLE);
 
       // Configure and enable DMA interrupt
       MIOS32_IRQ_Install(WS2812_DMA_IRQ_CHANNEL, MIOS32_IRQ_PRIO_HIGHEST);
+#endif
 
       DMA_Cmd(WS2812_DMA_PTR, ENABLE);
     }
@@ -308,6 +331,14 @@ s32 WS2812_LED_SetRGB(u16 led, u8 colour, u8 value)
 
   u8 *rgb_values = &ws2812_rgb_values[led][0];
   rgb_values[colour_ix] = value;
+#if WS2812_FULL_FRAME
+  {
+    u16 *p = &ws2812_frame[(WS2812_RESET_CYCLES + led)*24 + colour_ix*8];
+    u8 mask;
+    for(mask=0x80; mask; mask >>= 1)
+      *(p++) = (value & mask) ? WS2812_TIM_CC_HIGH : WS2812_TIM_CC_LOW;
+  }
+#endif
   return value;
 #endif
 }

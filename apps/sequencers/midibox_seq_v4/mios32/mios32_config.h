@@ -216,9 +216,6 @@ extern void TASKS_MUTEX_MIDIOUT_Give(void);
 // currently this option cannot be enabled in the MBSEQ_HW.V4 file - this will be possible later
 #if 0
 #define LCD_NUM_DEVICES          4
-
-// SK6812 key LEDs of the 4-OLED front panel: 5 transport + 4 x 12 (seq_rgbled.c)
-#define WS2812_NUM_LEDS 53
 #define LCD_COLUMNS_PER_DEVICE  20
 #define MIOS32_BOARD_LCD_E3_PORT GPIOB       // J15C.A10
 #define MIOS32_BOARD_LCD_E3_PIN  GPIO_Pin_0
@@ -226,6 +223,12 @@ extern void TASKS_MUTEX_MIDIOUT_Give(void);
 #define MIOS32_BOARD_LCD_E4_PORT GPIOB       // J15C.A11
 #define MIOS32_BOARD_LCD_E4_PIN  GPIO_Pin_1
 #endif
+
+// SK6812 key LEDs of the 4-OLED front panel: 5 transport + 4 x 12 (seq_rgbled.c). Was inside the "#if 0" above until
+// 2026-12-19, so the driver sent 256 LEDs. FULL_FRAME: whole frame in one DMA buffer, no IRQ per LED (no colour glitches
+// under USB load), 63 x 48 bytes RAM.
+#define WS2812_NUM_LEDS 53
+#define WS2812_FULL_FRAME 1
 
 // LPC17 Ethernet driver: locate buffers to lower (default) section
 // (no attribute passed to this variable)
