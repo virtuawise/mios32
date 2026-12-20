@@ -28,6 +28,8 @@
 #include "seq_hwcfg.h"
 #include "seq_oled_hw.h"
 #include "seq_record.h"
+#include "seq_lcd_logo.h"
+#include "seq_octo.h"
 
 #include "oled_gui2.h"
 
@@ -827,6 +829,7 @@ s32 SEQ_OLED_HwRestart(void) { hw_state = 0; return 0; }
 /////////////////////////////////////////////////////////////////////////////
 #define EQ_BARS 64
 static u8 eq_on = 0;
+static u8 eq_ss = 0;                    // screen saver active: octopus (seq_octo.c) instead of the equalizer
 static u16 eq_val[EQ_BARS];             // 0..1023 (64 px * 16)
 static u16 eq_peak[EQ_BARS];
 static u8 eq_peak_hold[EQ_BARS];
@@ -883,6 +886,10 @@ static void eq_step(void)
 static void eq_render_cell(u8 *buf, int c)
 {
   int b, x, y;
+  if( eq_ss && !eq_on ) {
+    SEQ_OCTO_RenderCell(buf, c, eq_t, 1);   // screen saver: octopus tentacles (seq_octo.c)
+    return;
+  }
   memset(buf, 0, 2048);
   for(b=0; b<4; ++b) {
     int bar = c * 4 + b;
@@ -923,7 +930,14 @@ s32 SEQ_OLED_Handler(void)
   ++ctr;
   ++resend_ctr;
 
-  if( eq_on ) {
+  // screen saver (Options page, "ScreenSaverDelay" minutes without touching a control): octopus tentacles, dimmed
+  u8 ss_on = SEQ_LCD_LOGO_ScreenSaver_IsActive() ? 1 : 0;
+  if( ss_on != eq_ss ) {
+    eq_ss = ss_on;
+    SEQ_OLED_EqSet(eq_on);               // redraw all cells (show starts / normal page comes back)
+  }
+
+  if( eq_on || eq_ss ) {
     if( (ctr % OLED_PERIOD_MS) == 0 )
       eq_step();
     if( (ctr % OLED_SEND_TICK_MS) == 1 ) {

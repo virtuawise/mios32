@@ -418,6 +418,40 @@ void APP_SRIO_ServiceFinish(void)
 
 
 /////////////////////////////////////////////////////////////////////////////
+// Screen saver wake-up (own extension, branch four-screens-usb): the first button press or encoder move while the
+// screen saver runs only ends it; that press, its release and encoder moves within 300 ms are not passed to the UI.
+/////////////////////////////////////////////////////////////////////////////
+#ifndef MBSEQV4L
+static u32 ss_swallow_pin = 0xffffffff;  // button that woke the SEQ: its release is ignored too
+static u32 ss_wake_timestamp;
+static u8 ss_wake_recent = 0;
+
+// returns 1 if the event must not reach the UI; pin = 0xffffffff for encoders
+static u8 APP_ScreenSaverWake(u32 pin, u32 pin_value)
+{
+  if( pin != 0xffffffff && pin_value && pin == ss_swallow_pin ) {
+    ss_swallow_pin = 0xffffffff;
+    return 1;
+  }
+  if( SEQ_LCD_LOGO_ScreenSaver_IsActive() ) {
+    SEQ_LCD_LOGO_ScreenSaver_Disable();
+    if( pin != 0xffffffff && !pin_value )
+      ss_swallow_pin = pin;
+    ss_wake_timestamp = MIOS32_TIMESTAMP_Get();
+    ss_wake_recent = 1;
+    return 1;
+  }
+  SEQ_LCD_LOGO_ScreenSaver_Disable();
+  if( pin == 0xffffffff && ss_wake_recent ) {
+    if( MIOS32_TIMESTAMP_GetDelay(ss_wake_timestamp) < 300 )
+      return 1;
+    ss_wake_recent = 0;
+  }
+  return 0;
+}
+#endif
+
+/////////////////////////////////////////////////////////////////////////////
 // This hook is called when a button has been toggled
 // pin_value is 1 when button released, and 0 when button pressed
 /////////////////////////////////////////////////////////////////////////////
@@ -428,7 +462,8 @@ void APP_DIN_NotifyToggle(u32 pin, u32 pin_value)
   }
 
 #ifndef MBSEQV4L
-  SEQ_LCD_LOGO_ScreenSaver_Disable();
+  if( APP_ScreenSaverWake(pin, pin_value) )
+    return;
 #endif
 
   // forward to UI button handler
@@ -479,7 +514,8 @@ void APP_SEQ_BLM8X8_NotifyToggle(u8 blm, u32 pin, u32 pin_value)
   }
 
 #ifndef MBSEQV4L
-  SEQ_LCD_LOGO_ScreenSaver_Disable();
+  if( APP_ScreenSaverWake(0x10000 + blm*64 + pin, pin_value) )
+    return;
 #endif
 
   // extra: fake DIN pin as long as SD Card not read (dirty workaround to simplify usage of V4L)
@@ -510,7 +546,8 @@ void APP_ENC_NotifyChange(u32 encoder, s32 incrementer)
   }
 
 #ifndef MBSEQV4L
-  SEQ_LCD_LOGO_ScreenSaver_Disable();
+  if( APP_ScreenSaverWake(0xffffffff, 0) )
+    return;
 #endif
 
   // forward to UI encoder handler

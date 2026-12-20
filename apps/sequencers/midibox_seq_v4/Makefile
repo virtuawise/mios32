@@ -114,6 +114,7 @@ THUMB_SOURCE    = core/app.c \
 		core/seq_oled.c \
 		core/seq_oled_hw.c \
 		core/seq_rgbled.c \
+		core/seq_octo.c \
 		$(MIOS32_PATH)/myproject/oled_gui/oled_gui2.c \
 		core/seq_lcd_logo.c \
 		core/seq_ui_fx_loop.c \

@@ -15,6 +15,7 @@
 #include "seq_rgbled.h"
 #include "seq_hwcfg.h"
 #include "seq_led.h"
+#include "seq_lcd_logo.h"
 
 extern void SEQ_UI_SelLedsGet(u16 *green, u16 *red);
 
@@ -94,10 +95,94 @@ s32 SEQ_RGBLED_Set(int first, const u32 *rgb, int n)
   return 0;
 }
 
+/////////////////////////////////////////////////////////////////////////////
+// Screen saver (same trigger as the LCD/OLED screen saver: "ScreenSaverDelay" minutes without touching a control):
+// starry sky, to go with the octopus on the OLEDs. Single keys twinkle in the panel amber (the SEQ's own key colour) (slow fade in/out at random places,
+// ~10 at a time), and every 3-8 s an amber shooting star falls diagonally from the GP row over the select row to the
+// function row with a fading tail. Quarter of the normal brightness to spare the LEDs.
+// (Tried and rejected on 2026-12-20: Knight Rider amber scanner, deep sea in blue/green.)
+/////////////////////////////////////////////////////////////////////////////
+#define SKY_DIM    4                       // brightness = normal (hwcfg RGBLED_BRIGHTNESS) / SKY_DIM
+#define SKY_N      (5 + 48)                // transport LEDs 0-4, then the key LEDs
+
+static u32 sky_seed = 0x2545f491;
+static u32 sky_rnd(void) { sky_seed = sky_seed * 1103515245u + 12345u; return sky_seed >> 16; }
+
+static int key_led(int x, int r) { return 5 + 12*(x / 4) + 4*r + (x % 4); }   // column 0-15, row 0 GP / 1 sel / 2 fn
+
+static void sky_frame(void)
+{
+  static u8 st_ph[SKY_N];                  // star phase: 0 = dark, 1..255 = rising and falling once
+  static u8 st_max[SKY_N];                 // peak level of this star
+  static u8 st_spd[SKY_N];
+  static u8 trail[SKY_N];                  // shooting star level per LED (fading tail)
+  static u16 wait = 150;                   // frames until the next shooting star
+  static s16 sh_pos = -1;                  // shooting star: position in 1/8 row (0..24), -1 = none
+  static s8 sh_x, sh_dir;
+  int i;
+
+  // twinkling stars: start at random, fade in and out over 2.5-5 s
+  for(i=0; i<SKY_N; ++i) {
+    if( st_ph[i] ) {
+      u16 n = st_ph[i] + st_spd[i];
+      st_ph[i] = (n > 255) ? 0 : n;
+    } else if( (sky_rnd() % 900) == 0 ) {
+      st_ph[i] = 1;
+      st_max[i] = 70 + sky_rnd() % 186;
+      st_spd[i] = 1 + sky_rnd() % 2;
+    }
+  }
+
+  // shooting star: falls one row per 6 frames, moves one column sideways per row
+  for(i=0; i<SKY_N; ++i)
+    trail[i] = ((u16)trail[i] * 205) >> 8;  // ~0.8 per 20 ms
+  if( sh_pos < 0 ) {
+    if( wait ) --wait;
+    else {
+      sh_pos = 0; sh_dir = (sky_rnd() & 1) ? 1 : -1;
+      sh_x = (sh_dir > 0) ? sky_rnd() % 13 : 3 + sky_rnd() % 13;
+      wait = 150 + sky_rnd() % 250;        // 3..8 s
+    }
+  } else {
+    int r = sh_pos / 6;
+    if( r > 2 ) sh_pos = -1;
+    else {
+      int x = sh_x + sh_dir * r;
+      if( x >= 0 && x < 16 ) trail[key_led(x, r)] = 255;
+      ++sh_pos;
+    }
+  }
+
+  u8 b = bright / SKY_DIM;
+  if( !b ) b = 1;
+  for(i=0; i<SKY_N; ++i) {
+    u32 sv = 0;
+    if( st_ph[i] ) {
+      u32 tri = (st_ph[i] < 128) ? st_ph[i] * 2 : (255 - st_ph[i]) * 2;      // 0..254..0
+      sv = (tri * tri / 255) * st_max[i] / 255;
+    }
+    u32 tv = ((u32)trail[i] * trail[i]) / 255;
+    u32 rr = (C_AMBER.r * (sv + tv)) / 255;
+    u32 gg = (C_AMBER.g * (sv + tv)) / 255;
+    u32 bb = (C_AMBER.b * (sv + tv)) / 255;
+    if( rr > 255 ) rr = 255;
+    if( gg > 255 ) gg = 255;
+    if( bb > 255 ) bb = 255;
+    WS2812_LED_SetRGB(i, 0, (rr * b) >> 8);
+    WS2812_LED_SetRGB(i, 1, (gg * b) >> 8);
+    WS2812_LED_SetRGB(i, 2, (bb * b) >> 8);
+  }
+}
+
 s32 SEQ_RGBLED_Handler(void)
 {
   if( !enabled || test_bright >= 0 || (++ctr % RGB_PERIOD_MS) != 0 )
     return 0;
+
+  if( SEQ_LCD_LOGO_ScreenSaver_IsActive() ) {
+    sky_frame();
+    return 0;
+  }
 
   // transport (left PCB)
   const u16 tr[5] = { seq_hwcfg_led.rew, seq_hwcfg_led.fwd, seq_hwcfg_led.stop, seq_hwcfg_led.play, seq_hwcfg_led.pause };

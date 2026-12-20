@@ -39,3 +39,17 @@ Decisions taken with the user: boxes in "Elektron style"; velocity as a number i
   **LIVE** (live forwarding), **LOOP** (loop mode). In the step view they cover the repeated layer name of step 16 (15).
 - State comes from `SEQ_UI_MsgGet()` (seq_ui.c), `seq_record_state`, `seq_record_options.FWD_MIDI`, `seq_core_state.LOOP`;
   the overlay is part of the cell hash in `seq_oled.c`, so a popup appearing/disappearing redraws only the touched cells.
+
+## Screen saver (2026-12-20)
+- Same trigger as the original SEQ screen saver (Options page / `ScreenSaverDelay` in MBSEQ_GC.V4, minutes without
+  touching a control; terminal `screen_saver` starts it at once). Any button or encoder ends it.
+- The first button press / encoder move only ends the screen saver (its release and encoder moves within 300 ms are
+  dropped, `APP_ScreenSaverWake()` in `app.c`).
+- OLEDs: octopus tentacles (`seq_octo.c`) in a tattoo / lino print style, inverted for the OLED: bright outline, hatching
+  along the arm, a row of suckers (ring + centre) on the inner side of the curl, curled tips. 7 arms come in from the top
+  or bottom edge, sway slowly and the whole scene drifts 1 px / 2 s over the 4 screens (no burn-in), half grey levels.
+  Integer maths and a sine table only (no FPU); ~0.5-0.75 ms per 64x64 cell on the core (estimate from the host timing).
+- Key LEDs: starry sky (`sky_frame()` in `seq_rgbled.c`): single keys twinkle in the panel amber `C_AMBER` (warm white and a lighter yellow were rejected) (~10 at a time, 2.5-5 s
+  fade), every 3-8 s an amber shooting star falls diagonally GP row -> select row -> function row with a fading tail;
+  1/4 of RGBLED_BRIGHTNESS (`SKY_DIM`). Tried and rejected: Knight Rider amber scanner (does not fit the octopus),
+  deep sea in blue/green (user prefers the warm colours).
