@@ -716,7 +716,7 @@ def main():
 # ---------------------------------------------------------------- HTML
 PAGE = r"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<title>MIDIbox SEQ V4+ – virtual front panel</title>
+<title>Octopus Sequencer – virtual front panel</title>
 <style>
 :root{--txt:#d5d9de;--dim:#8a9199;--lcd:#9fd400;--lcdbg:#1a2a06;--col:66px}
 *{box-sizing:border-box}
@@ -780,7 +780,7 @@ button.b.na{opacity:.35;cursor:not-allowed}
 .hint{margin-top:12px;font-size:11px;color:var(--dim);max-width:1300px}
 </style></head><body>
 <div id="wrap"><div class="panel">
-  <div class="top"><div class="brand">MIDIbox SEQ V4+ · virtual front panel</div>
+  <div class="top"><div class="brand">Octopus Sequencer · virtual front panel</div>
        <div class="status">SEQ: <b id="st" class="off">offline</b> · charset <span id="cs">?</span>
        · <a href="#" id="sync" style="color:#9cf">refresh screen</a></div></div>
   <div class="body">
