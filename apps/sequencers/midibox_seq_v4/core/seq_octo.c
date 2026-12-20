@@ -29,6 +29,7 @@ static const s16 sin_tab[256] = {
 };
 static s32 isin(u32 a) { return sin_tab[(a >> 8) & 0xff]; }          // a: 65536 = full turn, result * 256
 static s32 icos(u32 a) { return sin_tab[((a >> 8) + 64) & 0xff]; }
+s32 SEQ_OCTO_Sin(u32 a) { return isin(a); }
 
 #define NPT   72                   // spine points per tentacle
 #define STEP  48                   // 3 px between points (1/16 px units)

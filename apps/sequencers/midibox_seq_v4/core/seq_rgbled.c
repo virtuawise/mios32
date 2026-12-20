@@ -6,8 +6,8 @@
  *
  * Chain order (hardware/README.md): left PCB D1..D5 = Rew, Fwd, Stop, Play, Pause; then column 1..4, each 12 LEDs:
  * GP 1-4, select 1-4, function key 1-4 of that column.
- * Palette (front panel rules): amber #FFB547 = active/selection, warm white #FFF0DA = current track / play position /
- * menu key, sage green #9FD89A = play. These are the colours as SEEN; the LED drive values are calibrated by eye
+ * Palette (front panel rules): amber #FFB547 = active/selection and the Play key while running (sage green dropped 2026-12-20),
+ * warm white #FFF0DA = current track / play position / menu key. These are the colours as SEEN; the LED drive values are calibrated by eye
  * through the smoked keycaps with 'ledtest' (amber = 0xFF6000 at brightness 16). Own extension (branch four-screens-usb).
  */
 #include <mios32.h>
@@ -16,6 +16,7 @@
 #include "seq_hwcfg.h"
 #include "seq_led.h"
 #include "seq_lcd_logo.h"
+#include "seq_octo.h"
 
 extern void SEQ_UI_SelLedsGet(u16 *green, u16 *red);
 
@@ -31,7 +32,6 @@ typedef struct { u8 r, g, b; } rgb_t;
 static const rgb_t C_OFF = {0x00, 0x00, 0x00};
 static const rgb_t C_AMBER = {0xff, 0x60, 0x00};   // LED drive value: looks like panel amber #FFB547 through the smoke caps (ledtest, 2026-12-12)
 static const rgb_t C_WHITE = {0xff, 0xf0, 0xda};
-static const rgb_t C_GREEN = {0x00, 0xff, 0x40};   // LED drive value for sage green: 0x9fd89a looked white through the smoke caps; 0x00a020 raw was right (ledset, 2026-12-19)
 
 static void set(int led, rgb_t c)
 {
@@ -97,80 +97,61 @@ s32 SEQ_RGBLED_Set(int first, const u32 *rgb, int n)
 
 /////////////////////////////////////////////////////////////////////////////
 // Screen saver (same trigger as the LCD/OLED screen saver: "ScreenSaverDelay" minutes without touching a control):
-// starry sky, to go with the octopus on the OLEDs. Single keys twinkle in the panel amber (the SEQ's own key colour) (slow fade in/out at random places,
-// ~10 at a time), and every 3-8 s an amber shooting star falls diagonally from the GP row over the select row to the
-// function row with a fading tail. Quarter of the normal brightness to spare the LEDs.
-// (Tried and rejected on 2026-12-20: Knight Rider amber scanner, deep sea in blue/green.)
+// glowing suckers, to go with the octopus on the OLEDs. 4 soft round patches (~4 keys wide) in the panel gold/amber
+// drift slowly to and fro under the keys (transport LEDs + 16 columns) and up/down over the 3 rows, so sometimes a
+// whole patch and sometimes only an edge is lit; each swells and fades on its own ("sucking").
+// Quarter of the normal brightness to spare the LEDs.
+// (Tried and rejected on 2026-12-20: Knight Rider scanner, deep sea in blue/green, starry sky.)
 /////////////////////////////////////////////////////////////////////////////
-#define SKY_DIM    4                       // brightness = normal (hwcfg RGBLED_BRIGHTNESS) / SKY_DIM
-#define SKY_N      (5 + 48)                // transport LEDs 0-4, then the key LEDs
+#define SUCK_DIM   4                       // brightness = normal (hwcfg RGBLED_BRIGHTNESS) / SUCK_DIM
+#define SUCK_N     4
+#define SUCK_R16   38                      // patch radius in 1/16 key (~2.4 keys)
 
-static u32 sky_seed = 0x2545f491;
-static u32 sky_rnd(void) { sky_seed = sky_seed * 1103515245u + 12345u; return sky_seed >> 16; }
+typedef struct { s16 base; u16 sx, sy, sp, ph; u8 amp; } suck_t;
+static const suck_t suck[SUCK_N] = {   // centre column, speeds x / y / pulse (65536 = 1 turn per 20 ms frame), phase, x swing
+  {  1*256,  97, 230, 380,     0, 5 },
+  {  6*256, 131, 190, 290, 20000, 6 },
+  { 10*256,  83, 270, 450, 41000, 5 },
+  { 14*256, 113, 210, 330, 55000, 4 },
+};
 
-static int key_led(int x, int r) { return 5 + 12*(x / 4) + 4*r + (x % 4); }   // column 0-15, row 0 GP / 1 sel / 2 fn
-
-static void sky_frame(void)
+static void suck_frame(void)
 {
-  static u8 st_ph[SKY_N];                  // star phase: 0 = dark, 1..255 = rising and falling once
-  static u8 st_max[SKY_N];                 // peak level of this star
-  static u8 st_spd[SKY_N];
-  static u8 trail[SKY_N];                  // shooting star level per LED (fading tail)
-  static u16 wait = 150;                   // frames until the next shooting star
-  static s16 sh_pos = -1;                  // shooting star: position in 1/8 row (0..24), -1 = none
-  static s8 sh_x, sh_dir;
-  int i;
-
-  // twinkling stars: start at random, fade in and out over 2.5-5 s
-  for(i=0; i<SKY_N; ++i) {
-    if( st_ph[i] ) {
-      u16 n = st_ph[i] + st_spd[i];
-      st_ph[i] = (n > 255) ? 0 : n;
-    } else if( (sky_rnd() % 900) == 0 ) {
-      st_ph[i] = 1;
-      st_max[i] = 70 + sky_rnd() % 186;
-      st_spd[i] = 1 + sky_rnd() % 2;
-    }
+  static u32 t = 0;
+  s32 bx[SUCK_N], by[SUCK_N], pw[SUCK_N];
+  int k, pos, r;
+  ++t;
+  for(k=0; k<SUCK_N; ++k) {
+    const suck_t *s = &suck[k];
+    bx[k] = s->base + SEQ_OCTO_Sin(t * s->sx + s->ph) * s->amp;                 // 1/256 key
+    by[k] = 256 + ((SEQ_OCTO_Sin(t * s->sy + s->ph * 3) * 330) >> 8);           // row 1 +- 1.3 rows
+    pw[k] = 150 + ((SEQ_OCTO_Sin(t * s->sp + s->ph * 5) * 105) >> 8);           // 45..255
   }
-
-  // shooting star: falls one row per 6 frames, moves one column sideways per row
-  for(i=0; i<SKY_N; ++i)
-    trail[i] = ((u16)trail[i] * 205) >> 8;  // ~0.8 per 20 ms
-  if( sh_pos < 0 ) {
-    if( wait ) --wait;
-    else {
-      sh_pos = 0; sh_dir = (sky_rnd() & 1) ? 1 : -1;
-      sh_x = (sh_dir > 0) ? sky_rnd() % 13 : 3 + sky_rnd() % 13;
-      wait = 150 + sky_rnd() % 250;        // 3..8 s
-    }
-  } else {
-    int r = sh_pos / 6;
-    if( r > 2 ) sh_pos = -1;
-    else {
-      int x = sh_x + sh_dir * r;
-      if( x >= 0 && x < 16 ) trail[key_led(x, r)] = 255;
-      ++sh_pos;
-    }
-  }
-
-  u8 b = bright / SKY_DIM;
+  u8 b = bright / SUCK_DIM;
   if( !b ) b = 1;
-  for(i=0; i<SKY_N; ++i) {
-    u32 sv = 0;
-    if( st_ph[i] ) {
-      u32 tri = (st_ph[i] < 128) ? st_ph[i] * 2 : (255 - st_ph[i]) * 2;      // 0..254..0
-      sv = (tri * tri / 255) * st_max[i] / 255;
+  // positions: -5..-1 = transport (left PCB, level with the function row), 0..15 = key columns, 3 rows each
+  for(pos=-5; pos<16; ++pos) {
+    for(r=0; r<3; ++r) {
+      int led;
+      if( pos < 0 ) { if( r != 2 ) continue; led = pos + 5; }
+      else led = 5 + 12*(pos / 4) + 4*r + (pos % 4);
+      s32 lv = 0;
+      for(k=0; k<SUCK_N; ++k) {
+        s32 dx = (pos*256 - bx[k]) / 16, dy = (r*256 - by[k]) / 16;
+        s32 q = ((dx*dx + dy*dy) * 256) / (SUCK_R16*SUCK_R16);
+        if( q < 256 ) lv += ((256 - q) * pw[k]) >> 8;                            // soft round falloff * pulse
+      }
+      if( lv > 255 ) lv = 255;
+      lv = (lv * lv) / 255;                                                     // gamma ~2
+      // keep the gold hue at low levels: green follows red in the C_AMBER ratio (rounded), and a LED whose green would
+      // round to 0 stays off - otherwise the faint edges of a patch glow pure red
+      u32 rr = (((u32)C_AMBER.r * lv) / 255 * b) >> 8;
+      u32 gg = (rr * C_AMBER.g + C_AMBER.r / 2) / C_AMBER.r;
+      if( !gg ) rr = 0;
+      WS2812_LED_SetRGB(led, 0, (u8)rr);
+      WS2812_LED_SetRGB(led, 1, (u8)gg);
+      WS2812_LED_SetRGB(led, 2, 0);
     }
-    u32 tv = ((u32)trail[i] * trail[i]) / 255;
-    u32 rr = (C_AMBER.r * (sv + tv)) / 255;
-    u32 gg = (C_AMBER.g * (sv + tv)) / 255;
-    u32 bb = (C_AMBER.b * (sv + tv)) / 255;
-    if( rr > 255 ) rr = 255;
-    if( gg > 255 ) gg = 255;
-    if( bb > 255 ) bb = 255;
-    WS2812_LED_SetRGB(i, 0, (rr * b) >> 8);
-    WS2812_LED_SetRGB(i, 1, (gg * b) >> 8);
-    WS2812_LED_SetRGB(i, 2, (bb * b) >> 8);
   }
 }
 
@@ -180,7 +161,7 @@ s32 SEQ_RGBLED_Handler(void)
     return 0;
 
   if( SEQ_LCD_LOGO_ScreenSaver_IsActive() ) {
-    sky_frame();
+    suck_frame();
     return 0;
   }
 
@@ -188,7 +169,7 @@ s32 SEQ_RGBLED_Handler(void)
   const u16 tr[5] = { seq_hwcfg_led.rew, seq_hwcfg_led.fwd, seq_hwcfg_led.stop, seq_hwcfg_led.play, seq_hwcfg_led.pause };
   int i;
   for(i=0; i<5; ++i)
-    set(i, pin_on(tr[i]) ? (i == 3 ? C_GREEN : C_WHITE) : C_OFF);
+    set(i, pin_on(tr[i]) ? (i == 3 ? C_AMBER : C_WHITE) : C_OFF);   // Play: gold/amber while running (was sage green until 2026-12-20)
 
   // GP keys: green layer of the SEQ = active (amber), red layer = position marker (warm white)
   u16 gp_g = 0, gp_r = 0;

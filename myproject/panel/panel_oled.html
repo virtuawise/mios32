@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>MIDIbox SEQ – 4x OLED panel (design)</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Octopus Sequencer – 4x OLED panel</title>
 <style>
 :root{--amber:#FFB547;--bg:#16181b;--btn:#1b1d20;--btn2:#202226}
 body{margin:0;background:#0c0d0f;color:#ccc;font:11px -apple-system,Helvetica,Arial,sans-serif;display:flex;flex-direction:column;align-items:center}
@@ -51,7 +51,7 @@ body.roundcaps .btn.small,body.roundcaps .cut.scut{border-radius:50%}
 <script>
 const W=document.getElementById('wrap');
 // LED palette: warm, matches the amber OLEDs. Small keys use standard one-colour 3 mm LEDs (warm white, amber, red).
-const PAL={amber:'#FFB547', white:'#FFF0DA', rec:'#FF5A4E', play:'#9FD89A'};
+const PAL={amber:'#FFB547', white:'#FFF0DA', rec:'#FF5A4E', play:'#FFB547'};
 const api=p=>fetch(p,{method:'POST'}).catch(()=>{});
 const NA=new Set(['SCRUB']);
 const el=(c,css,t,p)=>{const e=document.createElement('div');if(c)e.className=c;if(css)e.style.cssText=css;if(t!=null)e.textContent=t;(p||W).appendChild(e);return e;};
@@ -92,7 +92,7 @@ function encoder(name,x,y,size,cls,o={}){
   return e;
 }
 /* ---------- midiphy SEQ v4+ layout (left-handed, as on the photo), with 4 OLEDs instead of 2 LCDs ---------- */
-el('foot','left:auto;right:30px','').innerHTML='MIDIBOX <b>SEQ</b> V4+ · 4x OLED';
+el('foot','left:auto;right:30px','').innerHTML='OCTOPUS <b>SEQUENCER</b>';
 /* One switch type for every button: identical square 1U caps on the 19.05 mm grid (62 px = 19.05 mm, 4 columns = one OLED).
    Rows: encoders 160, GP 203, select 281, function 359, (left only) transport 437 (78 px apart: cap + label strip). */
 const CAP={w:58,h:58};          // 18 x 18 mm 1U cap (real size) on the 19.05 mm grid: ~1 mm between caps

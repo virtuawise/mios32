@@ -49,7 +49,7 @@ Decisions taken with the user: boxes in "Elektron style"; velocity as a number i
   along the arm, a row of suckers (ring + centre) on the inner side of the curl, curled tips. 7 arms come in from the top
   or bottom edge, sway slowly and the whole scene drifts 1 px / 2 s over the 4 screens (no burn-in), half grey levels.
   Integer maths and a sine table only (no FPU); ~0.5-0.75 ms per 64x64 cell on the core (estimate from the host timing).
-- Key LEDs: starry sky (`sky_frame()` in `seq_rgbled.c`): single keys twinkle in the panel amber `C_AMBER` (warm white and a lighter yellow were rejected) (~10 at a time, 2.5-5 s
-  fade), every 3-8 s an amber shooting star falls diagonally GP row -> select row -> function row with a fading tail;
-  1/4 of RGBLED_BRIGHTNESS (`SKY_DIM`). Tried and rejected: Knight Rider amber scanner (does not fit the octopus),
-  deep sea in blue/green (user prefers the warm colours).
+- Key LEDs: glowing suckers (`suck_frame()` in `seq_rgbled.c`): 4 soft round patches (~4 keys wide) in the panel
+  gold/amber `C_AMBER` drift to and fro under the keys and up/down over the 3 rows (sometimes only an edge is lit), each
+  swells and fades on its own; 1/4 of RGBLED_BRIGHTNESS (`SUCK_DIM`). Tried and rejected: Knight Rider amber scanner
+  (does not fit the octopus), deep sea in blue/green (user prefers the warm colours), starry sky with shooting stars.
