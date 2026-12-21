@@ -1,4 +1,4 @@
-# usage: walk.py out.png "label|keys;keys" ...   keys: b:BUTTON  e:ENC:d  w:secs ; each step captures after navigation
+# usage: walk.py out.png "label|keys;keys" ...   keys: b:BUTTON  e:ENC:d  w:secs  d:BUTTON (hold)  u:BUTTON (release) ; each step captures after navigation
 import sys, time, json, urllib.request, zlib, struct, subprocess
 import os; PANEL=os.environ.get("MBSEQ_PANEL","http://127.0.0.1:8765")   # emulator panel: MBSEQ_PANEL=http://127.0.0.1:8766
 A=PANEL+"/api"
@@ -10,6 +10,8 @@ def act(tok):
     if k=='b': get('/press?b='+v)
     elif k=='e': n,_,d=v.partition(':'); get(f'/enc?e={n}&d={d}')
     elif k=='w': time.sleep(float(v))
+    elif k=='d': get('/down?b='+v)     # hold a button (e.g. d:PUSH1;e:GP1:1;u:PUSH1 = push + turn)
+    elif k=='u': get('/up?b='+v)
     time.sleep(0.6)
 def shot():
     scr=[urllib.request.urlopen(f"{PANEL}/oled_raw?d={d}").read() for d in range(4)]

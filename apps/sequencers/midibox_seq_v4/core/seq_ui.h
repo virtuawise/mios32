@@ -402,6 +402,8 @@ extern s32 SEQ_UI_TRKEUCLID_Init(u32 mode);
 
 
 extern s32 SEQ_UI_EDIT_LED_Handler(u16 *gp_leds);
+extern s32 SEQ_UI_EDIT_ResetStepValue(u8 gp);       // Octopus: GP encoder click = default value of that step
+extern u8 SEQ_UI_EncPushHeld(u8 gp);                // Octopus: 1 while GP encoder gp (0..15) is pushed (coarse turning)
 extern s32 SEQ_UI_EDIT_Button_Handler(seq_ui_button_t button, s32 depressed);
 extern s32 SEQ_UI_EDIT_LCD_Handler(u8 high_prio, seq_ui_edit_mode_t edit_mode);
 

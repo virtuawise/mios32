@@ -677,7 +677,7 @@ static void collect_steps(void)
       if( raw < 0 ) raw = 0;
       s->lval = raw & 0x7f;
       switch( cur_kind ) {
-        case OG2_K_LEN:  if( raw >= 96 ) strcpy(s->txt, "Gld."); else sprintf(s->txt, "%d%%", (int)(raw * 100) / 96); break;
+        case OG2_K_LEN:  if( raw >= 96 ) strcpy(s->txt, "Gld."); else sprintf(s->txt, "%d%%", ((int)(raw + 1) * 100 + 48) / 96); break;   // gate = raw+1 of 96 ticks (SEQ_PAR_LengthGet), rounded: raw 70 -> 74%, 71 -> 75%
         case OG2_K_PROB: sprintf(s->txt, "%d%%", (int)(raw > 100 ? 100 : raw)); break;
         case OG2_K_ROLL:
           if( raw == 0 ) strcpy(s->txt, "----");
@@ -710,7 +710,7 @@ static void collect_steps(void)
 	s->len = 100;
 	s->sld = 1;
       } else {
-	s->len = (l * 100) / 96;
+	s->len = (l * 100 + 48) / 96;   // rounded, like the box text
       }
       s->value = s->vel;       // actieve laag: velocity (later: laag van het paneel)
     }

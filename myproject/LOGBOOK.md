@@ -28,3 +28,11 @@ Goal: SEQ V4+ with 4 x SSD1322 (256x64) instead of two 2x40 LCDs; develop and te
 - Newhaven datasheet: use jumper option #1 (boost converter from 5 V on pin 3) – 3.3 V only for the logic.
 - Firmware: `seq_oled_hw.c` (4 x SSD1322 on J15, host-tested with an emulator), `seq_rgbled.c` (SK6812 chain), new hwcfg
   keywords, `hardware/MBSEQ_HW.V4` for the new panel. Off by default – the current Wilba unit is unchanged (flashed, checked).
+
+## 2026-12-21 – GP encoder push, step numbers, length display
+- **GP encoder push** (Edit page, step view): a short click (released within 400 ms without turning) sets the step back to the
+  default of the selected layer (`SEQ_PAR_InitValueGet`: note C-3, velocity 100, length 75 %, ...); the gate is kept. Push +
+  turn = coarse steps: notes one octave, length 10 % of the shown value, other layers 10. Other pages: push = FAST as before.
+- Step boxes show the real step number of the step view (17-32 etc.).
+- Length shown as the real gate (value+1 of 96 ticks), rounded: 73/74/75 % instead of 73 -> 75 (OLED boxes and LCD text).
+- `tools/oled_walk.py`: `d:BUTTON` / `u:BUTTON` hold and release a button (e.g. push + turn).

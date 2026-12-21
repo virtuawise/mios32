@@ -1362,12 +1362,46 @@ static s32 SEQ_UI_Button_DirectBookmark(s32 depressed, u32 bookmark_button)
 }
 
 
+// Octopus: GP encoder push. Short click (released within ENC_CLICK_MS without turning) = default value of the step on
+// the Edit page; push + turn = coarse steps there (seq_ui_edit.c). Elsewhere (and for the datawheel) push = FAST as before.
+#define ENC_CLICK_MS 400
+static u8  enc_push_gp = 0;        // 1..16 = GP encoder held, 0 = none
+static u8  enc_push_turned;
+static u32 enc_push_t;
+
+u8 SEQ_UI_EncPushHeld(u8 gp)
+{
+  return enc_push_gp == gp + 1;
+}
+
 static s32 SEQ_UI_Button_Enc(s32 depressed, u32 enc_button)
 {
   // 0=Datawheel, 1..16=GPx, 17=BPM
 
+  if( enc_button >= 1 && enc_button <= 16 ) {
+    if( !depressed ) {
+      enc_push_gp = enc_button;
+      enc_push_turned = 0;
+      enc_push_t = MIOS32_TIMESTAMP_Get();
+      // the Edit page does its own coarse steps; FAST on top of that would jump too far
+      seq_ui_button_state.FAST_ENCODERS = (ui_page == SEQ_UI_PAGE_EDIT) ? 0 : 1;
+    } else {
+      seq_ui_button_state.FAST_ENCODERS = 0;
+      if( enc_push_gp == enc_button ) {
+        u8 click = !enc_push_turned && MIOS32_TIMESTAMP_GetDelay(enc_push_t) < ENC_CLICK_MS;
+        enc_push_gp = 0;
+        if( click && ui_page == SEQ_UI_PAGE_EDIT && !seq_ui_button_state.MENU_PRESSED ) {
+          SEQ_UI_EDIT_ResetStepValue(enc_button - 1);
+          seq_ui_display_update_req = 1;
+        }
+      }
+    }
+    SEQ_UI_InitEncSpeed(0); // no auto config
+    return 0;
+  }
+
   // current hardcoded to FAST mode
-  seq_ui_button_state.FAST_ENCODERS = depressed ? 0 : 1; 
+  seq_ui_button_state.FAST_ENCODERS = depressed ? 0 : 1;
 
   SEQ_UI_InitEncSpeed(0); // no auto config
 
@@ -2740,6 +2774,10 @@ s32 SEQ_UI_Encoder_Handler(u32 encoder, s32 incrementer)
 
   // ensure that selections are matching with track constraints
   SEQ_UI_CheckSelections();
+
+  // Octopus: turning a pushed GP encoder is no click
+  if( enc_push_gp && encoder == enc_push_gp )
+    enc_push_turned = 1;
 
   // stop current message
   SEQ_UI_MsgStop();

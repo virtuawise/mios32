@@ -60,6 +60,7 @@ static u8 edit_passive_par_layer;  // to store the layer of the edit value
 static u8 edit_passive_instrument; // to store the instrument of the edit value
 
 static u8 edit_ramp;
+static u8 edit_coarse;     // Octopus: GP encoder pushed while turning (coarse steps, see ChangeSingleEncValue)
 
 
 /////////////////////////////////////////////////////////////////////////////
@@ -441,9 +442,17 @@ static s32 Encoder_Handler(seq_ui_encoder_t encoder, s32 incrementer)
     // due to historical reasons (from old times where MBSEQ CS was stuffed with pots): 
     // in arp mode, we increment in steps of 4
     u8 par_type = SEQ_PAR_AssignmentGet(visible_track, ui_selected_par_layer);
+    edit_coarse = 0;
     if( SEQ_CC_Get(visible_track, SEQ_CC_MODE) == SEQ_CORE_TRKMODE_Arpeggiator &&
 	par_type == SEQ_PAR_Type_Note )
       incrementer *= 4;
+    // Octopus: push + turn = coarse steps (notes/chords one octave, length 10 %, other layers 10)
+    else if( encoder <= SEQ_UI_ENCODER_GP16 && SEQ_UI_EncPushHeld(encoder) ) {
+      edit_coarse = 1;
+      s32 coarse = (par_type == SEQ_PAR_Type_Note || par_type == SEQ_PAR_Type_Chord1 ||
+		    par_type == SEQ_PAR_Type_Chord2 || par_type == SEQ_PAR_Type_Chord3) ? 12 : 10;
+      incrementer = (incrementer > 0) ? coarse : -coarse;
+    }
 
     // first change the selected value
     if( (seq_ui_button_state.CHANGE_ALL_STEPS && edit_ramp) || seq_ui_button_state.CHANGE_ALL_STEPS_SAME_VALUE ) {
@@ -1454,6 +1463,30 @@ s32 SEQ_UI_EDIT_Init(u32 mode)
 // returns >= 0 if new value has been set (value change)
 // returns < 0 if no change
 /////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////
+// Octopus: GP encoder click on the Edit page (step view) = the default value of the selected parameter layer
+// (SEQ_PAR_InitValueGet: note C-3, velocity 100, CC = INIT_CC, ...) for step gp of the visible step view.
+// Only the visible track and step; the gate stays as it is.
+/////////////////////////////////////////////////////////////////////////////
+s32 SEQ_UI_EDIT_ResetStepValue(u8 gp)
+{
+  if( seq_ui_edit_view != SEQ_UI_EDIT_VIEW_STEPS || edit_passive_mode || gp > 15 )
+    return -1;
+  u8 track = SEQ_UI_VisibleTrackGet();
+  u16 step = gp + 16*ui_selected_step_view;
+  if( step >= SEQ_TRG_NumStepsGet(track) )
+    return -1;
+  u16 par_steps = SEQ_PAR_NumStepsGet(track);
+  u16 par_step = par_steps ? (step % par_steps) : step;
+  seq_par_layer_type_t type = SEQ_PAR_AssignmentGet(track, ui_selected_par_layer);
+  u8 value = SEQ_PAR_InitValueGet(type, ui_selected_par_layer);
+  if( ui_selected_par_layer > 0 && type == SEQ_PAR_Type_Note )
+    value = 0x3c;                      // a 2nd note layer starts at 0 (= off): a click means C-3, not "remove the note"
+  ui_selected_step = step;
+  ChangeSingleEncValue(track, par_step, step, 0, value, 0, 1);   // keep the gate: a click resets the value, it doesn't switch an empty step on
+  return 0;
+}
+
 static s32 ChangeSingleEncValue(u8 track, u16 par_step, u16 trg_step, s32 incrementer, s32 forced_value, u8 change_gate, u8 dont_change_gate)
 {
   seq_par_layer_type_t layer_type = SEQ_PAR_AssignmentGet(track, ui_selected_par_layer);
@@ -1487,6 +1520,16 @@ static s32 ChangeSingleEncValue(u8 track, u16 par_step, u16 trg_step, s32 increm
 
   s32 old_value = SEQ_PAR_Get(track, par_step, ui_selected_par_layer, ui_selected_instrument);
   s32 new_value = (forced_value >= 0) ? forced_value : (old_value + incrementer);
+
+  // Octopus: coarse length steps in whole 10 % of the shown value (gate = value+1 of 96 ticks, shown rounded):
+  // 75 -> 65 -> 55 %, not 10 ticks (= 10.4 %: 75 -> 65 -> 54 %)
+  if( edit_coarse && forced_value < 0 && layer_type == SEQ_PAR_Type_Length && old_value < 96 ) {
+    s32 pct = ((old_value + 1) * 100 + 48) / 96 + ((incrementer > 0) ? 10 : -10);
+    if( pct < 1 ) pct = 1;
+    if( pct > 100 ) pct = 100;
+    new_value = (pct * 96 + 50) / 100 - 1;
+    if( new_value < 0 ) new_value = 0;
+  }
   if( new_value < 0 )
     new_value = 0;
   else {
