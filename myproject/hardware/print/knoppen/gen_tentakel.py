@@ -4,12 +4,17 @@ recessed 0.5 mm, with raised sucker rings (hole in the middle) getting smaller t
 import json, math, sys
 
 KX = 40.0                     # knob centre in world x
-C = (4.2, 0.0)                # dimple centre (knob coords); datawheel 28 mm (2026-12-21)
-R_IN, R0, R1 = 14.5, 9.7, 5.1  # path radius: entering over the rim -> big arc along the rim -> wrap round the dimple
+DW = 35.0                     # datawheel diameter: 28 -> 35 mm (2026-12-21); the drawing below was tuned at 28 and scales with it
+S = DW / 28.0
+C = (4.2 * S, 0.0)            # dimple centre (knob coords)
+R_IN, R0, R1 = 14.5 * S, 9.7 * S, 5.1 * S  # path radius: entering over the rim -> big arc along the rim -> wrap round the dimple
 PHI0 = math.radians(65)
 TURNS = 1.45
-W0, W1 = 5.0, 1.4             # tentacle width base -> tip
-FLAT_R = 12.6                 # suckers only on the flat top (top chamfer starts at r = 13)
+W0, W1 = 5.0 * S, 1.4 * S     # tentacle width base -> tip
+FLAT_R = DW / 2 - 1.4         # suckers only on the flat top (top chamfer 1 mm)
+DIMPLE_R, DIMPLE_DZ = 6.0 * S, 4.8 * S   # finger dimple: sphere radius and centre height above the top face
+DIMPLE = False                # no finger dimple (2026-12-21): the encoder is too stiff to turn with a fingertip; the
+                              # tentacle tip still curls round C
 N = 240
 T_SLIDE = (0.5, 0.78)         # the turning centre slides from the knob centre to the dimple in this part of the path
 T_SHRINK = 0.55               # radius stays ~R0 (along the rim) until here, then winds in round the dimple
@@ -105,8 +110,9 @@ for (p, d) in holes:
 cmds.append({"command": "sketch.finish", "params": {}})
 cmds.append({"command": "solid.extrude", "params": {"sketch": "Zuignap_gaatjes_schets", "distance": 0.5,
              "direction": "negative", "operation": "cut", "targets": ["Datawheel"], "name": "Zuignap_gaatjes"}})
-cmds.append({"command": "solid.sphere", "params": {"radius": 6, "center": [KX + C[0], C[1], "HW + 4.8 mm"],
-             "operation": "cut", "targets": ["Datawheel"], "name": "Vingerkuil"}})
+if DIMPLE:
+    cmds.append({"command": "solid.sphere", "params": {"radius": round(DIMPLE_R, 3), "center": [KX + C[0], C[1], "HW + %.3f mm" % DIMPLE_DZ],
+                 "operation": "cut", "targets": ["Datawheel"], "name": "Vingerkuil"}})
 cmds.append({"command": "measure", "params": {}})
 
 # expected volume change (shoelace area of the band minus sucker discs) * 0.5, minus holes, dimple change
@@ -119,11 +125,11 @@ disc = sum(math.pi * (ds / 2) ** 2 for (_, ds) in suckers)
 hole = sum(math.pi * (d / 2) ** 2 for (_, d) in holes)
 print("band area %.1f mm2 (incl. part outside the rim), %d suckers (%d with hole), sizes %.2f..%.2f mm" %
       (area, len(suckers), len(holes), max(s[1] for s in suckers), min(s[1] for s in suckers)))
-print("closest band edge to dimple centre %.2f mm (dimple radius 3.6)" % min_inner)
+print("closest band edge to dimple centre %.2f mm (dimple radius %.2f)" % (min_inner, math.sqrt(DIMPLE_R**2 - DIMPLE_DZ**2)))
 print("cut volume upper bound %.1f mm3 (band - discs + holes) * 0.5" % ((area - disc + hole) * 0.5))
-svg = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -16 32 32" width="640" height="640"><rect x="-16" y="-16" width="32" height="32" fill="#eee"/>',
-       '<circle cx="0" cy="0" r="15" fill="#888"/><circle cx="0" cy="0" r="13" fill="#bbb"/>',
-       '<circle cx="%f" cy="%f" r="3.6" fill="#666"/>' % (C[0], -C[1]),
+svg = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -20 40 40" width="640" height="640"><rect x="-20" y="-20" width="40" height="40" fill="#eee"/>',
+       '<circle cx="0" cy="0" r="%f" fill="#888"/><circle cx="0" cy="0" r="%f" fill="#bbb"/>' % (DW / 2, DW / 2 - 1),
+       '<circle cx="%f" cy="%f" r="%f" fill="#666"/>' % (C[0], -C[1], math.sqrt(DIMPLE_R**2 - DIMPLE_DZ**2)),
        '<polygon fill="#456" fill-opacity="0.85" points="%s"/>' % " ".join("%f,%f" % (q[0], -q[1]) for q in poly)]
 for (pp, ds) in suckers:
     svg.append('<circle cx="%f" cy="%f" r="%f" fill="#dda"/>' % (pp[0], -pp[1], ds / 2))

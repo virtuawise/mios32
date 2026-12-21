@@ -1740,20 +1740,6 @@
   {
    "command": "sketch.text",
    "params": {
-    "text": "DATA",
-    "at": [
-     54.6919,
-     -41.8516
-    ],
-    "align": "center",
-    "height": 3.0,
-    "font": "DIN Alternate Bold",
-    "letter_spacing": 0.12
-   }
-  },
-  {
-   "command": "sketch.text",
-   "params": {
     "text": "BEAT",
     "at": [
      84.496,

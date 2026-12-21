@@ -125,7 +125,7 @@ for r, row in enumerate(SMALL):
     for k, lbl in enumerate(row):
         LEG["L"].append((lbl, LXc[k], SROW[r] + 8.3, 2.4))
 LEG["L"].append(("SELECT MODE", (LXc[0] + LXc[4]) / 2, SROW[0] - 8.3, 2.4))
-LEG["L"].append(("DATA", DW[0], DW[1] + 17.0, 3.0))
+# no DATA legend: the 35 mm datawheel knob covers it (2026-12-21)
 LEG["L"].append(("BEAT", BEAT[0], BEAT[1] + 4.4, 2.2))
 FY = ROWS[2] + CAP / 2 + CUT_M + 2.6
 for i, x in enumerate(CX):

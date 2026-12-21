@@ -87,7 +87,7 @@ for x in CX:
     circle(F, x, ENC_Y, 7.5)                                                   # EC11E bushing / shaft (VERIFY with the part)
 circle(F, DW[0], DW[1], 7.5)
 circle(F, BEAT[0], BEAT[1], 3.2)
-text(F, "DATA", DW[0], DW[1] + 17.0, 1.6); text(F, "BEAT", BEAT[0], BEAT[1] + 4.2, 1.4)
+text(F, "BEAT", BEAT[0], BEAT[1] + 4.2, 1.4)     # no DATA legend: the 35 mm datawheel knob covers it (2026-12-21)
 text(F, "SELECT MODE", (LXc[0] + LXc[4]) / 2, SROW[0] - 7.6, 1.5)
 for i, x in enumerate(CX):                                                     # function row legends (no labels on GP/select)
     text(F, FNL[i], x, ROWS[2] + CAP / 2 + CUT_M + 2.0, 1.5)
