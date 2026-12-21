@@ -48,8 +48,15 @@ Decisions taken with the user: boxes in "Elektron style"; velocity as a number i
 - OLEDs: octopus tentacles (`seq_octo.c`) in a tattoo / lino print style, inverted for the OLED: bright outline, hatching
   along the arm, a row of suckers (ring + centre) on the inner side of the curl, curled tips. 7 arms come in from the top
   or bottom edge, sway slowly and the whole scene drifts 1 px / 2 s over the 4 screens (no burn-in), half grey levels.
+  The drawing also runs on behind the bezels (47 px between two screens = 14.2 mm between the active areas, `GAP`),
+  and all 16 cells of one pass use the same time, so an arm lines up when it crosses from one screen to the next.
+  Top/bottom edges: the base starts fully behind the edge (radius + 4 px), and an arm that has left the screen over the
+  top/bottom edge (or never got fully in within a third of its length) ends there - no loose tips poking back in.
   Integer maths and a sine table only (no FPU); ~0.5-0.75 ms per 64x64 cell on the core (estimate from the host timing).
-- Key LEDs: glowing suckers (`suck_frame()` in `seq_rgbled.c`): 4 soft round patches (~4 keys wide) in the panel
-  gold/amber `C_AMBER` drift to and fro under the keys and up/down over the 3 rows (sometimes only an edge is lit), each
-  swells and fades on its own; 1/4 of RGBLED_BRIGHTNESS (`SUCK_DIM`). Tried and rejected: Knight Rider amber scanner
-  (does not fit the octopus), deep sea in blue/green (user prefers the warm colours), starry sky with shooting stars.
+- Key LEDs: tentacles with suckers (`suck_frame()` in `seq_rgbled.c`, approved 2026-12-21): two tentacles take turns
+  reaching out (from the transport keys to the right, from the right edge to the left) and pulling back (~21 s). A wave
+  runs base -> tip over the 3 rows; the body glows faintly and thins towards the tip; a row of gold suckers (~every 2
+  keys, smaller towards the tip) sticks to the flesh and pulses one after another. Panel gold `C_AMBER` only, green
+  ratio-locked so faint edges never glow red; 1/4 of RGBLED_BRIGHTNESS (`TENT_DIM`). Tried and rejected: Knight Rider
+  amber scanner (does not fit the octopus), deep sea in blue/green (user prefers the warm colours), starry sky with
+  shooting stars, loose drifting glowing patches.

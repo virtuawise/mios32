@@ -887,7 +887,10 @@ static void eq_render_cell(u8 *buf, int c)
 {
   int b, x, y;
   if( eq_ss && !eq_on ) {
-    SEQ_OCTO_RenderCell(buf, c, eq_t, 1);   // screen saver: octopus tentacles (seq_octo.c)
+    static u32 octo_t = 0;
+    if( c == 0 )
+      octo_t = eq_t;                        // one time for all 16 cells of a pass, so the arms line up across cells
+    SEQ_OCTO_RenderCell(buf, c, octo_t, 1);   // screen saver: octopus tentacles (seq_octo.c)
     return;
   }
   memset(buf, 0, 2048);

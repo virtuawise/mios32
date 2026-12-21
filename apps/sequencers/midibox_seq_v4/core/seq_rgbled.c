@@ -97,54 +97,74 @@ s32 SEQ_RGBLED_Set(int first, const u32 *rgb, int n)
 
 /////////////////////////////////////////////////////////////////////////////
 // Screen saver (same trigger as the LCD/OLED screen saver: "ScreenSaverDelay" minutes without touching a control):
-// glowing suckers, to go with the octopus on the OLEDs. 4 soft round patches (~4 keys wide) in the panel gold/amber
-// drift slowly to and fro under the keys (transport LEDs + 16 columns) and up/down over the 3 rows, so sometimes a
-// whole patch and sometimes only an edge is lit; each swells and fades on its own ("sucking").
+// tentacles with suckers, to go with the octopus on the OLEDs. Two tentacles take turns: one grows out of the transport
+// keys to the right, one from the right edge to the left, and they slowly pull back again. A wave runs from the base to
+// the tip over the 3 key rows; the body glows faintly and gets thinner towards the tip. On it sits a row of gold suckers
+// (one key each) that stick to the tentacle as it slides, get smaller towards the tip, and "suck" one after another.
 // Quarter of the normal brightness to spare the LEDs.
-// (Tried and rejected on 2026-12-20: Knight Rider scanner, deep sea in blue/green, starry sky.)
+// (Tried and rejected on 2026-12-20: Knight Rider scanner, deep sea in blue/green, starry sky, loose glowing patches.)
 /////////////////////////////////////////////////////////////////////////////
-#define SUCK_DIM   4                       // brightness = normal (hwcfg RGBLED_BRIGHTNESS) / SUCK_DIM
-#define SUCK_N     4
-#define SUCK_R16   38                      // patch radius in 1/16 key (~2.4 keys)
+#define TENT_DIM   4                       // brightness = normal (hwcfg RGBLED_BRIGHTNESS) / TENT_DIM
+#define TENT_N     2
+#define TENT_SUCK  448                     // sucker spacing along the tentacle (1/256 key)
 
-typedef struct { s16 base; u16 sx, sy, sp, ph; u8 amp; } suck_t;
-static const suck_t suck[SUCK_N] = {   // centre column, speeds x / y / pulse (65536 = 1 turn per 20 ms frame), phase, x swing
-  {  1*256,  97, 230, 380,     0, 5 },
-  {  6*256, 131, 190, 290, 20000, 6 },
-  { 10*256,  83, 270, 450, 41000, 5 },
-  { 14*256, 113, 210, 330, 55000, 4 },
+// all positions in 1/256 key (x = key column, -5..-1 = transport keys; y = row 0..2); speeds 65536 = 1 turn per 20 ms frame
+typedef struct { s16 bx, by; s8 dir; u16 lmin, lmax; u16 sp; u16 ph; } tent_t;
+static const tent_t tent[TENT_N] = {
+  {  -5*256 - 128, 2*256,  1, 1*256, 15*256, 61,     0 },   // from the transport keys (bottom row), reaching right
+  {  16*256 + 128, 1*256, -1, 0,     11*256, 61, 32768 },   // from the right edge, reaching left, in turn
 };
 
 static void suck_frame(void)
 {
   static u32 t = 0;
-  s32 bx[SUCK_N], by[SUCK_N], pw[SUCK_N];
   int k, pos, r;
   ++t;
-  for(k=0; k<SUCK_N; ++k) {
-    const suck_t *s = &suck[k];
-    bx[k] = s->base + SEQ_OCTO_Sin(t * s->sx + s->ph) * s->amp;                 // 1/256 key
-    by[k] = 256 + ((SEQ_OCTO_Sin(t * s->sy + s->ph * 3) * 330) >> 8);           // row 1 +- 1.3 rows
-    pw[k] = 150 + ((SEQ_OCTO_Sin(t * s->sp + s->ph * 5) * 105) >> 8);           // 45..255
-  }
-  u8 b = bright / SUCK_DIM;
+  u8 b = bright / TENT_DIM;
   if( !b ) b = 1;
-  // positions: -5..-1 = transport (left PCB, level with the function row), 0..15 = key columns, 3 rows each
+  s32 len[TENT_N];
+  for(k=0; k<TENT_N; ++k)                                                       // reach out and pull back (eased)
+    len[k] = tent[k].lmin + (((s32)(tent[k].lmax - tent[k].lmin) * (256 - SEQ_OCTO_Sin(t * tent[k].sp + tent[k].ph + 16384))) >> 9);
+
   for(pos=-5; pos<16; ++pos) {
     for(r=0; r<3; ++r) {
       int led;
       if( pos < 0 ) { if( r != 2 ) continue; led = pos + 5; }
       else led = 5 + 12*(pos / 4) + 4*r + (pos % 4);
       s32 lv = 0;
-      for(k=0; k<SUCK_N; ++k) {
-        s32 dx = (pos*256 - bx[k]) / 16, dy = (r*256 - by[k]) / 16;
-        s32 q = ((dx*dx + dy*dy) * 256) / (SUCK_R16*SUCK_R16);
-        if( q < 256 ) lv += ((256 - q) * pw[k]) >> 8;                            // soft round falloff * pulse
+      for(k=0; k<TENT_N; ++k) {
+        const tent_t *tn = &tent[k];
+        s32 s = (pos*256 - tn->bx) * tn->dir;                                   // distance from the base
+        if( s < 0 || s > len[k] + 128 || len[k] < 64 )
+          continue;
+        s32 u = len[k] - s;                                                     // distance from the tip (moves with the flesh)
+        s32 grow = (s * 256) / (len[k] + 1); if( grow > 256 ) grow = 256;       // 0 at the base .. 256 at the tip
+        // spine: leaves the base row within 2 keys, then waves (base -> tip) up to +-1.1 rows at the tip
+        s32 y = tn->by + (((256 - tn->by) * (s < 512 ? s : 512)) >> 9);
+        y += (SEQ_OCTO_Sin(t * 420 - s * 30 + tn->ph) * (60 + ((220 * grow) >> 8))) >> 8;
+        s32 dy = r*256 - y; if( dy < 0 ) dy = -dy;
+        // body: faint glow, half width 0.85 -> 0.4 rows towards the tip, soft tip
+        s32 w = 220 - ((115 * grow) >> 8);
+        s32 body = dy < w ? 256 - (dy * 256) / w : 0;
+        if( u < 0 ) body = (body * (128 + u)) >> 7;
+        else if( u < 128 ) body = (body * (128 + u)) >> 8;
+        lv += (body * 110) >> 8;
+        // nearest sucker (fixed to the flesh: counted from the tip), radius 0.7 key at the tip .. 1.2 keys at the base
+        if( u < 96 )
+          continue;
+        s32 j = (u - 96) / TENT_SUCK;
+        s32 dx = (u - 96) - j*TENT_SUCK - TENT_SUCK/2;
+        s32 rad = 175 + ((u < 9*256 ? u : 9*256) * 130) / (9*256);
+        s32 q = ((dx*dx + dy*dy) / rad) * 256 / rad;
+        if( q < 256 ) {
+          s32 pw = 150 + ((SEQ_OCTO_Sin(t * 300 - j * 11000 + tn->ph) * 106) >> 8);   // sucking pulse runs along the row
+          lv += ((256 - q) * pw) >> 8;
+        }
       }
       if( lv > 255 ) lv = 255;
       lv = (lv * lv) / 255;                                                     // gamma ~2
       // keep the gold hue at low levels: green follows red in the C_AMBER ratio (rounded), and a LED whose green would
-      // round to 0 stays off - otherwise the faint edges of a patch glow pure red
+      // round to 0 stays off - otherwise the faint edges glow pure red
       u32 rr = (((u32)C_AMBER.r * lv) / 255 * b) >> 8;
       u32 gg = (rr * C_AMBER.g + C_AMBER.r / 2) / C_AMBER.r;
       if( !gg ) rr = 0;

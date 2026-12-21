@@ -32,8 +32,10 @@ static s32 icos(u32 a) { return sin_tab[((a >> 8) + 64) & 0xff]; }
 s32 SEQ_OCTO_Sin(u32 a) { return isin(a); }
 
 #define NPT   72                   // spine points per tentacle
-#define STEP  48                   // 3 px between points (1/16 px units)
-#define W     1024                 // strip width in px
+#define STEP  62                   // 3.9 px between points (1/16 px units); was 48 until 2026-12-21 (arms 30% bigger)
+#define GAP   47                   // px hidden behind the bezel between 2 screens: (91.0 mm pitch - 76.78 mm active) / 0.30 mm
+#define SW    (256 + GAP)          // screen pitch in px
+#define W     (4 * SW)             // strip width in px: the drawing runs on behind the bezels, so arms line up across screens
 
 typedef struct { s32 x, y; s16 nx, ny; u16 r, p; u32 ph; } sp_t;   // pos/r/p in 1/16 px, normal * 256, sucker phase (256 = 1)
 
@@ -41,13 +43,13 @@ typedef struct { s32 x, y; s16 nx, ny; u16 r, p; u32 ph; } sp_t;   // pos/r/p in
 // base radius (1/16 px), sway phase
 typedef struct { s16 x; u8 bottom, right; s8 dir; u8 n; u16 r0; u8 sw; } tdef_t;
 static const tdef_t tdef[] = {
-  {   10, 1, 1,  1, 72, 210,   0 },
-  {  150, 0, 1, -1, 66, 190,  70 },
-  {  330, 1, 0, -1, 70, 200, 140 },
-  {  420, 0, 1,  1, 68, 200, 210 },
-  {  600, 1, 1, -1, 72, 215,  30 },
-  {  780, 0, 0,  1, 66, 190, 100 },
-  {  880, 1, 1,  1, 70, 200, 180 },
+  {   10,    1,    1,    1,   72,  273,    0 },
+  {  150,    0,    1,   -1,   66,  247,   70 },
+  {  330,    1,    0,   -1,   70,  260,  140 },
+  {  420,    0,    1,    1,   68,  260,  210 },
+  {  600,    1,    1,   -1,   72,  280,   30 },
+  {  780,    0,    0,    1,   66,  247,  100 },
+  {  880,    1,    1,    1,   70,  260,  180 },
 };
 #define NT (sizeof(tdef)/sizeof(tdef[0]))
 
@@ -59,8 +61,9 @@ static int spine(const tdef_t *d, u32 t, s32 xoff)
 {
   int i, n = d->n;
   s32 rx = d->right ? 1 : -1, ry = d->bottom ? 1 : -1;
-  s32 x = ((s32)d->x + xoff) * 16, y = (d->bottom ? 64 + 6 : -6) * 16;
+  s32 x = ((s32)d->x * W / 1024 + xoff) * 16, y = d->bottom ? 64*16 + d->r0 + 64 : -(s32)d->r0 - 64;   // base fully behind the edge (radius + 4 px)
   u32 ph = 0;
+  u8 in = 0;
   for(i=0; i<n; ++i) {
     sp_t *s = &sp[i];
     s32 k = (i * 256) / n;                                    // 0..255 along the arm
@@ -75,6 +78,10 @@ static int spine(const tdef_t *d, u32 t, s32 xoff)
     s->r = 16 + ((u32)d->r0 * (n - i)) / n;                   // taper to 1 px
     s->p = (s->r * 3) / 2; if( s->p < 64 ) s->p = 64;         // sucker spacing
     s->ph = ph;
+    // an arm that has left the screen over the top/bottom edge ends there (also one that never got fully in by a third
+    // of its length): no loose tips poking back in, the arm just goes on behind the edge
+    if( y >= (s32)s->r && y <= 64*16 - (s32)s->r ) in = 1;
+    else if( (y < -(s32)s->r || y > 64*16 + (s32)s->r) && (in || i > n/3) ) return i + 1;
     ph += (STEP * 256) / s->p;
     x += (c * STEP) >> 8;
     y += (sn * STEP) >> 8;
@@ -118,7 +125,7 @@ static void plot(u8 *buf, int x0, s32 px, s32 py, u8 g)
 
 void SEQ_OCTO_RenderCell(u8 *buf, int c, u32 t, u8 dim)
 {
-  int k, i, x0 = c * 64;
+  int k, i, x0 = (c / 4) * SW + (c % 4) * 64;
   s32 xoff = (s32)((t / 100) % W);                            // drift 1 px / 2 s (t = 20 ms steps)
   memset(buf, 0, 2048);
   for(k=0; k<(int)NT; ++k) {
