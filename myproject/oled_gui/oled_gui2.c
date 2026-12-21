@@ -1043,7 +1043,9 @@ void OG2_RenderCellBoxed(u8 *out, int num, const og2_step_t *s, int lo, int hi, 
     rect(d, bx+1, by+bh-1-fh, bw-2, fh, playing ? 8 : 5);
   }
   // stapnummer klein linksboven in het vak
-  b[0] = '0'+(num+1)/10; b[1] = '0'+(num+1)%10; b[2] = 0;
+  { int n = num + 1, k = 0;                              // echte stap (17..32 bij stapweergave 2), 3 cijfers vanaf 100
+    if( n >= 100 ) b[k++] = '0' + n / 100;
+    b[k++] = '0' + (n / 10) % 10; b[k++] = '0' + n % 10; b[k] = 0; }
   text(d, GLCD_FONT_SMALL, bx+3, by+3, b, 1, on ? 9 : 4);
   if( layer && layer[0] ) text(d, GLCD_FONT_SMALL, bx+bw-3-tw(GLCD_FONT_SMALL, layer, 1), by+3, layer, 1, on ? 8 : 4);   // parameterlabel
   if( kind == OG2_K_NOTE ){

@@ -1018,6 +1018,7 @@ s32 SEQ_OLED_Handler(void)
       h = fnv(h, (const u8 *)&range_hi, sizeof(int));
       u8 flags[3] = { play_step == c, trail_step == c, cur_kind };
       h = fnv(h, flags, 3);
+      h = fnv(h, &ui_selected_step_view, 1);   // stapnummer in het vak volgt de stapweergave (17..32 enz.)
       h = fnv(h, (const u8 *)cur_layer_name, 4);
       if( OG2_OverlayTouches(c, &ovl) ) h = fnv(h, (const u8 *)&ovl, sizeof(ovl));
       else h = fnv(h, (const u8 *)"-", 1);
@@ -1080,7 +1081,7 @@ s32 SEQ_OLED_Handler(void)
 	else if( cur_mode == 9 )
 	  OG2_RenderPageCell(cell_buf, c, &pg);
 	else
-	  OG2_RenderCell(cell_buf, c, &steps[c], range_lo, range_hi, play_step == c, trail_step == c, cur_layer_name, cur_kind);
+	  OG2_RenderCell(cell_buf, c + 16 * ui_selected_step_view, &steps[c], range_lo, range_hi, play_step == c, trail_step == c, cur_layer_name, cur_kind);
 	OG2_OverlayCell(cell_buf, c, &ovl);
 	if( hw_dirty[c] && SEQ_OLED_HW_WriteCell(c / 4, c % 4, cell_buf) >= 0 ) {
 	  hw_hash[c] = cur_hash[c];
