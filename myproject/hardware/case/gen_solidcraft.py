@@ -253,8 +253,10 @@ part("MEC caps", 7.5, small_groups(10.6, 10.6), 14.9 - 7.5, "MEC caps")
 # EC11E: 12 x 12 body 4.5 mm, bushing 7 mm to 11.5 (README, Alps drawing); knob over the 6 mm shaft (top 24.5)
 part("Encoder bodies", Z_PCB, enc_groups("r", 12.0, 12.0), 4.5, "Encoders")
 part("Encoder bushings", 4.5, enc_groups("c", 7.0), 7.0, "Encoder bushings")
-part("Knobs", Z_FRONT1 + 1.0, enc_groups("c", 12.0)[:-1], 12.0, "Knobs", taper=-3)
-part("Datawheel", Z_FRONT1 + 1.0, [("c", dwc[0], dwc[1], 29.0, 1, 0, 1, 0)], 12.0, "Datawheel")
+# knobs as designed in ../print/knoppen/knoppen.sc (2026-12-21): encoder knob 12 -> 10.5 mm over 17 mm (2.5 deg), datawheel
+# 28 x 14 mm (28 not 30: keeps 2.2 mm to the DATA legend); both rest on the shaft end 1 mm above the panel
+part("Knobs", Z_FRONT1 + 1.0, enc_groups("c", 12.0)[:-1], 17.0, "Knobs", taper=-2.5)
+part("Datawheel", Z_FRONT1 + 1.0, [("c", dwc[0], dwc[1], 28.0, 1, 0, 1, 0)], 14.0, "Datawheel")
 # Newhaven NHD-3.12-25664: 88 x 27.8 module, 6.0 mm thick, z 2.5 - 8.5 (README)
 oc = P(*OLED_C[0])
 part("OLED boards", 2.5, [("r", oc[0], oc[1], 88.0, 27.8, 4, COLP, 1, 0)], 1.6, "OLED boards")

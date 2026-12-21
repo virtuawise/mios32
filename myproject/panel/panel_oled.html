@@ -105,7 +105,7 @@ function sbutton(n,k,y,l,c){ el('cut scut',`left:${LX(k)+SOFF-SCUTM}px;top:${y+S
   const b=button(n,LX(k)+SOFF,y+SOFF,l,c,SCAP); b.classList.add('small'); return b; }
 function cut(x0,x1,y){el('cut',`left:${x0-CUTM}px;top:${y-CUTM}px;width:${x1-x0+2*CUTM}px;height:${CAP.h+2*CUTM}px`);}
 const LX=k=>22+k*62;                                  // left block: 5 columns on the same grid
-const dw=encoder('DATAWHEEL',130,28,96,'dw',{push:'PUSH_DW'});el('lbl','left:143px;top:128px','DATA');
+const dw=encoder('DATAWHEEL',132.5,30.5,91,'dw',{push:'PUSH_DW'});el('lbl','left:143px;top:128px','DATA');
 const beat=el('beat','');beat.style.left='266px';beat.style.top='66px';el('lbl','left:240px;top:88px','BEAT');
 el('grp2','left:26px;top:166px;width:298px','SELECT MODE');
 cut(LX(0),LX(4)+CAP.w,359);                          // transport row: big keys in one cutout, aligned with the Copy..Utility row
