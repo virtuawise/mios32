@@ -661,7 +661,7 @@ BUTTON_BEH_SIMPLIFIED_ANTILOG_FRONTPANEL 0
 ##################################################
 
 #              SR  Pin  Type
-ENC_DATAWHEEL                              3   0   DETENTED1
+ENC_DATAWHEEL                              3   1   DETENTED1
 
 # the speed value for the datawheel which is used when the "FAST" button is activated:
 ENC_DATAWHEEL_FAST_SPEED 3

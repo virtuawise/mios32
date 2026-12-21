@@ -14,7 +14,7 @@ for p, n in enumerate(left_sr1): btn[n] = (1, p)
 for p, n in enumerate(left_sr2): btn[n] = (2, p)
 btn["ENC_DATAWHEEL"] = (3, 2); btn["PLAY"] = (3, 3); btn["PAUSE"] = (3, 4)          # SR3 D0/D1 = datawheel A/B
 fn = ["COPY", "PASTE", "CLEAR", "MOVE", "SCROLL", "FAST", "ALL", "SELECT", "DOWN", "UP", "EXIT", "MENU", "EDIT", "PATTERN", "SONG", "UTILITY"]
-enc = {"DATAWHEEL": (1 + 2, 0)}
+enc = {"DATAWHEEL": (1 + 2, 1)}                          # odd pin = A/B swapped: pin 0 turned the wrong way (2026-12-21)
 for col in range(4):                                     # column k: SR 4+3k (GP, select), 5+3k (function, encoder push), 6+3k (encoder A/B)
     s1, s2, s3 = 4 + 3 * col, 5 + 3 * col, 6 + 3 * col
     for i in range(4):
@@ -79,6 +79,6 @@ used = {}
 for n, v in btn.items():
     assert v not in used, ("DIN pin used twice", n, used.get(v)); used[v] = n
 for n, (s, p) in enc.items():
-    for q in (p, p + 1):
+    for q in (p & ~1, (p & ~1) + 1):                     # an odd pin is the same pair, reversed (mios32_enc.c)
         assert (s, q) not in used, ("DIN pin used twice", n, used.get((s, q))); used[(s, q)] = n
 print("saved", OUT, "buttons", len(btn), "encoders", len(enc), "LEDs", len(led), "DIN pins used", len(used))
