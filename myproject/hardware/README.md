@@ -239,8 +239,11 @@ centred in 14.0 mm plate cut-outs with >= 0.9 mm free around every 18 mm cap in 
 inside their windows, 22 PCB stack holes with a plate hole and a front standoff above them, every tall top-side part under a
 plate opening, every standoff >= 1 mm from cut-outs/holes/edge -> **OK**. DRC of both plates clean.
 - **Front panel**: FR4 1.6 mm, **black solder mask, white silkscreen** (printed legends: select-mode/left-block keys, function
-  row, transport symbols, DATA, BEAT, logo; no GP/select labels). OLED windows 80.0 x 24.0 mm (since 2026-12-19, was 21.0: the
-  edge pixel rows disappeared when seen at an angle; bezel opening 82 x 22, the black bezel shows 1 mm top and bottom).
+  row, transport symbols, DATA, BEAT, logo; no GP/select labels). OLED windows 80.0 x 24.0 mm, **1.5 mm below the
+  active-area centre** (since 2026-12-20): 0.9 mm above the pixels (top edge as the first 80 x 21 design) and 3.9 mm below
+  them. The pixels lie ~3.5 mm under the panel top and you look from the front, so only the near (lower) window edge hides
+  pixel rows: bottom row visible from ~42 deg above the panel (80 x 21: ~75 deg; 80 x 24 centred, 2026-12-19: ~55 deg).
+  Bezel opening 82 x 22: the black bezel shows ~2.5 mm below the pixels, none above.
 - **Stack screws M2.5** (since 2026-12-12; first batch drilled out 2.2 -> 2.7 mm by hand: key PCBs, LED boards, plate):
   30 blind M2.5 x 5 standoffs on the back of the front panel (metal hood: pressed in by the supplier, see
   `case/METAAL.md`). 22 of them sit above the PCB stack holes: **one M2.5 x 10 screw per point from the back of the PCB**

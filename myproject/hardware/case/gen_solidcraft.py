@@ -123,7 +123,7 @@ def row_cut(xs, y):
     c = P((x0 + x1) / 2, y); rect(c[0], c[1], x1 - x0, CAP + 2 * CUT_M)
 for d in range(4):
     for y in ROWS: row_cut(CX[4 * d:4 * d + 4], y)
-    c = P(*OLED_C[d]); rect(c[0], c[1], 80.0, 24.0)    # OLED window 80 x 24 (2026-12-19, was 21)
+    c = P(OLED_C[d][0], OLED_C[d][1] + 1.5); rect(c[0], c[1], 80.0, 24.0)    # OLED window 80 x 24, 1.5 mm low (2026-12-20, see panel/build_panel.py)
 row_cut(LXc, TR_Y)
 for r, n in enumerate(SMALL_N):
     for c_ in range(n): c = P(LXc[c_], SROW[r]); rect(c[0], c[1], 11.0, 11.0)

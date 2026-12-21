@@ -40,12 +40,13 @@ FONT = "DIN Alternate Bold"
 HOLE_FDM = 0.3              # round holes come out small on FDM
 X0, X1 = -EXT, PW + EXT
 Y0, Y1 = -EXT, PH + EXT
-# OLED window as on the metal panel: 80 x 24, centred on the active area of the Newhaven NHD-3.12-25664UCY2 (bezel
-# opening 82 x 22, the black bezel shows 1 mm top and bottom). Was 80 x 21 until 2026-12-19: the edge pixel rows
-# disappeared when seen at an angle.
+# OLED window as on the metal panel: 80 x 24 on the Newhaven NHD-3.12-25664UCY2 (bezel opening 82 x 22), 1.5 mm below
+# the active-area centre: 0.9 mm above the pixels (top edge as the first 80 x 21 design) and 3.9 mm below them. The pixels
+# lie ~3.5 mm under the panel top; seen from the front the near (lower) window edge hides the bottom rows (visible from
+# ~42 deg above the panel now, was ~75 deg with 80 x 21 and ~55 deg with 80 x 24 centred, 2026-12-19).
 # (Tried 2026-12-19: the whole bezel, 88 x 28.6 - only 0.5 mm margin to the green PCB, rejected.)
-OLED_W, OLED_H = 80.0, 24.0   # 2026-12-19: +1.5 mm top and bottom (edge pixel rows hidden when seen at an angle)
-OLED_DY = 0.0
+OLED_W, OLED_H = 80.0, 24.0   # 2026-12-19: 80 x 21 -> 80 x 24
+OLED_DY = 1.5                 # 2026-12-20: all the extra height below the pixels (was centred, 0.0)
 SEAMS = [103.6, 285.2]      # between left block | OLED 1+2 | OLED 3+4 (no boss, cut-out or legend on the seam)
 PIECES = [("L", X0, SEAMS[0]), ("M", SEAMS[0], SEAMS[1]), ("R", SEAMS[1], X1)]
 a1, a2 = SEAMS

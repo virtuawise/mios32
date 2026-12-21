@@ -77,7 +77,7 @@ rrect(F, PW / 2, PH / 2, PW + 2 * EXT, PH + 2 * EXT, CORNER)
 for d in range(4):
     for y in ROWS:
         row_cut(F, CX[4 * d:4 * d + 4], y)
-    rrect(F, OLED_C[d][0], OLED_C[d][1], 80.0, 24.0, 1.0)                      # OLED window 80 x 24 (2026-12-19, was 21: edge rows hidden at an angle; black bezel shows 1 mm)
+    rrect(F, OLED_C[d][0], OLED_C[d][1] + 1.5, 80.0, 24.0, 1.0)                # OLED window 80 x 24, 1.5 mm below the active-area centre (2026-12-20): top edge as the first 80 x 21 design (0.9 mm above the pixels), 3.9 mm below them - seen from the front the near (lower) edge hides the bottom rows
 row_cut(F, LXc, TR_Y)
 for r, row in enumerate(SMALL):
     for c, lbl in enumerate(row):
