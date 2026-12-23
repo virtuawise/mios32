@@ -3,7 +3,12 @@
 #   python3 gen_paneel3d.py && solidcraft-cli run paneel3d_build.json --save paneel3d.sc
 #   solidcraft-cli run paneel3d_export.json --in paneel3d.sc
 # Geometry = panel/build_panel.py (same cut-outs, same standoff positions), adapted for FDM.
-import json, os
+#   PLA variant (2026-12-23): python3 gen_paneel3d.py pla -> paneel3d_pla_*.json, out_pla/: printed FACE UP, legends
+#   raised 0.4 mm on the front (= the last 2 layers, white), completely flat back: no bosses (the separately printed
+#   light-blocking plate behind the panel takes their place; a flat back is needed to print face up without support).
+import json, os, sys
+PLA = len(sys.argv) > 1 and sys.argv[1] == "pla"
+SUF = "_pla" if PLA else ""
 D = os.path.dirname(os.path.abspath(__file__))
 MM = 62 / 19.05
 PW, PH, EXT = 1545 / MM, 470 / MM, 2.0
@@ -37,6 +42,10 @@ BOSS_D, PILOT_D = 4.3, 2.2  # fits the 4.6 mm holes of the light frame (print/fr
 PILOT_DEPTH = BOSS_H + 0.4  # from the boss foot: 0.4 mm into the panel, 1.1 mm skin stays in front (0.7 behind the legends)
 INLAY = 0.6                 # white legends: 0.6 mm (thinner white PETG shows the black through); 5 layers of 0.12 or 3 of 0.2
 FONT = "DIN Alternate Bold"
+TXT_SCALE, TXT_LS = 1.0, 0.12
+if PLA:                     # 2026-12-23: DIN strokes are 0.39 mm at 2.6 mm (< 1 nozzle line): condensed bold, all text x1.15
+    FONT, TXT_SCALE, TXT_LS = "Avenir Next Condensed Bold", 3.0 / 2.6, 0.10   # strokes 0.68 mm, PATTERN 16.6 mm wide
+RAISE = 0.4                 # PLA variant: legends 0.4 mm proud of the front (2 layers of 0.2)
 HOLE_FDM = 0.3              # round holes come out small on FDM
 X0, X1 = -EXT, PW + EXT
 Y0, Y1 = -EXT, PH + EXT
@@ -103,7 +112,7 @@ c("solid.extrude", sketch="Uitsparingen", through_all=True, direction="symmetric
   targets=["Paneel_L", "Paneel_M", "Paneel_R"], name="Uitsparingen_snijden")
 
 # ---- bosses on the back + pilot holes ----
-for n, a, b in PIECES:
+for n, a, b in ([] if PLA else PIECES):
     pts = [p for p in BOSSES if piece_of(p[0]) == n]
     c("sketch.create", plane="XY", name="Busjes_" + n)
     for x, y in pts:
@@ -118,19 +127,43 @@ for n, a, b in PIECES:
     c("solid.extrude", sketch="Gaten_" + n, distance=PILOT_DEPTH, direction="positive", operation="cut",
       targets=["Paneel_" + n], name="Gaten_" + n + "_boren")
 
+# ---- PLA variant: octopus sheen motif = blow-up of a drawing the user chose (octo_motief.py <preset> -> octo_motief.json,
+# 2026-12-23: now preset tentakels_gravure; octopus_tattoo was the first; generated thin tentacles (tentakels_motief.py)
+# were rejected as far too thin) ----
+# Bambu slices with 0.2 mm layers at mid-layer heights 0.1, 0.3 .. 1.5: the 1.5 mm panel top lands in the 1.6 layer.
+# The recess floor must lie between 1.3 and 1.5 so its top layer is the 1.4 layer, exactly 1 layer below the panel top:
+# then its lines run at 90 deg to the surrounding top surface (sheen "shadow", no colour). 0.1 in the model = 0.2 printed.
+# (0.3 was tried first: floor 1.2 -> 2 layers below -> same direction, no effect; checked in the G-code 2026-12-23.)
+MOTIF_DEPTH = 0.1
+MOT_F = os.path.join(D, "octo_motief.json")
+if PLA and not os.path.exists(MOT_F):
+    print("no octo_motief.json yet: panel without motif (make it with octo_motief.py <preset>)")
+if PLA and os.path.exists(MOT_F):
+    MOT = json.load(open(MOT_F))["loops"]
+    c("sketch.create", plane="XY", offset="T", name="Octopus_schets")
+    for lp in MOT:
+        c("sketch.line", points=[W(x, y) for x, y in lp], closed=True)
+    c("sketch.finish")
+    c("solid.extrude", sketch="Octopus_schets", distance=MOTIF_DEPTH, direction="negative", operation="cut",
+      targets=["Paneel_L", "Paneel_M", "Paneel_R"], name="Octopus_glans")
+
 # ---- legends: white inlay bodies, flush with the front ----
 LEG = {"L": [], "M": [], "R": []}                   # (text, cx, cy_centre, h)
 POLY = {"L": [], "M": [], "R": []}
 for r, row in enumerate(SMALL):
     for k, lbl in enumerate(row):
         LEG["L"].append((lbl, LXc[k], SROW[r] + 8.3, 2.4))
-LEG["L"].append(("SELECT MODE", (LXc[0] + LXc[4]) / 2, SROW[0] - 8.3, 2.4))
-# no DATA legend: the 35 mm datawheel knob covers it (2026-12-21)
+# no DATA legend: the datawheel knob (30 mm, 35 mm skirt) covers it (2026-12-21)
 LEG["L"].append(("BEAT", BEAT[0], BEAT[1] + 4.4, 2.2))
 FY = ROWS[2] + CAP / 2 + CUT_M + 2.6
 for i, x in enumerate(CX):
     LEG[piece_of(x)].append((FNL[i], x, FY, 2.6))
-LEG["R"].append(("OCTOPUS SEQUENCER", PW - 40.0, PH - 3.8, 3.5))
+if PLA:   # 2026-12-23: in the synth stand the rail's 8 mm lip hides the bottom edge (logo was 5.8 mm up): top right,
+          # right-aligned with the OLED 4 window, between the cap strip lip (top 4.8 mm) and the window (16.45 mm down)
+    LOGO_W = 50.3                                    # width at 4.0 mm in Avenir Next Condensed Bold, measured in the exported STL
+    LEG["R"].append(("OCTOPUS SEQUENCER", OLED_C[3][0] + OLED_W / 2 - LOGO_W / 2, (2.8 + 14.45) / 2, 3.5))
+else:
+    LEG["R"].append(("OCTOPUS SEQUENCER", PW - 40.0, PH - 3.8, 3.5))
 s = 2.6                                              # transport symbols (x1.45 of the FR4 panel)
 def tri(x, y, sz, left=False):
     POLY["L"].append([(x + sz / 2, y - sz / 2), (x + sz / 2, y + sz / 2), (x - sz / 2, y)] if left else
@@ -144,10 +177,14 @@ for dx in (-0.9, 0.9):
 for n, a, b in PIECES:
     c("sketch.create", plane="XY", offset="T", name="Tekst_" + n + "_schets")
     for txt, x, y, h in LEG[n]:
-        c("sketch.text", text=txt, at=W(x, y + h / 2), align="center", height=h, font=FONT, letter_spacing=0.12)
+        c("sketch.text", text=txt, at=W(x, y + h * TXT_SCALE / 2), align="center", height=round(h * TXT_SCALE, 3), font=FONT, letter_spacing=TXT_LS)
     for pts in POLY[n]:
         c("sketch.line", points=[W(*p) for p in pts], closed=True)
     c("sketch.finish")
+    if PLA:                                          # raised on the front: printed last, one colour change
+        c("solid.extrude", sketch="Tekst_" + n + "_schets", distance=RAISE, direction="positive", operation="new",
+          body_name="Tekst_" + n, name="Tekst_" + n + "_opdruk")
+        continue
     c("solid.extrude", sketch="Tekst_" + n + "_schets", distance=INLAY, direction="negative", operation="cut",
       targets=["Paneel_" + n], name="Tekst_" + n + "_uitsparing")
     c("solid.extrude", sketch="Tekst_" + n + "_schets", distance=INLAY, direction="negative", operation="new",
@@ -155,14 +192,14 @@ for n, a, b in PIECES:
 for n, _, _ in PIECES:
     c("appearance.assign", bodies=["Paneel_" + n], color="#1a1a1a")
     c("appearance.assign", bodies=["Tekst_" + n], color="#f4f4f4")
-json.dump({"commands": cmds}, open(os.path.join(D, "paneel3d_build.json"), "w"), indent=1)
+json.dump({"commands": cmds}, open(os.path.join(D, "paneel3d%s_build.json" % SUF), "w"), indent=1)
 
 # ---- export: turn face down (front on the bed, bosses up), one 3MF per piece (2 parts: panel + legends) ----
-OUT = os.path.join(D, "out")
+OUT = os.path.join(D, "out" + SUF)
 os.makedirs(OUT, exist_ok=True)
 e = []
 allb = [p + n for n, _, _ in PIECES for p in ("Paneel_", "Tekst_")]
-e.append({"command": "solid.move", "params": {"bodies": allb, "origin": [0, 0, 0], "axis": [1, 0, 0], "angle": "180 deg",
+if not PLA: e.append({"command": "solid.move", "params": {"bodies": allb, "origin": [0, 0, 0], "axis": [1, 0, 0], "angle": "180 deg",
                                               "translate": [0, 0, T], "name": "Printstand"}})
 for n, a, b in PIECES:
     e.append({"command": "file.save_mesh", "params": {"path": os.path.join(OUT, "paneel3d_%s.3mf" % n), "format": "3mf",
@@ -170,7 +207,7 @@ for n, a, b in PIECES:
     for p in ("Paneel_", "Tekst_"):
         e.append({"command": "file.save_mesh", "params": {"path": os.path.join(OUT, "%s%s.stl" % (p, n)), "format": "stl",
                                                           "bodies": [p + n], "quality": "fine"}})
-json.dump({"commands": e}, open(os.path.join(D, "paneel3d_export.json"), "w"), indent=1)
+json.dump({"commands": e}, open(os.path.join(D, "paneel3d%s_export.json" % SUF), "w"), indent=1)
 
 # ---- report + clearance checks ----
 def gap(p, r):

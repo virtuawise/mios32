@@ -1,0 +1,6 @@
+{"commands": [
+ {"command": "solid.box", "params": {"length": 66, "width": 64, "height": 4, "corner": [176, -62, -1], "operation": "new", "body_name": "Proefvak", "name": "Proefvak"}},
+ {"command": "solid.combine", "params": {"target": "Paneel_M", "tools": ["Proefvak"], "operation": "intersect", "name": "Proef_tentakel"}},
+ {"command": "solid.box", "params": {"length": 4, "width": 4, "height": 0.4, "corner": [178, -60, 1.5], "operation": "join", "targets": ["Paneel_M"], "name": "Merkje"}},
+ {"command": "file.save_mesh", "params": {"path": "out_pla/proef_tentakel.stl", "format": "stl", "bodies": ["Paneel_M"], "quality": "fine"}}
+]}
