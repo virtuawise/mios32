@@ -1,0 +1,132 @@
+{
+ "commands": [
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 89.0,
+    "width": 29.6,
+    "height": 1.4,
+    "corner": [
+     0,
+     0,
+     0
+    ],
+    "operation": "new",
+    "body_name": "OLED steunraampje",
+    "name": "Raampje (bezel 89 x 29,6)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 80.6,
+    "width": 24.6,
+    "height": 3.0,
+    "corner": [
+     4.2,
+     1.81,
+     -1
+    ],
+    "operation": "cut",
+    "targets": [
+     "OLED steunraampje"
+    ],
+    "name": "Venster 80,6 x 24,6 (paneelvenster + 0,3)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 4.0,
+    "width": 1.2,
+    "height": 3.0,
+    "corner": [
+     42.5,
+     28.4,
+     -1
+    ],
+    "operation": "cut",
+    "targets": [
+     "OLED steunraampje"
+    ],
+    "name": "Inkepinkje bovenrand"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "edges": [
+     [
+      44.5,
+      1.81,
+      1.4
+     ],
+     [
+      44.5,
+      26.41,
+      1.4
+     ],
+     [
+      4.2,
+      14.11,
+      1.4
+     ],
+     [
+      84.8,
+      14.11,
+      1.4
+     ]
+    ],
+    "distance": 0.5,
+    "body": "OLED steunraampje",
+    "name": "Vensterrand paneelkant 0,5"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "edges": [
+     [
+      44.5,
+      0,
+      0
+     ],
+     [
+      0,
+      14.8,
+      0
+     ],
+     [
+      89,
+      14.8,
+      0
+     ],
+     [
+      20,
+      29.6,
+      0
+     ],
+     [
+      70,
+      29.6,
+      0
+     ]
+    ],
+    "distance": 0.3,
+    "body": "OLED steunraampje",
+    "name": "Buitenrand onder 0,3 (olifantenvoet)"
+   }
+  },
+  {
+   "command": "file.save_mesh",
+   "params": {
+    "path": "oled_steun.stl",
+    "format": "stl",
+    "bodies": [
+     "OLED steunraampje"
+    ],
+    "quality": "fine"
+   }
+  }
+ ]
+}

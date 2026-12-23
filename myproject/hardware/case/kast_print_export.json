@@ -1,0 +1,285 @@
+{
+ "commands": [
+  {
+   "command": "file.save_mesh",
+   "params": {
+    "path": "kast_print/romp_links.stl",
+    "format": "stl",
+    "bodies": [
+     "Body L"
+    ],
+    "quality": "fine"
+   }
+  },
+  {
+   "command": "file.save_mesh",
+   "params": {
+    "path": "kast_print/romp_rechts.stl",
+    "format": "stl",
+    "bodies": [
+     "Body R"
+    ],
+    "quality": "fine"
+   }
+  },
+  {
+   "command": "file.save_mesh",
+   "params": {
+    "path": "kast_print/vlinder.stl",
+    "format": "stl",
+    "bodies": [
+     "Bowtie floor 0"
+    ],
+    "quality": "fine"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Cheek left"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "angle": "90 deg",
+    "name": "Wang links buitenkant boven"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Cheek right"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "angle": "-90 deg",
+    "name": "Wang rechts buitenkant boven"
+   }
+  },
+  {
+   "command": "file.save_mesh",
+   "params": {
+    "path": "kast_print/wang_links.stl",
+    "format": "stl",
+    "bodies": [
+     "Cheek left"
+    ],
+    "quality": "fine"
+   }
+  },
+  {
+   "command": "file.save_mesh",
+   "params": {
+    "path": "kast_print/wang_rechts.stl",
+    "format": "stl",
+    "bodies": [
+     "Cheek right"
+    ],
+    "quality": "fine"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Rear plate L"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "-90 deg",
+    "name": "achterplaat_links plat"
+   }
+  },
+  {
+   "command": "file.save_mesh",
+   "params": {
+    "path": "kast_print/achterplaat_links.stl",
+    "format": "stl",
+    "bodies": [
+     "Rear plate L"
+    ],
+    "quality": "fine"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Rear plate R"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "-90 deg",
+    "name": "achterplaat_rechts plat"
+   }
+  },
+  {
+   "command": "file.save_mesh",
+   "params": {
+    "path": "kast_print/achterplaat_rechts.stl",
+    "format": "stl",
+    "bodies": [
+     "Rear plate R"
+    ],
+    "quality": "fine"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "CV strip L"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "180 deg",
+    "name": "cv_plaat_links plat"
+   }
+  },
+  {
+   "command": "file.save_mesh",
+   "params": {
+    "path": "kast_print/cv_plaat_links.stl",
+    "format": "stl",
+    "bodies": [
+     "CV strip L"
+    ],
+    "quality": "fine"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "CV strip R"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "180 deg",
+    "name": "cv_plaat_rechts plat"
+   }
+  },
+  {
+   "command": "file.save_mesh",
+   "params": {
+    "path": "kast_print/cv_plaat_rechts.stl",
+    "format": "stl",
+    "bodies": [
+     "CV strip R"
+    ],
+    "quality": "fine"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Front cover L"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "90 deg",
+    "name": "voorkap_links voorkant onder"
+   }
+  },
+  {
+   "command": "file.save_mesh",
+   "params": {
+    "path": "kast_print/voorkap_links.stl",
+    "format": "stl",
+    "bodies": [
+     "Front cover L"
+    ],
+    "quality": "fine"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Front cover R"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "90 deg",
+    "name": "voorkap_rechts voorkant onder"
+   }
+  },
+  {
+   "command": "file.save_mesh",
+   "params": {
+    "path": "kast_print/voorkap_rechts.stl",
+    "format": "stl",
+    "bodies": [
+     "Front cover R"
+    ],
+    "quality": "fine"
+   }
+  }
+ ]
+}

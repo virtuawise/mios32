@@ -1,0 +1,152 @@
+{
+ "plates": [
+  {
+   "plate_name": "Test pasvorm (wanghoek + railstuk)",
+   "need_arrange": true,
+   "objects": [
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/synthstand/print/test_wang_hoek.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "object_name": "Test wanghoek"
+    },
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/synthstand/print/test_rail_eind.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "object_name": "Test railstuk"
+    }
+   ]
+  },
+  {
+   "plate_name": "Wang links",
+   "need_arrange": true,
+   "objects": [
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/synthstand/print/wang_links_plat.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "object_name": "Wang links"
+    }
+   ]
+  },
+  {
+   "plate_name": "Wang rechts",
+   "need_arrange": true,
+   "objects": [
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/synthstand/print/wang_rechts_plat.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "object_name": "Wang rechts"
+    }
+   ]
+  },
+  {
+   "plate_name": "Rail links",
+   "need_arrange": false,
+   "objects": [
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/synthstand/print/rail_links_45.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "object_name": "Rail links"
+    }
+   ]
+  },
+  {
+   "plate_name": "Rail rechts",
+   "need_arrange": false,
+   "objects": [
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/synthstand/print/rail_rechts_45.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "object_name": "Rail rechts"
+    }
+   ]
+  },
+  {
+   "plate_name": "Achterstuk IO links (later)",
+   "need_arrange": false,
+   "objects": [
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/synthstand/print/achter_links_45.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "object_name": "Achter links"
+    }
+   ]
+  },
+  {
+   "plate_name": "Achterstuk IO rechts (later)",
+   "need_arrange": false,
+   "objects": [
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/synthstand/print/achter_rechts_45.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "object_name": "Achter rechts"
+    }
+   ]
+  },
+  {
+   "plate_name": "CV-balk links (later)",
+   "need_arrange": false,
+   "objects": [
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/synthstand/print/cv_balk_links_45.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "object_name": "CV-balk links"
+    }
+   ]
+  },
+  {
+   "plate_name": "CV-balk rechts (later)",
+   "need_arrange": false,
+   "objects": [
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/synthstand/print/cv_balk_rechts_45.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "object_name": "CV-balk rechts"
+    }
+   ]
+  },
+  {
+   "plate_name": "Kaplijst links + rechts",
+   "need_arrange": false,
+   "objects": [
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/synthstand/print/kaplijst_beide_45.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "object_name": "Kaplijst (beide helften)"
+    }
+   ]
+  }
+ ]
+}
