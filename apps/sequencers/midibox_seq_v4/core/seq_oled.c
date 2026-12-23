@@ -65,6 +65,7 @@ extern s32 SEQ_UI_BPM_OledGet(og2_page_t *p);
 extern s32 SEQ_UI_OPT_OledGet(og2_page_t *p);
 extern s32 SEQ_UI_INFO_OledGet(og2_page_t *p);
 extern s32 SEQ_UI_FX_SCALE_OledGet(og2_page_t *p);
+extern s32 SEQ_UI_BOOKMARKS_OledGet(og2_page_t *p);
 
 /////////////////////////////////////////////////////////////////////////////
 // Stable copy of LCD row 2: the cursor blinks the selected value away for a moment; such characters are kept for
@@ -584,6 +585,7 @@ static s32 page_fill(void)
     case SEQ_UI_PAGE_TRKLIVE:  return message_fill();
     case SEQ_UI_PAGE_INFO:     return SEQ_UI_INFO_OledGet(&pg);
     case SEQ_UI_PAGE_FX_SCALE: return SEQ_UI_FX_SCALE_OledGet(&pg);
+    case SEQ_UI_PAGE_BOOKMARKS: return SEQ_UI_BOOKMARKS_OledGet(&pg);
     case SEQ_UI_PAGE_DISK:     return disk_fill();
     default:                   return (lcd_page_fill() >= 0) ? 0 : lcd_generic_fill();
   }

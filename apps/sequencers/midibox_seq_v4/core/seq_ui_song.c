@@ -1423,41 +1423,133 @@ static s32 EXIT_Handler(void)
 
 
 /////////////////////////////////////////////////////////////////////////////
-// 4 x OLED (myproject): column page. GP1-8 as on the LCD (labels and values read from the LCD, they change with the
-// action), MODE, position, and the patterns that play now. Utility pages (SELECT/SONG held): LCD text view.
+// 4 x OLED (myproject): column page, filled from the song data. GP1 song, GP2 position (GP buttons = phrase A-P
+// while POS is selected), GP3 action, GP4-7 the values of the action (G1-G4), GP8 pattern/bank select, GP9-10 mode,
+// GP11-12 play position, GP13-16 the patterns that play now (* = change pending). Utility pages: LCD text view.
 /////////////////////////////////////////////////////////////////////////////
-extern void SEQ_OLED_LcdCol(og2_page_t *p, int first, int n, const char *label, u8 sel);
+static void song_pat_str(char *out, u8 bank, u8 pat)
+{
+  if( pat >= 0x80 ) strcpy(out, "-");
+  else sprintf(out, "%d:%c%d", bank + 1, 'A' + (pat >> 3), (pat & 7) + 1);
+}
+
 s32 SEQ_UI_SONG_OledGet(og2_page_t *p)
 {
   int k, g;
   og2_col_t *c;
+  char v[12];
   if( SEQ_FILE_FormattingRequired() || song_util_page != SONG_UTIL_PAGE_NONE )
     return -1;
+  seq_song_step_t s = SEQ_SONG_StepEntryGet(ui_song_edit_pos);
+  u8 song_mode = SEQ_SONG_ActiveGet();
+  u8 loop = s.action >= SEQ_SONG_ACTION_Loop1 && s.action <= SEQ_SONG_ACTION_Loop16;
   OG2_PageInit(p);
-  sprintf(p->head[0], "%s - SONG %d", SEQ_SONG_ActiveGet() ? "SONG MODE" : "PHRASE MODE", (int)SEQ_SONG_NumGet() + 1);
-  {
-    static const char *fixed[3] = {"SONG", "POS", "ACTION"};     // G1-G4 and SEL. change with the action: from the LCD
-    for(k=0; k<8; ++k)
-      SEQ_OLED_LcdCol(p, k, 1, (k < 3) ? fixed[k] : NULL, ui_selected_item == k);
+
+  // ---- screen 1: song, position, action
+  strcpy(p->head[0], song_mode ? "SONG MODE" : "PHRASE MODE");
+  c = OG2_PageCol(p, 0, OG2_C_VALUE, 1, "SONG");
+  sprintf(c->value, "%d", (int)SEQ_SONG_NumGet() + 1);
+  c = OG2_PageCol(p, 1, OG2_C_VALUE, 1, song_mode ? "POS" : "PHRASE");
+  sprintf(c->value, "%c%d", 'A' + (ui_song_edit_pos >> 3), (ui_song_edit_pos & 7) + 1);
+  c = OG2_PageCol(p, 2, OG2_C_VALUE, 1, "ACTION");
+  switch( s.action ) {
+    case SEQ_SONG_ACTION_End:         strcpy(c->value, "END"); break;
+    case SEQ_SONG_ACTION_JmpPos:      strcpy(c->value, "JUMP POS"); break;
+    case SEQ_SONG_ACTION_JmpSong:     strcpy(c->value, "JUMP SNG"); break;
+    case SEQ_SONG_ACTION_SelMixerMap: strcpy(c->value, "MIXER"); break;
+    case SEQ_SONG_ACTION_Tempo:       strcpy(c->value, "TEMPO"); break;
+    case SEQ_SONG_ACTION_Mutes:       strcpy(c->value, "MUTES"); break;
+    case SEQ_SONG_ACTION_GuideTrack:  strcpy(c->value, "GUIDE TR"); break;
+    case SEQ_SONG_ACTION_UnmuteAll:   strcpy(c->value, "UNMUTE"); break;
+    default:
+      if( loop ) sprintf(c->value, "PLAY %dX", (int)(s.action - SEQ_SONG_ACTION_Loop1 + 1));
+      else strcpy(c->value, "?");
   }
+
+  // ---- GP4-GP8: the values of the action
+  {
+    static const char *glbl[4] = {"G1", "G2", "G3", "G4"};
+    u8 pats[4] = {s.pattern_g1, s.pattern_g2, s.pattern_g3, s.pattern_g4};
+    u8 banks[4] = {s.bank_g1, s.bank_g2, s.bank_g3, s.bank_g4};
+    switch( s.action ) {
+      case SEQ_SONG_ACTION_JmpPos:
+        strcpy(p->head[1], "JUMP TO POSITION");
+        c = OG2_PageCol(p, 3, OG2_C_VALUE, 1, "TO POS");
+        sprintf(c->value, "%c%d", 'A' + (s.action_value >> 3), (s.action_value & 7) + 1);
+        break;
+      case SEQ_SONG_ACTION_JmpSong:
+        strcpy(p->head[1], "JUMP TO SONG");
+        c = OG2_PageCol(p, 3, OG2_C_VALUE, 1, "TO SONG");
+        sprintf(c->value, "%d", (int)s.action_value + 1);
+        break;
+      case SEQ_SONG_ACTION_SelMixerMap:
+        strcpy(p->head[1], "SELECT MIXER MAP");
+        c = OG2_PageCol(p, 3, OG2_C_VALUE, 1, "MAP");
+        sprintf(c->value, "%d", (int)s.action_value + 1);
+        break;
+      case SEQ_SONG_ACTION_Tempo:
+        strcpy(p->head[1], "TEMPO CHANGE");
+        c = OG2_PageCol(p, 3, OG2_C_VALUE, 1, "BPM");
+        sprintf(c->value, "%d", (int)s.action_value);
+        c = OG2_PageCol(p, 5, OG2_C_VALUE, 1, "RAMP");
+        sprintf(c->value, "%dS", (int)s.pattern_g1);
+        break;
+      case SEQ_SONG_ACTION_GuideTrack:
+        strcpy(p->head[1], "GUIDE TRACK");
+        c = OG2_PageCol(p, 3, OG2_C_VALUE, 1, "TRACK");
+        if( s.action_value ) sprintf(c->value, "G%dT%d", (s.action_value - 1) / 4 + 1, (s.action_value - 1) % 4 + 1);
+        else strcpy(c->value, "OFF");
+        break;
+      case SEQ_SONG_ACTION_Mutes:
+        strcpy(p->head[1], "MUTED TRACKS");
+        for(g=0; g<4; ++g) {
+          c = OG2_PageCol(p, 3+g, OG2_C_VALUE, 1, glbl[g]);
+          for(k=0; k<4; ++k) v[k] = (pats[g] & (1 << k)) ? ('1' + k) : '-';
+          v[4] = 0;
+          strcpy(c->value, (pats[g] & 0xf) ? v : "NONE");
+        }
+        break;
+      default:
+        strcpy(p->head[1], loop ? "PATTERNS" : "");
+        for(g=0; g<4; ++g) {
+          c = OG2_PageCol(p, 3+g, OG2_C_VALUE, 1, glbl[g]);
+          if( loop ) song_pat_str(c->value, banks[g], pats[g]);
+          else { strcpy(c->value, "-"); c->dim = 1; }
+        }
+        if( loop && seq_ui_options.MODIFY_PATTERN_BANKS ) {
+          c = OG2_PageCol(p, 7, OG2_C_VALUE, 1, "CHANGE");
+          strcpy(c->value, sel_bank ? "BANK" : "PATTERN");
+        }
+    }
+  }
+  if( ui_selected_item <= ITEM_SEL_BANK ) p->sel |= 1 << ui_selected_item;
+
+  // ---- screen 3: mode + play position
+  if( !song_mode && ui_selected_item == ITEM_POS ) strcpy(p->head[2], "GP KEYS = PHRASE A-P");
+  else if( song_mode ) sprintf(p->head[2], "LOOP %d/%d", (int)SEQ_SONG_LoopCtrGet() + 1, (int)SEQ_SONG_LoopCtrMaxGet() + 1);
   c = OG2_PageCol(p, 8, OG2_C_VALUE, 2, "MODE");
-  strcpy(c->value, SEQ_SONG_ActiveGet() ? "SONG" : "PHRASE");
+  strcpy(c->value, song_mode ? "SONG" : "PHRASE");
   if( ui_selected_item == ITEM_MODE ) p->sel |= 0x0300;
   {
     u32 pos = SEQ_SONG_PosGet();
-    c = OG2_PageCol(p, 10, OG2_C_VALUE, 2, "POSITION");
+    c = OG2_PageCol(p, 10, OG2_C_VALUE, 2, "PLAYING POS");
     if( SEQ_BPM_IsRunning() || ui_seq_pause ) sprintf(c->value, "%c%d STEP %d", 'A' + (int)(pos >> 3), (int)(pos & 7) + 1, seq_core_state.ref_step_song + 1);
     else sprintf(c->value, "%c%d", 'A' + (int)(pos >> 3), (int)(pos & 7) + 1);
-    if( SEQ_SONG_ActiveGet() ) sprintf(p->head[2], "LOOP %d/%d", (int)SEQ_SONG_LoopCtrGet() + 1, (int)SEQ_SONG_LoopCtrMaxGet() + 1);
+    c->dim = 1;
   }
-  strcpy(p->head[3], "PLAYING");
+
+  // ---- screen 4: what plays now
+  strcpy(p->head[3], "PLAYING PATTERNS");
   for(g=0; g<4; ++g) {
-    seq_pattern_t pt = seq_pattern[g];
+    seq_pattern_t pt = seq_pattern[g], rq = seq_pattern_req[g];
     char lbl[4];
     sprintf(lbl, "G%d", g+1);
     c = OG2_PageCol(p, 12+g, OG2_C_VALUE, 1, lbl);
-    if( pt.DISABLED ) strcpy(c->value, "--");
-    else sprintf(c->value, "%d:%c%c", pt.bank + 1, 'A' + pt.group + (pt.lower ? 32 : 0), '1' + pt.num);
+    if( pt.DISABLED ) strcpy(c->value, "-");
+    else {
+      sprintf(c->value, "%d:%c%c", pt.bank + 1, 'A' + pt.group + (pt.lower ? 32 : 0), '1' + pt.num);
+      if( rq.pattern != pt.pattern || rq.bank != pt.bank ) strcat(c->value, "*");
+    }
     c->dim = 1;
   }
   return 0;

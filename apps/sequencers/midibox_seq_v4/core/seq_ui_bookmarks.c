@@ -25,6 +25,9 @@
 #include "seq_ui.h"
 #include "seq_file.h"
 #include "seq_file_bm.h"
+#include "seq_ui_pages.h"
+#include "oled_gui2.h"
+#include <stdio.h>
 
 
 /////////////////////////////////////////////////////////////////////////////
@@ -159,6 +162,60 @@ static s32 LCD_Handler(u8 high_prio)
   }
 
   return 0; // no error
+}
+
+
+/////////////////////////////////////////////////////////////////////////////
+// Octopus: short name of a page for an OLED box (max. 8 characters): the first word of the long name without
+// "Track "/"Track Fx: "/"Global Fx: ", with a few exceptions where that is too long or ambiguous
+/////////////////////////////////////////////////////////////////////////////
+static void page_short_name(u8 page, char *out)
+{
+  static const char *exc[][2] = {
+    {"MENU", "MENU"}, {"MUTE_PORTS", "P. MUTE"}, {"MIDIMON", "MIDI MON"}, {"INSTRUMENT", "INSTR."},
+    {"TRANSPOSE", "TRANSP."}, {"DIRECTION", "DIRECT."}, {"DIVIDER", "DIVIDER"}, {"UTIL", "UTILITY"},
+    {"BOOKMARKS", "BOOKMARK"}, {"FXSEL", "FX SEL."}, {"STEPSEL", "STEP SEL"}, {"TRGSEL", "TRG SEL."},
+    {"PARSEL", "PAR SEL."}, {"INSEL", "INS SEL."}, {"TRACKSEL", "TRK SEL."}, {"BPM_PRESETS", "BPM PRES"},
+    {"REMIX", "REMIX"}, {"CVCFG", "CV CONF."}};
+  const char *cfg = SEQ_UI_PAGES_CfgNameGet((seq_ui_page_t)page);
+  int i, o = 0;
+  for(i=0; i<(int)(sizeof(exc)/sizeof(exc[0])); ++i)
+    if( !strcmp(cfg, exc[i][0]) ) { strcpy(out, exc[i][1]); return; }
+  const char *n = SEQ_UI_PAGES_PageNameGet((seq_ui_page_t)page);
+  static const char *pre[3] = {"Track Fx: ", "Global Fx: ", "Track "};
+  for(i=0; i<3; ++i)
+    if( !strncmp(n, pre[i], strlen(pre[i])) ) { n += strlen(pre[i]); break; }
+  while( n[o] && n[o] != ' ' && o < 8 ) { out[o] = n[o]; ++o; }
+  out[o] = 0;
+}
+
+/////////////////////////////////////////////////////////////////////////////
+// Octopus: OLED layout. One box per GP button: bookmark name + the page it jumps to; the last recalled bookmark is
+// filled. GP1-8 = global bookmarks (screens 1-2), GP9-16 = session bookmarks (screens 3-4). Tap = go, hold = store.
+/////////////////////////////////////////////////////////////////////////////
+s32 SEQ_UI_BOOKMARKS_OledGet(og2_page_t *p)
+{
+  int i;
+  OG2_PageInit(p);
+  strcpy(p->head[0], "GLOBAL BOOKMARKS");
+  strcpy(p->head[1], "TAP = GO  HOLD = STORE");
+  strcpy(p->head[2], "SESSION BOOKMARKS");
+  snprintf(p->head[3], sizeof(p->head[3]), "SESSION %s", seq_file_session_name);
+  for(i=0; i<SEQ_UI_BOOKMARKS_NUM && i<16; ++i) {
+    seq_ui_bookmark_t *bm = (seq_ui_bookmark_t *)&seq_ui_bookmarks[i];
+    char nm[6];
+    int k;
+    for(k=0; k<5 && bm->name[k]; ++k) nm[k] = bm->name[k];
+    nm[k] = 0;
+    while( k > 0 && nm[k-1] == ' ' ) nm[--k] = 0;
+    og2_col_t *c = OG2_PageCol(p, i, OG2_C_CHOICE, 1, nm[0] ? nm : "BM");
+    if( bm->enable.PAGE )
+      page_short_name(bm->page, c->value);
+    else
+      strcpy(c->value, "-");
+    c->on = (i == ui_selected_bookmark);
+  }
+  return 0;
 }
 
 

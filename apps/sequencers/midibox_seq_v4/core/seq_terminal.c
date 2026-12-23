@@ -330,6 +330,16 @@ s32 SEQ_TERMINAL_ParseLine(char *input, void *_output_function)
       SEQ_TERMINAL_PrintHelp(out);
     } else if( strcmp(parameter, "system") == 0 ) {
       SEQ_TERMINAL_PrintSystem(out);
+    } else if( strcmp(parameter, "din") == 0 ) {
+      // Octopus debug: raw DIN shift register values (0 bit = pressed) + held-button flags of the UI
+      int i, n = MIOS32_SRIO_ScanNumGet();
+      for(i=0; i<n; ++i)
+        out("SR%2d: 0x%02x", i+1, (unsigned)MIOS32_DIN_SRGet(i));
+      out("held: MENU=%d SELECT=%d EDIT=%d MUTE=%d PATTERN=%d SONG=%d COPY=%d PASTE=%d CLEAR=%d MOVE=%d",
+          seq_ui_button_state.MENU_PRESSED, seq_ui_button_state.SELECT_PRESSED, seq_ui_button_state.EDIT_PRESSED,
+          seq_ui_button_state.MUTE_PRESSED, seq_ui_button_state.PATTERN_PRESSED, seq_ui_button_state.SONG_PRESSED,
+          seq_ui_button_state.COPY, seq_ui_button_state.PASTE, seq_ui_button_state.CLEAR, seq_ui_button_state.MOVE);
+      out("page: %d", (int)ui_page);
     } else if( strcmp(parameter, "memory") == 0 ) {
       // new: expert option (therefore not documented in help page):
       // "memory <from-address> <to-address> dumps any memory region (not protected against bus errors - potential hard fault!)
