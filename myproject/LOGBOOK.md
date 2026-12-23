@@ -29,6 +29,15 @@ Goal: SEQ V4+ with 4 x SSD1322 (256x64) instead of two 2x40 LCDs; develop and te
 - Firmware: `seq_oled_hw.c` (4 x SSD1322 on J15, host-tested with an emulator), `seq_rgbled.c` (SK6812 chain), new hwcfg
   keywords, `hardware/MBSEQ_HW.V4` for the new panel. Off by default – the current Wilba unit is unchanged (flashed, checked).
 
+## 2026-12-21 – knobs v3: 30 mm datawheel with a flared skirt, ring top back on the encoder knobs
+- Datawheel 35 -> 30 mm body (14 mm high, 44 grooves above the skirt) with a flared skirt at the bottom: 1 mm straight lip
+  of 35 mm, flaring in to the body over 3 mm (`DWs`, `HS` in knoppen.sc), 0.4 mm chamfer on the bed edge; tentacle redrawn
+  for 30 mm (gen_tentakel.py DW = 30). Footprint stays 35 mm, so case/panels only changed comments.
+- Encoder knobs: tentacle swirl replaced by the old sucker ring again (0.5 mm groove r 2.2-3.2 + 2 mm centre dimple).
+- Bore 6.10 / flat 4.55 confirmed on the real EC11 shafts: goes on just tight enough - keep it.
+- Lower datawheel rejected: the knob already covers the whole 12.9 mm shaft (2.1 mm above the bore); lower needs a
+  shortened shaft, which the user does not want.
+
 ## 2026-12-21 – GP encoder push, step numbers, length display
 - **GP encoder push** (Edit page, step view): a short click (released within 400 ms without turning) sets the step back to the
   default of the selected layer (`SEQ_PAR_InitValueGet`: note C-3, velocity 100, length 75 %, ...); the gate is kept. Push +

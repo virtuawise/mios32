@@ -4,7 +4,7 @@ recessed 0.5 mm, with raised sucker rings (hole in the middle) getting smaller t
 import json, math, sys
 
 KX = 40.0                     # knob centre in world x
-DW = 35.0                     # datawheel diameter: 28 -> 35 mm (2026-12-21); the drawing below was tuned at 28 and scales with it
+DW = 30.0                     # datawheel body diameter: 28 -> 35 -> 30 mm with a flared skirt (2026-12-21); tuned at 28, scales
 S = DW / 28.0
 C = (4.2 * S, 0.0)            # dimple centre (knob coords)
 R_IN, R0, R1 = 14.5 * S, 9.7 * S, 5.1 * S  # path radius: entering over the rim -> big arc along the rim -> wrap round the dimple

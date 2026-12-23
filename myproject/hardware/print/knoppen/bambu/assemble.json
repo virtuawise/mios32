@@ -1,0 +1,40 @@
+{
+ "plates": [
+  {
+   "plate_name": "Test pasvorm (2 knoppen)",
+   "need_arrange": true,
+   "objects": [
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/print/knoppen/encoder_knop.stl",
+     "count": 2,
+     "filaments": [
+      1
+     ],
+     "object_name": "Testknop"
+    }
+   ]
+  },
+  {
+   "plate_name": "Knoppen (18 + datawheel)",
+   "need_arrange": true,
+   "objects": [
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/print/knoppen/encoder_knop.stl",
+     "count": 18,
+     "filaments": [
+      1
+     ],
+     "object_name": "Encoderknop"
+    },
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/print/knoppen/datawheel_knop.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "object_name": "Datawheel"
+    }
+   ]
+  }
+ ]
+}
