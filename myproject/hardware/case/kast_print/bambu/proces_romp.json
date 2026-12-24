@@ -1,6 +1,6 @@
 {
  "type": "process",
- "name": "Octopus kast romp (PLA mat, tree support)",
+ "name": "Octopus kast romp (PLA mat, voor- en achterdelen)",
  "from": "User",
  "instantiation": "true",
  "adaptive_layer_height": "0",
@@ -174,14 +174,14 @@
  "support_interface_top_layers": "2",
  "support_line_width": "0.42",
  "support_object_xy_distance": "0.6",
- "support_on_build_plate_only": "0",
+ "support_on_build_plate_only": "1",
  "support_speed": [
   "150",
   "150",
   "150"
  ],
  "support_style": "tree_slim",
- "support_threshold_angle": "35",
+ "support_threshold_angle": "30",
  "support_top_z_distance": "0.2",
  "support_type": "tree(auto)",
  "enable_support_ironing": "0",
@@ -378,7 +378,7 @@
  "compatible_printers": [
   "Bambu Lab P2S 0.4 nozzle"
  ],
- "brim_type": "no_brim",
+ "brim_type": "outer_only",
  "curr_bed_type": "Textured PEI Plate",
  "is_custom_defined": "0"
 }

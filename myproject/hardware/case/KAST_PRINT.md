@@ -14,10 +14,11 @@ De houten en metalen variant en `rear_layout.json` / `cv_layout.json` blijven on
 ## Onderdelen (mat zwart PLA, Bambu PLA Matte, 0,20 mm)
 | Onderdeel | Ligging | Tijd | PLA |
 |---|---|---|---|
-| Romp links / rechts (bodem, voorrail met goot-steunrand, achterblok met achterrand, achterwand, eindwand, bodemnokken, naadlippen) | bodem op bed, tree-support binnenin | 10 u 45 / 10 u 22 | 434 / 421 g |
+| Romp voor links / rechts (de "bak": bodem tot y 128, voorrail met goot, eindwanden tot z 120, naadlippen) | bodem op het bed, 120 mm hoog, support alleen in de deuvelgaten (3,8 mm), brim 5 mm | 4 u 27 / 4 u 28 | 198 / 198 g |
+| Romp achter links / rechts (de "achterkant": achterwand + bodemstrook, bovenblad met CV-opening, achterrand, steunrand, haaksleuf, hoek van de eindwand) | **achterwand op het bed**, 62 mm hoog, support alleen onder de brug boven de CV-opening (max. 46 mm), brim 5 mm | 4 u 17 / 4 u 30 | 179 / 174 g |
 | Voorkap links / rechts (voorkant + bovenkant + lip, 239 mm) | voorkant onder (textuur) | 1 u elk | 44 g elk |
 | Wang links / rechts (15 mm, glad, 4 mm boven het paneel) | buitenkant boven | 2 u 34 elk | 100 g elk |
-| Vlinderzwaluw 30 x 16 x 3 (2 + 2 reserve) | plat | 8 min | 5 g |
+| Vlinderzwaluw 30 x 16 x 3 (2 middennaad + 4 voor/achter + 2 reserve) | plat | 8 min | 5 g |
 | Inserttest (eerst!) | plat | 21 min | 11 g |
 | Achterplaat links / rechts (241,9 / 234,5 x 48 x 2) | buitenkant onder (textuur) | 37 / 36 min | 26 / 25 g |
 | CV-plaat links / rechts (2x 191,1 x 35, nokjes 4 mm) | bovenkant onder (textuur), nokjes omhoog | 27 min elk | 16 g elk |
@@ -26,6 +27,7 @@ De houten en metalen variant en `rear_layout.json` / `cv_layout.json` blijven on
 ## Bevestiging: alles schroeft in een draadinsert (heat-set messing), niets aan de zichtbare buitenkant
 | Wat | Schroef | Waarin | Aantal |
 |---|---|---|---|
+| Voor- en achterdeel aan elkaar (naad: eindwand verticaal op y 128 + horizontaal op z 120 onder het bovenblad, bodem op y 128) | de **wang** (2 van de 5 M4-schroeven in het achterdeel, 3 in het voordeel) + M2 x 16 van voren door de lage voorste naadlip | M2×4×3,2-insert (gat Ø3,0 x 5,5) in de achterste naadlip (lippen 5 mm hoog: ze zitten onder de core en het CV-board) + 2 vlinderzwaluwen onder de bodem | 2 per helft (x 55 / 180 en 330 / 430) |
 | Romphelften aan elkaar (naad X 239,4) | M3 x 16 bolkop of inbus van binnen, vanaf de linkerhelft (verzinking Ø6,5 x 4) | M3×6×5-insert (gat Ø4,6 x 7,5) in de rechterhelft (lip achter de voorrail, op de bodem voor de core, onder het achterblok) + 2 vlinderzwaluwen in de bodem voor de uitlijning; lijm optioneel | 3 |
 | Wangen aan de romp | M4 x 10 bolkop van binnen door de eindwand (3 mm) | M4×8×6-insert (gat Ø5,6 x 8,5) in de wang (hout: M4-houtinsert) | 5 per wang |
 | Core (Discovery) | M3 x 8 door de print | M3×6×5-insert (gat Ø4,6 x 6,5) in een bodemnok van 5 mm (de nok is de afstandsbus) | 4 |
@@ -37,7 +39,7 @@ De houten en metalen variant en `rear_layout.json` / `cv_layout.json` blijven on
 | Jackprint | geen schroeven: hangt aan de 16 jackmoertjes (zoals een Eurorack-module) | - | - |
 
 - **Inserts:** de set van de gebruiker (Bolatus 360, draad x lengte x buitendiameter). Gat = buitendiameter - 0,4 mm
-  (M2: - 0,2): getest 2026-12-23, steeds het grootste gat van de test paste het best. Nodig: M3×6×5 17x, M3×4×5 16x, M4×8×6 10x (precies de hele set; M4×6×6 als reserve), M2×4×3,2 4x.
+  (M2: - 0,2): getest 2026-12-23, steeds het grootste gat van de test paste het best. Nodig: M3×6×5 17x, M3×4×5 16x, M4×8×6 10x (precies de hele set; M4×6×6 als reserve), M2×4×3,2 8x (4 CV-plaat + 4 voor/achter-naad).
   **Eerst de inserttest printen** (`kast_print/insert_test.stl`, plaat 4 van `kast_rest.3mf`, 21 min): per maat drie
   gaten, links → rechts klein → groot (schuine hoek = links): M2 2,6/2,8/3,0, M3 4,2/4,4/4,6, M4 5,2/5,4/5,6. Uitkomst:
   M2 3,0, M3 4,6, M4 5,6 (in `INS_M2/INS_M3/INS_M4`, `gen_solidcraft.py`).
@@ -55,6 +57,16 @@ De houten en metalen variant en `rear_layout.json` / `cv_layout.json` blijven on
   bovenste naadlip: schroefas tegen de achterwand (verzinking brak 0,5 mm uit, insertwand was 0,45 mm); naadschroeven: verzinking
   4 mm en insertgat 7,5 mm (de M3 x 16 liep 0,6 mm vast); CV-plaat: nokjes 0,3 mm korter dan de wand + M3-ring, anders klemt de
   schroef de plaat nergens tegen.
+- **Romp in 4 delen (2026-12-24, idee van Niels):** in een stuk lukt geen printrichting (bodem onder: bovenblad op hoge bomen,
+  kromgetrokken; achterwand onder: de goot op hoge bomen). Elke helft is gesplitst langs de lijn tussen "bak" en "achterkant":
+  verticaal in de eindwand en over de bodem op y 128, horizontaal op z 120 onder het bovenblad. De naad zit achter de wangen en
+  onder/in de kast; buiten en bovenop geen naad. Voordeel plat op de bodem (rail onder de goot massief, geen overhang), achterdeel
+  staand op de achterwand. Bodembussen hebben een steuntje van 60 graden, de 2 achterste wangschroeven staan op y 137 (in het
+  achterdeel). Gemeten in de G-code: support max. 3,8 mm (voor) en 46 mm (achter, brug CV-opening), was 149 mm.
+- **Printrichting romp (2026-12-24):** de eerste print (bodem op het bed, tree-support binnenin) mislukte: het achterblok lag
+  als plaat van 6 mm op 130 mm hoogte op hoge supportbomen; het supportvlak krulde bij het losse naadeinde op, de bomen braken af
+  en de rest werd slierten. Nu staat de romp op zijn achterwand: bodem, achterblok en ribben staan rechtop. Een schuine steun
+  (45 graden) achter de voorrail en achter de 2 naadlippen op de bodem vervangt de platte plafonds; overhang 8300 -> 2000 mm2.
 - **Dwarsribben onder de CV-plaat (2026-12-23):** 7 ribben (5 x 4 mm, op de hoogte van de sponningbodem) over de CV-opening, in de
   vrije stroken tussen de jackgroepen (x 150,7 / 196,2 / 242,3 / 287,2 / 332,7 / 378,2 / 423,7; >= 1,5 mm van jacks, LED's en
   schakelaars). Ze verbinden de smalle balk voor de opening (draagt de steunrand en achterrand van het paneel en eindigde los bij

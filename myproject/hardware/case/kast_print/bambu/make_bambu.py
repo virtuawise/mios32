@@ -1,9 +1,10 @@
 # Bambu Studio project for the 3D-printed hybrid case (gen_solidcraft.py print -> kast_print.sc -> kast_print_export.json):
 # 5 plates, matte black PLA (Bambu PLA Matte), P2S 0.4 nozzle, 0.20 mm layers.
-#   body halves: floor on the bed, tree supports inside (the rear block's top bridges over the CV opening; support only
-#                where needed, on the inside: no marks on visible faces)
+#   body halves: each in 2 pieces (2026-12-24; in one piece floor-down the rear block top warped on tall trees, rear wall
+#                down the gutter needed tall trees): front piece floor down (76 mm), rear piece on its rear wall (105 mm);
+#                supports from the plate only, 5 mm brim
+#   bowtie keys: 8 (2 centre seam + 4 front/rear split + 2 spare)
 #   cheeks:      outer face UP (its top layer carries the tentacle sheen motif, 0.2 mm = 1 layer), no supports
-#   bowtie keys: 4 (2 + 2 spare), flat
 # Fully resolved presets (the CLI does not follow "inherits"), same approach as print/paneel3d/bambu/make_bambu_pla.py.
 import glob, json, os
 D = os.path.dirname(os.path.abspath(__file__)); P = os.path.abspath(os.path.join(D, ".."))
@@ -32,10 +33,14 @@ base = {"wall_loops": "3", "top_shell_layers": "5", "bottom_shell_layers": "4",
         "top_surface_pattern": "monotonicline",            # even lines: the cheeks' sheen motif depends on them
         "seam_position": "back",
         "brim_type": "no_brim", "curr_bed_type": "Textured PEI Plate", "compatible_printers": [PRINTER]}
+# (2026-12-24) body halves stand on the REAR WALL (first print on the floor warped: the rear block's top on tall trees curled
+# and the trees broke off). Standing, the only overhang left is the bar over the CV opening (45 mm bridges between the
+# ribs, 11-46 mm up): supports from the plate only, never inside the case; 5 mm brim against warping.
 proc_body = full("process", PROC, dict(base, enable_support="1", support_type="tree(auto)", support_style="tree_slim",
-                                       support_threshold_angle="35", support_on_build_plate_only="0",
-                                       support_top_z_distance="0.2", support_object_xy_distance="0.6"),
-                 "Octopus kast romp (PLA mat, tree support)")
+                                       support_threshold_angle="30", support_on_build_plate_only="1",
+                                       support_top_z_distance="0.2", support_object_xy_distance="0.6",
+                                       brim_type="outer_only", brim_width="5", brim_object_gap="0.1"),
+                 "Octopus kast romp (PLA mat, voor- en achterdelen)")
 proc_rest = full("process", PROC, dict(base, enable_support="0"), "Octopus kast wangen (PLA mat)")
 fil = full("filament", FIL, {"filament_colour": ["#1B1B1D"], "compatible_printers": [PRINTER]}, "Bambu PLA Matte zwart (kast)")
 json.dump(machine, open(os.path.join(D, "printer.json"), "w"), indent=1)
@@ -56,10 +61,13 @@ def obj(f, name, n=1):
         mn, mx = bbox(o["path"])                     # Bambu places a part at its mesh coordinates + pos
         o.update(pos_x=[round(128 - (mn[0] + mx[0]) / 2, 3)], pos_y=[round(128 - (mn[1] + mx[1]) / 2, 3)], pos_z=[round(-mn[2], 3)])
     return o
-for tag, plates in (("romp", [("Romp links", [obj("romp_links.stl", "Romp links")]), ("Romp rechts", [obj("romp_rechts.stl", "Romp rechts")])]),
+for tag, plates in (("romp", [("Romp links voor", [obj("romp_links_voor.stl", "Romp links voor")]),
+                              ("Romp links achter", [obj("romp_links_achter.stl", "Romp links achter")]),
+                              ("Romp rechts voor", [obj("romp_rechts_voor.stl", "Romp rechts voor")]),
+                              ("Romp rechts achter", [obj("romp_rechts_achter.stl", "Romp rechts achter")])]),
                     ("rest", [("Wang links (buitenkant boven)", [obj("wang_links.stl", "Wang links")]),
                               ("Wang rechts (buitenkant boven)", [obj("wang_rechts.stl", "Wang rechts")]),
-                              ("Vlinderzwaluwen 4x", [obj("vlinder.stl", "Vlinderzwaluw", 4)]),
+                              ("Vlinderzwaluwen 8x", [obj("vlinder.stl", "Vlinderzwaluw", 8)]),
                               ("Inserttest (eerst printen)", [obj("insert_test.stl", "Inserttest M2 M3 M4")]),
                               ("Achterplaat links (buitenkant onder)", [obj("achterplaat_links.stl", "Achterplaat links")]),
                               ("Achterplaat rechts (buitenkant onder)", [obj("achterplaat_rechts.stl", "Achterplaat rechts")]),

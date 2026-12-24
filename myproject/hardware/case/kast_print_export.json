@@ -3,7 +3,38 @@
   {
    "command": "file.save_mesh",
    "params": {
-    "path": "kast_print/romp_links.stl",
+    "path": "kast_print/romp_links_voor.stl",
+    "format": "stl",
+    "bodies": [
+     "Body L front"
+    ],
+    "quality": "fine"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Body L"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "-90 deg",
+    "name": "Romp links achter op de achterwand"
+   }
+  },
+  {
+   "command": "file.save_mesh",
+   "params": {
+    "path": "kast_print/romp_links_achter.stl",
     "format": "stl",
     "bodies": [
      "Body L"
@@ -14,7 +45,38 @@
   {
    "command": "file.save_mesh",
    "params": {
-    "path": "kast_print/romp_rechts.stl",
+    "path": "kast_print/romp_rechts_voor.stl",
+    "format": "stl",
+    "bodies": [
+     "Body R front"
+    ],
+    "quality": "fine"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Body R"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "-90 deg",
+    "name": "Romp rechts achter op de achterwand"
+   }
+  },
+  {
+   "command": "file.save_mesh",
+   "params": {
+    "path": "kast_print/romp_rechts_achter.stl",
     "format": "stl",
     "bodies": [
      "Body R"

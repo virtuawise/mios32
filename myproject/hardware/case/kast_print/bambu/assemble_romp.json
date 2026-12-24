@@ -1,21 +1,21 @@
 {
  "plates": [
   {
-   "plate_name": "Romp links",
+   "plate_name": "Romp links voor",
    "need_arrange": false,
    "objects": [
     {
-     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print/romp_links.stl",
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print/romp_links_voor.stl",
      "count": 1,
      "filaments": [
       1
      ],
-     "object_name": "Romp links",
+     "object_name": "Romp links voor",
      "pos_x": [
       8.472
      ],
      "pos_y": [
-      59.281
+      71.651
      ],
      "pos_z": [
       -0.0
@@ -24,24 +24,70 @@
    ]
   },
   {
-   "plate_name": "Romp rechts",
+   "plate_name": "Romp links achter",
    "need_arrange": false,
    "objects": [
     {
-     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print/romp_rechts.stl",
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print/romp_links_achter.stl",
      "count": 1,
      "filaments": [
       1
      ],
-     "object_name": "Romp rechts",
+     "object_name": "Romp links achter",
+     "pos_x": [
+      8.472
+     ],
+     "pos_y": [
+      58.898
+     ],
+     "pos_z": [
+      152.741
+     ]
+    }
+   ]
+  },
+  {
+   "plate_name": "Romp rechts voor",
+   "need_arrange": false,
+   "objects": [
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print/romp_rechts_voor.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "object_name": "Romp rechts voor",
      "pos_x": [
       -231.186
      ],
      "pos_y": [
-      59.281
+      71.651
      ],
      "pos_z": [
       -0.0
+     ]
+    }
+   ]
+  },
+  {
+   "plate_name": "Romp rechts achter",
+   "need_arrange": false,
+   "objects": [
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print/romp_rechts_achter.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "object_name": "Romp rechts achter",
+     "pos_x": [
+      -231.186
+     ],
+     "pos_y": [
+      58.898
+     ],
+     "pos_z": [
+      152.741
      ]
     }
    ]

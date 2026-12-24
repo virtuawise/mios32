@@ -47,12 +47,12 @@
    ]
   },
   {
-   "plate_name": "Vlinderzwaluwen 4x",
+   "plate_name": "Vlinderzwaluwen 8x",
    "need_arrange": true,
    "objects": [
     {
      "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print/vlinder.stl",
-     "count": 4,
+     "count": 8,
      "filaments": [
       1
      ],

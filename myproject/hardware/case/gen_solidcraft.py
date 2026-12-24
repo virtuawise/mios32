@@ -400,7 +400,7 @@ else:
         led0 = T(6.0, Z_PLATE0 - 3.0)
         rail = [[Y_FRONT + CT + CG, 0.0], [Y_FRONT + CT + CG, T(yl(Y_FRONT + CT + CG, ZB - CG), ZB - CG)[1]], list(T(-0.3 + CG, ZB - CG)),
                 list(T(-0.3 + CG, Z_PLATE0)),
-                list(T(6.0, Z_PLATE0)), list(led0), [Yrb, led0[1] - (led0[0] - Yrb)], [Yrb, 0.0]]
+                list(T(6.0, Z_PLATE0)), list(led0), [led0[0], 0.0]]   # (2026-12-24) solid down to the floor under the ledge: no 45 deg ceiling
         cover = [[Y_FRONT, 0.0], list(T(yl(Y_FRONT, ZT), ZT)), list(T(LIPL, ZT)), list(T(LIPL, ZL)), list(T(-0.3, ZL)), list(T(-0.3, ZB)),
                  [Y_FRONT + CT, T(yl(Y_FRONT + CT, ZB), ZB)[1]], [Y_FRONT + CT, 0.0]]
         s("sketch.create", plane="YZ", offset=str(round(-GAP, 3)), name="Front cover profile")
@@ -463,7 +463,7 @@ else:
         else:
             ewp = [[Y_FRONT + 1.0, 1.0], [Y_FRONT + 1.0, zf], list(T(0, Z_PLATE0)), list(T(H, Z_PLATE0)), [Y_EW, zr], [Y_EW, 1.0]]
         # cheek screws M4: pan head inside, through the end wall, into an M4 insert (printed cheek) / wood insert (wooden cheek)
-        CHEEK_SCREWS = [(Y_FRONT + 18.0, 16.0), (60.0, 16.0), (Y_EW - 14.0, 16.0), (Y_EW - 14.0, 66.0), (40.0, 40.0)]
+        CHEEK_SCREWS = [(Y_FRONT + 18.0, 16.0), (60.0, 16.0), (Y_EW - 6.5, 16.0), (Y_EW - 6.5, 66.0), (40.0, 40.0)]   # rear 2: in the rear body piece (behind Y 128)
         for nm, x0 in (("End wall left", -GAP), ("End wall right", W + GAP - EW)):
             s("sketch.create", plane="YZ", offset=str(round(x0, 3)), name=nm + " profile")
             s("sketch.line", points=[[round(a, 3), round(b_, 3)] for a, b_ in ewp], closed=True)
@@ -734,6 +734,15 @@ if PRINT:
     for k, (bx, by, bh) in enumerate(FLOOR_POSTS):
         tgt = ["Body L" if bx < XS else "Body R"]
         s("solid.cylinder", base=[round(bx, 3), round(by, 3), FLOOR], diameter=9.0, height=bh, operation="join", targets=tgt, name="Floor boss %d" % k)
+        if P45:     # (2026-12-24) the rear body piece prints standing on its rear wall: a 60 deg chin on the boss's rear side
+            #        (its underside in the print) instead of a horizontal cylinder bottom that needs a tall support tree
+            nm = "Floor boss chin %d" % k
+            s("sketch.create", plane="YZ", offset=str(round(bx - 4.5, 3)), name=nm + " profile")
+            s("sketch.line", points=[[round(by, 3), round(FLOOR - 0.5, 3)], [round(by, 3), round(FLOOR + bh, 3)],
+                                     [round(by + 4.5, 3), round(FLOOR + bh, 3)],
+                                     [round(min(by + 4.5 + bh * 1.732 + 0.5, Y_BACK - 1.5), 3), round(FLOOR - 0.5, 3)]], closed=True)
+            fin()
+            s("solid.extrude", sketch=nm + " profile", distance=9.0, operation="join", targets=tgt, name=nm)
         s("solid.cylinder", base=[round(bx, 3), round(by, 3), round(FLOOR + bh - 6.5, 3)], diameter=INS_M3, height=6.6, operation="cut", targets=tgt, name="Floor insert %d" % k)
     print("floor bosses:", len(FLOOR_POSTS))
     # service screws: M3 bore through post + floor, counterbore 6.5 x 4 (along the axis) in the underside
@@ -778,6 +787,16 @@ if PRINT:
           operation="cut", targets=["Body L"], name="Seam lug counterbore %d" % k)   # M3 x 16: tip 6.1 mm past the seam
         s("solid.cylinder", base=[round(XS, 3), round(yc, 3), round(zc, 3)], axis=[1, 0, 0], diameter=INS_M3, height=7.5,
           operation="cut", targets=["Body R"], name="Seam lug insert %d" % k)
+    # (2026-12-24, printed standing on the rear wall) 45 deg wedges behind the two floor lugs instead of a flat 12 mm ceiling
+    for k in (0, 1):
+        y0, y1, z0, z1 = LUGS[k]
+        for half, x0, dx in (("Body L", XS - 12.0, 12.0), ("Body R", XS, 10.0)):
+            nm = "Seam lug wedge %d %s" % (k, half[-1])
+            s("sketch.create", plane="YZ", offset=str(round(x0, 3)), name=nm + " profile")
+            s("sketch.line", points=[[round(y1 - 0.5, 3), round(FLOOR - 0.5, 3)], [round(y1 - 0.5, 3), round(z1, 3)],
+                                     [round(y1 + z1 - FLOOR, 3), round(FLOOR - 0.5, 3)]], closed=True)
+            fin()
+            s("solid.extrude", sketch=nm + " profile", distance=dx, operation="join", targets=[half], name=nm)
     # rear plate: M3 heat-set inserts (4.0 x 4.5) in the inside of the rear wall instead of screws through it
     for k, (x, z) in enumerate(RSCREWS):
         s("solid.cylinder", base=[round(x, 3), round(Y_BACK - BACKW, 3), round(z, 3)], axis=[0, 1, 0], diameter=INS_M3, height=4.5,
@@ -799,7 +818,44 @@ if PRINT:
     lap_split("CV strip", CS_X, 6.0, TOP_Y0, TOP_Y1, ZTOP - 1.0, ZTOP)
     print("rear plate halves %.1f / %.1f mm, CV plate halves %.1f / %.1f mm" % (RS_X + 3.0 - RPLATE[0], RPLATE[2] - RS_X,
                                                                              CS_X + 6.0 - SX0, SX1 - CS_X))
-    BODIES += ["Body L", "Body R"]
+    # (2026-12-24) every body half in 2 pieces along the line between the "tub" and the "back" (user: not across the middle
+    # of the floor): the FRONT piece = floor (to Y 128) + rail + gutter + end walls up to Z 120, prints floor down; the REAR
+    # piece = rear wall + floor strip + top slab with the CV opening, rear rim, ledge and hook + the end walls' rear strip and
+    # top corner, prints standing on its rear wall (~60 mm). Seams: vertical in the end walls at Y 128 and across the floor
+    # underside, horizontal at Z 120 under the top slab - all behind the cheeks or inside. One piece failed both ways
+    # (floor down: the top slab on tall trees warped; rear wall down: the gutter on tall trees).
+    # Joined per half by the cheek (screws in both pieces), 2 low floor lugs (M2 x 16 from the front into an M2x4x3.2
+    # insert in the rear lug; under the core / CV board, which sit 5 mm above the floor) and 2 bowtie keys under the floor.
+    YSPLIT, ZSPLIT = 128.0, 120.0
+    for k, xl in enumerate((55.0, 180.0, 330.0, 430.0)):
+        half = "Body L" if xl < XS else "Body R"
+        zc = FLOOR + 2.0
+        box("Split lug front %d" % k, xl - 5.0, YSPLIT - 12.0, FLOOR - 0.5, xl + 5.0, YSPLIT, FLOOR + 4.5, operation="join", targets=[half])
+        box("Split lug rear %d" % k, xl - 5.0, YSPLIT, FLOOR - 0.5, xl + 5.0, YSPLIT + 10.0, FLOOR + 4.5, operation="join", targets=[half])
+        nm = "Split lug wedge %d" % k    # 60 deg under the rear lug (the rear piece prints standing on its rear wall)
+        s("sketch.create", plane="YZ", offset=str(round(xl - 5.0, 3)), name=nm + " profile")
+        s("sketch.line", points=[[YSPLIT + 9.5, FLOOR - 0.5], [YSPLIT + 9.5, FLOOR + 4.5],
+                                 [round(min(YSPLIT + 10.0 + 5.0 * 1.732, Y_BACK - BACKW + 0.5), 3), FLOOR - 0.5]], closed=True)
+        fin()
+        s("solid.extrude", sketch=nm + " profile", distance=10.0, operation="join", targets=[half], name=nm)
+        s("solid.cylinder", base=[xl, YSPLIT - 12.1, zc], axis=[0, 1, 0], diameter=2.4, height=12.2, operation="cut", targets=[half],
+          name="Split lug hole %d" % k)
+        s("solid.cylinder", base=[xl, YSPLIT - 0.01, zc], axis=[0, 1, 0], diameter=INS_M2, height=5.5, operation="cut", targets=[half],
+          name="Split lug insert %d" % k)
+    for k, xk in enumerate((80.0, 170.0, 305.0, 410.0)):
+        half = "Body L" if xk < XS else "Body R"
+        for nm, c, op in (("Bowtie split %d pocket" % k, 0.0, "cut"), ("Bowtie split %d" % k, 0.15, "new")):
+            s("sketch.create", plane="XY", offset="0", name=nm + " sketch")
+            s("sketch.line", points=[[round(xk + v, 3), round(YSPLIT + u, 3)] for u, v in bowtie(c=c)], closed=True); fin()
+            kw = dict(operation="cut", targets=[half]) if op == "cut" else dict(operation="new", body_name=nm)
+            s("solid.extrude", sketch=nm + " sketch", distance=DEPTH if op == "cut" else KT, name=nm, **kw)
+    for half in ("Body L", "Body R"):
+        s("solid.split_body", body=half, plane={"origin": [0, 0, ZSPLIT], "normal": [0, 0, 1]}, body_names=[half + " low"],
+          name=half + " top split")
+        s("solid.split_body", body=half + " low", plane={"origin": [0, YSPLIT, 0], "normal": [0, 1, 0]}, body_names=[half + " front"],
+          name=half + " front split")
+        s("solid.combine", target=half, tools=[half + " low"], operation="join", name=half + " rear join")
+    BODIES += ["Body L", "Body R", "Body L front", "Body R front"]
 json.dump({"commands": steps}, open(os.path.join(OUT, "build.json"), "w"), indent=0)
 json.dump(BODIES, open(os.path.join(OUT, "bodies.json"), "w"))
 names = [x["params"].get("name") for x in steps]
