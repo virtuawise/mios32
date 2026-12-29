@@ -1,0 +1,50 @@
+{
+ "plates": [
+  {
+   "plate_name": "Romp links (staand, eindwand op het bed)",
+   "need_arrange": false,
+   "objects": [
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print2/romp_links.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "object_name": "Romp links",
+     "pos_x": [
+      195.702
+     ],
+     "pos_y": [
+      212.274
+     ],
+     "pos_z": [
+      0.3
+     ]
+    }
+   ]
+  },
+  {
+   "plate_name": "Romp rechts (staand, eindwand op het bed)",
+   "need_arrange": false,
+   "objects": [
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print2/romp_rechts.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "object_name": "Romp rechts",
+     "pos_x": [
+      60.298
+     ],
+     "pos_y": [
+      212.274
+     ],
+     "pos_z": [
+      479.014
+     ]
+    }
+   ]
+  }
+ ]
+}

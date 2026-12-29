@@ -1,0 +1,73 @@
+{
+ "plates": [
+  {
+   "plate_name": "Lichtplaat links (paneelkant onder)",
+   "need_arrange": false,
+   "objects": [
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/print/lichtplaat_1_links.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "object_name": "Lichtplaat links",
+     "pos_x": [
+      28.4
+     ],
+     "pos_y": [
+      58.589
+     ],
+     "pos_z": [
+      4.9
+     ]
+    }
+   ]
+  },
+  {
+   "plate_name": "Lichtplaat midden (paneelkant onder)",
+   "need_arrange": false,
+   "objects": [
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/print/lichtplaat_2_midden.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "object_name": "Lichtplaat midden",
+     "pos_x": [
+      -159.5
+     ],
+     "pos_y": [
+      58.589
+     ],
+     "pos_z": [
+      4.9
+     ]
+    }
+   ]
+  },
+  {
+   "plate_name": "Lichtplaat rechts (paneelkant onder)",
+   "need_arrange": false,
+   "objects": [
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/print/lichtplaat_3_rechts.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "object_name": "Lichtplaat rechts",
+     "pos_x": [
+      -297.257
+     ],
+     "pos_y": [
+      58.589
+     ],
+     "pos_z": [
+      4.9
+     ]
+    }
+   ]
+  }
+ ]
+}

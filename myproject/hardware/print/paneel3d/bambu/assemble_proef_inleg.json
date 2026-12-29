@@ -1,0 +1,50 @@
+{
+ "plates": [
+  {
+   "plate_name": "Proef paneel: ingelegde letters + busje (voorkant onder, Textured PEI)",
+   "need_arrange": false,
+   "objects": [
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/print/paneel3d/out_pla_inleg/proef_paneel.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "assemble_index": [
+      1
+     ],
+     "object_name": "Proef paneel",
+     "pos_x": [
+      93.0
+     ],
+     "pos_y": [
+      48.0
+     ],
+     "pos_z": [
+      0.0
+     ]
+    },
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/print/paneel3d/out_pla_inleg/proef_tekst.stl",
+     "count": 1,
+     "filaments": [
+      2
+     ],
+     "assemble_index": [
+      1
+     ],
+     "object_name": "Proef tekst",
+     "pos_x": [
+      93.0
+     ],
+     "pos_y": [
+      48.0
+     ],
+     "pos_z": [
+      0.0
+     ]
+    }
+   ]
+  }
+ ]
+}

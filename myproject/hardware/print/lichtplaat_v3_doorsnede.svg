@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1120" font-family="Helvetica" font-size="15"><rect width="100%" height="100%" fill="#fff"/>
+<text x="30" y="135" font-size="20" font-weight="bold">Doorsnede door het midden van een OLED (venster + headersleuf)</text>
+<rect x="195.5" y="179.9" width="281.3" height="46.1" fill="#555" stroke="#000" stroke-width="1" opacity="1"/>
+<rect x="887.2" y="179.9" width="539.5" height="46.1" fill="#555" stroke="#000" stroke-width="1" opacity="1"/>
+<text x="1119" y="212" fill="#fff">front paneel</text>
+<rect x="195.5" y="514.0" width="1231.2" height="46.1" fill="#2e7d32" stroke="#000" stroke-width="1" opacity="1"/>
+<text x="1119" y="549" fill="#fff">kolomprint</text>
+<rect x="283.8" y="338.3" width="752.4" height="46.1" fill="#1b5e20" stroke="#000" stroke-width="1" opacity="1"/>
+<text x="503" y="367" fill="#fff" font-size="13">OLED-printplaat</text>
+<rect x="417.2" y="269.2" width="506.2" height="69.1" fill="#90a4ae" stroke="#000" stroke-width="1" opacity="1"/>
+<text x="606" y="312" font-size="13">bezel + glas</text>
+<rect x="1057.1" y="384.4" width="205.2" height="129.6" fill="#795548" stroke="#000" stroke-width="1" opacity="1"/>
+<rect x="1099.8" y="179.9" width="119.7" height="204.5" fill="#a1887f" stroke="#000" stroke-width="1" opacity="1"/>
+<text x="1091" y="462" font-size="13">encoder</text>
+<rect x="304.8" y="295.1" width="43.4" height="43.2" fill="#ffb300" stroke="#000" stroke-width="1" opacity="1"/>
+<text x="292" y="416" font-size="13">header</text>
+<rect x="229.7" y="228.9" width="45.5" height="141.1" fill="#e65100" stroke="#000" stroke-width="1" opacity="1"/>
+<rect x="204.1" y="341.2" width="25.6" height="28.8" fill="#e65100" stroke="#000" stroke-width="1" opacity="1"/>
+<rect x="133.9" y="370.0" width="141.3" height="43.2" fill="#e65100" stroke="#000" stroke-width="1" opacity="1"/>
+<rect x="275.2" y="228.9" width="22.2" height="40.3" fill="#e65100" stroke="#000" stroke-width="1" opacity="1"/>
+<rect x="355.6" y="228.9" width="116.1" height="40.3" fill="#e65100" stroke="#000" stroke-width="1" opacity="1"/>
+<rect x="892.3" y="228.9" width="151.6" height="40.3" fill="#e65100" stroke="#000" stroke-width="1" opacity="1"/>
+<rect x="1043.9" y="228.9" width="232.1" height="141.1" fill="#e65100" stroke="#000" stroke-width="1" opacity="1"/>
+<rect x="1091.3" y="228.9" width="136.8" height="141.1" fill="#fff" stroke="#fff" stroke-width="1" opacity="1"/>
+<rect x="1276.0" y="370.0" width="150.7" height="43.2" fill="#666" stroke="#000" stroke-width="1" opacity="1"/>
+<text x="1285" y="403" font-size="13">schakelplaat</text>
+<text x="110" y="431" font-size="13" fill="#444">achterstrook + tong in de kastsleuf</text>
+<text x="469" y="172" font-size="13" fill="#444">bovenplaat 1,4 mm ligt op de bezel</text>
+<text x="1044" y="431" font-size="13" fill="#444">encoderband 4,9 mm</text>
+<text x="30" y="655" font-size="20" font-weight="bold">Doorsnede door de schroefkoppen (uitsparingen Ø6, 0,3 mm boven de kop)</text>
+<rect x="195.5" y="699.9" width="281.3" height="46.1" fill="#555" stroke="#000" stroke-width="1" opacity="1"/>
+<rect x="887.2" y="699.9" width="539.5" height="46.1" fill="#555" stroke="#000" stroke-width="1" opacity="1"/>
+<text x="1119" y="732" fill="#fff">front paneel</text>
+<rect x="195.5" y="1034.0" width="1231.2" height="46.1" fill="#2e7d32" stroke="#000" stroke-width="1" opacity="1"/>
+<text x="1119" y="1069" fill="#fff">kolomprint</text>
+<rect x="283.8" y="858.3" width="752.4" height="46.1" fill="#1b5e20" stroke="#000" stroke-width="1" opacity="1"/>
+<text x="503" y="887" fill="#fff" font-size="13">OLED-printplaat</text>
+<rect x="417.2" y="789.2" width="506.2" height="69.1" fill="#90a4ae" stroke="#000" stroke-width="1" opacity="1"/>
+<text x="606" y="832" font-size="13">bezel + glas</text>
+<rect x="1057.1" y="904.4" width="205.2" height="129.6" fill="#795548" stroke="#000" stroke-width="1" opacity="1"/>
+<rect x="1099.8" y="699.9" width="119.7" height="204.5" fill="#a1887f" stroke="#000" stroke-width="1" opacity="1"/>
+<text x="1091" y="982" font-size="13">encoder</text>
+<rect x="296.6" y="786.3" width="76.9" height="72.0" fill="#9e9e9e" stroke="#000" stroke-width="1" opacity="1"/>
+<rect x="946.4" y="786.3" width="77.0" height="72.0" fill="#9e9e9e" stroke="#000" stroke-width="1" opacity="1"/>
+<text x="292" y="936" font-size="13">M2,5-kop</text>
+<rect x="229.7" y="748.9" width="45.5" height="141.1" fill="#e65100" stroke="#000" stroke-width="1" opacity="1"/>
+<rect x="204.1" y="861.2" width="25.6" height="28.8" fill="#e65100" stroke="#000" stroke-width="1" opacity="1"/>
+<rect x="133.9" y="890.0" width="141.3" height="43.2" fill="#e65100" stroke="#000" stroke-width="1" opacity="1"/>
+<rect x="275.2" y="748.9" width="196.4" height="40.3" fill="#e65100" stroke="#000" stroke-width="1" opacity="1"/>
+<rect x="892.3" y="748.9" width="151.6" height="40.3" fill="#e65100" stroke="#000" stroke-width="1" opacity="1"/>
+<rect x="283.8" y="777.7" width="102.6" height="11.5" fill="#fff" stroke="#fff" stroke-width="1" opacity="1"/>
+<rect x="933.6" y="777.7" width="102.6" height="11.5" fill="#fff" stroke="#fff" stroke-width="1" opacity="1"/>
+<rect x="1043.9" y="748.9" width="232.1" height="141.1" fill="#e65100" stroke="#000" stroke-width="1" opacity="1"/>
+<rect x="1091.3" y="748.9" width="136.8" height="141.1" fill="#fff" stroke="#fff" stroke-width="1" opacity="1"/>
+<rect x="1276.0" y="890.0" width="150.7" height="43.2" fill="#666" stroke="#000" stroke-width="1" opacity="1"/>
+<text x="1285" y="923" font-size="13">schakelplaat</text>
+<text x="110" y="951" font-size="13" fill="#444">achterstrook + tong in de kastsleuf</text>
+<text x="469" y="692" font-size="13" fill="#444">bovenplaat 1,4 mm ligt op de bezel</text>
+<text x="1044" y="951" font-size="13" fill="#444">encoderband 4,9 mm</text>
+<text x="30" y="1100" fill="#666">Hoogte 3,2x overdreven t.o.v. de lengte. Maten uit gen_lichtplaat.py; kolomprint z = -5 .. -6,6 (lichtplaat-z 0 = bovenkant schakelplaat).</text>
+</svg>

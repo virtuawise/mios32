@@ -1,6 +1,6 @@
 {
  "type": "process",
- "name": "Octopus kast romp (PLA mat, voor- en achterdelen)",
+ "name": "Octopus kast romp (PLA mat, staand op de eindwand)",
  "from": "User",
  "instantiation": "true",
  "adaptive_layer_height": "0",
@@ -32,7 +32,7 @@
  "elefant_foot_compensation": "0.15",
  "enable_arc_fitting": "0",
  "enable_prime_tower": "1",
- "enable_support": "1",
+ "enable_support": "0",
  "enable_circle_compensation": "0",
  "enable_wrapping_detection": "0",
  "filename_format": "{input_filename_base}_{filament_type[0]}_{print_time}.gcode",
@@ -173,14 +173,14 @@
  ],
  "support_interface_top_layers": "2",
  "support_line_width": "0.42",
- "support_object_xy_distance": "0.6",
- "support_on_build_plate_only": "1",
+ "support_object_xy_distance": "0.35",
+ "support_on_build_plate_only": "0",
  "support_speed": [
   "150",
   "150",
   "150"
  ],
- "support_style": "tree_slim",
+ "support_style": "default",
  "support_threshold_angle": "30",
  "support_top_z_distance": "0.2",
  "support_type": "tree(auto)",
@@ -234,7 +234,7 @@
  "tree_support_wall_count": "-1",
  "wall_generator": "classic",
  "wall_infill_order": "inner wall/outer wall/infill",
- "wall_loops": "3",
+ "wall_loops": "4",
  "wipe_tower_no_sparse_layers": "0",
  "xy_contour_compensation": "0",
  "xy_hole_compensation": "0",
@@ -380,5 +380,6 @@
  ],
  "brim_type": "outer_only",
  "curr_bed_type": "Textured PEI Plate",
+ "thick_bridges": "1",
  "is_custom_defined": "0"
 }

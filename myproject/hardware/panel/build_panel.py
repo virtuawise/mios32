@@ -62,9 +62,17 @@ def poly(b, pts, layer=pcbnew.F_SilkS):
     s = pcbnew.PCB_SHAPE(b); s.SetShape(pcbnew.SHAPE_T_POLY)
     s.SetPolyPoints([pcbnew.VECTOR2I_MM(OX + x, OY + y) for x, y in pts]); s.SetFilled(True)
     s.SetLayer(layer); s.SetWidth(0); b.Add(s)
-def text(b, s, x, y, h=1.6, bold=True):
+FONT = "Avenir Next Condensed"                    # (2026-12-27) same face as the printed PLA panel (TrueType, KiCad 10)
+TT_SIZE = 1.043                                   # text size per mm of the printed panel's text height: logo 50.3 mm wide there (measured in its STL)
+def text(b, s, x, y, h=1.6, bold=True, cap=None, right=False):
     t = pcbnew.PCB_TEXT(b); t.SetText(s); t.SetPosition(pcbnew.VECTOR2I_MM(OX + x, OY + y)); t.SetLayer(pcbnew.F_SilkS)
-    t.SetTextSize(pcbnew.VECTOR2I_MM(h, h)); t.SetTextThickness(pcbnew.FromMM(h * (0.18 if bold else 0.13))); b.Add(t)
+    if cap is not None:                           # TrueType, cap height `cap` mm (as the printed panel's legends)
+        t.SetUnresolvedFontName(FONT); t.ResolveFont(None); t.SetBold(bold)
+        sz = cap * TT_SIZE; t.SetTextSize(pcbnew.VECTOR2I_MM(sz, sz))
+        if right: t.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_RIGHT)
+    else:
+        t.SetTextSize(pcbnew.VECTOR2I_MM(h, h)); t.SetTextThickness(pcbnew.FromMM(h * (0.18 if bold else 0.13)))
+    b.Add(t); return t
 
 CAP, SCAP, CUT_M = 18.0, 10.6, 1.0                 # 18 mm caps, 1 mm free around the caps of a row; small keys: 11 x 11 hole
 def row_cut(b, xs, y):
@@ -82,29 +90,32 @@ row_cut(F, LXc, TR_Y)
 for r, row in enumerate(SMALL):
     for c, lbl in enumerate(row):
         rrect(F, LXc[c], SROW[r], 11.0, 11.0, 0.5)                             # APEM: 1T cap 10.6 mm -> cut-out 11.0 x 11.0
-        text(F, lbl, LXc[c], SROW[r] + 7.6, 1.5)
+        text(F, lbl, LXc[c], SROW[r] + 8.3, cap=2.4 * 1.15)                    # as the printed panel (gen_paneel3d.py)
 for x in CX:
     circle(F, x, ENC_Y, 7.5)                                                   # EC11E bushing / shaft (VERIFY with the part)
 circle(F, DW[0], DW[1], 7.5)
 circle(F, BEAT[0], BEAT[1], 3.2)
-text(F, "BEAT", BEAT[0], BEAT[1] + 4.2, 1.4)     # no DATA legend: the datawheel knob (30 mm, 35 mm skirt) covers it (2026-12-21)
-text(F, "SELECT MODE", (LXc[0] + LXc[4]) / 2, SROW[0] - 7.6, 1.5)
+text(F, "BEAT", BEAT[0], BEAT[1] + 4.4, cap=2.2 * 1.15)     # no DATA legend: the datawheel knob (30 mm, 35 mm skirt) covers it (2026-12-21)
+# (no SELECT MODE legend, as the printed panel)
 for i, x in enumerate(CX):                                                     # function row legends (no labels on GP/select)
-    text(F, FNL[i], x, ROWS[2] + CAP / 2 + CUT_M + 2.0, 1.5)
+    text(F, FNL[i], x, ROWS[2] + CAP / 2 + CUT_M + 2.6, cap=2.6 * 1.15)
 # transport symbols (filled silkscreen)
-sy = TR_Y + CAP / 2 + CUT_M + 2.1
+sy = TR_Y + CAP / 2 + CUT_M + 2.6                 # transport symbols as the printed panel (x1.45 of the first FR4 design)
 def tri(x, y, s, left=False):
     poly(F, [(x + s / 2, y - s / 2), (x + s / 2, y + s / 2), (x - s / 2, y)] if left else [(x - s / 2, y - s / 2), (x - s / 2, y + s / 2), (x + s / 2, y)])
-tri(LXc[0] - 0.9, sy, 1.8, True); tri(LXc[0] + 0.9, sy, 1.8, True)
-tri(LXc[1] - 0.9, sy, 1.8); tri(LXc[1] + 0.9, sy, 1.8)
-poly(F, [(LXc[2] - 0.8, sy - 0.8), (LXc[2] + 0.8, sy - 0.8), (LXc[2] + 0.8, sy + 0.8), (LXc[2] - 0.8, sy + 0.8)])
-tri(LXc[3], sy, 2.0)
-for dx in (-0.6, 0.6):
-    poly(F, [(LXc[4] + dx - 0.35, sy - 0.9), (LXc[4] + dx + 0.35, sy - 0.9), (LXc[4] + dx + 0.35, sy + 0.9), (LXc[4] + dx - 0.35, sy + 0.9)])
-text(F, "MIDIBOX SEQ V4+", PW - 40.0, PH - 6.0, 2.2)
-# blind M1.6 standoffs on the back (reflowed), no hole through the front
+tri(LXc[0] - 1.3, sy, 2.6, True); tri(LXc[0] + 1.3, sy, 2.6, True)
+tri(LXc[1] - 1.3, sy, 2.6); tri(LXc[1] + 1.3, sy, 2.6)
+poly(F, [(LXc[2] - 1.2, sy - 1.2), (LXc[2] + 1.2, sy - 1.2), (LXc[2] + 1.2, sy + 1.2), (LXc[2] - 1.2, sy + 1.2)])
+tri(LXc[3], sy, 2.9)
+for dx in (-0.9, 0.9):
+    poly(F, [(LXc[4] + dx - 0.5, sy - 1.3), (LXc[4] + dx + 0.5, sy - 1.3), (LXc[4] + dx + 0.5, sy + 1.3), (LXc[4] + dx - 0.5, sy + 1.3)])
+# logo top right, right-aligned with the OLED 4 window, between the case's rear lip and the window (as the printed panel)
+text(F, "OCTOPUS SEQUENCER", OLED_C[3][0] + 40.0, (2.8 + 14.45) / 2, cap=3.5 * 1.15, right=True)
+# (2026-12-27) no standoffs on the back any more: the stack screws go into the printed light frame (blind pilots) and the
+# panel is held by the case's lips front and rear (slots 1.85). STANDOFFS = True restores the reflowed blind standoffs.
+STANDOFFS = False
 lib = os.path.join(LIB, "seq4oled.pretty")
-for i, (x, y) in enumerate(STACK + MARGIN):
+for i, (x, y) in enumerate(STACK + MARGIN if STANDOFFS else []):
     f = pcbnew.FootprintLoad(lib, "Wuerth_WA-SMSI_M1.6_BottomClosed")
     f.SetReference("ST%d" % (i + 1)); f.SetValue("97730506330R"); F.Add(f)
     f.Flip(f.GetPosition(), pcbnew.FLIP_DIRECTION_TOP_BOTTOM)
@@ -140,4 +151,4 @@ for x, y in STACK + MARGIN:
     circle(P, x, y, 2.7)                                                       # M2.5 clearance
 P.Save(os.path.join(D, "plate.kicad_pcb"))
 set_paper(os.path.join(D, "plate.kicad_pcb"), "A2")
-print("front panel %.1f x %.1f mm, standoffs %d (stack %d, margin %d); plate saved" % (PW, PH, len(STACK + MARGIN), len(STACK), len(MARGIN)))
+print("front panel %.1f x %.1f mm, standoffs %s; plate saved" % (PW, PH, ("%d (stack %d, margin %d)" % (len(STACK + MARGIN), len(STACK), len(MARGIN))) if STANDOFFS else "none (screws into the light frame)"))

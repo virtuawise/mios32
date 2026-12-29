@@ -1,0 +1,1040 @@
+{
+"commands": [
+{
+"command": "solid.box",
+"params": {
+"corner": [
+104.113,
+-47.163,
+-1.7
+],
+"length": 89.2,
+"width": 44.0,
+"height": 1.6,
+"name": "chk pcb 0",
+"operation": "new",
+"body_name": "CHK OLED PCB"
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+104.213,
+-40.563,
+-0.1
+],
+"length": 89.0,
+"width": 29.6,
+"height": 2.0,
+"name": "chk bezel 0",
+"operation": "new",
+"body_name": "CHK bezel"
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+124.313,
+-6.933,
+-0.1
+],
+"length": 48.8,
+"width": 2.54,
+"height": 1.5,
+"name": "chk header 0",
+"operation": "new",
+"body_name": "CHK header"
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+195.113,
+-47.163,
+-1.7
+],
+"length": 89.2,
+"width": 44.0,
+"height": 1.6,
+"name": "chk pcb 1",
+"operation": "join",
+"targets": [
+"CHK OLED PCB"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+195.213,
+-40.563,
+-0.1
+],
+"length": 89.0,
+"width": 29.6,
+"height": 2.0,
+"name": "chk bezel 1",
+"operation": "join",
+"targets": [
+"CHK bezel"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+215.313,
+-6.933,
+-0.1
+],
+"length": 48.8,
+"width": 2.54,
+"height": 1.5,
+"name": "chk header 1",
+"operation": "join",
+"targets": [
+"CHK header"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+286.113,
+-47.163,
+-1.7
+],
+"length": 89.2,
+"width": 44.0,
+"height": 1.6,
+"name": "chk pcb 2",
+"operation": "join",
+"targets": [
+"CHK OLED PCB"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+286.213,
+-40.563,
+-0.1
+],
+"length": 89.0,
+"width": 29.6,
+"height": 2.0,
+"name": "chk bezel 2",
+"operation": "join",
+"targets": [
+"CHK bezel"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+306.313,
+-6.933,
+-0.1
+],
+"length": 48.8,
+"width": 2.54,
+"height": 1.5,
+"name": "chk header 2",
+"operation": "join",
+"targets": [
+"CHK header"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+377.113,
+-47.163,
+-1.7
+],
+"length": 89.2,
+"width": 44.0,
+"height": 1.6,
+"name": "chk pcb 3",
+"operation": "join",
+"targets": [
+"CHK OLED PCB"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+377.213,
+-40.563,
+-0.1
+],
+"length": 89.0,
+"width": 29.6,
+"height": 2.0,
+"name": "chk bezel 3",
+"operation": "join",
+"targets": [
+"CHK bezel"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+397.313,
+-6.933,
+-0.1
+],
+"length": 48.8,
+"width": 2.54,
+"height": 1.5,
+"name": "chk header 3",
+"operation": "join",
+"targets": [
+"CHK header"
+]
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+107.113,
+-6.163,
+-0.1
+],
+"diameter": 2.5,
+"height": 3.4,
+"name": "chk head 0",
+"operation": "new",
+"body_name": "CHK heads"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+107.113,
+-44.163,
+-0.1
+],
+"diameter": 2.5,
+"height": 3.4,
+"name": "chk head 1",
+"operation": "join",
+"targets": [
+"CHK heads"
+]
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+190.313,
+-6.163,
+-0.1
+],
+"diameter": 2.5,
+"height": 3.4,
+"name": "chk head 2",
+"operation": "join",
+"targets": [
+"CHK heads"
+]
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+190.313,
+-44.163,
+-0.1
+],
+"diameter": 2.5,
+"height": 3.4,
+"name": "chk head 3",
+"operation": "join",
+"targets": [
+"CHK heads"
+]
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+198.113,
+-6.163,
+-0.1
+],
+"diameter": 2.5,
+"height": 3.4,
+"name": "chk head 4",
+"operation": "join",
+"targets": [
+"CHK heads"
+]
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+198.113,
+-44.163,
+-0.1
+],
+"diameter": 2.5,
+"height": 3.4,
+"name": "chk head 5",
+"operation": "join",
+"targets": [
+"CHK heads"
+]
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+281.313,
+-6.163,
+-0.1
+],
+"diameter": 2.5,
+"height": 3.4,
+"name": "chk head 6",
+"operation": "join",
+"targets": [
+"CHK heads"
+]
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+281.313,
+-44.163,
+-0.1
+],
+"diameter": 2.5,
+"height": 3.4,
+"name": "chk head 7",
+"operation": "join",
+"targets": [
+"CHK heads"
+]
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+289.113,
+-6.163,
+-0.1
+],
+"diameter": 2.5,
+"height": 3.4,
+"name": "chk head 8",
+"operation": "join",
+"targets": [
+"CHK heads"
+]
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+289.113,
+-44.163,
+-0.1
+],
+"diameter": 2.5,
+"height": 3.4,
+"name": "chk head 9",
+"operation": "join",
+"targets": [
+"CHK heads"
+]
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+372.313,
+-6.163,
+-0.1
+],
+"diameter": 2.5,
+"height": 3.4,
+"name": "chk head 10",
+"operation": "join",
+"targets": [
+"CHK heads"
+]
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+372.313,
+-44.163,
+-0.1
+],
+"diameter": 2.5,
+"height": 3.4,
+"name": "chk head 11",
+"operation": "join",
+"targets": [
+"CHK heads"
+]
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+380.113,
+-6.163,
+-0.1
+],
+"diameter": 2.5,
+"height": 3.4,
+"name": "chk head 12",
+"operation": "join",
+"targets": [
+"CHK heads"
+]
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+380.113,
+-44.163,
+-0.1
+],
+"diameter": 2.5,
+"height": 3.4,
+"name": "chk head 13",
+"operation": "join",
+"targets": [
+"CHK heads"
+]
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+463.313,
+-6.163,
+-0.1
+],
+"diameter": 2.5,
+"height": 3.4,
+"name": "chk head 14",
+"operation": "join",
+"targets": [
+"CHK heads"
+]
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+463.313,
+-44.163,
+-0.1
+],
+"diameter": 2.5,
+"height": 3.4,
+"name": "chk head 15",
+"operation": "join",
+"targets": [
+"CHK heads"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+114.138,
+-60.385,
+-6.5
+],
+"length": 12.0,
+"width": 12.0,
+"height": 4.5,
+"name": "chk enc 0",
+"operation": "new",
+"body_name": "CHK encoders"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+120.138,
+-54.385,
+-2.0
+],
+"diameter": 7.0,
+"height": 7.0,
+"name": "chk bush 0",
+"operation": "new",
+"body_name": "CHK bushings"
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+133.188,
+-60.385,
+-6.5
+],
+"length": 12.0,
+"width": 12.0,
+"height": 4.5,
+"name": "chk enc 1",
+"operation": "join",
+"targets": [
+"CHK encoders"
+]
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+139.188,
+-54.385,
+-2.0
+],
+"diameter": 7.0,
+"height": 7.0,
+"name": "chk bush 1",
+"operation": "join",
+"targets": [
+"CHK bushings"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+152.238,
+-60.385,
+-6.5
+],
+"length": 12.0,
+"width": 12.0,
+"height": 4.5,
+"name": "chk enc 2",
+"operation": "join",
+"targets": [
+"CHK encoders"
+]
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+158.238,
+-54.385,
+-2.0
+],
+"diameter": 7.0,
+"height": 7.0,
+"name": "chk bush 2",
+"operation": "join",
+"targets": [
+"CHK bushings"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+171.288,
+-60.385,
+-6.5
+],
+"length": 12.0,
+"width": 12.0,
+"height": 4.5,
+"name": "chk enc 3",
+"operation": "join",
+"targets": [
+"CHK encoders"
+]
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+177.288,
+-54.385,
+-2.0
+],
+"diameter": 7.0,
+"height": 7.0,
+"name": "chk bush 3",
+"operation": "join",
+"targets": [
+"CHK bushings"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+205.138,
+-60.385,
+-6.5
+],
+"length": 12.0,
+"width": 12.0,
+"height": 4.5,
+"name": "chk enc 4",
+"operation": "join",
+"targets": [
+"CHK encoders"
+]
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+211.138,
+-54.385,
+-2.0
+],
+"diameter": 7.0,
+"height": 7.0,
+"name": "chk bush 4",
+"operation": "join",
+"targets": [
+"CHK bushings"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+224.188,
+-60.385,
+-6.5
+],
+"length": 12.0,
+"width": 12.0,
+"height": 4.5,
+"name": "chk enc 5",
+"operation": "join",
+"targets": [
+"CHK encoders"
+]
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+230.188,
+-54.385,
+-2.0
+],
+"diameter": 7.0,
+"height": 7.0,
+"name": "chk bush 5",
+"operation": "join",
+"targets": [
+"CHK bushings"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+243.238,
+-60.385,
+-6.5
+],
+"length": 12.0,
+"width": 12.0,
+"height": 4.5,
+"name": "chk enc 6",
+"operation": "join",
+"targets": [
+"CHK encoders"
+]
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+249.238,
+-54.385,
+-2.0
+],
+"diameter": 7.0,
+"height": 7.0,
+"name": "chk bush 6",
+"operation": "join",
+"targets": [
+"CHK bushings"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+262.288,
+-60.385,
+-6.5
+],
+"length": 12.0,
+"width": 12.0,
+"height": 4.5,
+"name": "chk enc 7",
+"operation": "join",
+"targets": [
+"CHK encoders"
+]
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+268.288,
+-54.385,
+-2.0
+],
+"diameter": 7.0,
+"height": 7.0,
+"name": "chk bush 7",
+"operation": "join",
+"targets": [
+"CHK bushings"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+296.138,
+-60.385,
+-6.5
+],
+"length": 12.0,
+"width": 12.0,
+"height": 4.5,
+"name": "chk enc 8",
+"operation": "join",
+"targets": [
+"CHK encoders"
+]
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+302.138,
+-54.385,
+-2.0
+],
+"diameter": 7.0,
+"height": 7.0,
+"name": "chk bush 8",
+"operation": "join",
+"targets": [
+"CHK bushings"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+315.188,
+-60.385,
+-6.5
+],
+"length": 12.0,
+"width": 12.0,
+"height": 4.5,
+"name": "chk enc 9",
+"operation": "join",
+"targets": [
+"CHK encoders"
+]
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+321.188,
+-54.385,
+-2.0
+],
+"diameter": 7.0,
+"height": 7.0,
+"name": "chk bush 9",
+"operation": "join",
+"targets": [
+"CHK bushings"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+334.238,
+-60.385,
+-6.5
+],
+"length": 12.0,
+"width": 12.0,
+"height": 4.5,
+"name": "chk enc 10",
+"operation": "join",
+"targets": [
+"CHK encoders"
+]
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+340.238,
+-54.385,
+-2.0
+],
+"diameter": 7.0,
+"height": 7.0,
+"name": "chk bush 10",
+"operation": "join",
+"targets": [
+"CHK bushings"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+353.288,
+-60.385,
+-6.5
+],
+"length": 12.0,
+"width": 12.0,
+"height": 4.5,
+"name": "chk enc 11",
+"operation": "join",
+"targets": [
+"CHK encoders"
+]
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+359.288,
+-54.385,
+-2.0
+],
+"diameter": 7.0,
+"height": 7.0,
+"name": "chk bush 11",
+"operation": "join",
+"targets": [
+"CHK bushings"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+387.138,
+-60.385,
+-6.5
+],
+"length": 12.0,
+"width": 12.0,
+"height": 4.5,
+"name": "chk enc 12",
+"operation": "join",
+"targets": [
+"CHK encoders"
+]
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+393.138,
+-54.385,
+-2.0
+],
+"diameter": 7.0,
+"height": 7.0,
+"name": "chk bush 12",
+"operation": "join",
+"targets": [
+"CHK bushings"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+406.188,
+-60.385,
+-6.5
+],
+"length": 12.0,
+"width": 12.0,
+"height": 4.5,
+"name": "chk enc 13",
+"operation": "join",
+"targets": [
+"CHK encoders"
+]
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+412.188,
+-54.385,
+-2.0
+],
+"diameter": 7.0,
+"height": 7.0,
+"name": "chk bush 13",
+"operation": "join",
+"targets": [
+"CHK bushings"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+425.238,
+-60.385,
+-6.5
+],
+"length": 12.0,
+"width": 12.0,
+"height": 4.5,
+"name": "chk enc 14",
+"operation": "join",
+"targets": [
+"CHK encoders"
+]
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+431.238,
+-54.385,
+-2.0
+],
+"diameter": 7.0,
+"height": 7.0,
+"name": "chk bush 14",
+"operation": "join",
+"targets": [
+"CHK bushings"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+444.288,
+-60.385,
+-6.5
+],
+"length": 12.0,
+"width": 12.0,
+"height": 4.5,
+"name": "chk enc 15",
+"operation": "join",
+"targets": [
+"CHK encoders"
+]
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+450.288,
+-54.385,
+-2.0
+],
+"diameter": 7.0,
+"height": 7.0,
+"name": "chk bush 15",
+"operation": "join",
+"targets": [
+"CHK bushings"
+]
+}
+}
+]
+}

@@ -1,0 +1,78 @@
+{
+ "plates": [
+  {
+   "plate_name": "Testset kast v2 + lichtplaat-testvak (samen)",
+   "need_arrange": false,
+   "objects": [
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print2/test_samen/test_achter.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "object_name": "Achter: lip + vlakke steunrand + latei",
+     "pos_x": [
+      -76.602
+     ],
+     "pos_y": [
+      -54.7
+     ],
+     "pos_z": [
+      287.9
+     ]
+    },
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print2/test_samen/test_voor.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "object_name": "Voor: goot + rail",
+     "pos_x": [
+      90.031
+     ],
+     "pos_y": [
+      65.151
+     ],
+     "pos_z": [
+      287.9
+     ]
+    },
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print2/test_samen/test_voorkap.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "object_name": "Voorkap met lip",
+     "pos_x": [
+      -106.7
+     ],
+     "pos_y": [
+      89.459
+     ],
+     "pos_z": [
+      18.502
+     ]
+    },
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/print/lichtplaat_testvak.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "object_name": "Lichtplaat-testvak (paneelkant onder)",
+     "pos_x": [
+      -112.425
+     ],
+     "pos_y": [
+      150.302
+     ],
+     "pos_z": [
+      4.9
+     ]
+    }
+   ]
+  }
+ ]
+}

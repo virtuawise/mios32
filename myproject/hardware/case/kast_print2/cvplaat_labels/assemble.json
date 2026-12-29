@@ -1,0 +1,96 @@
+{
+ "plates": [
+  {
+   "plate_name": "CV-plaat links (bovenkant boven, tekst wit)",
+   "need_arrange": false,
+   "objects": [
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print2/cvplaat_labels/cvplaat_links_plaat.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "assemble_index": [
+      1
+     ],
+     "object_name": "CV-plaat links plaat",
+     "pos_x": [
+      -65.1255
+     ],
+     "pos_y": [
+      -2.24
+     ],
+     "pos_z": [
+      -136.204
+     ]
+    },
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print2/cvplaat_labels/cvplaat_links_tekst.stl",
+     "count": 1,
+     "filaments": [
+      2
+     ],
+     "assemble_index": [
+      1
+     ],
+     "object_name": "CV-plaat links tekst",
+     "pos_x": [
+      -65.1255
+     ],
+     "pos_y": [
+      -2.24
+     ],
+     "pos_z": [
+      -136.204
+     ]
+    }
+   ]
+  },
+  {
+   "plate_name": "CV-plaat rechts (bovenkant boven, tekst wit)",
+   "need_arrange": false,
+   "objects": [
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print2/cvplaat_labels/cvplaat_rechts_plaat.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "assemble_index": [
+      1
+     ],
+     "object_name": "CV-plaat rechts plaat",
+     "pos_x": [
+      -253.3005
+     ],
+     "pos_y": [
+      -2.24
+     ],
+     "pos_z": [
+      -136.204
+     ]
+    },
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print2/cvplaat_labels/cvplaat_rechts_tekst.stl",
+     "count": 1,
+     "filaments": [
+      2
+     ],
+     "assemble_index": [
+      1
+     ],
+     "object_name": "CV-plaat rechts tekst",
+     "pos_x": [
+      -253.3005
+     ],
+     "pos_y": [
+      -2.24
+     ],
+     "pos_z": [
+      -136.204
+     ]
+    }
+   ]
+  }
+ ]
+}

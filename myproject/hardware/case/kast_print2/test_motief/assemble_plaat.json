@@ -1,0 +1,27 @@
+{
+ "plates": [
+  {
+   "plate_name": "Test achterplaat met motief (buitenkant boven, zonder labels)",
+   "need_arrange": false,
+   "objects": [
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print2/test_motief/test_achterplaat_plaat.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "object_name": "Test achterplaat",
+     "pos_x": [
+      68.0
+     ],
+     "pos_y": [
+      183.6
+     ],
+     "pos_z": [
+      -144.74
+     ]
+    }
+   ]
+  }
+ ]
+}

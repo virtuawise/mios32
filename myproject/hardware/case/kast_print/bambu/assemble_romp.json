@@ -1,93 +1,47 @@
 {
  "plates": [
   {
-   "plate_name": "Romp links voor",
+   "plate_name": "Romp links (staand, eindwand op het bed)",
    "need_arrange": false,
    "objects": [
     {
-     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print/romp_links_voor.stl",
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print/romp_links.stl",
      "count": 1,
      "filaments": [
       1
      ],
-     "object_name": "Romp links voor",
+     "object_name": "Romp links",
      "pos_x": [
-      8.472
+      197.102
      ],
      "pos_y": [
-      71.651
+      59.281
      ],
      "pos_z": [
-      -0.0
+      0.3
      ]
     }
    ]
   },
   {
-   "plate_name": "Romp links achter",
+   "plate_name": "Romp rechts (staand, eindwand op het bed)",
    "need_arrange": false,
    "objects": [
     {
-     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print/romp_links_achter.stl",
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print/romp_rechts.stl",
      "count": 1,
      "filaments": [
       1
      ],
-     "object_name": "Romp links achter",
+     "object_name": "Romp rechts",
      "pos_x": [
-      8.472
-     ],
-     "pos_y": [
       58.898
      ],
-     "pos_z": [
-      152.741
-     ]
-    }
-   ]
-  },
-  {
-   "plate_name": "Romp rechts voor",
-   "need_arrange": false,
-   "objects": [
-    {
-     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print/romp_rechts_voor.stl",
-     "count": 1,
-     "filaments": [
-      1
-     ],
-     "object_name": "Romp rechts voor",
-     "pos_x": [
-      -231.186
-     ],
      "pos_y": [
-      71.651
+      59.281
      ],
      "pos_z": [
-      -0.0
-     ]
-    }
-   ]
-  },
-  {
-   "plate_name": "Romp rechts achter",
-   "need_arrange": false,
-   "objects": [
-    {
-     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print/romp_rechts_achter.stl",
-     "count": 1,
-     "filaments": [
-      1
-     ],
-     "object_name": "Romp rechts achter",
-     "pos_x": [
-      -231.186
-     ],
-     "pos_y": [
-      58.898
-     ],
-     "pos_z": [
-      152.741
+      479.014
      ]
     }
    ]

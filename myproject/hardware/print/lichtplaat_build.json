@@ -1,0 +1,4165 @@
+{
+"commands": [
+{
+"command": "solid.box",
+"params": {
+"corner": [
+0.5,
+-144.411,
+0.0
+],
+"length": 473.714,
+"width": 144.411,
+"height": 4.9,
+"name": "Frame",
+"operation": "new",
+"body_name": "Lichtplaat"
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+103.0,
+-54.0,
+-1.0
+],
+"length": 372.214,
+"width": 55.0,
+"height": 6.9,
+"name": "Notch 1",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+110.0,
+-61.185,
+-1.0
+],
+"length": 365.214,
+"width": 62.185,
+"height": 6.9,
+"name": "Notch 2",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+109.638,
+-81.784,
+-1.0
+],
+"length": 78.15,
+"width": 21.0,
+"height": 6.9,
+"name": "MX slot 0",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+111.338,
+-80.084,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 6.9,
+"name": "MX cell 0 0",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+130.388,
+-80.084,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 6.9,
+"name": "MX cell 0 1",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+149.438,
+-80.084,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 6.9,
+"name": "MX cell 0 2",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+168.488,
+-80.084,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 6.9,
+"name": "MX cell 0 3",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+109.638,
+-105.75,
+-1.0
+],
+"length": 78.15,
+"width": 21.0,
+"height": 6.9,
+"name": "MX slot 1",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+111.338,
+-104.05,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 6.9,
+"name": "MX cell 1 0",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+130.388,
+-104.05,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 6.9,
+"name": "MX cell 1 1",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+149.438,
+-104.05,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 6.9,
+"name": "MX cell 1 2",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+168.488,
+-104.05,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 6.9,
+"name": "MX cell 1 3",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+109.638,
+-129.716,
+-1.0
+],
+"length": 78.15,
+"width": 21.0,
+"height": 6.9,
+"name": "MX slot 2",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+111.338,
+-128.016,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 6.9,
+"name": "MX cell 2 0",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+130.388,
+-128.016,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 6.9,
+"name": "MX cell 2 1",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+149.438,
+-128.016,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 6.9,
+"name": "MX cell 2 2",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+168.488,
+-128.016,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 6.9,
+"name": "MX cell 2 3",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+200.638,
+-81.784,
+-1.0
+],
+"length": 78.15,
+"width": 21.0,
+"height": 6.9,
+"name": "MX slot 3",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+202.338,
+-80.084,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 6.9,
+"name": "MX cell 3 0",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+221.388,
+-80.084,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 6.9,
+"name": "MX cell 3 1",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+240.438,
+-80.084,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 6.9,
+"name": "MX cell 3 2",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+259.488,
+-80.084,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 6.9,
+"name": "MX cell 3 3",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+200.638,
+-105.75,
+-1.0
+],
+"length": 78.15,
+"width": 21.0,
+"height": 6.9,
+"name": "MX slot 4",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+202.338,
+-104.05,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 6.9,
+"name": "MX cell 4 0",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+221.388,
+-104.05,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 6.9,
+"name": "MX cell 4 1",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+240.438,
+-104.05,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 6.9,
+"name": "MX cell 4 2",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+259.488,
+-104.05,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 6.9,
+"name": "MX cell 4 3",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+200.638,
+-129.716,
+-1.0
+],
+"length": 78.15,
+"width": 21.0,
+"height": 6.9,
+"name": "MX slot 5",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+202.338,
+-128.016,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 6.9,
+"name": "MX cell 5 0",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+221.388,
+-128.016,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 6.9,
+"name": "MX cell 5 1",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+240.438,
+-128.016,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 6.9,
+"name": "MX cell 5 2",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+259.488,
+-128.016,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 6.9,
+"name": "MX cell 5 3",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+291.638,
+-81.784,
+-1.0
+],
+"length": 78.15,
+"width": 21.0,
+"height": 6.9,
+"name": "MX slot 6",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+293.338,
+-80.084,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 6.9,
+"name": "MX cell 6 0",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+312.388,
+-80.084,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 6.9,
+"name": "MX cell 6 1",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+331.438,
+-80.084,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 6.9,
+"name": "MX cell 6 2",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+350.488,
+-80.084,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 6.9,
+"name": "MX cell 6 3",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+291.638,
+-105.75,
+-1.0
+],
+"length": 78.15,
+"width": 21.0,
+"height": 6.9,
+"name": "MX slot 7",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+293.338,
+-104.05,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 6.9,
+"name": "MX cell 7 0",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+312.388,
+-104.05,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 6.9,
+"name": "MX cell 7 1",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+331.438,
+-104.05,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 6.9,
+"name": "MX cell 7 2",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+350.488,
+-104.05,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 6.9,
+"name": "MX cell 7 3",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+291.638,
+-129.716,
+-1.0
+],
+"length": 78.15,
+"width": 21.0,
+"height": 6.9,
+"name": "MX slot 8",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+293.338,
+-128.016,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 6.9,
+"name": "MX cell 8 0",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+312.388,
+-128.016,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 6.9,
+"name": "MX cell 8 1",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+331.438,
+-128.016,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 6.9,
+"name": "MX cell 8 2",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+350.488,
+-128.016,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 6.9,
+"name": "MX cell 8 3",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+382.638,
+-81.784,
+-1.0
+],
+"length": 78.15,
+"width": 21.0,
+"height": 6.9,
+"name": "MX slot 9",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+384.338,
+-80.084,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 6.9,
+"name": "MX cell 9 0",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+403.388,
+-80.084,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 6.9,
+"name": "MX cell 9 1",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+422.438,
+-80.084,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 6.9,
+"name": "MX cell 9 2",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+441.488,
+-80.084,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 6.9,
+"name": "MX cell 9 3",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+382.638,
+-105.75,
+-1.0
+],
+"length": 78.15,
+"width": 21.0,
+"height": 6.9,
+"name": "MX slot 10",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+384.338,
+-104.05,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 6.9,
+"name": "MX cell 10 0",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+403.388,
+-104.05,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 6.9,
+"name": "MX cell 10 1",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+422.438,
+-104.05,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 6.9,
+"name": "MX cell 10 2",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+441.488,
+-104.05,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 6.9,
+"name": "MX cell 10 3",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+382.638,
+-129.716,
+-1.0
+],
+"length": 78.15,
+"width": 21.0,
+"height": 6.9,
+"name": "MX slot 11",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+384.338,
+-128.016,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 6.9,
+"name": "MX cell 11 0",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+403.388,
+-128.016,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 6.9,
+"name": "MX cell 11 1",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+422.438,
+-128.016,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 6.9,
+"name": "MX cell 11 2",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+441.488,
+-128.016,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 6.9,
+"name": "MX cell 11 3",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+5.17,
+-129.716,
+-1.0
+],
+"length": 97.2,
+"width": 21.0,
+"height": 6.9,
+"name": "MX slot 12",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+6.87,
+-128.016,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 6.9,
+"name": "MX cell 12 0",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+25.92,
+-128.016,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 6.9,
+"name": "MX cell 12 1",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+44.97,
+-128.016,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 6.9,
+"name": "MX cell 12 2",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+64.02,
+-128.016,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 6.9,
+"name": "MX cell 12 3",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+83.07,
+-128.016,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 6.9,
+"name": "MX cell 12 4",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+8.92,
+-69.277,
+-1.0
+],
+"length": 13.5,
+"width": 13.5,
+"height": 6.9,
+"name": "MEC 0 0",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+27.97,
+-69.277,
+-1.0
+],
+"length": 13.5,
+"width": 13.5,
+"height": 6.9,
+"name": "MEC 0 1",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+47.02,
+-69.277,
+-1.0
+],
+"length": 13.5,
+"width": 13.5,
+"height": 6.9,
+"name": "MEC 0 2",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+66.07,
+-69.277,
+-1.0
+],
+"length": 13.5,
+"width": 13.5,
+"height": 6.9,
+"name": "MEC 0 3",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+85.12,
+-69.277,
+-1.0
+],
+"length": 13.5,
+"width": 13.5,
+"height": 6.9,
+"name": "MEC 0 4",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+8.92,
+-85.869,
+-1.0
+],
+"length": 13.5,
+"width": 13.5,
+"height": 6.9,
+"name": "MEC 1 0",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+27.97,
+-85.869,
+-1.0
+],
+"length": 13.5,
+"width": 13.5,
+"height": 6.9,
+"name": "MEC 1 1",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+47.02,
+-85.869,
+-1.0
+],
+"length": 13.5,
+"width": 13.5,
+"height": 6.9,
+"name": "MEC 1 2",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+66.07,
+-85.869,
+-1.0
+],
+"length": 13.5,
+"width": 13.5,
+"height": 6.9,
+"name": "MEC 1 3",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+85.12,
+-85.869,
+-1.0
+],
+"length": 13.5,
+"width": 13.5,
+"height": 6.9,
+"name": "MEC 1 4",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+8.92,
+-102.461,
+-1.0
+],
+"length": 13.5,
+"width": 13.5,
+"height": 6.9,
+"name": "MEC 2 0",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+27.97,
+-102.461,
+-1.0
+],
+"length": 13.5,
+"width": 13.5,
+"height": 6.9,
+"name": "MEC 2 1",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+47.02,
+-102.461,
+-1.0
+],
+"length": 13.5,
+"width": 13.5,
+"height": 6.9,
+"name": "MEC 2 2",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+47.692,
+-30.852,
+-1.0
+],
+"length": 14.0,
+"width": 15.0,
+"height": 6.9,
+"name": "Datawheel",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+84.496,
+-23.044,
+-1.0
+],
+"diameter": 4.6,
+"height": 6.9,
+"name": "Beat LED",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+26.67,
+-6.663,
+-1.0
+],
+"diameter": 2.2,
+"height": 5.4,
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+],
+"name": "Stack pilot 0"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+88.67,
+-6.663,
+-1.0
+],
+"diameter": 2.2,
+"height": 5.4,
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+],
+"name": "Stack pilot 1"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+25.195,
+-87.413,
+-1.0
+],
+"diameter": 2.2,
+"height": 5.4,
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+],
+"name": "Stack pilot 2"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+82.345,
+-87.413,
+-1.0
+],
+"diameter": 2.2,
+"height": 5.4,
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+],
+"name": "Stack pilot 3"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+7.17,
+-104.663,
+-1.0
+],
+"diameter": 2.2,
+"height": 5.4,
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+],
+"name": "Stack pilot 4"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+98.47,
+-104.663,
+-1.0
+],
+"diameter": 2.2,
+"height": 5.4,
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+],
+"name": "Stack pilot 5"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+106.913,
+-83.163,
+-1.0
+],
+"diameter": 2.2,
+"height": 5.4,
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+],
+"name": "Stack pilot 6"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+190.513,
+-83.163,
+-1.0
+],
+"diameter": 2.2,
+"height": 5.4,
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+],
+"name": "Stack pilot 7"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+106.913,
+-107.163,
+-1.0
+],
+"diameter": 2.2,
+"height": 5.4,
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+],
+"name": "Stack pilot 8"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+190.513,
+-107.163,
+-1.0
+],
+"diameter": 2.2,
+"height": 5.4,
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+],
+"name": "Stack pilot 9"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+197.913,
+-83.163,
+-1.0
+],
+"diameter": 2.2,
+"height": 5.4,
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+],
+"name": "Stack pilot 10"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+281.513,
+-83.163,
+-1.0
+],
+"diameter": 2.2,
+"height": 5.4,
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+],
+"name": "Stack pilot 11"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+197.913,
+-107.163,
+-1.0
+],
+"diameter": 2.2,
+"height": 5.4,
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+],
+"name": "Stack pilot 12"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+281.513,
+-107.163,
+-1.0
+],
+"diameter": 2.2,
+"height": 5.4,
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+],
+"name": "Stack pilot 13"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+288.913,
+-83.163,
+-1.0
+],
+"diameter": 2.2,
+"height": 5.4,
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+],
+"name": "Stack pilot 14"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+372.513,
+-83.163,
+-1.0
+],
+"diameter": 2.2,
+"height": 5.4,
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+],
+"name": "Stack pilot 15"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+288.913,
+-107.163,
+-1.0
+],
+"diameter": 2.2,
+"height": 5.4,
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+],
+"name": "Stack pilot 16"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+372.513,
+-107.163,
+-1.0
+],
+"diameter": 2.2,
+"height": 5.4,
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+],
+"name": "Stack pilot 17"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+379.913,
+-83.163,
+-1.0
+],
+"diameter": 2.2,
+"height": 5.4,
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+],
+"name": "Stack pilot 18"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+463.513,
+-83.163,
+-1.0
+],
+"diameter": 2.2,
+"height": 5.4,
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+],
+"name": "Stack pilot 19"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+379.913,
+-107.163,
+-1.0
+],
+"diameter": 2.2,
+"height": 5.4,
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+],
+"name": "Stack pilot 20"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+463.513,
+-107.163,
+-1.0
+],
+"diameter": 2.2,
+"height": 5.4,
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+],
+"name": "Stack pilot 21"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+12.0,
+-136.787,
+-1.0
+],
+"diameter": 2.2,
+"height": 5.4,
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+],
+"name": "Stack pilot 22"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+100.0,
+-136.787,
+-1.0
+],
+"diameter": 2.2,
+"height": 5.4,
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+],
+"name": "Stack pilot 23"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+194.2,
+-136.787,
+-1.0
+],
+"diameter": 2.2,
+"height": 5.4,
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+],
+"name": "Stack pilot 24"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+285.2,
+-136.787,
+-1.0
+],
+"diameter": 2.2,
+"height": 5.4,
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+],
+"name": "Stack pilot 25"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+376.2,
+-136.787,
+-1.0
+],
+"diameter": 2.2,
+"height": 5.4,
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+],
+"name": "Stack pilot 26"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+462.0,
+-136.787,
+-1.0
+],
+"diameter": 2.2,
+"height": 5.4,
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+],
+"name": "Stack pilot 27"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+470.914,
+-80.0,
+-1.0
+],
+"diameter": 2.2,
+"height": 5.4,
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+],
+"name": "Stack pilot 28"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+470.914,
+-100.0,
+-1.0
+],
+"diameter": 2.2,
+"height": 5.4,
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+],
+"name": "Stack pilot 29"
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+102.0,
+-2.663,
+0.0
+],
+"length": 372.214,
+"width": 2.663,
+"height": 4.9,
+"name": "OLED strip",
+"operation": "join",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+102.0,
+-47.623,
+2.3
+],
+"length": 372.214,
+"width": 44.97,
+"height": 2.6,
+"name": "OLED sheet",
+"operation": "join",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+102.0,
+-61.195,
+0.0
+],
+"length": 372.214,
+"width": 13.582,
+"height": 4.9,
+"name": "Encoder band",
+"operation": "join",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+193.713,
+-47.623,
+0.0
+],
+"length": 1.0,
+"width": 44.97,
+"height": 2.31,
+"name": "OLED web 0",
+"operation": "join",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+284.713,
+-47.623,
+0.0
+],
+"length": 1.0,
+"width": 44.97,
+"height": 2.31,
+"name": "OLED web 1",
+"operation": "join",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+375.713,
+-47.623,
+0.0
+],
+"length": 1.0,
+"width": 44.97,
+"height": 2.31,
+"name": "OLED web 2",
+"operation": "join",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+102.0,
+-47.623,
+0.9
+],
+"length": 372.214,
+"width": 6.66,
+"height": 1.41,
+"name": "OLED rib low",
+"operation": "join",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+102.0,
+-10.563,
+0.9
+],
+"length": 372.214,
+"width": 7.91,
+"height": 1.41,
+"name": "OLED rib high",
+"operation": "join",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+108.413,
+-38.753,
+-1.0
+],
+"length": 80.6,
+"width": 24.6,
+"height": 6.9,
+"name": "OLED window 0",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+123.213,
+-7.363,
+-1.0
+],
+"length": 51.0,
+"width": 3.4,
+"height": 6.9,
+"name": "Header slot 0",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+105.563,
+-41.603,
+-1.0
+],
+"length": 86.3,
+"width": 30.3,
+"height": 6.9,
+"name": "Window pocket 0",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+199.413,
+-38.753,
+-1.0
+],
+"length": 80.6,
+"width": 24.6,
+"height": 6.9,
+"name": "OLED window 1",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+214.213,
+-7.363,
+-1.0
+],
+"length": 51.0,
+"width": 3.4,
+"height": 6.9,
+"name": "Header slot 1",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+196.563,
+-41.603,
+-1.0
+],
+"length": 86.3,
+"width": 30.3,
+"height": 6.9,
+"name": "Window pocket 1",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+290.413,
+-38.753,
+-1.0
+],
+"length": 80.6,
+"width": 24.6,
+"height": 6.9,
+"name": "OLED window 2",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+305.213,
+-7.363,
+-1.0
+],
+"length": 51.0,
+"width": 3.4,
+"height": 6.9,
+"name": "Header slot 2",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+287.563,
+-41.603,
+-1.0
+],
+"length": 86.3,
+"width": 30.3,
+"height": 6.9,
+"name": "Window pocket 2",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+381.413,
+-38.753,
+-1.0
+],
+"length": 80.6,
+"width": 24.6,
+"height": 6.9,
+"name": "OLED window 3",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+396.213,
+-7.363,
+-1.0
+],
+"length": 51.0,
+"width": 3.4,
+"height": 6.9,
+"name": "Header slot 3",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+378.563,
+-41.603,
+-1.0
+],
+"length": 86.3,
+"width": 30.3,
+"height": 6.9,
+"name": "Window pocket 3",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+107.113,
+-6.163,
+-0.05
+],
+"diameter": 5.0,
+"height": 2.36,
+"operation": "join",
+"targets": [
+"Lichtplaat"
+],
+"name": "OLED boss 0"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+107.113,
+-6.163,
+-0.6
+],
+"diameter": 2.2,
+"height": 5.2,
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+],
+"name": "OLED screw pilot 0"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+107.113,
+-44.163,
+-0.05
+],
+"diameter": 5.0,
+"height": 2.36,
+"operation": "join",
+"targets": [
+"Lichtplaat"
+],
+"name": "OLED boss 1"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+107.113,
+-44.163,
+-0.6
+],
+"diameter": 2.2,
+"height": 5.2,
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+],
+"name": "OLED screw pilot 1"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+190.313,
+-6.163,
+-0.05
+],
+"diameter": 5.0,
+"height": 2.36,
+"operation": "join",
+"targets": [
+"Lichtplaat"
+],
+"name": "OLED boss 2"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+190.313,
+-6.163,
+-0.6
+],
+"diameter": 2.2,
+"height": 5.2,
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+],
+"name": "OLED screw pilot 2"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+190.313,
+-44.163,
+-0.05
+],
+"diameter": 5.0,
+"height": 2.36,
+"operation": "join",
+"targets": [
+"Lichtplaat"
+],
+"name": "OLED boss 3"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+190.313,
+-44.163,
+-0.6
+],
+"diameter": 2.2,
+"height": 5.2,
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+],
+"name": "OLED screw pilot 3"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+198.113,
+-6.163,
+-0.05
+],
+"diameter": 5.0,
+"height": 2.36,
+"operation": "join",
+"targets": [
+"Lichtplaat"
+],
+"name": "OLED boss 4"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+198.113,
+-6.163,
+-0.6
+],
+"diameter": 2.2,
+"height": 5.2,
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+],
+"name": "OLED screw pilot 4"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+198.113,
+-44.163,
+-0.05
+],
+"diameter": 5.0,
+"height": 2.36,
+"operation": "join",
+"targets": [
+"Lichtplaat"
+],
+"name": "OLED boss 5"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+198.113,
+-44.163,
+-0.6
+],
+"diameter": 2.2,
+"height": 5.2,
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+],
+"name": "OLED screw pilot 5"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+281.313,
+-6.163,
+-0.05
+],
+"diameter": 5.0,
+"height": 2.36,
+"operation": "join",
+"targets": [
+"Lichtplaat"
+],
+"name": "OLED boss 6"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+281.313,
+-6.163,
+-0.6
+],
+"diameter": 2.2,
+"height": 5.2,
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+],
+"name": "OLED screw pilot 6"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+281.313,
+-44.163,
+-0.05
+],
+"diameter": 5.0,
+"height": 2.36,
+"operation": "join",
+"targets": [
+"Lichtplaat"
+],
+"name": "OLED boss 7"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+281.313,
+-44.163,
+-0.6
+],
+"diameter": 2.2,
+"height": 5.2,
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+],
+"name": "OLED screw pilot 7"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+289.113,
+-6.163,
+-0.05
+],
+"diameter": 5.0,
+"height": 2.36,
+"operation": "join",
+"targets": [
+"Lichtplaat"
+],
+"name": "OLED boss 8"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+289.113,
+-6.163,
+-0.6
+],
+"diameter": 2.2,
+"height": 5.2,
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+],
+"name": "OLED screw pilot 8"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+289.113,
+-44.163,
+-0.05
+],
+"diameter": 5.0,
+"height": 2.36,
+"operation": "join",
+"targets": [
+"Lichtplaat"
+],
+"name": "OLED boss 9"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+289.113,
+-44.163,
+-0.6
+],
+"diameter": 2.2,
+"height": 5.2,
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+],
+"name": "OLED screw pilot 9"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+372.313,
+-6.163,
+-0.05
+],
+"diameter": 5.0,
+"height": 2.36,
+"operation": "join",
+"targets": [
+"Lichtplaat"
+],
+"name": "OLED boss 10"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+372.313,
+-6.163,
+-0.6
+],
+"diameter": 2.2,
+"height": 5.2,
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+],
+"name": "OLED screw pilot 10"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+372.313,
+-44.163,
+-0.05
+],
+"diameter": 5.0,
+"height": 2.36,
+"operation": "join",
+"targets": [
+"Lichtplaat"
+],
+"name": "OLED boss 11"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+372.313,
+-44.163,
+-0.6
+],
+"diameter": 2.2,
+"height": 5.2,
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+],
+"name": "OLED screw pilot 11"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+380.113,
+-6.163,
+-0.05
+],
+"diameter": 5.0,
+"height": 2.36,
+"operation": "join",
+"targets": [
+"Lichtplaat"
+],
+"name": "OLED boss 12"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+380.113,
+-6.163,
+-0.6
+],
+"diameter": 2.2,
+"height": 5.2,
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+],
+"name": "OLED screw pilot 12"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+380.113,
+-44.163,
+-0.05
+],
+"diameter": 5.0,
+"height": 2.36,
+"operation": "join",
+"targets": [
+"Lichtplaat"
+],
+"name": "OLED boss 13"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+380.113,
+-44.163,
+-0.6
+],
+"diameter": 2.2,
+"height": 5.2,
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+],
+"name": "OLED screw pilot 13"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+463.313,
+-6.163,
+-0.05
+],
+"diameter": 5.0,
+"height": 2.36,
+"operation": "join",
+"targets": [
+"Lichtplaat"
+],
+"name": "OLED boss 14"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+463.313,
+-6.163,
+-0.6
+],
+"diameter": 2.2,
+"height": 5.2,
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+],
+"name": "OLED screw pilot 14"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+463.313,
+-44.163,
+-0.05
+],
+"diameter": 5.0,
+"height": 2.36,
+"operation": "join",
+"targets": [
+"Lichtplaat"
+],
+"name": "OLED boss 15"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+463.313,
+-44.163,
+-0.6
+],
+"diameter": 2.2,
+"height": 5.2,
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+],
+"name": "OLED screw pilot 15"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+120.138,
+-54.385,
+-1.0
+],
+"diameter": 8.0,
+"height": 6.9,
+"name": "Encoder hole 0",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+139.188,
+-54.385,
+-1.0
+],
+"diameter": 8.0,
+"height": 6.9,
+"name": "Encoder hole 1",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+158.238,
+-54.385,
+-1.0
+],
+"diameter": 8.0,
+"height": 6.9,
+"name": "Encoder hole 2",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+177.288,
+-54.385,
+-1.0
+],
+"diameter": 8.0,
+"height": 6.9,
+"name": "Encoder hole 3",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+211.138,
+-54.385,
+-1.0
+],
+"diameter": 8.0,
+"height": 6.9,
+"name": "Encoder hole 4",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+230.188,
+-54.385,
+-1.0
+],
+"diameter": 8.0,
+"height": 6.9,
+"name": "Encoder hole 5",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+249.238,
+-54.385,
+-1.0
+],
+"diameter": 8.0,
+"height": 6.9,
+"name": "Encoder hole 6",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+268.288,
+-54.385,
+-1.0
+],
+"diameter": 8.0,
+"height": 6.9,
+"name": "Encoder hole 7",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+302.138,
+-54.385,
+-1.0
+],
+"diameter": 8.0,
+"height": 6.9,
+"name": "Encoder hole 8",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+321.188,
+-54.385,
+-1.0
+],
+"diameter": 8.0,
+"height": 6.9,
+"name": "Encoder hole 9",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+340.238,
+-54.385,
+-1.0
+],
+"diameter": 8.0,
+"height": 6.9,
+"name": "Encoder hole 10",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+359.288,
+-54.385,
+-1.0
+],
+"diameter": 8.0,
+"height": 6.9,
+"name": "Encoder hole 11",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+393.138,
+-54.385,
+-1.0
+],
+"diameter": 8.0,
+"height": 6.9,
+"name": "Encoder hole 12",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+412.188,
+-54.385,
+-1.0
+],
+"diameter": 8.0,
+"height": 6.9,
+"name": "Encoder hole 13",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+431.238,
+-54.385,
+-1.0
+],
+"diameter": 8.0,
+"height": 6.9,
+"name": "Encoder hole 14",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+450.288,
+-54.385,
+-1.0
+],
+"diameter": 8.0,
+"height": 6.9,
+"name": "Encoder hole 15",
+"operation": "cut",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "sketch.create",
+"params": {
+"plane": "YZ",
+"offset": "103.3",
+"name": "Rear step profile"
+}
+},
+{
+"command": "sketch.line",
+"params": {
+"points": [
+[
+0.0,
+0.0
+],
+[
+0.0,
+1.85
+],
+[
+0.739,
+1.85
+],
+[
+1.789,
+0.8
+],
+[
+1.789,
+0.0
+]
+],
+"closed": true
+}
+},
+{
+"command": "sketch.finish",
+"params": {}
+},
+{
+"command": "solid.extrude",
+"params": {
+"sketch": "Rear step profile",
+"distance": 370.414,
+"operation": "join",
+"targets": [
+"Lichtplaat"
+],
+"name": "Rear step (flat bottom)"
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+467.5,
+-62.185,
+0.0
+],
+"length": 6.714,
+"width": 62.185,
+"height": 4.9,
+"name": "Right web",
+"operation": "join",
+"targets": [
+"Lichtplaat"
+]
+}
+},
+{
+"command": "solid.split_body",
+"params": {
+"body": "Lichtplaat",
+"plane": {
+"origin": [
+194.85,
+0,
+0
+],
+"normal": [
+1,
+0,
+0
+]
+},
+"body_names": [
+"Lichtplaat links"
+],
+"name": "Split 1"
+}
+},
+{
+"command": "solid.split_body",
+"params": {
+"body": "Lichtplaat",
+"plane": {
+"origin": [
+376.85,
+0,
+0
+],
+"normal": [
+1,
+0,
+0
+]
+},
+"body_names": [
+"Lichtplaat midden"
+],
+"name": "Split 2"
+}
+},
+{
+"command": "body.rename",
+"params": {
+"bodies": [
+"Lichtplaat"
+],
+"name": "Lichtplaat rechts"
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+194.75,
+-200.0,
+-3.0
+],
+"length": 0.1,
+"width": 260.0,
+"height": 10.0,
+"operation": "cut",
+"targets": [
+"Lichtplaat links"
+],
+"name": "Lichtplaat links gap"
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+376.75,
+-200.0,
+-3.0
+],
+"length": 0.1,
+"width": 260.0,
+"height": 10.0,
+"operation": "cut",
+"targets": [
+"Lichtplaat midden"
+],
+"name": "Lichtplaat midden gap"
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+194.85,
+-200.0,
+-3.0
+],
+"length": 0.1,
+"width": 260.0,
+"height": 10.0,
+"operation": "cut",
+"targets": [
+"Lichtplaat midden"
+],
+"name": "Midden gap links"
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+376.85,
+-200.0,
+-3.0
+],
+"length": 0.1,
+"width": 260.0,
+"height": 10.0,
+"operation": "cut",
+"targets": [
+"Lichtplaat rechts"
+],
+"name": "Rechts gap links"
+}
+},
+{
+"command": "sketch.create",
+"params": {
+"plane": "XY",
+"offset": "0",
+"name": "Dovetail 0 0 pocket sketch"
+}
+},
+{
+"command": "sketch.line",
+"params": {
+"points": [
+[
+194.25,
+-52.235
+],
+[
+199.5,
+-50.735
+],
+[
+199.5,
+-58.035
+],
+[
+194.25,
+-56.535
+]
+],
+"closed": true
+}
+},
+{
+"command": "sketch.finish",
+"params": {}
+},
+{
+"command": "solid.extrude",
+"params": {
+"sketch": "Dovetail 0 0 pocket sketch",
+"distance": 4.9,
+"operation": "cut",
+"targets": [
+"Lichtplaat midden"
+],
+"name": "Dovetail 0 0 pocket"
+}
+},
+{
+"command": "sketch.create",
+"params": {
+"plane": "XY",
+"offset": "0",
+"name": "Dovetail 0 0 tab sketch"
+}
+},
+{
+"command": "sketch.line",
+"params": {
+"points": [
+[
+194.25,
+-52.385
+],
+[
+199.35,
+-50.885
+],
+[
+199.35,
+-57.885
+],
+[
+194.25,
+-56.385
+]
+],
+"closed": true
+}
+},
+{
+"command": "sketch.finish",
+"params": {}
+},
+{
+"command": "solid.extrude",
+"params": {
+"sketch": "Dovetail 0 0 tab sketch",
+"distance": 4.9,
+"operation": "join",
+"targets": [
+"Lichtplaat links"
+],
+"name": "Dovetail 0 0 tab"
+}
+},
+{
+"command": "sketch.create",
+"params": {
+"plane": "XY",
+"offset": "0",
+"name": "Dovetail 0 1 pocket sketch"
+}
+},
+{
+"command": "sketch.line",
+"params": {
+"points": [
+[
+194.25,
+-68.35
+],
+[
+199.5,
+-66.85
+],
+[
+199.5,
+-74.15
+],
+[
+194.25,
+-72.65
+]
+],
+"closed": true
+}
+},
+{
+"command": "sketch.finish",
+"params": {}
+},
+{
+"command": "solid.extrude",
+"params": {
+"sketch": "Dovetail 0 1 pocket sketch",
+"distance": 4.9,
+"operation": "cut",
+"targets": [
+"Lichtplaat midden"
+],
+"name": "Dovetail 0 1 pocket"
+}
+},
+{
+"command": "sketch.create",
+"params": {
+"plane": "XY",
+"offset": "0",
+"name": "Dovetail 0 1 tab sketch"
+}
+},
+{
+"command": "sketch.line",
+"params": {
+"points": [
+[
+194.25,
+-68.5
+],
+[
+199.35,
+-67.0
+],
+[
+199.35,
+-74.0
+],
+[
+194.25,
+-72.5
+]
+],
+"closed": true
+}
+},
+{
+"command": "sketch.finish",
+"params": {}
+},
+{
+"command": "solid.extrude",
+"params": {
+"sketch": "Dovetail 0 1 tab sketch",
+"distance": 4.9,
+"operation": "join",
+"targets": [
+"Lichtplaat links"
+],
+"name": "Dovetail 0 1 tab"
+}
+},
+{
+"command": "sketch.create",
+"params": {
+"plane": "XY",
+"offset": "0",
+"name": "Dovetail 0 2 pocket sketch"
+}
+},
+{
+"command": "sketch.line",
+"params": {
+"points": [
+[
+194.25,
+-93.35
+],
+[
+199.5,
+-91.85
+],
+[
+199.5,
+-99.15
+],
+[
+194.25,
+-97.65
+]
+],
+"closed": true
+}
+},
+{
+"command": "sketch.finish",
+"params": {}
+},
+{
+"command": "solid.extrude",
+"params": {
+"sketch": "Dovetail 0 2 pocket sketch",
+"distance": 4.9,
+"operation": "cut",
+"targets": [
+"Lichtplaat midden"
+],
+"name": "Dovetail 0 2 pocket"
+}
+},
+{
+"command": "sketch.create",
+"params": {
+"plane": "XY",
+"offset": "0",
+"name": "Dovetail 0 2 tab sketch"
+}
+},
+{
+"command": "sketch.line",
+"params": {
+"points": [
+[
+194.25,
+-93.5
+],
+[
+199.35,
+-92.0
+],
+[
+199.35,
+-99.0
+],
+[
+194.25,
+-97.5
+]
+],
+"closed": true
+}
+},
+{
+"command": "sketch.finish",
+"params": {}
+},
+{
+"command": "solid.extrude",
+"params": {
+"sketch": "Dovetail 0 2 tab sketch",
+"distance": 4.9,
+"operation": "join",
+"targets": [
+"Lichtplaat links"
+],
+"name": "Dovetail 0 2 tab"
+}
+},
+{
+"command": "sketch.create",
+"params": {
+"plane": "XY",
+"offset": "0",
+"name": "Dovetail 1 0 pocket sketch"
+}
+},
+{
+"command": "sketch.line",
+"params": {
+"points": [
+[
+376.25,
+-52.235
+],
+[
+381.5,
+-50.735
+],
+[
+381.5,
+-58.035
+],
+[
+376.25,
+-56.535
+]
+],
+"closed": true
+}
+},
+{
+"command": "sketch.finish",
+"params": {}
+},
+{
+"command": "solid.extrude",
+"params": {
+"sketch": "Dovetail 1 0 pocket sketch",
+"distance": 4.9,
+"operation": "cut",
+"targets": [
+"Lichtplaat rechts"
+],
+"name": "Dovetail 1 0 pocket"
+}
+},
+{
+"command": "sketch.create",
+"params": {
+"plane": "XY",
+"offset": "0",
+"name": "Dovetail 1 0 tab sketch"
+}
+},
+{
+"command": "sketch.line",
+"params": {
+"points": [
+[
+376.25,
+-52.385
+],
+[
+381.35,
+-50.885
+],
+[
+381.35,
+-57.885
+],
+[
+376.25,
+-56.385
+]
+],
+"closed": true
+}
+},
+{
+"command": "sketch.finish",
+"params": {}
+},
+{
+"command": "solid.extrude",
+"params": {
+"sketch": "Dovetail 1 0 tab sketch",
+"distance": 4.9,
+"operation": "join",
+"targets": [
+"Lichtplaat midden"
+],
+"name": "Dovetail 1 0 tab"
+}
+},
+{
+"command": "sketch.create",
+"params": {
+"plane": "XY",
+"offset": "0",
+"name": "Dovetail 1 1 pocket sketch"
+}
+},
+{
+"command": "sketch.line",
+"params": {
+"points": [
+[
+376.25,
+-68.35
+],
+[
+381.5,
+-66.85
+],
+[
+381.5,
+-74.15
+],
+[
+376.25,
+-72.65
+]
+],
+"closed": true
+}
+},
+{
+"command": "sketch.finish",
+"params": {}
+},
+{
+"command": "solid.extrude",
+"params": {
+"sketch": "Dovetail 1 1 pocket sketch",
+"distance": 4.9,
+"operation": "cut",
+"targets": [
+"Lichtplaat rechts"
+],
+"name": "Dovetail 1 1 pocket"
+}
+},
+{
+"command": "sketch.create",
+"params": {
+"plane": "XY",
+"offset": "0",
+"name": "Dovetail 1 1 tab sketch"
+}
+},
+{
+"command": "sketch.line",
+"params": {
+"points": [
+[
+376.25,
+-68.5
+],
+[
+381.35,
+-67.0
+],
+[
+381.35,
+-74.0
+],
+[
+376.25,
+-72.5
+]
+],
+"closed": true
+}
+},
+{
+"command": "sketch.finish",
+"params": {}
+},
+{
+"command": "solid.extrude",
+"params": {
+"sketch": "Dovetail 1 1 tab sketch",
+"distance": 4.9,
+"operation": "join",
+"targets": [
+"Lichtplaat midden"
+],
+"name": "Dovetail 1 1 tab"
+}
+},
+{
+"command": "sketch.create",
+"params": {
+"plane": "XY",
+"offset": "0",
+"name": "Dovetail 1 2 pocket sketch"
+}
+},
+{
+"command": "sketch.line",
+"params": {
+"points": [
+[
+376.25,
+-93.35
+],
+[
+381.5,
+-91.85
+],
+[
+381.5,
+-99.15
+],
+[
+376.25,
+-97.65
+]
+],
+"closed": true
+}
+},
+{
+"command": "sketch.finish",
+"params": {}
+},
+{
+"command": "solid.extrude",
+"params": {
+"sketch": "Dovetail 1 2 pocket sketch",
+"distance": 4.9,
+"operation": "cut",
+"targets": [
+"Lichtplaat rechts"
+],
+"name": "Dovetail 1 2 pocket"
+}
+},
+{
+"command": "sketch.create",
+"params": {
+"plane": "XY",
+"offset": "0",
+"name": "Dovetail 1 2 tab sketch"
+}
+},
+{
+"command": "sketch.line",
+"params": {
+"points": [
+[
+376.25,
+-93.5
+],
+[
+381.35,
+-92.0
+],
+[
+381.35,
+-99.0
+],
+[
+376.25,
+-97.5
+]
+],
+"closed": true
+}
+},
+{
+"command": "sketch.finish",
+"params": {}
+},
+{
+"command": "solid.extrude",
+"params": {
+"sketch": "Dovetail 1 2 tab sketch",
+"distance": 4.9,
+"operation": "join",
+"targets": [
+"Lichtplaat midden"
+],
+"name": "Dovetail 1 2 tab"
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+194.85,
+-145.411,
+-1.0
+],
+"length": 1.55,
+"width": 21.411,
+"height": 6.9,
+"name": "Split jog 0",
+"operation": "new",
+"body_name": "Split jog 0"
+}
+},
+{
+"command": "solid.combine",
+"params": {
+"target": "Split jog 0",
+"tools": [
+"Lichtplaat midden"
+],
+"operation": "intersect",
+"keep_tools": true,
+"name": "Split jog 0 piece"
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+194.75,
+-145.411,
+-1.0
+],
+"length": 1.85,
+"width": 21.611,
+"height": 6.9,
+"name": "Split jog 0 cut",
+"operation": "cut",
+"targets": [
+"Lichtplaat midden"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+194.65,
+-144.411,
+0.0
+],
+"length": 0.4,
+"width": 20.411,
+"height": 4.9,
+"name": "Split jog 0 bridge",
+"operation": "join",
+"targets": [
+"Lichtplaat links"
+]
+}
+},
+{
+"command": "solid.combine",
+"params": {
+"target": "Lichtplaat links",
+"tools": [
+"Split jog 0"
+],
+"operation": "union",
+"name": "Split jog 0 join"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+194.2,
+-136.787,
+-1.0
+],
+"diameter": 2.2,
+"height": 5.4,
+"operation": "cut",
+"targets": [
+"Lichtplaat links"
+],
+"name": "Split jog 0 pilot"
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+376.85,
+-145.411,
+-1.0
+],
+"length": 1.55,
+"width": 21.411,
+"height": 6.9,
+"name": "Split jog 1",
+"operation": "new",
+"body_name": "Split jog 1"
+}
+},
+{
+"command": "solid.combine",
+"params": {
+"target": "Split jog 1",
+"tools": [
+"Lichtplaat rechts"
+],
+"operation": "intersect",
+"keep_tools": true,
+"name": "Split jog 1 piece"
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+376.75,
+-145.411,
+-1.0
+],
+"length": 1.85,
+"width": 21.611,
+"height": 6.9,
+"name": "Split jog 1 cut",
+"operation": "cut",
+"targets": [
+"Lichtplaat rechts"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+376.65,
+-144.411,
+0.0
+],
+"length": 0.4,
+"width": 20.411,
+"height": 4.9,
+"name": "Split jog 1 bridge",
+"operation": "join",
+"targets": [
+"Lichtplaat midden"
+]
+}
+},
+{
+"command": "solid.combine",
+"params": {
+"target": "Lichtplaat midden",
+"tools": [
+"Split jog 1"
+],
+"operation": "union",
+"name": "Split jog 1 join"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+376.2,
+-136.787,
+-1.0
+],
+"diameter": 2.2,
+"height": 5.4,
+"operation": "cut",
+"targets": [
+"Lichtplaat midden"
+],
+"name": "Split jog 1 pilot"
+}
+},
+{
+"command": "appearance.assign",
+"params": {
+"bodies": [
+"Lichtplaat links",
+"Lichtplaat midden",
+"Lichtplaat rechts"
+],
+"color": "#1d1f22"
+}
+}
+]
+}

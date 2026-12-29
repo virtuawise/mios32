@@ -7,8 +7,12 @@
 #   raised 0.4 mm on the front (= the last 2 layers, white), completely flat back: no bosses (the separately printed
 #   light-blocking plate behind the panel takes their place; a flat back is needed to print face up without support).
 import json, os, sys
-PLA = len(sys.argv) > 1 and sys.argv[1] == "pla"
-SUF = "_pla" if PLA else ""
+PLA = len(sys.argv) > 1 and sys.argv[1] in ("pla", "pla_inleg")
+# (2026-12-27) PLA with bosses: printed FACE DOWN (bosses up), legends INLAID 0.4 mm = the first 2 layers white, flush with the
+# front; same font / sizes / logo place as the PLA variant; no sheen motif (that needs the face up)
+INLEG = len(sys.argv) > 1 and sys.argv[1] == "pla_inleg"
+FACEUP = PLA and not INLEG
+SUF = "_pla_inleg" if INLEG else ("_pla" if PLA else "")
 D = os.path.dirname(os.path.abspath(__file__))
 MM = 62 / 19.05
 PW, PH, EXT = 1545 / MM, 470 / MM, 2.0
@@ -40,7 +44,7 @@ T = 1.5                     # same as the 1.5 mm aluminium hood: keys, encoders 
 BOSS_H = 5.0                # same gap as the 5 mm standoffs / PEM bushes (panel underside -> switch plate)
 BOSS_D, PILOT_D = 4.3, 2.2  # fits the 4.6 mm holes of the light frame (print/front_frame_*); M2.5 taps its own thread
 PILOT_DEPTH = BOSS_H + 0.4  # from the boss foot: 0.4 mm into the panel, 1.1 mm skin stays in front (0.7 behind the legends)
-INLAY = 0.6                 # white legends: 0.6 mm (thinner white PETG shows the black through); 5 layers of 0.12 or 3 of 0.2
+INLAY = 0.4 if INLEG else 0.6   # white legends (PLA inlay: 0.4 = 2 layers): 0.6 mm (thinner white PETG shows the black through); 5 layers of 0.12 or 3 of 0.2
 FONT = "DIN Alternate Bold"
 TXT_SCALE, TXT_LS = 1.0, 0.12
 if PLA:                     # 2026-12-23: DIN strokes are 0.39 mm at 2.6 mm (< 1 nozzle line): condensed bold, all text x1.15
@@ -112,7 +116,7 @@ c("solid.extrude", sketch="Uitsparingen", through_all=True, direction="symmetric
   targets=["Paneel_L", "Paneel_M", "Paneel_R"], name="Uitsparingen_snijden")
 
 # ---- bosses on the back + pilot holes ----
-for n, a, b in ([] if PLA else PIECES):
+for n, a, b in ([] if FACEUP else PIECES):
     pts = [p for p in BOSSES if piece_of(p[0]) == n]
     c("sketch.create", plane="XY", name="Busjes_" + n)
     for x, y in pts:
@@ -136,9 +140,9 @@ for n, a, b in ([] if PLA else PIECES):
 # (0.3 was tried first: floor 1.2 -> 2 layers below -> same direction, no effect; checked in the G-code 2026-12-23.)
 MOTIF_DEPTH = 0.1
 MOT_F = os.path.join(D, "octo_motief.json")
-if PLA and not os.path.exists(MOT_F):
+if FACEUP and not os.path.exists(MOT_F):
     print("no octo_motief.json yet: panel without motif (make it with octo_motief.py <preset>)")
-if PLA and os.path.exists(MOT_F):
+if FACEUP and os.path.exists(MOT_F):
     MOT = json.load(open(MOT_F))["loops"]
     c("sketch.create", plane="XY", offset="T", name="Octopus_schets")
     for lp in MOT:
@@ -181,7 +185,7 @@ for n, a, b in PIECES:
     for pts in POLY[n]:
         c("sketch.line", points=[W(*p) for p in pts], closed=True)
     c("sketch.finish")
-    if PLA:                                          # raised on the front: printed last, one colour change
+    if FACEUP:                                       # raised on the front: printed last, one colour change
         c("solid.extrude", sketch="Tekst_" + n + "_schets", distance=RAISE, direction="positive", operation="new",
           body_name="Tekst_" + n, name="Tekst_" + n + "_opdruk")
         continue
@@ -199,7 +203,7 @@ OUT = os.path.join(D, "out" + SUF)
 os.makedirs(OUT, exist_ok=True)
 e = []
 allb = [p + n for n, _, _ in PIECES for p in ("Paneel_", "Tekst_")]
-if not PLA: e.append({"command": "solid.move", "params": {"bodies": allb, "origin": [0, 0, 0], "axis": [1, 0, 0], "angle": "180 deg",
+if not FACEUP: e.append({"command": "solid.move", "params": {"bodies": allb, "origin": [0, 0, 0], "axis": [1, 0, 0], "angle": "180 deg",
                                               "translate": [0, 0, T], "name": "Printstand"}})
 for n, a, b in PIECES:
     e.append({"command": "file.save_mesh", "params": {"path": os.path.join(OUT, "paneel3d_%s.3mf" % n), "format": "3mf",

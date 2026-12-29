@@ -1,0 +1,44 @@
+{
+ "plates": [
+  {
+   "plate_name": "Test achterwand met motief: boven + onder (staand zoals de romp)",
+   "need_arrange": false,
+   "objects": [
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print2/test_motief/test_achterwand.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "object_name": "Achterwand boven (krul + zuignappen)",
+     "pos_x": [
+      179.102
+     ],
+     "pos_y": [
+      -22.741
+     ],
+     "pos_z": [
+      -50.0
+     ]
+    },
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print2/test_motief/test_achterwand_arcering.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "object_name": "Achterwand onder (arcering + zuignappen)",
+     "pos_x": [
+      200.0
+     ],
+     "pos_y": [
+      -22.741
+     ],
+     "pos_z": [
+      -158.0
+     ]
+    }
+   ]
+  }
+ ]
+}

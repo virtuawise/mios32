@@ -1,0 +1,334 @@
+{
+ "commands": [
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "138.204",
+    "name": "CV tekst L schets"
+   }
+  },
+  {
+   "command": "sketch.text",
+   "params": {
+    "text": "CV 1",
+    "at": [
+     122.138,
+     134.74
+    ],
+    "align": "center",
+    "vertical_align": "middle",
+    "height": 2.5,
+    "font": "Avenir Next Condensed Bold",
+    "letter_spacing": 0.1
+   }
+  },
+  {
+   "command": "sketch.text",
+   "params": {
+    "text": "GATE 1",
+    "at": [
+     141.188,
+     134.74
+    ],
+    "align": "center",
+    "vertical_align": "middle",
+    "height": 2.5,
+    "font": "Avenir Next Condensed Bold",
+    "letter_spacing": 0.1
+   }
+  },
+  {
+   "command": "sketch.text",
+   "params": {
+    "text": "CV 2",
+    "at": [
+     160.238,
+     134.74
+    ],
+    "align": "center",
+    "vertical_align": "middle",
+    "height": 2.5,
+    "font": "Avenir Next Condensed Bold",
+    "letter_spacing": 0.1
+   }
+  },
+  {
+   "command": "sketch.text",
+   "params": {
+    "text": "GATE 2",
+    "at": [
+     179.288,
+     134.74
+    ],
+    "align": "center",
+    "vertical_align": "middle",
+    "height": 2.5,
+    "font": "Avenir Next Condensed Bold",
+    "letter_spacing": 0.1
+   }
+  },
+  {
+   "command": "sketch.text",
+   "params": {
+    "text": "CV 3",
+    "at": [
+     213.138,
+     134.74
+    ],
+    "align": "center",
+    "vertical_align": "middle",
+    "height": 2.5,
+    "font": "Avenir Next Condensed Bold",
+    "letter_spacing": 0.1
+   }
+  },
+  {
+   "command": "sketch.text",
+   "params": {
+    "text": "GATE 3",
+    "at": [
+     232.188,
+     134.74
+    ],
+    "align": "center",
+    "vertical_align": "middle",
+    "height": 2.5,
+    "font": "Avenir Next Condensed Bold",
+    "letter_spacing": 0.1
+   }
+  },
+  {
+   "command": "sketch.text",
+   "params": {
+    "text": "CV 4",
+    "at": [
+     251.238,
+     134.74
+    ],
+    "align": "center",
+    "vertical_align": "middle",
+    "height": 2.5,
+    "font": "Avenir Next Condensed Bold",
+    "letter_spacing": 0.1
+   }
+  },
+  {
+   "command": "sketch.text",
+   "params": {
+    "text": "GATE 4",
+    "at": [
+     270.288,
+     134.74
+    ],
+    "align": "center",
+    "vertical_align": "middle",
+    "height": 2.5,
+    "font": "Avenir Next Condensed Bold",
+    "letter_spacing": 0.1
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "CV tekst L schets",
+    "distance": 0.4,
+    "direction": "negative",
+    "operation": "cut",
+    "targets": [
+     "CV strip L"
+    ],
+    "name": "CV tekst L uitsparing"
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "CV tekst L schets",
+    "distance": 0.4,
+    "direction": "negative",
+    "operation": "new",
+    "body_name": "CV tekst L",
+    "name": "CV tekst L inleg"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "CV tekst L"
+    ],
+    "color": "#f4f4f4"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "138.204",
+    "name": "CV tekst R schets"
+   }
+  },
+  {
+   "command": "sketch.text",
+   "params": {
+    "text": "CV 5",
+    "at": [
+     304.138,
+     134.74
+    ],
+    "align": "center",
+    "vertical_align": "middle",
+    "height": 2.5,
+    "font": "Avenir Next Condensed Bold",
+    "letter_spacing": 0.1
+   }
+  },
+  {
+   "command": "sketch.text",
+   "params": {
+    "text": "GATE 5",
+    "at": [
+     323.188,
+     134.74
+    ],
+    "align": "center",
+    "vertical_align": "middle",
+    "height": 2.5,
+    "font": "Avenir Next Condensed Bold",
+    "letter_spacing": 0.1
+   }
+  },
+  {
+   "command": "sketch.text",
+   "params": {
+    "text": "CV 6",
+    "at": [
+     342.238,
+     134.74
+    ],
+    "align": "center",
+    "vertical_align": "middle",
+    "height": 2.5,
+    "font": "Avenir Next Condensed Bold",
+    "letter_spacing": 0.1
+   }
+  },
+  {
+   "command": "sketch.text",
+   "params": {
+    "text": "GATE 6",
+    "at": [
+     361.288,
+     134.74
+    ],
+    "align": "center",
+    "vertical_align": "middle",
+    "height": 2.5,
+    "font": "Avenir Next Condensed Bold",
+    "letter_spacing": 0.1
+   }
+  },
+  {
+   "command": "sketch.text",
+   "params": {
+    "text": "CV 7",
+    "at": [
+     395.138,
+     134.74
+    ],
+    "align": "center",
+    "vertical_align": "middle",
+    "height": 2.5,
+    "font": "Avenir Next Condensed Bold",
+    "letter_spacing": 0.1
+   }
+  },
+  {
+   "command": "sketch.text",
+   "params": {
+    "text": "GATE 7",
+    "at": [
+     414.188,
+     134.74
+    ],
+    "align": "center",
+    "vertical_align": "middle",
+    "height": 2.5,
+    "font": "Avenir Next Condensed Bold",
+    "letter_spacing": 0.1
+   }
+  },
+  {
+   "command": "sketch.text",
+   "params": {
+    "text": "CV 8",
+    "at": [
+     433.238,
+     134.74
+    ],
+    "align": "center",
+    "vertical_align": "middle",
+    "height": 2.5,
+    "font": "Avenir Next Condensed Bold",
+    "letter_spacing": 0.1
+   }
+  },
+  {
+   "command": "sketch.text",
+   "params": {
+    "text": "GATE 8",
+    "at": [
+     452.288,
+     134.74
+    ],
+    "align": "center",
+    "vertical_align": "middle",
+    "height": 2.5,
+    "font": "Avenir Next Condensed Bold",
+    "letter_spacing": 0.1
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "CV tekst R schets",
+    "distance": 0.4,
+    "direction": "negative",
+    "operation": "cut",
+    "targets": [
+     "CV strip R"
+    ],
+    "name": "CV tekst R uitsparing"
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "CV tekst R schets",
+    "distance": 0.4,
+    "direction": "negative",
+    "operation": "new",
+    "body_name": "CV tekst R",
+    "name": "CV tekst R inleg"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "CV tekst R"
+    ],
+    "color": "#f4f4f4"
+   }
+  }
+ ]
+}

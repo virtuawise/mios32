@@ -1,0 +1,88 @@
+{
+ "commands": [
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "CV tekst L",
+    "tools": [
+     "CV tekst L (2)",
+     "CV tekst L (3)",
+     "CV tekst L (4)",
+     "CV tekst L (5)",
+     "CV tekst L (6)",
+     "CV tekst L (7)",
+     "CV tekst L (8)",
+     "CV tekst L (9)",
+     "CV tekst L (10)",
+     "CV tekst L (11)",
+     "CV tekst L (12)",
+     "CV tekst L (13)",
+     "CV tekst L (14)",
+     "CV tekst L (15)",
+     "CV tekst L (16)",
+     "CV tekst L (17)",
+     "CV tekst L (18)",
+     "CV tekst L (19)",
+     "CV tekst L (20)",
+     "CV tekst L (21)",
+     "CV tekst L (22)",
+     "CV tekst L (23)",
+     "CV tekst L (24)",
+     "CV tekst L (25)",
+     "CV tekst L (26)",
+     "CV tekst L (27)",
+     "CV tekst L (28)",
+     "CV tekst L (29)",
+     "CV tekst L (30)",
+     "CV tekst L (31)",
+     "CV tekst L (32)"
+    ],
+    "operation": "join",
+    "touching": "one_body",
+    "name": "CV tekst L samen"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "CV tekst R",
+    "tools": [
+     "CV tekst R (2)",
+     "CV tekst R (3)",
+     "CV tekst R (4)",
+     "CV tekst R (5)",
+     "CV tekst R (6)",
+     "CV tekst R (7)",
+     "CV tekst R (8)",
+     "CV tekst R (9)",
+     "CV tekst R (10)",
+     "CV tekst R (11)",
+     "CV tekst R (12)",
+     "CV tekst R (13)",
+     "CV tekst R (14)",
+     "CV tekst R (15)",
+     "CV tekst R (16)",
+     "CV tekst R (17)",
+     "CV tekst R (18)",
+     "CV tekst R (19)",
+     "CV tekst R (20)",
+     "CV tekst R (21)",
+     "CV tekst R (22)",
+     "CV tekst R (23)",
+     "CV tekst R (24)",
+     "CV tekst R (25)",
+     "CV tekst R (26)",
+     "CV tekst R (27)",
+     "CV tekst R (28)",
+     "CV tekst R (29)",
+     "CV tekst R (30)",
+     "CV tekst R (31)",
+     "CV tekst R (32)"
+    ],
+    "operation": "join",
+    "touching": "one_body",
+    "name": "CV tekst R samen"
+   }
+  }
+ ]
+}

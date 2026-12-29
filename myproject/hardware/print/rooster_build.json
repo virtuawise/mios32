@@ -1,0 +1,1187 @@
+{
+"commands": [
+{
+"command": "solid.box",
+"params": {
+"corner": [
+109.838,
+-81.584,
+0.0
+],
+"length": 77.75,
+"width": 20.189,
+"height": 2.0,
+"name": "Rooster 1 strip",
+"operation": "new",
+"body_name": "Rooster 1"
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+111.338,
+-80.084,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 4.0,
+"name": "Rooster 1 cel 1",
+"operation": "cut",
+"targets": [
+"Rooster 1"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+130.388,
+-80.084,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 4.0,
+"name": "Rooster 1 cel 2",
+"operation": "cut",
+"targets": [
+"Rooster 1"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+149.438,
+-80.084,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 4.0,
+"name": "Rooster 1 cel 3",
+"operation": "cut",
+"targets": [
+"Rooster 1"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+168.488,
+-80.084,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 4.0,
+"name": "Rooster 1 cel 4",
+"operation": "cut",
+"targets": [
+"Rooster 1"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+109.838,
+-105.55,
+0.0
+],
+"length": 77.75,
+"width": 20.6,
+"height": 2.0,
+"name": "Rooster 2 strip",
+"operation": "new",
+"body_name": "Rooster 2"
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+111.338,
+-104.05,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 4.0,
+"name": "Rooster 2 cel 1",
+"operation": "cut",
+"targets": [
+"Rooster 2"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+130.388,
+-104.05,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 4.0,
+"name": "Rooster 2 cel 2",
+"operation": "cut",
+"targets": [
+"Rooster 2"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+149.438,
+-104.05,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 4.0,
+"name": "Rooster 2 cel 3",
+"operation": "cut",
+"targets": [
+"Rooster 2"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+168.488,
+-104.05,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 4.0,
+"name": "Rooster 2 cel 4",
+"operation": "cut",
+"targets": [
+"Rooster 2"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+109.838,
+-129.516,
+0.0
+],
+"length": 77.75,
+"width": 20.6,
+"height": 2.0,
+"name": "Rooster 3 strip",
+"operation": "new",
+"body_name": "Rooster 3"
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+111.338,
+-128.016,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 4.0,
+"name": "Rooster 3 cel 1",
+"operation": "cut",
+"targets": [
+"Rooster 3"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+130.388,
+-128.016,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 4.0,
+"name": "Rooster 3 cel 2",
+"operation": "cut",
+"targets": [
+"Rooster 3"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+149.438,
+-128.016,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 4.0,
+"name": "Rooster 3 cel 3",
+"operation": "cut",
+"targets": [
+"Rooster 3"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+168.488,
+-128.016,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 4.0,
+"name": "Rooster 3 cel 4",
+"operation": "cut",
+"targets": [
+"Rooster 3"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+200.838,
+-81.584,
+0.0
+],
+"length": 77.75,
+"width": 20.189,
+"height": 2.0,
+"name": "Rooster 4 strip",
+"operation": "new",
+"body_name": "Rooster 4"
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+202.338,
+-80.084,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 4.0,
+"name": "Rooster 4 cel 1",
+"operation": "cut",
+"targets": [
+"Rooster 4"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+221.388,
+-80.084,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 4.0,
+"name": "Rooster 4 cel 2",
+"operation": "cut",
+"targets": [
+"Rooster 4"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+240.438,
+-80.084,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 4.0,
+"name": "Rooster 4 cel 3",
+"operation": "cut",
+"targets": [
+"Rooster 4"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+259.488,
+-80.084,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 4.0,
+"name": "Rooster 4 cel 4",
+"operation": "cut",
+"targets": [
+"Rooster 4"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+200.838,
+-105.55,
+0.0
+],
+"length": 77.75,
+"width": 20.6,
+"height": 2.0,
+"name": "Rooster 5 strip",
+"operation": "new",
+"body_name": "Rooster 5"
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+202.338,
+-104.05,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 4.0,
+"name": "Rooster 5 cel 1",
+"operation": "cut",
+"targets": [
+"Rooster 5"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+221.388,
+-104.05,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 4.0,
+"name": "Rooster 5 cel 2",
+"operation": "cut",
+"targets": [
+"Rooster 5"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+240.438,
+-104.05,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 4.0,
+"name": "Rooster 5 cel 3",
+"operation": "cut",
+"targets": [
+"Rooster 5"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+259.488,
+-104.05,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 4.0,
+"name": "Rooster 5 cel 4",
+"operation": "cut",
+"targets": [
+"Rooster 5"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+200.838,
+-129.516,
+0.0
+],
+"length": 77.75,
+"width": 20.6,
+"height": 2.0,
+"name": "Rooster 6 strip",
+"operation": "new",
+"body_name": "Rooster 6"
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+202.338,
+-128.016,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 4.0,
+"name": "Rooster 6 cel 1",
+"operation": "cut",
+"targets": [
+"Rooster 6"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+221.388,
+-128.016,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 4.0,
+"name": "Rooster 6 cel 2",
+"operation": "cut",
+"targets": [
+"Rooster 6"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+240.438,
+-128.016,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 4.0,
+"name": "Rooster 6 cel 3",
+"operation": "cut",
+"targets": [
+"Rooster 6"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+259.488,
+-128.016,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 4.0,
+"name": "Rooster 6 cel 4",
+"operation": "cut",
+"targets": [
+"Rooster 6"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+291.838,
+-81.584,
+0.0
+],
+"length": 77.75,
+"width": 20.189,
+"height": 2.0,
+"name": "Rooster 7 strip",
+"operation": "new",
+"body_name": "Rooster 7"
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+293.338,
+-80.084,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 4.0,
+"name": "Rooster 7 cel 1",
+"operation": "cut",
+"targets": [
+"Rooster 7"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+312.388,
+-80.084,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 4.0,
+"name": "Rooster 7 cel 2",
+"operation": "cut",
+"targets": [
+"Rooster 7"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+331.438,
+-80.084,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 4.0,
+"name": "Rooster 7 cel 3",
+"operation": "cut",
+"targets": [
+"Rooster 7"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+350.488,
+-80.084,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 4.0,
+"name": "Rooster 7 cel 4",
+"operation": "cut",
+"targets": [
+"Rooster 7"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+291.838,
+-105.55,
+0.0
+],
+"length": 77.75,
+"width": 20.6,
+"height": 2.0,
+"name": "Rooster 8 strip",
+"operation": "new",
+"body_name": "Rooster 8"
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+293.338,
+-104.05,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 4.0,
+"name": "Rooster 8 cel 1",
+"operation": "cut",
+"targets": [
+"Rooster 8"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+312.388,
+-104.05,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 4.0,
+"name": "Rooster 8 cel 2",
+"operation": "cut",
+"targets": [
+"Rooster 8"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+331.438,
+-104.05,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 4.0,
+"name": "Rooster 8 cel 3",
+"operation": "cut",
+"targets": [
+"Rooster 8"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+350.488,
+-104.05,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 4.0,
+"name": "Rooster 8 cel 4",
+"operation": "cut",
+"targets": [
+"Rooster 8"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+291.838,
+-129.516,
+0.0
+],
+"length": 77.75,
+"width": 20.6,
+"height": 2.0,
+"name": "Rooster 9 strip",
+"operation": "new",
+"body_name": "Rooster 9"
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+293.338,
+-128.016,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 4.0,
+"name": "Rooster 9 cel 1",
+"operation": "cut",
+"targets": [
+"Rooster 9"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+312.388,
+-128.016,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 4.0,
+"name": "Rooster 9 cel 2",
+"operation": "cut",
+"targets": [
+"Rooster 9"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+331.438,
+-128.016,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 4.0,
+"name": "Rooster 9 cel 3",
+"operation": "cut",
+"targets": [
+"Rooster 9"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+350.488,
+-128.016,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 4.0,
+"name": "Rooster 9 cel 4",
+"operation": "cut",
+"targets": [
+"Rooster 9"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+382.838,
+-81.584,
+0.0
+],
+"length": 77.75,
+"width": 20.189,
+"height": 2.0,
+"name": "Rooster 10 strip",
+"operation": "new",
+"body_name": "Rooster 10"
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+384.338,
+-80.084,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 4.0,
+"name": "Rooster 10 cel 1",
+"operation": "cut",
+"targets": [
+"Rooster 10"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+403.388,
+-80.084,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 4.0,
+"name": "Rooster 10 cel 2",
+"operation": "cut",
+"targets": [
+"Rooster 10"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+422.438,
+-80.084,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 4.0,
+"name": "Rooster 10 cel 3",
+"operation": "cut",
+"targets": [
+"Rooster 10"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+441.488,
+-80.084,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 4.0,
+"name": "Rooster 10 cel 4",
+"operation": "cut",
+"targets": [
+"Rooster 10"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+382.838,
+-105.55,
+0.0
+],
+"length": 77.75,
+"width": 20.6,
+"height": 2.0,
+"name": "Rooster 11 strip",
+"operation": "new",
+"body_name": "Rooster 11"
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+384.338,
+-104.05,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 4.0,
+"name": "Rooster 11 cel 1",
+"operation": "cut",
+"targets": [
+"Rooster 11"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+403.388,
+-104.05,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 4.0,
+"name": "Rooster 11 cel 2",
+"operation": "cut",
+"targets": [
+"Rooster 11"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+422.438,
+-104.05,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 4.0,
+"name": "Rooster 11 cel 3",
+"operation": "cut",
+"targets": [
+"Rooster 11"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+441.488,
+-104.05,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 4.0,
+"name": "Rooster 11 cel 4",
+"operation": "cut",
+"targets": [
+"Rooster 11"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+382.838,
+-129.516,
+0.0
+],
+"length": 77.75,
+"width": 20.6,
+"height": 2.0,
+"name": "Rooster 12 strip",
+"operation": "new",
+"body_name": "Rooster 12"
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+384.338,
+-128.016,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 4.0,
+"name": "Rooster 12 cel 1",
+"operation": "cut",
+"targets": [
+"Rooster 12"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+403.388,
+-128.016,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 4.0,
+"name": "Rooster 12 cel 2",
+"operation": "cut",
+"targets": [
+"Rooster 12"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+422.438,
+-128.016,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 4.0,
+"name": "Rooster 12 cel 3",
+"operation": "cut",
+"targets": [
+"Rooster 12"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+441.488,
+-128.016,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 4.0,
+"name": "Rooster 12 cel 4",
+"operation": "cut",
+"targets": [
+"Rooster 12"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+5.37,
+-129.516,
+0.0
+],
+"length": 96.8,
+"width": 20.6,
+"height": 2.0,
+"name": "Rooster 13 strip",
+"operation": "new",
+"body_name": "Rooster 13"
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+6.87,
+-128.016,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 4.0,
+"name": "Rooster 13 cel 1",
+"operation": "cut",
+"targets": [
+"Rooster 13"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+25.92,
+-128.016,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 4.0,
+"name": "Rooster 13 cel 2",
+"operation": "cut",
+"targets": [
+"Rooster 13"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+44.97,
+-128.016,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 4.0,
+"name": "Rooster 13 cel 3",
+"operation": "cut",
+"targets": [
+"Rooster 13"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+64.02,
+-128.016,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 4.0,
+"name": "Rooster 13 cel 4",
+"operation": "cut",
+"targets": [
+"Rooster 13"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+83.07,
+-128.016,
+-1.0
+],
+"length": 17.6,
+"width": 17.6,
+"height": 4.0,
+"name": "Rooster 13 cel 5",
+"operation": "cut",
+"targets": [
+"Rooster 13"
+]
+}
+},
+{
+"command": "appearance.assign",
+"params": {
+"bodies": [
+"Rooster 1",
+"Rooster 2",
+"Rooster 3",
+"Rooster 4",
+"Rooster 5",
+"Rooster 6",
+"Rooster 7",
+"Rooster 8",
+"Rooster 9",
+"Rooster 10",
+"Rooster 11",
+"Rooster 12",
+"Rooster 13"
+],
+"color": "#1d1f22"
+}
+}
+]
+}

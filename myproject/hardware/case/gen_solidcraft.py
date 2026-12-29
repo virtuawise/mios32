@@ -9,13 +9,26 @@ METAL = len(sys.argv) > 2 and sys.argv[2] == "metal"   # all-aluminium case vari
 # body in 2 halves (bed 256 mm; glued with bowtie keys, seam as invisible as possible), the cheeks are flat 15 mm plates
 # (printed now, wood later: only blind M4 insert holes on the inside, screwed from inside through the body's end walls);
 # front panel, CV plate and rear plate stay replaceable (printed now, aluminium later). Nothing screwed from outside.
-PRINT = len(sys.argv) > 2 and sys.argv[2] == "print"
+PRINT = len(sys.argv) > 2 and sys.argv[2] in ("print", "print2")
+# case v2 ("print2", 2026-12-27): what the built v1 taught - the top unit sagged at the rear (the hook slot had no floor, the
+# panel lay on a 1.8 mm ledge only) and the CV bar was 8 x 6 mm with the hook slot cut into it:
+#   - a SHELF under the hook slot over the full width (the switch plate hook and the light frame tongue rest on it), slot 0.1
+#     mm play instead of 0.3
+#   - the flat top behind the panel 6 mm deeper (REAR_FLAT 56) and the CV window 6 mm further back: a 14 mm wide, ~12 mm high
+#     LINTEL in front of the CV window (the shelf is its lower part), CV ribs 6 mm instead of 4
+#   - the hook slot filled over +-16 mm at the body seam (the light frame tongue has a notch there) and a SEAM LUG in the lintel
+PRINT2 = len(sys.argv) > 2 and sys.argv[2] == "print2"
+SUF = "_print2" if PRINT2 else ""                  # layout files of v2 next to those of v1
+XS_SEAM = None                                     # set below (round(W / 2, 3))
+SG = 0.2 if PRINT2 else 0.3                        # hook slot play above / below the 1.5 mm switch plate (and light frame tongue); v2 0.2: the whole top unit must slide in
+CV_Y0 = 16.0 if PRINT2 else 10.0                   # CV window front edge behind the panel's rear corner (PR)
 
 # ---- panel geometry (copied from panel/build_panel.py) ----
 EXT = 2.0
 MM = 62 / 19.05
 PW, PH = 1545 / MM, 470 / MM
 W, H = PW + 2 * EXT, PH + 2 * EXT                 # 478.71 x 148.41 outline
+XS_SEAM = round(W / 2, 3)
 CORNER = 12 / MM
 OXg = [360 + g * 91.0 * MM for g in range(4)]
 CX = [(OXg[d] + 31 + k * 62) / MM for d in range(4) for k in range(4)]
@@ -56,7 +69,7 @@ SHEET, TS, FEET = 2.0, 1.5, 4.0                   # metal variant: 2 mm tub (flo
 if METAL: CHEEK, FRONTW = SHEET, -0.5             # (= -GAP) hood's front lip at the panel's front edge
 UNDER_FRONT = 40.0 if PRINT else 27.0              # free depth under the front edge of the key PCBs (connectors + ribbons);
                                                    # printed case: 40, room to route the cables (user, 2026-12-23)
-REAR_FLAT = 50.0 if PRINT else 40.0                # flat top behind the panel (rear connectors, core; 40: CV strip with LED/switch row)
+REAR_FLAT = (56.0 if PRINT2 else 50.0) if PRINT else 40.0                # flat top behind the panel (rear connectors, core; 40: CV strip with LED/switch row)
 LIP = 4.0 if PRINT else 2.5                        # cheeks stand this far above the panel surface (printed case: 4, above the front cover's lip)
 BEV, RB, ROUND = 6.0, 8.0, 3.0                     # front bevel (45 deg), rear chamfer, rounding of the cheek edges
 SQUARE_PANEL = True
@@ -394,13 +407,13 @@ else:
         # gutter (2026-12-23, "net als de oude stand"): the front edges of panel + light frame + switch plate stand on the gutter
         # floor (the cover's inner face, local y -0.3), the switch plate's front margin lies on a 6 mm ledge over the full width,
         # the cover's lip (8 mm, 0.1 above the panel) holds the panel's front edge. Rail = the core behind the cover.
-        ZB, ZL, ZT, LIPL = Z_PLATE0 - 0.3, Z_FRONT1 + 0.1, Z_FRONT1 + 2.6, 8.0   # cover bottom plane, lip underside / top, lip length
+        ZB, ZL, ZT, LIPL = Z_PLATE0 - 0.3, Z_FRONT1 + (0.25 if PRINT2 else 0.1), Z_FRONT1 + 2.6, 8.0   # v2: panel slot 1.85 (1.7 too tight for the printed panel, 1.9 fitted; user: between 1.8 and 1.9)   # cover bottom plane, lip underside / top, lip length
         Yrb = PF[0] - GAP                          # back face of the rail
         yl = lambda Y, z: (Y + z * _s) / _c        # local y where the plane local z crosses world Y
         led0 = T(6.0, Z_PLATE0 - 3.0)
         rail = [[Y_FRONT + CT + CG, 0.0], [Y_FRONT + CT + CG, T(yl(Y_FRONT + CT + CG, ZB - CG), ZB - CG)[1]], list(T(-0.3 + CG, ZB - CG)),
                 list(T(-0.3 + CG, Z_PLATE0)),
-                list(T(6.0, Z_PLATE0)), list(led0), [led0[0], 0.0]]   # (2026-12-24) solid down to the floor under the ledge: no 45 deg ceiling
+                list(T(6.0, Z_PLATE0)), list(led0), [Yrb, led0[1] - (led0[0] - Yrb)], [Yrb, 0.0]]
         cover = [[Y_FRONT, 0.0], list(T(yl(Y_FRONT, ZT), ZT)), list(T(LIPL, ZT)), list(T(LIPL, ZL)), list(T(-0.3, ZL)), list(T(-0.3, ZB)),
                  [Y_FRONT + CT, T(yl(Y_FRONT + CT, ZB), ZB)[1]], [Y_FRONT + CT, 0.0]]
         s("sketch.create", plane="YZ", offset=str(round(-GAP, 3)), name="Front cover profile")
@@ -422,8 +435,8 @@ else:
         LIPR = 6.0                                 # 6 mm over the panel (the logo top right starts 8.5 mm below the edge)
         zr_top = T(H, ZT)[1]
         # (2026-12-23, user's choice 2: no hard step to the CV plate, a 45 deg slope down to the rear block top instead)
-        rim = [T(H - LIPR, ZL), T(H - LIPR, ZT), T(H, ZT), (PR[0] + 10.0 - 1.0, ZTOP),
-               (PR[0] + 10.0 - 1.0, ZTOP - 2.0), (T(H, Z_FRONT0)[0] + 0.5, ZTOP - 2.0), T(H + 0.25, Z_FRONT0), T(H + 0.25, ZL)]   # 0.25 behind the panel   # PR+10 = CV strip start, PR+0.8 = rear block face
+        rim = [T(H - LIPR, ZL), T(H - LIPR, ZT), T(H, ZT), (PR[0] + CV_Y0 - 1.0, ZTOP),
+               (PR[0] + CV_Y0 - 1.0, ZTOP - 2.0), (T(H, Z_FRONT0)[0] + 0.5, ZTOP - 2.0), T(H + 0.25, Z_FRONT0), T(H + 0.25, ZL)]   # 0.25 behind the panel   # PR+10 = CV strip start, PR+0.8 = rear block face
         s("sketch.create", plane="YZ", offset=str(round(-GAP, 3)), name="Rear rim profile")
         s("sketch.line", points=[[round(a, 3), round(b_, 3)] for a, b_ in rim], closed=True)
         fin()
@@ -435,12 +448,58 @@ else:
                                                                       [Y_BACK - BACKW, FLOOR], [Y_BACK - BACKW, ZTOP - 6.0], [YRi, ZTOP - 6.0]]], closed=True)
     fin()
     s("solid.extrude", sketch="Rear block profile", distance=W + 2 * GAP, operation="new", body_name="Rear block", name="Rear block")
-    if PRINT:                                      # service: the switch plate's rear edge hooks into a slot under the rear block
-        hk = [T(H - 4.0, Z_PLATE0 - 0.3), T(H + 4.0, Z_PLATE0 - 0.3), T(H + 4.0, Z_PLATE1 + 0.3), T(H - 4.0, Z_PLATE1 + 0.3)]
+    if PRINT2:
+        # v2: SHELF under the hook slot (local z 0.4 .. slot floor, from local y 144.0: 0.75 behind the key PCBs' top edge) and
+        # the LINTEL behind it down to ZTOP - 12, back to the CV window front edge (TOP_Y0 = PR + CV_Y0); one profile, part
+        # of the rear block. Under it the jack board still slides in (its jacks pass under the lintel, then it goes up).
+        Y_CV0 = PR[0] + CV_Y0
+        Z_LIN = ZTOP - 12.0
+        def on_local_z(zl, Zw):                    # world point on the local-z line zl at world height Zw
+            y_ = (Zw - LIFT) / _s - zl * _c / _s   # from Z = y s + z c + LIFT
+            return list(T(y_, zl))
+        # (2026-12-27, "plat op plat") no hook slot any more: the shelf's top is FLAT, parallel to the panel, 0.15 under the
+        # switch plate's underside (left block); a raised part carries the light frame's flat rear strip (below)
+        lin = [list(T(143.9, Z_PLATE0 - 0.15)), list(T(143.9, 0.4)), on_local_z(0.4, Z_LIN), [Y_CV0, Z_LIN], [Y_CV0, ZTOP - 5.5],
+               on_local_z(Z_PLATE0 - 0.15, ZTOP - 5.5)]
+        s("sketch.create", plane="YZ", offset=str(round(-GAP, 3)), name="CV lintel profile")
+        s("sketch.line", points=[[round(a, 3), round(b_, 3)] for a, b_ in lin], closed=True)
+        fin()
+        s("solid.extrude", sketch="CV lintel profile", distance=W + 2 * GAP, operation="join", targets=["Rear block"], name="CV lintel + shelf")
+        # raised shelf in the OLED zone (case x >= 105.15, right of the switch plate's notch edge at 105.0): top 0.15 under the
+        # light frame's rear strip (case z 5.0), from local y 143.9 (0.65 behind the key / OLED PCBs' top edge) back into the
+        # rear block's 45 deg underside: the strip and its step rest FLAT on it over the full width
+        up = [T(143.9, Z_PLATE0 - 0.2), T(143.9, Z_PLATE1 - 0.15), T(149.6, Z_PLATE1 - 0.15), T(151.0, 3.0), T(143.9, 3.0)]
+        s("sketch.create", plane="YZ", offset="105.15", name="Light frame shelf profile")
+        s("sketch.line", points=[[round(a, 3), round(b_, 3)] for a, b_ in up], closed=True)
+        fin()
+        s("solid.extrude", sketch="Light frame shelf profile", distance=round(W + GAP - 105.15, 3), operation="join", targets=["Rear block"], name="Light frame shelf")
+    if PRINT and not PRINT2:                       # service: the switch plate's rear edge hooks into a slot under the rear block (v1; v2: flat shelf)
+        hk = [T(H - 4.0, Z_PLATE0 - SG), T(H + 4.0, Z_PLATE0 - SG), T(H + 4.0, Z_PLATE1 + SG), T(H - 4.0, Z_PLATE1 + SG)]
         s("sketch.create", plane="YZ", offset=str(round(-GAP - 1.0, 3)), name="Plate hook slot profile")
         s("sketch.line", points=[[round(a, 3), round(b_, 3)] for a, b_ in hk], closed=True)
         fin()
-        s("solid.extrude", sketch="Plate hook slot profile", distance=W + 2 * GAP + 2.0, operation="cut", targets=["Rear block"], name="Plate hook slot")
+        if PRINT2:   # v2: no slot over +-16 mm at the body seam (solid lintel there for the seam lug; the tongue has a notch)
+            s("solid.extrude", sketch="Plate hook slot profile", distance=round(XS_SEAM - 16.0 + GAP + 1.0, 3), operation="cut", targets=["Rear block"], name="Plate hook slot")
+            s("sketch.create", plane="YZ", offset=str(round(XS_SEAM + 16.0, 3)), name="Plate hook slot profile 2")
+            s("sketch.line", points=[[round(a, 3), round(b_, 3)] for a, b_ in hk], closed=True)
+            fin()
+            s("solid.extrude", sketch="Plate hook slot profile 2", distance=round(W + GAP + 1.0 - XS_SEAM - 16.0, 3), operation="cut", targets=["Rear block"], name="Plate hook slot 2")
+        else:
+            s("solid.extrude", sketch="Plate hook slot profile", distance=W + 2 * GAP + 2.0, operation="cut", targets=["Rear block"], name="Plate hook slot")
+        if PRINT2:
+            # (2026-12-27, tested: the tongue sat loose and the rear of the slot was empty; user: "mag nog wel iets meer
+            # klemmen") the case now FOLLOWS the light frame's rear profile (print/gen_lichtplaat.py) at 0.15 mm: floor 0.15
+            # under the tongue (and the switch plate hook), the 45 deg face 0.15 above the tongue's taper, 0.15 under the
+            # clamp (ledge underside 6.85 instead of 7.0), slot depth to 0.3 behind the tongue tip (local y 149.75)
+            g = 0.15
+            line = lambda y: 153.85 + g * math.sqrt(2) - y          # 45 deg face of the frame (case z = 153.85 - y) + g square to it
+            fill = [(146.56, 6.85), (line(6.85), 6.85), (150.05, line(150.05)), (150.05, Z_PLATE0 - g), (144.41, Z_PLATE0 - g),
+                    (144.41, Z_PLATE0 - SG - 0.05), (152.6, Z_PLATE0 - SG - 0.05), (152.6, Z_PLATE1 + SG + 0.3), (147.0, 7.2)]   # covers the whole old rectangular slot behind / above the 45 deg face
+            for k, (xa, xb) in enumerate(((-GAP, XS_SEAM - 16.0), (XS_SEAM + 16.0, W + GAP))):
+                s("sketch.create", plane="YZ", offset=str(round(xa, 3)), name="Hook slot fit profile %d" % k)
+                s("sketch.line", points=[[round(a, 3), round(b_, 3)] for a, b_ in [T(y, z) for y, z in fill]], closed=True)
+                fin()
+                s("solid.extrude", sketch="Hook slot fit profile %d" % k, distance=round(xb - xa, 3), operation="join", targets=["Rear block"], name="Hook slot fit %d" % k)
     # cleats on the inside of the cheeks carry the switch plate (screwed from below into the plate's margin). The left one is
     # only 4 mm wide: the left key PCB and its back connectors reach to X 3.95 under the plate (no margin screws on that side)
     # (printed 45 deg case: no cleats - the 3 mm end walls follow the plate line and carry it; a cleat only made a 1 / 5 mm
@@ -457,9 +516,9 @@ else:
         zf, zr = T(0, Z_PLATE0)[1], T(H, Z_PLATE0)[1]
         Y_EW = Y_BACK - BACKW - 2.0 - 1.0              # 1 mm in front of the rear plate (2 mm, inside the rear wall)
         if P45:                                    # under the front cover's bottom plane (ZB) up to the gutter, then the plate line
-            ewp = [[Yrb, 1.0], [Yrb, T(yl(Yrb, ZB - 0.2), ZB - 0.2)[1]], list(T(-0.3, ZB - 0.2)), list(T(-0.3, Z_PLATE0)),
-                   list(T(H, Z_PLATE0)), list(T(H + 4.0, Z_PLATE0 - 0.3)), list(T(H + 4.0, Z_PLATE1 + 0.3)),   # around the plate hook slot,
-                   [Y_BACK - BACKW + 0.5, T(H + 4.0, Z_PLATE1 + 0.3)[1]], [Y_BACK - BACKW + 0.5, 1.0]]  # up into the rear block and the rear wall: no open slot
+            ewp = [[Yrb, 1.0], [Yrb, T(yl(Yrb, ZB - 0.2), ZB - 0.2)[1]], list(T(-0.3 + CG, ZB - 0.2)), list(T(-0.3 + CG, Z_PLATE0)),   # 0.2 from the cover
+                   list(T(H, Z_PLATE0)), list(T(H + 4.0, Z_PLATE0 - SG)), list(T(H + 4.0, Z_PLATE1 + SG)),   # around the plate hook slot,
+                   [Y_BACK - BACKW + 0.5, T(H + 4.0, Z_PLATE1 + SG)[1]], [Y_BACK - BACKW + 0.5, 1.0]]  # up into the rear block and the rear wall: no open slot
         else:
             ewp = [[Y_FRONT + 1.0, 1.0], [Y_FRONT + 1.0, zf], list(T(0, Z_PLATE0)), list(T(H, Z_PLATE0)), [Y_EW, zr], [Y_EW, 1.0]]
         # cheek screws M4: pan head inside, through the end wall, into an M4 insert (printed cheek) / wood insert (wooden cheek)
@@ -613,7 +672,7 @@ for k, (hx, hy) in enumerate(IO_HOLES):
 # CV: 16 jacks in ONE row on the flat top behind the panel, each one straight behind its GP key (CV n / Gate n
 # alternate: GP1 = CV1, GP2 = Gate1, ...). Black FR4 strip flush in a window of the wood; Thonkiconn PJ398SM on a narrow
 # jack board under it. The DAC / op-amp / +-12 V electronics sit on the CV board on the floor next to the core (ribbon).
-TOP_Y0, TOP_Y1 = PR[0] + 10.0, Y_BACK - RB - 3.0   # usable top strip (the key PCBs' rear edge reaches ~PR+8 under it)
+TOP_Y0, TOP_Y1 = PR[0] + CV_Y0, Y_BACK - RB - 3.0   # usable top strip (the key PCBs' rear edge reaches ~PR+8 under it)
 LY = TOP_Y0 + 7.0                                  # front row (player side): LEDs + uni/bipolar slide switches
 JY = LY + 12.0                                     # jack row behind it (switch half 5.55 + jack half 4.5 + 2)
 GPX = [P(x, 0)[0] for x in CX]                     # world X of the 16 GP key columns
@@ -631,15 +690,18 @@ JACK_SO = [GPX[0] - 12.0] + gaps + [GPX[-1] + 11.5]  # standoff X (jack pads spa
 STRIP_SCREWS = [(x, y) for x in ((SX0 + STRIP_OPEN[0]) / 2, (SX1 + STRIP_OPEN[1]) / 2) for y in ((TOP_Y0 + TOP_Y1) / 2 - 6.0, (TOP_Y0 + TOP_Y1) / 2 + 6.0)]   # M2 countersunk (head 3.8) in the middle of the tabs
 SKT = "Rear block" if METAL else "CV strip"
 if not METAL:
-  box("CV strip rebate", SX0, TOP_Y0, ZTOP - 2.0, SX1, TOP_Y1, ZTOP + 1.0, operation="cut", targets=["Rear block"])
+  RBC = 0.2 if PRINT else 0.0                   # printed plate in a printed rebate: 0.2 mm all round
+  RBY = RBC                                     # (the 0.2 groove along the front / rear edge stays: user likes it)
+  box("CV strip rebate", SX0 - RBC, TOP_Y0 - RBY, ZTOP - 2.0, SX1 + RBC, TOP_Y1 + RBY, ZTOP + 1.0, operation="cut", targets=["Rear block"])
   box("CV strip window", STRIP_OPEN[0], TOP_Y0, ZTOP - 7.0, STRIP_OPEN[1], TOP_Y1, ZTOP + 1.0, operation="cut", targets=["Rear block"])
   if PRINT:
     # (2026-12-23) cross ribs over the window at the rebate floor level, in the free columns between the jack groups: they tie
     # the narrow bar in front of the window (it carries the panel's rear ledge and rim and ended free at the centre seam) to
     # the rear wall every 40-50 mm and carry the CV plate (also under its lap). 5 mm wide, >= 1.5 mm from every part.
     for k, xc in enumerate((150.7, 196.2, 242.3, 287.2, 332.7, 378.2, 423.7)):   # 242.3: just right of the seam (239.4), 1.8 mm from CV4
-        box("CV rib %d" % k, xc - 2.5, TOP_Y0 - 0.5, ZTOP - 6.0, xc + 2.5, TOP_Y1 + 0.5, ZTOP - 2.0, operation="join", targets=["Rear block"])
-  box("CV strip", SX0, TOP_Y0, ZTOP - 2.0, SX1, TOP_Y1, ZTOP, body_name="CV strip", operation="new")
+        box("CV rib %d" % k, xc - 2.5, TOP_Y0 - 0.5, ZTOP - (8.0 if PRINT2 else 6.0), xc + 2.5, (Y_BACK - BACKW) if PRINT2 else TOP_Y1 + 0.5, ZTOP - 2.0, operation="join", targets=["Rear block"])   # v2: 6 mm, through to the rear wall (ends ON its inner face: with +0.5 the top 0.5 mm poked out through the rear chamfer, 2026-12-29)
+  CPY = 0.0
+  box("CV strip", SX0, TOP_Y0 + CPY, ZTOP - 2.0, SX1, TOP_Y1 - CPY, ZTOP, body_name="CV strip", operation="new")
 for k, (x, y) in enumerate([] if METAL or PRINT else STRIP_SCREWS):
     s("solid.cylinder", base=[round(x, 3), round(y, 3), round(ZTOP - 2.5, 3)], diameter=2.4, height=3.0, operation="cut", targets=["CV strip"], name="CV strip screw %d" % k)
 if PRINT:
@@ -648,10 +710,56 @@ if PRINT:
     # rebate floor, M2 heat-set insert, M2 x 5 + an M3 washer (OD 7, spans the 6.2 hole) from below (reachable with the top
     # unit out). The boss ends 0.3 mm above the rear block's underside so the washer bears on the case, not on the boss.
     # Aluminium plate later: M2 press-in studs (PEM FH-M2) at the same spots, nut + M3 washer from below.
-    for k, (x, y) in enumerate(STRIP_SCREWS):
+    for k, (x, y) in enumerate([] if PRINT2 else STRIP_SCREWS):   # v2: flat CV plate, no tabs (see below)
         s("solid.cylinder", base=[round(x, 3), round(y, 3), round(ZTOP - 5.7, 3)], diameter=5.6, height=3.7, operation="join", targets=["CV strip"], name="CV plate boss %d" % k)
         s("solid.cylinder", base=[round(x, 3), round(y, 3), round(ZTOP - 5.8, 3)], diameter=INS_M2, height=4.6, operation="cut", targets=["CV strip"], name="CV plate insert %d" % k)
         s("solid.cylinder", base=[round(x, 3), round(y, 3), round(ZTOP - 7.0, 3)], diameter=6.2, height=6.0, operation="cut", targets=["Rear block"], name="CV plate boss hole %d" % k)
+if PRINT2:
+    # (2026-12-28, Eurorack style) the CV plate is a FLAT plate (print face up / PCB / aluminium, swappable): the JACK BOARD is
+    # screwed to the case and the 16 jack nuts clamp the plate onto it. The jack board's 5 M3 holes (left of jack 1, the 3 group
+    # gaps, right of jack 16) get bosses under the CV ribs, down to the board's top, with an M3x6x5 insert: M3 x 8 from below
+    # through the board. Two short extra ribs carry the outer two.
+    for k, x in enumerate((JACK_SO[0], JACK_SO[-1])):
+        box("CV rib end %d" % k, x - 2.5, TOP_Y0 - 0.5, ZTOP - 8.0, x + 2.5, Y_BACK - BACKW, ZTOP - 2.0, operation="join", targets=["Rear block"])
+    # (2026-12-28, user: connect the ribs as well as possible) every rib gets a 45 deg gusset under its front end into the
+    # back face of the lintel (4 mm, its foot 1 mm above the jack board); the ribs run at full depth through to the rear wall
+    # (no step under the rear block) with the same gusset into the wall: real beams between lintel and rear wall
+    for k, xc in enumerate([150.7, 196.2, 242.3, 287.2, 332.7, 378.2, 423.7] + [JACK_SO[0], JACK_SO[-1]]):
+        for nm, pts in (("front", [(TOP_Y0 - 0.5, ZTOP - 7.9), (TOP_Y0 + 3.5, ZTOP - 7.9), (TOP_Y0 - 0.5, ZTOP - 11.9)]),
+                        ("rear", [(Y_BACK - BACKW - 3.5, ZTOP - 7.9), (Y_BACK - BACKW + 0.5, ZTOP - 7.9), (Y_BACK - BACKW + 0.5, ZTOP - 11.9)])):   # into the rear wall
+            s("sketch.create", plane="YZ", offset=str(round(xc - 2.5, 3)), name="CV rib gusset %s %d" % (nm, k))
+            s("sketch.line", points=[[round(a, 3), round(b_, 3)] for a, b_ in pts], closed=True)
+            fin()
+            s("solid.extrude", sketch="CV rib gusset %s %d" % (nm, k), distance=5.0, operation="join", targets=["Rear block"], name="CV rib gusset %s %d" % (nm, k))
+    for k, x in enumerate(JACK_SO):
+        # (2026-12-29) printable standing: the halves print with X up (left half from x 0 upwards, right half from x 479
+        # downwards), so the 8 mm boss stuck out 1.5 mm past its 5 mm rib into thin air (Bambu: "floating regions"); a plain
+        # teardrop tip still started as a fin hanging under the rib, and outside the CV window the widened rib hung 2 mm
+        # under the solid top (Bambu: "floating cantilever"). Now: boss = hull of the circle and a point 9.8 mm out towards
+        # the print bed side of its half; the rib is widened over its full length (lintel -> rear wall) to that point; and
+        # boss + widened rib get a 45 deg underside towards the point, starting at z ZTOP - 6 (the solid top's underside
+        # outside the window), so every layer grows at most 0.2 mm down from the one before. Full bearing face on the jack
+        # board from 3.3 mm before the centre (insert wall >= 1.0) onwards.
+        sd = -1.0 if x < XS_SEAM else 1.0
+        r_, zb_, zt_ = 4.0, JZ1 - JD, ZTOP - 7.9
+        D_ = 9.8; xt_ = x + sd * D_; ph_ = math.acos(r_ / D_); al_ = 0.0 if sd > 0 else math.pi
+        bn, pn = "Jack board boss %d" % k, "Jack board boss rib %d" % k
+        s("solid.cylinder", base=[round(x, 3), round(JY, 3), round(zb_, 3)], diameter=2 * r_, height=round(zt_ - zb_, 3), operation="new", body_name=bn, name=bn)
+        sketch(bn + " hull", zb_)
+        s("sketch.line", points=[[round(xt_, 3), round(JY, 3)]] + [[round(x + r_ * math.cos(al_ + sg * ph_), 3), round(JY + r_ * math.sin(al_ + sg * ph_), 3)] for sg in (1, -1)], closed=True)
+        fin()
+        s("solid.extrude", sketch=bn + " hull", distance=round(zt_ - zb_, 3), operation="join", targets=[bn], name=bn + " hull")
+        xa_, xb_ = sorted((xt_, x - sd * r_))
+        box(pn, xa_, TOP_Y0 - 0.5, ZTOP - 8.0, xb_, Y_BACK - BACKW, ZTOP - 2.0, operation="new", body_name=pn)
+        z45 = ZTOP - 6.0                                   # the 45 deg underside starts here at the point
+        s("sketch.create", plane="XZ", offset="0", name=bn + " 45")
+        s("sketch.line", points=[[round(xt_ + sd * 1.0, 3), round(-(z45 + 1.0), 3)], [round(xt_ - sd * (z45 - zb_ + 0.1), 3), round(-(zb_ - 0.1), 3)],
+                                 [round(xt_ + sd * 1.0, 3), round(-(zb_ - 0.1), 3)]], closed=True)
+        fin()
+        s("solid.extrude", sketch=bn + " 45", distance=round(Y_BACK - BACKW - TOP_Y0 + 2.0, 3), start_offset=round(TOP_Y0 - 1.0, 3), operation="cut", targets=[bn, pn], name=bn + " 45")
+        s("solid.combine", target="Rear block", tools=[bn, pn], operation="join", name=bn + " join")
+        s("solid.cylinder", base=[round(x, 3), round(JY, 3), round(JZ1 - JD - 0.1, 3)], diameter=INS_M3, height=6.1,
+          operation="cut", targets=["Rear block"], name="Jack board insert %d" % k)
 for k, x in enumerate([] if METAL or PRINT else JACK_SO):
     s("solid.cylinder", base=[round(x, 3), round(JY, 3), round(ZTOP - 2.5, 3)], diameter=3.2, height=3.0, operation="cut", targets=["CV strip"], name="CV strip M3 %d" % k)
 for k, x in enumerate([] if METAL or PRINT else JACK_SO):    # the black countersunk M3 screws in those holes (flush with the strip)
@@ -734,15 +842,17 @@ if PRINT:
     for k, (bx, by, bh) in enumerate(FLOOR_POSTS):
         tgt = ["Body L" if bx < XS else "Body R"]
         s("solid.cylinder", base=[round(bx, 3), round(by, 3), FLOOR], diameter=9.0, height=bh, operation="join", targets=tgt, name="Floor boss %d" % k)
-        if P45:     # (2026-12-24) the rear body piece prints standing on its rear wall: a 60 deg chin on the boss's rear side
-            #        (its underside in the print) instead of a horizontal cylinder bottom that needs a tall support tree
+        if P45:     # (2026-12-24) the halves print standing on their end (left half: -X down, right half: +X down): a 60 deg
+            #        chin on the boss's lower side instead of a horizontal cylinder bottom
             nm = "Floor boss chin %d" % k
-            s("sketch.create", plane="YZ", offset=str(round(bx - 4.5, 3)), name=nm + " profile")
-            s("sketch.line", points=[[round(by, 3), round(FLOOR - 0.5, 3)], [round(by, 3), round(FLOOR + bh, 3)],
-                                     [round(by + 4.5, 3), round(FLOOR + bh, 3)],
-                                     [round(min(by + 4.5 + bh * 1.732 + 0.5, Y_BACK - 1.5), 3), round(FLOOR - 0.5, 3)]], closed=True)
+            d = -1.0 if bx < XS else 1.0
+            xb = bx + d * (4.5 + bh * 1.732 + 0.5)
+            xb = max(xb, -GAP + 1.0) if d < 0 else min(xb, W + GAP - 1.0)
+            s("sketch.create", plane="XZ", offset="0", name=nm + " profile")
+            s("sketch.line", points=[[round(bx, 3), round(-(FLOOR - 0.5), 3)], [round(bx, 3), round(-(FLOOR + bh), 3)],
+                                     [round(bx + d * 4.5, 3), round(-(FLOOR + bh), 3)], [round(xb, 3), round(-(FLOOR - 0.5), 3)]], closed=True)
             fin()
-            s("solid.extrude", sketch=nm + " profile", distance=9.0, operation="join", targets=tgt, name=nm)
+            s("solid.extrude", sketch=nm + " profile", distance=9.0, start_offset=round(by - 4.5, 3), operation="join", targets=tgt, name=nm)
         s("solid.cylinder", base=[round(bx, 3), round(by, 3), round(FLOOR + bh - 6.5, 3)], diameter=INS_M3, height=6.6, operation="cut", targets=tgt, name="Floor insert %d" % k)
     print("floor bosses:", len(FLOOR_POSTS))
     # service screws: M3 bore through post + floor, counterbore 6.5 x 4 (along the axis) in the underside
@@ -775,8 +885,10 @@ if PRINT:
     LUGS = [(yr0 - 1.0, yr0 + 12.0, FLOOR, FLOOR + 12.0),                     # (y0, y1, z0, z1)
             ((yr0 + 12.0 + y_core) / 2 - 6.0, (yr0 + 12.0 + y_core) / 2 + 6.0, FLOOR - 1.0, FLOOR + 11.0),
             (TOP_Y1 + 0.5, Y_BACK - BACKW + 1.0, ZTOP - 6.0 - 11.0, ZTOP - 5.0)]
+
     for k, (y0, y1, z0, z1) in enumerate(LUGS):
         yc, zc = (y0 + y1) / 2, (z0 + z1) / 2
+        if k == 3: zc = 7.0     # low lug: counterbore 3.75-10.25, insert 4.7-9.3 (floor + lug)
         if k == 2:      # only 5.5 mm in front of the rear wall: screw axis against the wall, the counterbore runs into the wall
             yc = Y_BACK - BACKW - 0.05
         box("Seam lug L %d" % k, XS - 12.0, y0, z0, XS, y1, z1, operation="join", targets=["Body L"])
@@ -787,16 +899,101 @@ if PRINT:
           operation="cut", targets=["Body L"], name="Seam lug counterbore %d" % k)   # M3 x 16: tip 6.1 mm past the seam
         s("solid.cylinder", base=[round(XS, 3), round(yc, 3), round(zc, 3)], axis=[1, 0, 0], diameter=INS_M3, height=7.5,
           operation="cut", targets=["Body R"], name="Seam lug insert %d" % k)
-    # (2026-12-24, printed standing on the rear wall) 45 deg wedges behind the two floor lugs instead of a flat 12 mm ceiling
-    for k in (0, 1):
-        y0, y1, z0, z1 = LUGS[k]
-        for half, x0, dx in (("Body L", XS - 12.0, 12.0), ("Body R", XS, 10.0)):
+    # (2026-12-24) the halves print standing on their end: 45 deg wedges under the lugs' lower X faces (left lug: X XS-12,
+    # right lug: X XS+10), floor lugs from the floor, the rear lug from the rear wall
+    for k, (y0, y1, z0, z1) in enumerate(LUGS):
+        for half, xf, d in (("Body L", XS - 12.0, -1.0), ("Body R", XS + 10.0, 1.0)):
             nm = "Seam lug wedge %d %s" % (k, half[-1])
-            s("sketch.create", plane="YZ", offset=str(round(x0, 3)), name=nm + " profile")
-            s("sketch.line", points=[[round(y1 - 0.5, 3), round(FLOOR - 0.5, 3)], [round(y1 - 0.5, 3), round(z1, 3)],
-                                     [round(y1 + z1 - FLOOR, 3), round(FLOOR - 0.5, 3)]], closed=True)
+            if k != 2:
+                s("sketch.create", plane="XZ", offset="0", name=nm + " profile")
+                s("sketch.line", points=[[round(xf, 3), round(-(FLOOR - 0.5), 3)], [round(xf, 3), round(-z1, 3)],
+                                         [round(xf + d * (z1 - FLOOR + 0.5), 3), round(-(FLOOR - 0.5), 3)]], closed=True)
+                fin()
+                s("solid.extrude", sketch=nm + " profile", distance=round(y1 - y0, 3), start_offset=round(y0, 3), operation="join",
+                  targets=[half], name=nm)
+            else:
+                yw = Y_BACK - BACKW + 0.5
+                s("sketch.create", plane="XY", offset=str(round(z0, 3)), name=nm + " profile")
+                s("sketch.line", points=[[round(xf, 3), round(y0, 3)], [round(xf, 3), round(yw, 3)],
+                                         [round(xf + d * (yw - y0), 3), round(yw, 3)]], closed=True)
+                fin()
+                s("solid.extrude", sketch=nm + " profile", distance=round(z1 - z0, 3), operation="join", targets=[half], name=nm)
+        # access for the screw: the left lug's counterbore faces the wedge -> a 7 mm bore through the wedge on the screw axis
+        # (vertical in the print, no support), the head still seats at X XS - 8 (counterbore 4.1 deep)
+        yc, zc = (y0 + y1) / 2, (z0 + z1) / 2
+        if k == 3: zc = 7.0
+        if k == 2: yc = Y_BACK - BACKW - 0.05
+        s("solid.cylinder", base=[round(XS - 27.0, 3), round(yc, 3), round(zc, 3)], axis=[1, 0, 0], diameter=7.0, height=19.0,
+          operation="cut", targets=["Body L"], name="Seam lug screw access %d" % k)
+    if PRINT2:
+        # v2 seam lug in the lintel (the slot is filled over XS +- 16 there): M3 x 16 along +X, head in a pocket of the left half
+        # (open to below, 24 mm long for a ball-end hex key), heat-set M3x6x5 in the right half
+        # (2026-12-29) bolt + pocket 1 mm forward: the pocket (7.3 wide, the washer is 7) used to break 0.1 through the
+        # lintel's back face, so its ceiling (the head seat) hung on one side in the standing print (Bambu: "floating
+        # cantilever"). Now it stays inside the lintel (1.25 mm wall behind it, ~4 in front): from outside the lintel is
+        # closed, only the slot underneath for the key; the ceiling is a short bridge between two walls.
+        yl_, zl_ = PR[0] + CV_Y0 - 4.9, ZTOP - 8.5
+        box("Seam lintel pocket", XS - 32.0, yl_ - 3.65, ZTOP - 12.1, XS - 8.0, yl_ + 3.65, zl_ + 3.4, operation="cut", targets=["Body L"])
+        s("solid.cylinder", base=[round(XS - 8.1, 3), round(yl_, 3), round(zl_, 3)], axis=[1, 0, 0], diameter=3.4, height=8.2,
+          operation="cut", targets=["Body L"], name="Seam lintel hole")
+        s("solid.cylinder", base=[round(XS, 3), round(yl_, 3), round(zl_, 3)], axis=[1, 0, 0], diameter=INS_M3, height=7.5,
+          operation="cut", targets=["Body R"], name="Seam lintel insert")
+    if PRINT2:
+        # v2 (2026-12-27, user: the two halves did not meet perfectly everywhere): a SHADOW GROOVE at the body seam - both halves
+        # chamfered 0.8 mm x 45 deg on every visible outside edge of the seam face, together a crisp V where a small step or a
+        # hairline gap disappears in the shadow (no fuzzy skin: it would also roughen the fits). Same on the front cover halves.
+        V = 0.8
+        mid = lambda a, b: [round((a[0] + b[0]) / 2, 3), round((a[1] + b[1]) / 2, 3)]
+        segs = [mid(T(H - LIPR, ZT), T(H, ZT)), mid(T(H - LIPR, ZL), T(H - LIPR, ZT)),          # rim lip top, lip front face
+                mid(T(H, ZT), (PR[0] + CV_Y0 - 1.0, ZTOP)),                                     # rim slope
+                [round((TOP_Y1 + RBC + Y_BACK - RB) / 2, 3), round(ZTOP, 3)],                   # flat top behind the CV plate
+                mid((Y_BACK - RB, ZTOP), (Y_BACK, ZTOP - RB)),                                  # rear chamfer
+                [round(Y_BACK, 3), round((RWIN[3] + ZTOP - RB) / 2, 3)], [round(Y_BACK, 3), round(RWIN[1] / 2, 3)]]   # rear wall above / below the window
+        for half in ("Body L", "Body R"):
+            s("solid.chamfer", edges=[[XS, y, z] for y, z in segs], distance=V, body=half, name="Seam shadow groove " + half[-1])
+        ztf = T(yl(Y_FRONT, ZT), ZT)
+        csegs = [[round(Y_FRONT, 3), round(ztf[1] / 2, 3)], mid(ztf, T(LIPL, ZT)), mid(T(LIPL, ZT), T(LIPL, ZL))]   # front face, top, lip end
+        for half in ("Front cover L", "Front cover R"):
+            s("solid.chamfer", edges=[[XS, y, z] for y, z in csegs], distance=V, body=half, name="Seam shadow groove " + half)
+        # (2026-12-28, user after assembling: a screw head sometimes went through the hole, and the halves should already sit
+        # exactly on each other before tightening)
+        # 1) HEAD SEAT: the halves print standing (Body L: -X down), so the seat of every seam screw head (X = XS - 8) was the
+        #    bridged ceiling of the 7 mm access bore: a sagging 1.5 mm ring that the head pushed through. Now the bore is 7.6
+        #    (room for an M3 DIN 125 washer, OD 7) and the seat is printed with 2 sacrificial bridge layers (0.4 each): first a
+        #    3.4 mm slot across the bore, then a 3.4 mm square, then the round 3.4 hole - every layer bridges onto solid strands.
+        seats = []
+        for k, (y0, y1, z0, z1) in enumerate(LUGS):
+            yc, zc = (y0 + y1) / 2, (z0 + z1) / 2
+            if k == 2: yc = Y_BACK - BACKW - 0.05
+            s("solid.cylinder", base=[round(XS - 27.0, 3), round(yc, 3), round(zc, 3)], axis=[1, 0, 0], diameter=7.6, height=19.0,
+              operation="cut", targets=["Body L"], name="Seam washer bore %d" % k)
+            seats.append(("lug %d" % k, yc, zc, 3.8))
+        seats.append(("lintel", yl_, zl_, 3.3))           # the lintel pocket is 7.3 wide (yl_ - 3.3 .. + 4.0)
+        for nm, yc, zc, half_w in seats:
+            box("Seam seat bridge 1 " + nm, XS - 8.0, yc - half_w, zc - 1.7, XS - 7.6, yc + half_w, zc + 1.7, operation="cut", targets=["Body L"])
+            box("Seam seat bridge 2 " + nm, XS - 7.6, yc - 1.7, zc - 1.7, XS - 7.2, yc + 1.7, zc + 1.7, operation="cut", targets=["Body L"])
+        # 2) LOCATING PINS: printed on the seam face of Body L (its top in the print), sockets in Body R (also its top): the
+        #    halves fall into place before the screws pull. Pins 4.0 long with a 0.5 chamfer, sockets +0.2 (printed vertical
+        #    holes come out ~0.1 small: a snug fit) and 4.6 deep. Placed where the wall is thickest (>= 1.1 mm around the socket):
+        #    front block, floor x2, rear wall low/high (3.0: the wall is 6, 5.4 where the motif is cut), next to the lintel screw.
+        PINS = [(-9.0, 6.4, 4.0), (55.0, 3.0, 3.5), (95.0, 3.0, 3.5), (155.44, 22.0, 3.0), (155.44, 100.0, 3.0), (104.3, 134.0, 3.5)]   # last one next to the lintel screw: 1 mm forward with it (2026-12-29)
+        for k, (py_, pz_, pd) in enumerate(PINS):
+            s("solid.cylinder", base=[round(XS - 0.5, 3), py_, pz_], axis=[1, 0, 0], diameter=pd, height=4.5, operation="join",
+              targets=["Body L"], name="Seam pin %d" % k)
+            s("solid.chamfer", edges=[[round(XS + 4.0, 3), round(py_ + pd / 2, 3), pz_]], distance=0.5, body="Body L", name="Seam pin chamfer %d" % k)
+            s("solid.cylinder", base=[XS, py_, pz_], axis=[1, 0, 0], diameter=round(pd + 0.2, 3), height=4.6, operation="cut",
+              targets=["Body R"], name="Seam pin socket %d" % k)
+    if PRINT2:
+        # v2 (2026-12-27) tentacle motif on the outside of the rear wall (achter_motief.py -> achter_motief.json, loops in X, Z),
+        # 0.6 mm deep; after the shadow groove (its edge picks lie on the plain wall). The halves print standing: a vertical wall.
+        _am = os.path.join(os.path.dirname(os.path.abspath(__file__)), "achter_motief.json")
+        if os.path.exists(_am):
+            s("sketch.create", plane="XZ", offset="0", name="Rear motif sketch")
+            for lp in json.load(open(_am))["loops"]:
+                s("sketch.line", points=[[round(x, 3), round(-z, 3)] for x, z in lp], closed=True)
             fin()
-            s("solid.extrude", sketch=nm + " profile", distance=dx, operation="join", targets=[half], name=nm)
+            s("solid.extrude", sketch="Rear motif sketch", distance=1.6, start_offset=round(Y_BACK - 0.6, 3), operation="cut",
+              targets=["Body L", "Body R"], name="Rear motif 0.6")
     # rear plate: M3 heat-set inserts (4.0 x 4.5) in the inside of the rear wall instead of screws through it
     for k, (x, z) in enumerate(RSCREWS):
         s("solid.cylinder", base=[round(x, 3), round(Y_BACK - BACKW, 3), round(z, 3)], axis=[0, 1, 0], diameter=INS_M3, height=4.5,
@@ -812,50 +1009,40 @@ if PRINT:
         box(body + " lap", xs, y0, z0, xs + w, y1, z1, operation="join", targets=[body + " R"])
     # rear plate: between the IN2 and OUT1 DIN holes (6 mm apart): 3 mm lap, 1.5 mm left to each hole; outer half = Y_IN side
     RS_X = 241.4
+    # (2026-12-25) layout for the labelled rear plate (gen_achterplaat_labels.py): port positions, window, plate, seam
+    json.dump({"y_in": round(Y_IN, 3), "zt": round(zt, 3), "rwin": [round(v, 3) for v in RWIN], "rplate": [round(v, 3) for v in RPLATE],
+               "seam_x": RS_X, "seam_w": 3.0, "screws": [[round(x, 3), round(z, 3)] for x, z in RSCREWS],
+               "items": [{"name": nm, "kind": kind, "x": round(x0 - uu, 3), "w": SPEC[kind][0],
+                          "z": round(zt + (1.1 if kind == "dc" else 0.0) + (10.0 if kind.startswith("din") else SPEC[kind][2] / 2), 3),
+                          "hole": SPEC[kind][3]} for nm, kind, uu in pos]},
+              open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "achterplaat_layout%s.json" % SUF), "w"), indent=1)
     lap_split("Rear plate", RS_X, 3.0, Y_IN - 1.0, Y_IN, RPLATE[1], RPLATE[3])
+    box("Rear plate lap gap L", RS_X + 3.0 - 0.1, Y_IN - 2.1, RPLATE[1] - 1.0, RS_X + 3.0 + 0.1, Y_IN - 1.0, RPLATE[3] + 1.0, operation="cut", targets=["Rear plate L"])
+    box("Rear plate lap gap R", RS_X - 0.1, Y_IN - 1.0, RPLATE[1] - 1.0, RS_X + 0.1, Y_IN + 0.1, RPLATE[3] + 1.0, operation="cut", targets=["Rear plate R"])
     # CV plate: in the gap between jack groups 2 and 3 (~27 mm free), 6 mm lap; outer half = the top
     CS_X = (GPX[7] + GPX[8]) / 2 - 3.0
-    lap_split("CV strip", CS_X, 6.0, TOP_Y0, TOP_Y1, ZTOP - 1.0, ZTOP)
+    # (2026-12-25) layout for the labelled CV plate (gen_cvplaat_labels.py)
+    json.dump({"gp_x": [round(x, 3) for x in GPX], "jack_y": round(JY, 3), "led_y": round(LY, 3), "switch_x": [round(x, 3) for x in SW_X],
+               "strip": [round(SX0, 3), round(TOP_Y0, 3), round(SX1, 3), round(TOP_Y1, 3)], "ztop": round(ZTOP, 3),
+               "seam_x": round(CS_X + (3.0 if PRINT2 else 0.0), 3), "seam_w": 0.0 if PRINT2 else 6.0, "screws": [[round(x, 3), round(y, 3)] for x, y in STRIP_SCREWS]},
+              open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "cvplaat_layout%s.json" % SUF), "w"), indent=1)
+    if PRINT2:   # v2: printed TOP UP (raised legends) -> a half-lap would hang 6 mm in the air: a straight butt seam, 0.1 gap
+        #           each side; both halves are clamped by their own jack nuts onto the jack board
+        s("solid.split_body", body="CV strip", plane={"origin": [round(CS_X + 3.0, 3), 0, 0], "normal": [1, 0, 0]}, body_names=["CV strip L"], name="CV strip split")
+        s("body.rename", bodies=["CV strip"], name="CV strip R")
+        box("CV strip seam gap L", CS_X + 3.0 - 0.1, TOP_Y0 - 1.0, ZTOP - 3.0, CS_X + 3.0, TOP_Y1 + 1.0, ZTOP + 1.0, operation="cut", targets=["CV strip L"])
+        box("CV strip seam gap R", CS_X + 3.0, TOP_Y0 - 1.0, ZTOP - 3.0, CS_X + 3.1, TOP_Y1 + 1.0, ZTOP + 1.0, operation="cut", targets=["CV strip R"])
+    else:
+        lap_split("CV strip", CS_X, 6.0, TOP_Y0, TOP_Y1, ZTOP - 1.0, ZTOP)
+    # 0.1 mm gaps at the two step faces of each half-lap (printed halves would otherwise not close flush)
+    if not PRINT2:
+        box("CV strip lap gap L", CS_X + 6.0 - 0.1, TOP_Y0 - 1.0, ZTOP - 2.1, CS_X + 6.0 + 0.1, TOP_Y1 + 1.0, ZTOP - 1.0, operation="cut", targets=["CV strip L"])
+        box("CV strip lap gap R", CS_X - 0.1, TOP_Y0 - 1.0, ZTOP - 1.0, CS_X + 0.1, TOP_Y1 + 1.0, ZTOP + 0.1, operation="cut", targets=["CV strip R"])
     print("rear plate halves %.1f / %.1f mm, CV plate halves %.1f / %.1f mm" % (RS_X + 3.0 - RPLATE[0], RPLATE[2] - RS_X,
                                                                              CS_X + 6.0 - SX0, SX1 - CS_X))
-    # (2026-12-24) every body half in 2 pieces along the line between the "tub" and the "back" (user: not across the middle
-    # of the floor): the FRONT piece = floor (to Y 128) + rail + gutter + end walls up to Z 120, prints floor down; the REAR
-    # piece = rear wall + floor strip + top slab with the CV opening, rear rim, ledge and hook + the end walls' rear strip and
-    # top corner, prints standing on its rear wall (~60 mm). Seams: vertical in the end walls at Y 128 and across the floor
-    # underside, horizontal at Z 120 under the top slab - all behind the cheeks or inside. One piece failed both ways
-    # (floor down: the top slab on tall trees warped; rear wall down: the gutter on tall trees).
-    # Joined per half by the cheek (screws in both pieces), 2 low floor lugs (M2 x 16 from the front into an M2x4x3.2
-    # insert in the rear lug; under the core / CV board, which sit 5 mm above the floor) and 2 bowtie keys under the floor.
-    YSPLIT, ZSPLIT = 128.0, 120.0
-    for k, xl in enumerate((55.0, 180.0, 330.0, 430.0)):
-        half = "Body L" if xl < XS else "Body R"
-        zc = FLOOR + 2.0
-        box("Split lug front %d" % k, xl - 5.0, YSPLIT - 12.0, FLOOR - 0.5, xl + 5.0, YSPLIT, FLOOR + 4.5, operation="join", targets=[half])
-        box("Split lug rear %d" % k, xl - 5.0, YSPLIT, FLOOR - 0.5, xl + 5.0, YSPLIT + 10.0, FLOOR + 4.5, operation="join", targets=[half])
-        nm = "Split lug wedge %d" % k    # 60 deg under the rear lug (the rear piece prints standing on its rear wall)
-        s("sketch.create", plane="YZ", offset=str(round(xl - 5.0, 3)), name=nm + " profile")
-        s("sketch.line", points=[[YSPLIT + 9.5, FLOOR - 0.5], [YSPLIT + 9.5, FLOOR + 4.5],
-                                 [round(min(YSPLIT + 10.0 + 5.0 * 1.732, Y_BACK - BACKW + 0.5), 3), FLOOR - 0.5]], closed=True)
-        fin()
-        s("solid.extrude", sketch=nm + " profile", distance=10.0, operation="join", targets=[half], name=nm)
-        s("solid.cylinder", base=[xl, YSPLIT - 12.1, zc], axis=[0, 1, 0], diameter=2.4, height=12.2, operation="cut", targets=[half],
-          name="Split lug hole %d" % k)
-        s("solid.cylinder", base=[xl, YSPLIT - 0.01, zc], axis=[0, 1, 0], diameter=INS_M2, height=5.5, operation="cut", targets=[half],
-          name="Split lug insert %d" % k)
-    for k, xk in enumerate((80.0, 170.0, 305.0, 410.0)):
-        half = "Body L" if xk < XS else "Body R"
-        for nm, c, op in (("Bowtie split %d pocket" % k, 0.0, "cut"), ("Bowtie split %d" % k, 0.15, "new")):
-            s("sketch.create", plane="XY", offset="0", name=nm + " sketch")
-            s("sketch.line", points=[[round(xk + v, 3), round(YSPLIT + u, 3)] for u, v in bowtie(c=c)], closed=True); fin()
-            kw = dict(operation="cut", targets=[half]) if op == "cut" else dict(operation="new", body_name=nm)
-            s("solid.extrude", sketch=nm + " sketch", distance=DEPTH if op == "cut" else KT, name=nm, **kw)
-    for half in ("Body L", "Body R"):
-        s("solid.split_body", body=half, plane={"origin": [0, 0, ZSPLIT], "normal": [0, 0, 1]}, body_names=[half + " low"],
-          name=half + " top split")
-        s("solid.split_body", body=half + " low", plane={"origin": [0, YSPLIT, 0], "normal": [0, 1, 0]}, body_names=[half + " front"],
-          name=half + " front split")
-        s("solid.combine", target=half, tools=[half + " low"], operation="join", name=half + " rear join")
-    BODIES += ["Body L", "Body R", "Body L front", "Body R front"]
+    # (2026-12-24) each body half prints in ONE piece, standing on its end (end wall on the plate, the constant cross-section
+    # growing up along X): every long wall is vertical, no tall supports; the earlier front/rear split is not needed.
+    BODIES += ["Body L", "Body R"]
 json.dump({"commands": steps}, open(os.path.join(OUT, "build.json"), "w"), indent=0)
 json.dump(BODIES, open(os.path.join(OUT, "bodies.json"), "w"))
 names = [x["params"].get("name") for x in steps]

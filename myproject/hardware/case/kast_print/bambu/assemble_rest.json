@@ -47,12 +47,12 @@
    ]
   },
   {
-   "plate_name": "Vlinderzwaluwen 8x",
+   "plate_name": "Vlinderzwaluwen 4x",
    "need_arrange": true,
    "objects": [
     {
      "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print/vlinder.stl",
-     "count": 8,
+     "count": 4,
      "filaments": [
       1
      ],
@@ -95,7 +95,7 @@
      ],
      "object_name": "Achterplaat links",
      "pos_x": [
-      4.3
+      4.35
      ],
      "pos_y": [
       72.4
@@ -118,7 +118,7 @@
      ],
      "object_name": "Achterplaat rechts",
      "pos_x": [
-      -230.557
+      -230.607
      ],
      "pos_y": [
       72.4
@@ -141,7 +141,7 @@
      ],
      "object_name": "CV-plaat links",
      "pos_x": [
-      -66.676
+      -66.626
      ],
      "pos_y": [
       252.24
@@ -164,7 +164,7 @@
      ],
      "object_name": "CV-plaat rechts",
      "pos_x": [
-      -251.751
+      -251.8
      ],
      "pos_y": [
       252.24

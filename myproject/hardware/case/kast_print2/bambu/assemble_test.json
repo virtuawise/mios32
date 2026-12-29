@@ -1,0 +1,27 @@
+{
+ "plates": [
+  {
+   "plate_name": "Kast v2 testvak (achterrand + steunrand + latei + CV-rib, staand)",
+   "need_arrange": false,
+   "objects": [
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print2/kast_v2_testvak.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "object_name": "Kast v2 testvak",
+     "pos_x": [
+      6.398
+     ],
+     "pos_y": [
+      3.3
+     ],
+     "pos_z": [
+      290.0
+     ]
+    }
+   ]
+  }
+ ]
+}

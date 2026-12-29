@@ -1,0 +1,114 @@
+{
+ "commands": [
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Rear plate L",
+     "Achterplaat tekst L"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": 90,
+    "name": "Printstand L"
+   }
+  },
+  {
+   "command": "file.save_mesh",
+   "params": {
+    "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print/achterplaat_labels/achterplaat_links.3mf",
+    "format": "3mf",
+    "bodies": [
+     "Rear plate L",
+     "Achterplaat tekst L"
+    ],
+    "quality": "fine"
+   }
+  },
+  {
+   "command": "file.save_mesh",
+   "params": {
+    "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print/achterplaat_labels/achterplaat_links_plaat.stl",
+    "format": "stl",
+    "bodies": [
+     "Rear plate L"
+    ],
+    "quality": "fine"
+   }
+  },
+  {
+   "command": "file.save_mesh",
+   "params": {
+    "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print/achterplaat_labels/achterplaat_links_tekst.stl",
+    "format": "stl",
+    "bodies": [
+     "Achterplaat tekst L"
+    ],
+    "quality": "fine"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Rear plate R",
+     "Achterplaat tekst R"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": 90,
+    "name": "Printstand R"
+   }
+  },
+  {
+   "command": "file.save_mesh",
+   "params": {
+    "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print/achterplaat_labels/achterplaat_rechts.3mf",
+    "format": "3mf",
+    "bodies": [
+     "Rear plate R",
+     "Achterplaat tekst R"
+    ],
+    "quality": "fine"
+   }
+  },
+  {
+   "command": "file.save_mesh",
+   "params": {
+    "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print/achterplaat_labels/achterplaat_rechts_plaat.stl",
+    "format": "stl",
+    "bodies": [
+     "Rear plate R"
+    ],
+    "quality": "fine"
+   }
+  },
+  {
+   "command": "file.save_mesh",
+   "params": {
+    "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print/achterplaat_labels/achterplaat_rechts_tekst.stl",
+    "format": "stl",
+    "bodies": [
+     "Achterplaat tekst R"
+    ],
+    "quality": "fine"
+   }
+  }
+ ]
+}

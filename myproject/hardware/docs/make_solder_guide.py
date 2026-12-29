@@ -78,8 +78,7 @@ SMALLKEY_LED = ("Dit zijn gewone 3FTH9's zonder LED (679-3730-5-ND): de gekleurd
 def left_steps(P):
     return [
         {"t": "Weerstand 10 kΩ", "pkg": "0603", "refs": refs(P, "10k"), "note": "Geen polariteit. Pull-ups van de toetsen/encoders."},
-        {"t": "Weerstand 680 Ω", "pkg": "0603", "refs": [r for r in refs(P, "680") if nat(r)[1] == 38], "note": "Alleen R38 = voorschakelweerstand van de beat-LED. Geen polariteit. Niet verwisselen met 10 kΩ (opdruk 681 vs 103)."},
-        {"t": "Weerstand 680 Ω – OVERSLAAN", "pkg": "leeg laten", "refs": [r for r in refs(P, "680") if nat(r)[1] < 38], "note": "R25–R37 = LED's van de 13 kleine toetsen. Die krijgen geen LED (ondoorzichtige zwarte/rode 1T-kapjes). Vink af zonder te solderen."},
+        {"t": "Weerstand 680 Ω", "pkg": "0603", "refs": refs(P, "680"), "note": "Alle 14: R25–R37 = voorschakelweerstanden van de LED's in de 13 kleine toetsen (S1–S13), R38 = beat-LED. Geen polariteit. Niet verwisselen met 10 kΩ (opdruk 681 vs 103). Tip: lijken geel/rood later veel feller dan wit, dan kun je hun weerstand nog door 1 kΩ vervangen."},
         {"t": "Weerstand 33 Ω", "pkg": "0603", "refs": refs(P, "33"), "note": "Geen polariteit. Serieweerstand in de LED-datalijn (opdruk 330 of 33R0)."},
         {"t": "Condensator 100 nF", "pkg": "0603", "refs": [r for r in refs(P, "100nF") if not r.startswith("CL")], "note": "Geen polariteit. Ontkoppeling bij elk IC: zit naast de VCC-pin. (CL1–CL5 bij de LED-plekken: overslaan, zie de LED-stap.)"},
         {"t": "Condensator 1 µF", "pkg": "0603", "refs": refs(P, "1uF"), "note": "Geen polariteit. In- en uitgang van de 3,3 V-regelaar U8. Ongemerkt: houd ze apart van de 100 nF!"},
@@ -99,7 +98,7 @@ def left_steps(P):
         {"t": "Voedingsconnector 2-pin, 3,96 mm (Molex KK 396)", "pkg": "3,96 mm", "refs": refs(P, "5V_LED_IN"), "note": "Op het PCB komt de MANNELIJKE header met 2 pennen: WM18823-ND (Molex 09-65-2028). De vrouwelijke behuizing (WM2100-ND) + crimpcontacten (WM2300-ND) gaan aan de voedingskabel. Een gewone 2,54 mm-pinheader past NIET (steek 3,96 mm). ONDERKANT: van onder insteken, bovenop solderen; het vergrendelnokje naar de kant waar de stekker vandaan komt. Alternatief: de voedingsdraden (min. 22 AWG) direct in de gaten solderen, met trekontlasting. Pin 1 (rode pad) = +5 V, pin 2 = GND – controleer dit voordat je de voeding aansluit."},
         {"t": "Beat-LED 3 mm rood", "pkg": "THT", "refs": refs(P, "3mm red"), "note": "Polariteit: korte poot (platte kant van de LED) = kathode = de vierkante pad (rood op de kaart, pad 1 = K). Lange poot in de ronde pad. Als LAATSTE solderen, zonder afstandhouder: het kraagje onderaan de LED (≈3,8-4 mm) past niet door het 3,6 mm gat van de schakelplaat - vijl/schuur het rond tot ≈3 mm. Schakelplaat + frontpaneel erop, LED van voren door de plaat in de gaatjes, omhoog duwen tot de bol in het 3,2 mm gat van het frontpaneel zit (gelijk met of net onder het oppervlak), één poot solderen, controleren, dan de tweede."},
         {"t": "Encoder EC11E (datawheel)", "pkg": "THT", "refs": refs(P, "EC11E"), "note": "Past maar op één manier (3 pinnen A-C-B aan de ene kant, 2 drukknop-pinnen aan de andere). Ook de 2 bevestigingslippen solderen. Recht en plat op het PCB."},
-        {"t": "Kleine toets MEC 3FTH9 (zonder LED)", "pkg": "THT", "refs": refs(P, fp="SW_MEC_3FTH9"), "note": "Alle 13 zonder LED: de LED-gaten blijven leeg. Kapjes: zwart 1T09 op alle toetsen, rood 1T08 op Rec. (S12). Plat op het PCB drukken, eerst 1 pin, controleren, dan de rest."},
+        {"t": "Kleine toets MEC 3FTH9 + LED 2×3×4 mm", "pkg": "THT", "refs": refs(P, fp="SW_MEC_3FTH9"), "warn": "De LED moet IN de switch vóór je de switch soldeert: achteraf krijg je hem er niet meer in (dan desolderen).", "note": SMALLKEY_LED + " LED eerst voorbuigen in print/ledbuigmal. Kleuren: S1–S8 warm wit (Step, Track, Param, Trigger, Instr., Mute, Phrase, Bookm.), S9 Solo / S10 Metr. / S11 Loop / S13 Live geel, S12 Rec. rood. Plat op het PCB drukken, eerst 1 pin, controleren, dan de rest. Tip: eerst één witte en één gele/rode toets solderen en de helderheid in het donker vergelijken. Kapjes: mat wit 1T16 op alle 13 (NIET 1TS16)."},
         {"t": "MX-switches (transport)", "pkg": "MX, 5-pin", "refs": refs(P, fp="SW_Cherry_MX"), "note": "ALS LAATSTE en via de plate: eerst alle 5 switches van boven in de switch plate klikken, dan plate + switches op het PCB zetten (spacer-buisjes 3,5 mm bij de stack-gaten), pinnen door de gaten, dan pas solderen. SW1 Rew, SW2 Fwd, SW3 Stop, SW4 Play, SW5 Pause."},
     ]
 
@@ -181,7 +180,7 @@ DK = [
     ("IDC-connector 2×8", ["61201621621", "kabelkant: 61201623021", "flatcable: 19-3365/16100-DS-ND"]),
     ("Voedingsconnector", ["header op PCB: WM18823-ND", "kabelkant stekker: WM2100-ND", "contacten: WM2300-ND"]),
     ("Encoder EC11E", ["EC11E15244G1 (bij Digi-Key vaak niet op voorraad, TME heeft hem)"]),
-    ("Kleine toets MEC 3FTH9", ["679-3730-5-ND", "kapje 1T09 zwart (12×): 679-2120-ND", "kapje 1T08 rood (Rec.): 679-2119-ND"]),
+    ("Kleine toets MEC 3FTH9", ["679-3730-5-ND", "kapje 1T16 mat wit (13×, DigiKey pas vanaf 04-2027, RS 495-2501): 679-2121-ND", "LED 2×3×4 mm (nog niet gekozen): zie BOM"]),
     ("OLED Newhaven", ["NHD-3.12-25664UCY2-ND", "header: 61302011121"]),
     ("Weerstand 2,2", ["CFR-25JB-52-2K2"]), ("Keramische condensator 100", ["K104K15X7RF5TL2"]),
     ("Weerstandsarray", ["4605X-101-102LF"]), ("IC-voetje", ["DIP-20: 1-2199298-6", "DIP-16: 1-2199298-4", "IC1: CD74HCT541E", "IC2: SN74HC595N"]),

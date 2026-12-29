@@ -4652,7 +4652,11 @@
 27.816
 ],
 [
-3.889,
+-8.502,
+15.425
+],
+[
+-8.502,
 0.0
 ]
 ],
@@ -4908,12 +4912,12 @@
 18.96
 ],
 [
--2.333,
-25.129
+-2.192,
+25.271
 ],
 [
--2.687,
-25.483
+-2.546,
+25.624
 ],
 [
 102.468,
@@ -5084,12 +5088,12 @@
 18.96
 ],
 [
--2.333,
-25.129
+-2.192,
+25.271
 ],
 [
--2.687,
-25.483
+-2.546,
+25.624
 ],
 [
 102.468,
@@ -6758,12 +6762,12 @@
 "command": "solid.box",
 "params": {
 "corner": [
-99.138,
-106.74,
+98.938,
+106.54,
 136.204
 ],
-"length": 376.15,
-"width": 35.0,
+"length": 376.55,
+"width": 35.4,
 "height": 3.0,
 "name": "CV strip rebate",
 "operation": "cut",
@@ -8913,8 +8917,8 @@
 {
 "command": "sketch.create",
 "params": {
-"plane": "YZ",
-"offset": "119.5",
+"plane": "XZ",
+"offset": "0",
 "name": "Floor boss chin 0 profile"
 }
 },
@@ -8923,20 +8927,20 @@
 "params": {
 "points": [
 [
-55.74,
-5.5
+124.0,
+-5.5
 ],
 [
-55.74,
-11.0
+124.0,
+-11.0
 ],
 [
-60.24,
-11.0
+119.5,
+-11.0
 ],
 [
-69.4,
-5.5
+110.34,
+-5.5
 ]
 ],
 "closed": true
@@ -8951,6 +8955,7 @@
 "params": {
 "sketch": "Floor boss chin 0 profile",
 "distance": 9.0,
+"start_offset": 51.24,
 "operation": "join",
 "targets": [
 "Body L"
@@ -8995,8 +9000,8 @@
 {
 "command": "sketch.create",
 "params": {
-"plane": "YZ",
-"offset": "119.5",
+"plane": "XZ",
+"offset": "0",
 "name": "Floor boss chin 1 profile"
 }
 },
@@ -9005,20 +9010,20 @@
 "params": {
 "points": [
 [
-139.74,
-5.5
+124.0,
+-5.5
 ],
 [
-139.74,
-11.0
+124.0,
+-11.0
 ],
 [
-144.24,
-11.0
+119.5,
+-11.0
 ],
 [
-151.24,
-5.5
+110.34,
+-5.5
 ]
 ],
 "closed": true
@@ -9033,6 +9038,7 @@
 "params": {
 "sketch": "Floor boss chin 1 profile",
 "distance": 9.0,
+"start_offset": 135.24,
 "operation": "join",
 "targets": [
 "Body L"
@@ -9077,8 +9083,8 @@
 {
 "command": "sketch.create",
 "params": {
-"plane": "YZ",
-"offset": "251.5",
+"plane": "XZ",
+"offset": "0",
 "name": "Floor boss chin 2 profile"
 }
 },
@@ -9087,20 +9093,20 @@
 "params": {
 "points": [
 [
-55.74,
-5.5
+256.0,
+-5.5
 ],
 [
-55.74,
-11.0
+256.0,
+-11.0
 ],
 [
-60.24,
-11.0
+260.5,
+-11.0
 ],
 [
-69.4,
-5.5
+269.66,
+-5.5
 ]
 ],
 "closed": true
@@ -9115,6 +9121,7 @@
 "params": {
 "sketch": "Floor boss chin 2 profile",
 "distance": 9.0,
+"start_offset": 51.24,
 "operation": "join",
 "targets": [
 "Body R"
@@ -9159,8 +9166,8 @@
 {
 "command": "sketch.create",
 "params": {
-"plane": "YZ",
-"offset": "251.5",
+"plane": "XZ",
+"offset": "0",
 "name": "Floor boss chin 3 profile"
 }
 },
@@ -9169,20 +9176,20 @@
 "params": {
 "points": [
 [
-139.74,
-5.5
+256.0,
+-5.5
 ],
 [
-139.74,
-11.0
+256.0,
+-11.0
 ],
 [
-144.24,
-11.0
+260.5,
+-11.0
 ],
 [
-151.24,
-5.5
+269.66,
+-5.5
 ]
 ],
 "closed": true
@@ -9197,6 +9204,7 @@
 "params": {
 "sketch": "Floor boss chin 3 profile",
 "distance": 9.0,
+"start_offset": 135.24,
 "operation": "join",
 "targets": [
 "Body R"
@@ -9241,8 +9249,8 @@
 {
 "command": "sketch.create",
 "params": {
-"plane": "YZ",
-"offset": "267.5",
+"plane": "XZ",
+"offset": "0",
 "name": "Floor boss chin 4 profile"
 }
 },
@@ -9251,20 +9259,20 @@
 "params": {
 "points": [
 [
-96.24,
-5.5
+272.0,
+-5.5
 ],
 [
-96.24,
-9.0
+272.0,
+-9.0
 ],
 [
-100.74,
-9.0
+276.5,
+-9.0
 ],
 [
-106.436,
-5.5
+282.196,
+-5.5
 ]
 ],
 "closed": true
@@ -9279,6 +9287,7 @@
 "params": {
 "sketch": "Floor boss chin 4 profile",
 "distance": 9.0,
+"start_offset": 91.74,
 "operation": "join",
 "targets": [
 "Body R"
@@ -9323,8 +9332,8 @@
 {
 "command": "sketch.create",
 "params": {
-"plane": "YZ",
-"offset": "370.0",
+"plane": "XZ",
+"offset": "0",
 "name": "Floor boss chin 5 profile"
 }
 },
@@ -9333,20 +9342,20 @@
 "params": {
 "points": [
 [
-96.24,
-5.5
+374.5,
+-5.5
 ],
 [
-96.24,
-9.0
+374.5,
+-9.0
 ],
 [
-100.74,
-9.0
+379.0,
+-9.0
 ],
 [
-106.436,
-5.5
+384.696,
+-5.5
 ]
 ],
 "closed": true
@@ -9361,6 +9370,7 @@
 "params": {
 "sketch": "Floor boss chin 5 profile",
 "distance": 9.0,
+"start_offset": 91.74,
 "operation": "join",
 "targets": [
 "Body R"
@@ -9405,8 +9415,8 @@
 {
 "command": "sketch.create",
 "params": {
-"plane": "YZ",
-"offset": "463.5",
+"plane": "XZ",
+"offset": "0",
 "name": "Floor boss chin 6 profile"
 }
 },
@@ -9415,20 +9425,20 @@
 "params": {
 "points": [
 [
-96.24,
-5.5
+468.0,
+-5.5
 ],
 [
-96.24,
-9.0
+468.0,
+-9.0
 ],
 [
-100.74,
-9.0
+472.5,
+-9.0
 ],
 [
-106.436,
-5.5
+478.014,
+-5.5
 ]
 ],
 "closed": true
@@ -9443,6 +9453,7 @@
 "params": {
 "sketch": "Floor boss chin 6 profile",
 "distance": 9.0,
+"start_offset": 91.74,
 "operation": "join",
 "targets": [
 "Body R"
@@ -9487,8 +9498,8 @@
 {
 "command": "sketch.create",
 "params": {
-"plane": "YZ",
-"offset": "285.45",
+"plane": "XZ",
+"offset": "0",
 "name": "Floor boss chin 7 profile"
 }
 },
@@ -9497,20 +9508,20 @@
 "params": {
 "points": [
 [
-136.24,
-5.5
+289.95,
+-5.5
 ],
 [
-136.24,
-9.0
+289.95,
+-9.0
 ],
 [
-140.74,
-9.0
+294.45,
+-9.0
 ],
 [
-146.436,
-5.5
+300.146,
+-5.5
 ]
 ],
 "closed": true
@@ -9525,6 +9536,7 @@
 "params": {
 "sketch": "Floor boss chin 7 profile",
 "distance": 9.0,
+"start_offset": 131.74,
 "operation": "join",
 "targets": [
 "Body R"
@@ -9569,8 +9581,8 @@
 {
 "command": "sketch.create",
 "params": {
-"plane": "YZ",
-"offset": "381.45",
+"plane": "XZ",
+"offset": "0",
 "name": "Floor boss chin 8 profile"
 }
 },
@@ -9579,20 +9591,20 @@
 "params": {
 "points": [
 [
-106.24,
-5.5
+385.95,
+-5.5
 ],
 [
-106.24,
-9.0
+385.95,
+-9.0
 ],
 [
-110.74,
-9.0
+390.45,
+-9.0
 ],
 [
-116.436,
-5.5
+396.146,
+-5.5
 ]
 ],
 "closed": true
@@ -9607,6 +9619,7 @@
 "params": {
 "sketch": "Floor boss chin 8 profile",
 "distance": 9.0,
+"start_offset": 101.74,
 "operation": "join",
 "targets": [
 "Body R"
@@ -9651,8 +9664,8 @@
 {
 "command": "sketch.create",
 "params": {
-"plane": "YZ",
-"offset": "464.5",
+"plane": "XZ",
+"offset": "0",
 "name": "Floor boss chin 9 profile"
 }
 },
@@ -9661,20 +9674,20 @@
 "params": {
 "points": [
 [
-136.24,
-5.5
+469.0,
+-5.5
 ],
 [
-136.24,
-9.0
+469.0,
+-9.0
 ],
 [
-140.74,
-9.0
+473.5,
+-9.0
 ],
 [
-146.436,
-5.5
+478.014,
+-5.5
 ]
 ],
 "closed": true
@@ -9689,6 +9702,7 @@
 "params": {
 "sketch": "Floor boss chin 9 profile",
 "distance": 9.0,
+"start_offset": 131.74,
 "operation": "join",
 "targets": [
 "Body R"
@@ -9733,8 +9747,8 @@
 {
 "command": "sketch.create",
 "params": {
-"plane": "YZ",
-"offset": "19.5",
+"plane": "XZ",
+"offset": "0",
 "name": "Floor boss chin 10 profile"
 }
 },
@@ -9743,20 +9757,20 @@
 "params": {
 "points": [
 [
-96.24,
-5.5
+24.0,
+-5.5
 ],
 [
-96.24,
-11.0
+24.0,
+-11.0
 ],
 [
-100.74,
-11.0
+19.5,
+-11.0
 ],
 [
-109.9,
-5.5
+10.34,
+-5.5
 ]
 ],
 "closed": true
@@ -9771,6 +9785,7 @@
 "params": {
 "sketch": "Floor boss chin 10 profile",
 "distance": 9.0,
+"start_offset": 91.74,
 "operation": "join",
 "targets": [
 "Body L"
@@ -9815,8 +9830,8 @@
 {
 "command": "sketch.create",
 "params": {
-"plane": "YZ",
-"offset": "90.5",
+"plane": "XZ",
+"offset": "0",
 "name": "Floor boss chin 11 profile"
 }
 },
@@ -9825,20 +9840,20 @@
 "params": {
 "points": [
 [
-96.24,
-5.5
+95.0,
+-5.5
 ],
 [
-96.24,
-11.0
+95.0,
+-11.0
 ],
 [
-100.74,
-11.0
+90.5,
+-11.0
 ],
 [
-109.9,
-5.5
+81.34,
+-5.5
 ]
 ],
 "closed": true
@@ -9853,6 +9868,7 @@
 "params": {
 "sketch": "Floor boss chin 11 profile",
 "distance": 9.0,
+"start_offset": 91.74,
 "operation": "join",
 "targets": [
 "Body L"
@@ -9897,8 +9913,8 @@
 {
 "command": "sketch.create",
 "params": {
-"plane": "YZ",
-"offset": "89.7",
+"plane": "XZ",
+"offset": "0",
 "name": "Floor boss chin 12 profile"
 }
 },
@@ -9907,20 +9923,20 @@
 "params": {
 "points": [
 [
-136.24,
-5.5
+94.2,
+-5.5
 ],
 [
-136.24,
-11.0
+94.2,
+-11.0
 ],
 [
-140.74,
-11.0
+89.7,
+-11.0
 ],
 [
-149.9,
-5.5
+80.54,
+-5.5
 ]
 ],
 "closed": true
@@ -9935,6 +9951,7 @@
 "params": {
 "sketch": "Floor boss chin 12 profile",
 "distance": 9.0,
+"start_offset": 131.74,
 "operation": "join",
 "targets": [
 "Body L"
@@ -9979,8 +9996,8 @@
 {
 "command": "sketch.create",
 "params": {
-"plane": "YZ",
-"offset": "9.5",
+"plane": "XZ",
+"offset": "0",
 "name": "Floor boss chin 13 profile"
 }
 },
@@ -9989,20 +10006,20 @@
 "params": {
 "points": [
 [
-138.74,
-5.5
+14.0,
+-5.5
 ],
 [
-138.74,
-11.0
+14.0,
+-11.0
 ],
 [
-143.24,
-11.0
+9.5,
+-11.0
 ],
 [
-151.24,
-5.5
+0.7,
+-5.5
 ]
 ],
 "closed": true
@@ -10017,6 +10034,7 @@
 "params": {
 "sketch": "Floor boss chin 13 profile",
 "distance": 9.0,
+"start_offset": 134.24,
 "operation": "join",
 "targets": [
 "Body L"
@@ -10789,8 +10807,8 @@
 {
 "command": "sketch.create",
 "params": {
-"plane": "YZ",
-"offset": "227.357",
+"plane": "XZ",
+"offset": "0",
 "name": "Seam lug wedge 0 L profile"
 }
 },
@@ -10799,16 +10817,16 @@
 "params": {
 "points": [
 [
-2.998,
-5.5
+227.357,
+-5.5
 ],
 [
-2.998,
-18.0
+227.357,
+-18.0
 ],
 [
-15.498,
-5.5
+214.857,
+-5.5
 ]
 ],
 "closed": true
@@ -10822,7 +10840,8 @@
 "command": "solid.extrude",
 "params": {
 "sketch": "Seam lug wedge 0 L profile",
-"distance": 12.0,
+"distance": 13.0,
+"start_offset": -9.502,
 "operation": "join",
 "targets": [
 "Body L"
@@ -10833,8 +10852,8 @@
 {
 "command": "sketch.create",
 "params": {
-"plane": "YZ",
-"offset": "239.357",
+"plane": "XZ",
+"offset": "0",
 "name": "Seam lug wedge 0 R profile"
 }
 },
@@ -10843,16 +10862,16 @@
 "params": {
 "points": [
 [
-2.998,
-5.5
+249.357,
+-5.5
 ],
 [
-2.998,
-18.0
+249.357,
+-18.0
 ],
 [
-15.498,
-5.5
+261.857,
+-5.5
 ]
 ],
 "closed": true
@@ -10866,7 +10885,8 @@
 "command": "solid.extrude",
 "params": {
 "sketch": "Seam lug wedge 0 R profile",
-"distance": 10.0,
+"distance": 13.0,
+"start_offset": -9.502,
 "operation": "join",
 "targets": [
 "Body R"
@@ -10875,10 +10895,32 @@
 }
 },
 {
+"command": "solid.cylinder",
+"params": {
+"base": [
+212.357,
+-3.002,
+12.0
+],
+"axis": [
+1,
+0,
+0
+],
+"diameter": 7.0,
+"height": 19.0,
+"operation": "cut",
+"targets": [
+"Body L"
+],
+"name": "Seam lug screw access 0"
+}
+},
+{
 "command": "sketch.create",
 "params": {
-"plane": "YZ",
-"offset": "227.357",
+"plane": "XZ",
+"offset": "0",
 "name": "Seam lug wedge 1 L profile"
 }
 },
@@ -10887,16 +10929,16 @@
 "params": {
 "points": [
 [
-33.119,
-5.5
+227.357,
+-5.5
 ],
 [
-33.119,
-17.0
+227.357,
+-17.0
 ],
 [
-44.619,
-5.5
+215.857,
+-5.5
 ]
 ],
 "closed": true
@@ -10911,6 +10953,7 @@
 "params": {
 "sketch": "Seam lug wedge 1 L profile",
 "distance": 12.0,
+"start_offset": 21.619,
 "operation": "join",
 "targets": [
 "Body L"
@@ -10921,8 +10964,8 @@
 {
 "command": "sketch.create",
 "params": {
-"plane": "YZ",
-"offset": "239.357",
+"plane": "XZ",
+"offset": "0",
 "name": "Seam lug wedge 1 R profile"
 }
 },
@@ -10931,16 +10974,16 @@
 "params": {
 "points": [
 [
-33.119,
-5.5
+249.357,
+-5.5
 ],
 [
-33.119,
-17.0
+249.357,
+-17.0
 ],
 [
-44.619,
-5.5
+260.857,
+-5.5
 ]
 ],
 "closed": true
@@ -10954,12 +10997,145 @@
 "command": "solid.extrude",
 "params": {
 "sketch": "Seam lug wedge 1 R profile",
-"distance": 10.0,
+"distance": 12.0,
+"start_offset": 21.619,
 "operation": "join",
 "targets": [
 "Body R"
 ],
 "name": "Seam lug wedge 1 R"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+212.357,
+27.619,
+11.0
+],
+"axis": [
+1,
+0,
+0
+],
+"diameter": 7.0,
+"height": 19.0,
+"operation": "cut",
+"targets": [
+"Body L"
+],
+"name": "Seam lug screw access 1"
+}
+},
+{
+"command": "sketch.create",
+"params": {
+"plane": "XY",
+"offset": "121.204",
+"name": "Seam lug wedge 2 L profile"
+}
+},
+{
+"command": "sketch.line",
+"params": {
+"points": [
+[
+227.357,
+142.24
+],
+[
+227.357,
+147.24
+],
+[
+222.357,
+147.24
+]
+],
+"closed": true
+}
+},
+{
+"command": "sketch.finish",
+"params": {}
+},
+{
+"command": "solid.extrude",
+"params": {
+"sketch": "Seam lug wedge 2 L profile",
+"distance": 12.0,
+"operation": "join",
+"targets": [
+"Body L"
+],
+"name": "Seam lug wedge 2 L"
+}
+},
+{
+"command": "sketch.create",
+"params": {
+"plane": "XY",
+"offset": "121.204",
+"name": "Seam lug wedge 2 R profile"
+}
+},
+{
+"command": "sketch.line",
+"params": {
+"points": [
+[
+249.357,
+142.24
+],
+[
+249.357,
+147.24
+],
+[
+254.357,
+147.24
+]
+],
+"closed": true
+}
+},
+{
+"command": "sketch.finish",
+"params": {}
+},
+{
+"command": "solid.extrude",
+"params": {
+"sketch": "Seam lug wedge 2 R profile",
+"distance": 12.0,
+"operation": "join",
+"targets": [
+"Body R"
+],
+"name": "Seam lug wedge 2 R"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+212.357,
+146.69,
+127.204
+],
+"axis": [
+1,
+0,
+0
+],
+"diameter": 7.0,
+"height": 19.0,
+"operation": "cut",
+"targets": [
+"Body L"
+],
+"name": "Seam lug screw access 2"
 }
 },
 {
@@ -11316,6 +11492,42 @@
 }
 },
 {
+"command": "solid.box",
+"params": {
+"corner": [
+244.3,
+144.64,
+30.6
+],
+"length": 0.2,
+"width": 1.1,
+"height": 50.0,
+"name": "Rear plate lap gap L",
+"operation": "cut",
+"targets": [
+"Rear plate L"
+]
+}
+},
+{
+"command": "solid.box",
+"params": {
+"corner": [
+241.3,
+145.74,
+30.6
+],
+"length": 0.2,
+"width": 1.1,
+"height": 50.0,
+"name": "Rear plate lap gap R",
+"operation": "cut",
+"targets": [
+"Rear plate R"
+]
+}
+},
+{
 "command": "solid.split_body",
 "params": {
 "body": "CV strip",
@@ -11386,17 +11598,17 @@
 "command": "solid.box",
 "params": {
 "corner": [
-50.0,
-116.0,
-5.5
+290.113,
+105.74,
+136.104
 ],
-"length": 10.0,
-"width": 12.0,
-"height": 5.0,
-"name": "Split lug front 0",
-"operation": "join",
+"length": 0.2,
+"width": 37.0,
+"height": 1.1,
+"name": "CV strip lap gap L",
+"operation": "cut",
 "targets": [
-"Body L"
+"CV strip L"
 ]
 }
 },
@@ -11404,1028 +11616,18 @@
 "command": "solid.box",
 "params": {
 "corner": [
-50.0,
-128.0,
-5.5
+284.113,
+105.74,
+137.204
 ],
-"length": 10.0,
-"width": 10.0,
-"height": 5.0,
-"name": "Split lug rear 0",
-"operation": "join",
-"targets": [
-"Body L"
-]
-}
-},
-{
-"command": "sketch.create",
-"params": {
-"plane": "YZ",
-"offset": "50.0",
-"name": "Split lug wedge 0 profile"
-}
-},
-{
-"command": "sketch.line",
-"params": {
-"points": [
-[
-137.5,
-5.5
-],
-[
-137.5,
-10.5
-],
-[
-146.66,
-5.5
-]
-],
-"closed": true
-}
-},
-{
-"command": "sketch.finish",
-"params": {}
-},
-{
-"command": "solid.extrude",
-"params": {
-"sketch": "Split lug wedge 0 profile",
-"distance": 10.0,
-"operation": "join",
-"targets": [
-"Body L"
-],
-"name": "Split lug wedge 0"
-}
-},
-{
-"command": "solid.cylinder",
-"params": {
-"base": [
-55.0,
-115.9,
-8.0
-],
-"axis": [
-0,
-1,
-0
-],
-"diameter": 2.4,
-"height": 12.2,
+"length": 0.2,
+"width": 37.0,
+"height": 1.1,
+"name": "CV strip lap gap R",
 "operation": "cut",
 "targets": [
-"Body L"
-],
-"name": "Split lug hole 0"
-}
-},
-{
-"command": "solid.cylinder",
-"params": {
-"base": [
-55.0,
-127.99,
-8.0
-],
-"axis": [
-0,
-1,
-0
-],
-"diameter": 3.0,
-"height": 5.5,
-"operation": "cut",
-"targets": [
-"Body L"
-],
-"name": "Split lug insert 0"
-}
-},
-{
-"command": "solid.box",
-"params": {
-"corner": [
-175.0,
-116.0,
-5.5
-],
-"length": 10.0,
-"width": 12.0,
-"height": 5.0,
-"name": "Split lug front 1",
-"operation": "join",
-"targets": [
-"Body L"
+"CV strip R"
 ]
-}
-},
-{
-"command": "solid.box",
-"params": {
-"corner": [
-175.0,
-128.0,
-5.5
-],
-"length": 10.0,
-"width": 10.0,
-"height": 5.0,
-"name": "Split lug rear 1",
-"operation": "join",
-"targets": [
-"Body L"
-]
-}
-},
-{
-"command": "sketch.create",
-"params": {
-"plane": "YZ",
-"offset": "175.0",
-"name": "Split lug wedge 1 profile"
-}
-},
-{
-"command": "sketch.line",
-"params": {
-"points": [
-[
-137.5,
-5.5
-],
-[
-137.5,
-10.5
-],
-[
-146.66,
-5.5
-]
-],
-"closed": true
-}
-},
-{
-"command": "sketch.finish",
-"params": {}
-},
-{
-"command": "solid.extrude",
-"params": {
-"sketch": "Split lug wedge 1 profile",
-"distance": 10.0,
-"operation": "join",
-"targets": [
-"Body L"
-],
-"name": "Split lug wedge 1"
-}
-},
-{
-"command": "solid.cylinder",
-"params": {
-"base": [
-180.0,
-115.9,
-8.0
-],
-"axis": [
-0,
-1,
-0
-],
-"diameter": 2.4,
-"height": 12.2,
-"operation": "cut",
-"targets": [
-"Body L"
-],
-"name": "Split lug hole 1"
-}
-},
-{
-"command": "solid.cylinder",
-"params": {
-"base": [
-180.0,
-127.99,
-8.0
-],
-"axis": [
-0,
-1,
-0
-],
-"diameter": 3.0,
-"height": 5.5,
-"operation": "cut",
-"targets": [
-"Body L"
-],
-"name": "Split lug insert 1"
-}
-},
-{
-"command": "solid.box",
-"params": {
-"corner": [
-325.0,
-116.0,
-5.5
-],
-"length": 10.0,
-"width": 12.0,
-"height": 5.0,
-"name": "Split lug front 2",
-"operation": "join",
-"targets": [
-"Body R"
-]
-}
-},
-{
-"command": "solid.box",
-"params": {
-"corner": [
-325.0,
-128.0,
-5.5
-],
-"length": 10.0,
-"width": 10.0,
-"height": 5.0,
-"name": "Split lug rear 2",
-"operation": "join",
-"targets": [
-"Body R"
-]
-}
-},
-{
-"command": "sketch.create",
-"params": {
-"plane": "YZ",
-"offset": "325.0",
-"name": "Split lug wedge 2 profile"
-}
-},
-{
-"command": "sketch.line",
-"params": {
-"points": [
-[
-137.5,
-5.5
-],
-[
-137.5,
-10.5
-],
-[
-146.66,
-5.5
-]
-],
-"closed": true
-}
-},
-{
-"command": "sketch.finish",
-"params": {}
-},
-{
-"command": "solid.extrude",
-"params": {
-"sketch": "Split lug wedge 2 profile",
-"distance": 10.0,
-"operation": "join",
-"targets": [
-"Body R"
-],
-"name": "Split lug wedge 2"
-}
-},
-{
-"command": "solid.cylinder",
-"params": {
-"base": [
-330.0,
-115.9,
-8.0
-],
-"axis": [
-0,
-1,
-0
-],
-"diameter": 2.4,
-"height": 12.2,
-"operation": "cut",
-"targets": [
-"Body R"
-],
-"name": "Split lug hole 2"
-}
-},
-{
-"command": "solid.cylinder",
-"params": {
-"base": [
-330.0,
-127.99,
-8.0
-],
-"axis": [
-0,
-1,
-0
-],
-"diameter": 3.0,
-"height": 5.5,
-"operation": "cut",
-"targets": [
-"Body R"
-],
-"name": "Split lug insert 2"
-}
-},
-{
-"command": "solid.box",
-"params": {
-"corner": [
-425.0,
-116.0,
-5.5
-],
-"length": 10.0,
-"width": 12.0,
-"height": 5.0,
-"name": "Split lug front 3",
-"operation": "join",
-"targets": [
-"Body R"
-]
-}
-},
-{
-"command": "solid.box",
-"params": {
-"corner": [
-425.0,
-128.0,
-5.5
-],
-"length": 10.0,
-"width": 10.0,
-"height": 5.0,
-"name": "Split lug rear 3",
-"operation": "join",
-"targets": [
-"Body R"
-]
-}
-},
-{
-"command": "sketch.create",
-"params": {
-"plane": "YZ",
-"offset": "425.0",
-"name": "Split lug wedge 3 profile"
-}
-},
-{
-"command": "sketch.line",
-"params": {
-"points": [
-[
-137.5,
-5.5
-],
-[
-137.5,
-10.5
-],
-[
-146.66,
-5.5
-]
-],
-"closed": true
-}
-},
-{
-"command": "sketch.finish",
-"params": {}
-},
-{
-"command": "solid.extrude",
-"params": {
-"sketch": "Split lug wedge 3 profile",
-"distance": 10.0,
-"operation": "join",
-"targets": [
-"Body R"
-],
-"name": "Split lug wedge 3"
-}
-},
-{
-"command": "solid.cylinder",
-"params": {
-"base": [
-430.0,
-115.9,
-8.0
-],
-"axis": [
-0,
-1,
-0
-],
-"diameter": 2.4,
-"height": 12.2,
-"operation": "cut",
-"targets": [
-"Body R"
-],
-"name": "Split lug hole 3"
-}
-},
-{
-"command": "solid.cylinder",
-"params": {
-"base": [
-430.0,
-127.99,
-8.0
-],
-"axis": [
-0,
-1,
-0
-],
-"diameter": 3.0,
-"height": 5.5,
-"operation": "cut",
-"targets": [
-"Body R"
-],
-"name": "Split lug insert 3"
-}
-},
-{
-"command": "sketch.create",
-"params": {
-"plane": "XY",
-"offset": "0",
-"name": "Bowtie split 0 pocket sketch"
-}
-},
-{
-"command": "sketch.line",
-"params": {
-"points": [
-[
-72.0,
-113.0
-],
-[
-88.0,
-113.0
-],
-[
-84.0,
-128.0
-],
-[
-88.0,
-143.0
-],
-[
-72.0,
-143.0
-],
-[
-76.0,
-128.0
-]
-],
-"closed": true
-}
-},
-{
-"command": "sketch.finish",
-"params": {}
-},
-{
-"command": "solid.extrude",
-"params": {
-"sketch": "Bowtie split 0 pocket sketch",
-"distance": 3.2,
-"name": "Bowtie split 0 pocket",
-"operation": "cut",
-"targets": [
-"Body L"
-]
-}
-},
-{
-"command": "sketch.create",
-"params": {
-"plane": "XY",
-"offset": "0",
-"name": "Bowtie split 0 sketch"
-}
-},
-{
-"command": "sketch.line",
-"params": {
-"points": [
-[
-72.15,
-113.15
-],
-[
-87.85,
-113.15
-],
-[
-83.85,
-128.0
-],
-[
-87.85,
-142.85
-],
-[
-72.15,
-142.85
-],
-[
-76.15,
-128.0
-]
-],
-"closed": true
-}
-},
-{
-"command": "sketch.finish",
-"params": {}
-},
-{
-"command": "solid.extrude",
-"params": {
-"sketch": "Bowtie split 0 sketch",
-"distance": 3.0,
-"name": "Bowtie split 0",
-"operation": "new",
-"body_name": "Bowtie split 0"
-}
-},
-{
-"command": "sketch.create",
-"params": {
-"plane": "XY",
-"offset": "0",
-"name": "Bowtie split 1 pocket sketch"
-}
-},
-{
-"command": "sketch.line",
-"params": {
-"points": [
-[
-162.0,
-113.0
-],
-[
-178.0,
-113.0
-],
-[
-174.0,
-128.0
-],
-[
-178.0,
-143.0
-],
-[
-162.0,
-143.0
-],
-[
-166.0,
-128.0
-]
-],
-"closed": true
-}
-},
-{
-"command": "sketch.finish",
-"params": {}
-},
-{
-"command": "solid.extrude",
-"params": {
-"sketch": "Bowtie split 1 pocket sketch",
-"distance": 3.2,
-"name": "Bowtie split 1 pocket",
-"operation": "cut",
-"targets": [
-"Body L"
-]
-}
-},
-{
-"command": "sketch.create",
-"params": {
-"plane": "XY",
-"offset": "0",
-"name": "Bowtie split 1 sketch"
-}
-},
-{
-"command": "sketch.line",
-"params": {
-"points": [
-[
-162.15,
-113.15
-],
-[
-177.85,
-113.15
-],
-[
-173.85,
-128.0
-],
-[
-177.85,
-142.85
-],
-[
-162.15,
-142.85
-],
-[
-166.15,
-128.0
-]
-],
-"closed": true
-}
-},
-{
-"command": "sketch.finish",
-"params": {}
-},
-{
-"command": "solid.extrude",
-"params": {
-"sketch": "Bowtie split 1 sketch",
-"distance": 3.0,
-"name": "Bowtie split 1",
-"operation": "new",
-"body_name": "Bowtie split 1"
-}
-},
-{
-"command": "sketch.create",
-"params": {
-"plane": "XY",
-"offset": "0",
-"name": "Bowtie split 2 pocket sketch"
-}
-},
-{
-"command": "sketch.line",
-"params": {
-"points": [
-[
-297.0,
-113.0
-],
-[
-313.0,
-113.0
-],
-[
-309.0,
-128.0
-],
-[
-313.0,
-143.0
-],
-[
-297.0,
-143.0
-],
-[
-301.0,
-128.0
-]
-],
-"closed": true
-}
-},
-{
-"command": "sketch.finish",
-"params": {}
-},
-{
-"command": "solid.extrude",
-"params": {
-"sketch": "Bowtie split 2 pocket sketch",
-"distance": 3.2,
-"name": "Bowtie split 2 pocket",
-"operation": "cut",
-"targets": [
-"Body R"
-]
-}
-},
-{
-"command": "sketch.create",
-"params": {
-"plane": "XY",
-"offset": "0",
-"name": "Bowtie split 2 sketch"
-}
-},
-{
-"command": "sketch.line",
-"params": {
-"points": [
-[
-297.15,
-113.15
-],
-[
-312.85,
-113.15
-],
-[
-308.85,
-128.0
-],
-[
-312.85,
-142.85
-],
-[
-297.15,
-142.85
-],
-[
-301.15,
-128.0
-]
-],
-"closed": true
-}
-},
-{
-"command": "sketch.finish",
-"params": {}
-},
-{
-"command": "solid.extrude",
-"params": {
-"sketch": "Bowtie split 2 sketch",
-"distance": 3.0,
-"name": "Bowtie split 2",
-"operation": "new",
-"body_name": "Bowtie split 2"
-}
-},
-{
-"command": "sketch.create",
-"params": {
-"plane": "XY",
-"offset": "0",
-"name": "Bowtie split 3 pocket sketch"
-}
-},
-{
-"command": "sketch.line",
-"params": {
-"points": [
-[
-402.0,
-113.0
-],
-[
-418.0,
-113.0
-],
-[
-414.0,
-128.0
-],
-[
-418.0,
-143.0
-],
-[
-402.0,
-143.0
-],
-[
-406.0,
-128.0
-]
-],
-"closed": true
-}
-},
-{
-"command": "sketch.finish",
-"params": {}
-},
-{
-"command": "solid.extrude",
-"params": {
-"sketch": "Bowtie split 3 pocket sketch",
-"distance": 3.2,
-"name": "Bowtie split 3 pocket",
-"operation": "cut",
-"targets": [
-"Body R"
-]
-}
-},
-{
-"command": "sketch.create",
-"params": {
-"plane": "XY",
-"offset": "0",
-"name": "Bowtie split 3 sketch"
-}
-},
-{
-"command": "sketch.line",
-"params": {
-"points": [
-[
-402.15,
-113.15
-],
-[
-417.85,
-113.15
-],
-[
-413.85,
-128.0
-],
-[
-417.85,
-142.85
-],
-[
-402.15,
-142.85
-],
-[
-406.15,
-128.0
-]
-],
-"closed": true
-}
-},
-{
-"command": "sketch.finish",
-"params": {}
-},
-{
-"command": "solid.extrude",
-"params": {
-"sketch": "Bowtie split 3 sketch",
-"distance": 3.0,
-"name": "Bowtie split 3",
-"operation": "new",
-"body_name": "Bowtie split 3"
-}
-},
-{
-"command": "solid.split_body",
-"params": {
-"body": "Body L",
-"plane": {
-"origin": [
-0,
-0,
-120.0
-],
-"normal": [
-0,
-0,
-1
-]
-},
-"body_names": [
-"Body L low"
-],
-"name": "Body L top split"
-}
-},
-{
-"command": "solid.split_body",
-"params": {
-"body": "Body L low",
-"plane": {
-"origin": [
-0,
-128.0,
-0
-],
-"normal": [
-0,
-1,
-0
-]
-},
-"body_names": [
-"Body L front"
-],
-"name": "Body L front split"
-}
-},
-{
-"command": "solid.combine",
-"params": {
-"target": "Body L",
-"tools": [
-"Body L low"
-],
-"operation": "join",
-"name": "Body L rear join"
-}
-},
-{
-"command": "solid.split_body",
-"params": {
-"body": "Body R",
-"plane": {
-"origin": [
-0,
-0,
-120.0
-],
-"normal": [
-0,
-0,
-1
-]
-},
-"body_names": [
-"Body R low"
-],
-"name": "Body R top split"
-}
-},
-{
-"command": "solid.split_body",
-"params": {
-"body": "Body R low",
-"plane": {
-"origin": [
-0,
-128.0,
-0
-],
-"normal": [
-0,
-1,
-0
-]
-},
-"body_names": [
-"Body R front"
-],
-"name": "Body R front split"
-}
-},
-{
-"command": "solid.combine",
-"params": {
-"target": "Body R",
-"tools": [
-"Body R low"
-],
-"operation": "join",
-"name": "Body R rear join"
 }
 }
 ]

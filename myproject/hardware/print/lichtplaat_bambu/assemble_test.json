@@ -1,0 +1,27 @@
+{
+ "plates": [
+  {
+   "plate_name": "Lichtplaat v3 testvak (1 OLED, paneelkant onder)",
+   "need_arrange": false,
+   "objects": [
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/print/lichtplaat_testvak.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "object_name": "Lichtplaat testvak",
+     "pos_x": [
+      -112.425
+     ],
+     "pos_y": [
+      99.545
+     ],
+     "pos_z": [
+      4.9
+     ]
+    }
+   ]
+  }
+ ]
+}

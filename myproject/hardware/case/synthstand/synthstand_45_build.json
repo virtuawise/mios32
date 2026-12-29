@@ -1,0 +1,3680 @@
+{
+ "commands": [
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "Wang_s"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      57.86,
+      -0.0
+     ],
+     [
+      -81.6708,
+      -139.5308
+     ],
+     [
+      -134.0,
+      -142.0
+     ],
+     [
+      -140.0,
+      -136.0
+     ],
+     [
+      -140.0,
+      -0.0
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Wang_s",
+    "distance": 16.0,
+    "operation": "new",
+    "name": "Wang",
+    "body_name": "Wang_L"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "Venster_s"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      3.0905,
+      -18.0
+     ],
+     [
+      -94.9095,
+      -116.0
+     ],
+     [
+      -116.0,
+      -116.0
+     ],
+     [
+      -116.0,
+      -18.0
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Venster_s",
+    "distance": 16.0,
+    "operation": "cut",
+    "name": "Venster",
+    "targets": [
+     "Wang_L"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "Sleuf_s"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      22.8042,
+      -28.409
+     ],
+     [
+      -102.5305,
+      -153.7437
+     ],
+     [
+      -108.6116,
+      -147.6626
+     ],
+     [
+      16.7231,
+      -22.3279
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Sleuf_s",
+    "distance": 3.3,
+    "operation": "cut",
+    "name": "Sleuf",
+    "start_offset": 12.7,
+    "targets": [
+     "Wang_L"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Groef_rail_s"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      11.1726,
+      17.0
+     ],
+     [
+      18.8274,
+      17.0
+     ],
+     [
+      21.15,
+      9.8
+     ],
+     [
+      8.85,
+      9.8
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Groef_rail_s",
+    "distance": 70,
+    "operation": "cut",
+    "name": "Groef_rail",
+    "targets": [
+     "Wang_L"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Groef_rib_s"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      -69.8274,
+      17.0
+     ],
+     [
+      -62.1726,
+      17.0
+     ],
+     [
+      -59.85,
+      9.8
+     ],
+     [
+      -72.15,
+      9.8
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Groef_rib_s",
+    "distance": 30,
+    "operation": "cut",
+    "name": "Groef_rib",
+    "targets": [
+     "Wang_L"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Groef_blok_s"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      -129.8274,
+      17.0
+     ],
+     [
+      -122.1726,
+      17.0
+     ],
+     [
+      -119.85,
+      9.8
+     ],
+     [
+      -132.15,
+      9.8
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Groef_blok_s",
+    "distance": 150,
+    "operation": "cut",
+    "name": "Groef_blok",
+    "targets": [
+     "Wang_L"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Groef_cv_s"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      -113.8274,
+      17.0
+     ],
+     [
+      -106.1726,
+      17.0
+     ],
+     [
+      -103.85,
+      9.8
+     ],
+     [
+      -116.15,
+      9.8
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Groef_cv_s",
+    "distance": 30,
+    "operation": "cut",
+    "name": "Groef_cv",
+    "start_offset": 124.0,
+    "targets": [
+     "Wang_L"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 52,
+    "width": 50,
+    "height": 5,
+    "corner": [
+     -55,
+     16.0,
+     0
+    ],
+    "operation": "join",
+    "targets": [
+     "Wang_L"
+    ],
+    "name": "Voetflens"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      -55,
+      66.0,
+      2.5
+     ],
+     [
+      -3,
+      66.0,
+      2.5
+     ]
+    ],
+    "radius": 8,
+    "name": "Flenshoeken"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      3.090454557049501,
+      2.0,
+      18.000000000000007
+     ],
+     [
+      -94.90954544295047,
+      2.0,
+      116.0
+     ],
+     [
+      -116.0,
+      2.0,
+      116.0
+     ],
+     [
+      -116.0,
+      2.0,
+      18.0
+     ]
+    ],
+    "radius": 6,
+    "name": "Vensterhoeken"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 1.7,
+    "height": 16.0,
+    "axis": "Y",
+    "base": [
+     27.0,
+     0,
+     10.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "Wang_L"
+    ],
+    "name": "Schroefgat_wang"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 3.25,
+    "height": 3,
+    "axis": "Y",
+    "base": [
+     27.0,
+     0,
+     10.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "Wang_L"
+    ],
+    "name": "Verzinking_wang"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 1.7,
+    "height": 16.0,
+    "axis": "Y",
+    "base": [
+     -66.0,
+     0,
+     6.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "Wang_L"
+    ],
+    "name": "Schroefgat_wang_rib"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 3.25,
+    "height": 3,
+    "axis": "Y",
+    "base": [
+     -66.0,
+     0,
+     6.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "Wang_L"
+    ],
+    "name": "Verzinking_wang_rib"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 1.7,
+    "height": 16.0,
+    "axis": "Y",
+    "base": [
+     -126.0,
+     0,
+     30.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "Wang_L"
+    ],
+    "name": "Schroefgat_wang_blok"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 3.25,
+    "height": 3,
+    "axis": "Y",
+    "base": [
+     -126.0,
+     0,
+     30.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "Wang_L"
+    ],
+    "name": "Verzinking_wang_blok"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 1.7,
+    "height": 16.0,
+    "axis": "Y",
+    "base": [
+     -110.0,
+     0,
+     132.5
+    ],
+    "operation": "cut",
+    "targets": [
+     "Wang_L"
+    ],
+    "name": "Schroefgat_wang_cv"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 3.25,
+    "height": 3,
+    "axis": "Y",
+    "base": [
+     -110.0,
+     0,
+     132.5
+    ],
+    "operation": "cut",
+    "targets": [
+     "Wang_L"
+    ],
+    "name": "Verzinking_wang_cv"
+   }
+  },
+  {
+   "command": "solid.mirror",
+   "params": {
+    "bodies": [
+     "Wang_L"
+    ],
+    "plane": {
+     "origin": [
+      0,
+      252.35,
+      0
+     ],
+     "normal": [
+      0,
+      1,
+      0
+     ]
+    },
+    "body_name": "Wang_R",
+    "name": "Wang_rechts"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "Rail_s"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      32.138,
+      -0.0
+     ],
+     [
+      32.138,
+      -26.4291
+     ],
+     [
+      20.8243,
+      -37.7428
+     ],
+     [
+      17.2888,
+      -34.2073
+     ],
+     [
+      22.9456,
+      -28.5504
+     ],
+     [
+      16.5817,
+      -22.1865
+     ],
+     [
+      5.4447,
+      -33.3234
+     ],
+     [
+      0.495,
+      -28.3737
+     ],
+     [
+      0.495,
+      -0.0
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Rail_s",
+    "distance": 236.35,
+    "operation": "new",
+    "name": "Rail_links",
+    "start_offset": 16.0,
+    "body_name": "Rail_L"
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Rail_s",
+    "distance": 236.35,
+    "operation": "new",
+    "name": "Rail_rechts",
+    "start_offset": 252.35,
+    "body_name": "Rail_R"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Rail_L_sleutel_wang_s"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      11.3333,
+      17.0
+     ],
+     [
+      18.6667,
+      17.0
+     ],
+     [
+      21.0,
+      10.0
+     ],
+     [
+      9.0,
+      10.0
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Rail_L_sleutel_wang_s",
+    "distance": 20,
+    "operation": "join",
+    "name": "Rail_L_sleutel_wang",
+    "targets": [
+     "Rail_L"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Rail_L_sleutel_mid_s"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      11.3333,
+      251.35
+     ],
+     [
+      18.6667,
+      251.35
+     ],
+     [
+      21.0,
+      258.35
+     ],
+     [
+      9.0,
+      258.35
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Rail_L_sleutel_mid_s",
+    "distance": 20,
+    "operation": "join",
+    "name": "Rail_L_sleutel_mid",
+    "targets": [
+     "Rail_L"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Rail_R_groef_mid_s"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      11.1726,
+      251.35
+     ],
+     [
+      18.8274,
+      251.35
+     ],
+     [
+      21.15,
+      258.55
+     ],
+     [
+      8.85,
+      258.55
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Rail_R_groef_mid_s",
+    "distance": 45,
+    "operation": "cut",
+    "name": "Rail_R_groef_mid",
+    "targets": [
+     "Rail_R"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Rail_R_sleutel_wang_s"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      11.3333,
+      487.7
+     ],
+     [
+      18.6667,
+      487.7
+     ],
+     [
+      21.0,
+      494.7
+     ],
+     [
+      9.0,
+      494.7
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Rail_R_sleutel_wang_s",
+    "distance": 20,
+    "operation": "join",
+    "name": "Rail_R_sleutel_wang",
+    "targets": [
+     "Rail_R"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 1.25,
+    "height": 15,
+    "axis": "Y",
+    "base": [
+     27.0,
+     16.0,
+     10.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "Rail_L"
+    ],
+    "name": "Voorgat_rail_L"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 1.25,
+    "height": 15,
+    "axis": "Y",
+    "base": [
+     27.0,
+     473.7,
+     10.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "Rail_R"
+    ],
+    "name": "Voorgat_rail_R"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 1.25,
+    "height": 8.5,
+    "axis": "X",
+    "base": [
+     1.0,
+     255.35,
+     10.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "Rail_R"
+    ],
+    "name": "Voorgat_midden"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 1.6,
+    "height": 24.5,
+    "axis": "X",
+    "base": [
+     9.0,
+     255.35,
+     10.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "Rail_L",
+     "Rail_R"
+    ],
+    "name": "Schroefgat_midden"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 3.25,
+    "height": 7,
+    "axis": "X",
+    "base": [
+     26.14,
+     255.35,
+     10.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "Rail_L",
+     "Rail_R"
+    ],
+    "name": "Verzinking_midden"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "Kap_s"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      -76.7211,
+      -132.0355
+     ],
+     [
+      -82.3779,
+      -137.6924
+     ],
+     [
+      -92.5603,
+      -127.51
+     ],
+     [
+      -88.3883,
+      -123.3381
+     ],
+     [
+      -86.267,
+      -125.4594
+     ],
+     [
+      -88.3176,
+      -127.51
+     ],
+     [
+      -82.3779,
+      -133.4497
+     ],
+     [
+      -78.8424,
+      -129.9142
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Kap_s",
+    "distance": 235.89999999999998,
+    "operation": "new",
+    "name": "Kap_links",
+    "start_offset": 16.3,
+    "body_name": "Kap_L"
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Kap_s",
+    "distance": 235.89999999999998,
+    "operation": "new",
+    "name": "Kap_rechts",
+    "start_offset": 252.5,
+    "body_name": "Kap_R"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "CV_balk_s"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      -103.0,
+      -124.0
+     ],
+     [
+      -103.0,
+      -141.0
+     ],
+     [
+      -139.5,
+      -141.0
+     ],
+     [
+      -139.5,
+      -124.0
+     ],
+     [
+      -134.5,
+      -124.0
+     ],
+     [
+      -134.5,
+      -139.0
+     ],
+     [
+      -108.0,
+      -139.0
+     ],
+     [
+      -108.0,
+      -124.0
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "CV_balk_s",
+    "distance": 236.35,
+    "operation": "new",
+    "name": "CV_balk_links",
+    "start_offset": 16.0,
+    "body_name": "CV_L"
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "CV_balk_s",
+    "distance": 236.35,
+    "operation": "new",
+    "name": "CV_balk_rechts",
+    "start_offset": 252.35,
+    "body_name": "CV_R"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 36.5,
+    "width": 7.0,
+    "height": 17.0,
+    "corner": [
+     -139.5,
+     16.0,
+     124.0
+    ],
+    "operation": "join",
+    "targets": [
+     "CV_L"
+    ],
+    "name": "CV_eindblok_L"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 36.5,
+    "width": 7.0,
+    "height": 17.0,
+    "corner": [
+     -139.5,
+     481.7,
+     124.0
+    ],
+    "operation": "join",
+    "targets": [
+     "CV_R"
+    ],
+    "name": "CV_eindblok_R"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 16.0,
+    "width": 10,
+    "height": 17.0,
+    "corner": [
+     -155.5,
+     242.35,
+     124.0
+    ],
+    "operation": "join",
+    "targets": [
+     "CV_L"
+    ],
+    "name": "CV_midblok_L"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 16.0,
+    "width": 10,
+    "height": 17.0,
+    "corner": [
+     -155.5,
+     252.35,
+     124.0
+    ],
+    "operation": "join",
+    "targets": [
+     "CV_R"
+    ],
+    "name": "CV_midblok_R"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "CV_L_sleutel_wang_s"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      -113.6667,
+      17.0
+     ],
+     [
+      -106.3333,
+      17.0
+     ],
+     [
+      -104.0,
+      10.0
+     ],
+     [
+      -116.0,
+      10.0
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "CV_L_sleutel_wang_s",
+    "distance": 17.0,
+    "operation": "join",
+    "name": "CV_L_sleutel_wang",
+    "start_offset": 124.0,
+    "targets": [
+     "CV_L"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "CV_R_sleutel_wang_s"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      -113.6667,
+      487.7
+     ],
+     [
+      -106.3333,
+      487.7
+     ],
+     [
+      -104.0,
+      494.7
+     ],
+     [
+      -116.0,
+      494.7
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "CV_R_sleutel_wang_s",
+    "distance": 17.0,
+    "operation": "join",
+    "name": "CV_R_sleutel_wang",
+    "start_offset": 124.0,
+    "targets": [
+     "CV_R"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "CV_L_sleutel_mid_s"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      -151.1667,
+      251.35
+     ],
+     [
+      -143.8333,
+      251.35
+     ],
+     [
+      -141.5,
+      258.35
+     ],
+     [
+      -153.5,
+      258.35
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "CV_L_sleutel_mid_s",
+    "distance": 17.0,
+    "operation": "join",
+    "name": "CV_L_sleutel_mid",
+    "start_offset": 124.0,
+    "targets": [
+     "CV_L"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "CV_R_groef_mid_s"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      -151.3274,
+      251.35
+     ],
+     [
+      -143.6726,
+      251.35
+     ],
+     [
+      -141.35,
+      258.55
+     ],
+     [
+      -153.65,
+      258.55
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "CV_R_groef_mid_s",
+    "distance": 17.0,
+    "operation": "cut",
+    "name": "CV_R_groef_mid",
+    "start_offset": 124.0,
+    "targets": [
+     "CV_R"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 3.2,
+    "height": 4,
+    "base": [
+     -128.0,
+     135.138,
+     138.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "CV_L"
+    ],
+    "name": "CV_jack1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 1.65,
+    "height": 4,
+    "base": [
+     -116.0,
+     135.138,
+     138.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "CV_L"
+    ],
+    "name": "CV_led1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 3.2,
+    "height": 4,
+    "base": [
+     -128.0,
+     154.188,
+     138.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "CV_L"
+    ],
+    "name": "CV_jack2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 1.65,
+    "height": 4,
+    "base": [
+     -116.0,
+     154.188,
+     138.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "CV_L"
+    ],
+    "name": "CV_led2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 3.2,
+    "height": 4,
+    "base": [
+     -128.0,
+     173.238,
+     138.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "CV_L"
+    ],
+    "name": "CV_jack3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 1.65,
+    "height": 4,
+    "base": [
+     -116.0,
+     173.238,
+     138.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "CV_L"
+    ],
+    "name": "CV_led3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 3.2,
+    "height": 4,
+    "base": [
+     -128.0,
+     192.288,
+     138.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "CV_L"
+    ],
+    "name": "CV_jack4"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 1.65,
+    "height": 4,
+    "base": [
+     -116.0,
+     192.288,
+     138.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "CV_L"
+    ],
+    "name": "CV_led4"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 3.2,
+    "height": 4,
+    "base": [
+     -128.0,
+     226.138,
+     138.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "CV_L"
+    ],
+    "name": "CV_jack5"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 1.65,
+    "height": 4,
+    "base": [
+     -116.0,
+     226.138,
+     138.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "CV_L"
+    ],
+    "name": "CV_led5"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 3.2,
+    "height": 4,
+    "base": [
+     -128.0,
+     245.188,
+     138.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "CV_L"
+    ],
+    "name": "CV_jack6"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 1.65,
+    "height": 4,
+    "base": [
+     -116.0,
+     245.188,
+     138.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "CV_L"
+    ],
+    "name": "CV_led6"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 3.2,
+    "height": 4,
+    "base": [
+     -128.0,
+     264.238,
+     138.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "CV_R"
+    ],
+    "name": "CV_jack7"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 1.65,
+    "height": 4,
+    "base": [
+     -116.0,
+     264.238,
+     138.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "CV_R"
+    ],
+    "name": "CV_led7"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 3.2,
+    "height": 4,
+    "base": [
+     -128.0,
+     283.288,
+     138.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "CV_R"
+    ],
+    "name": "CV_jack8"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 1.65,
+    "height": 4,
+    "base": [
+     -116.0,
+     283.288,
+     138.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "CV_R"
+    ],
+    "name": "CV_led8"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 3.2,
+    "height": 4,
+    "base": [
+     -128.0,
+     317.138,
+     138.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "CV_R"
+    ],
+    "name": "CV_jack9"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 1.65,
+    "height": 4,
+    "base": [
+     -116.0,
+     317.138,
+     138.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "CV_R"
+    ],
+    "name": "CV_led9"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 3.2,
+    "height": 4,
+    "base": [
+     -128.0,
+     336.188,
+     138.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "CV_R"
+    ],
+    "name": "CV_jack10"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 1.65,
+    "height": 4,
+    "base": [
+     -116.0,
+     336.188,
+     138.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "CV_R"
+    ],
+    "name": "CV_led10"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 3.2,
+    "height": 4,
+    "base": [
+     -128.0,
+     355.238,
+     138.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "CV_R"
+    ],
+    "name": "CV_jack11"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 1.65,
+    "height": 4,
+    "base": [
+     -116.0,
+     355.238,
+     138.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "CV_R"
+    ],
+    "name": "CV_led11"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 3.2,
+    "height": 4,
+    "base": [
+     -128.0,
+     374.288,
+     138.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "CV_R"
+    ],
+    "name": "CV_jack12"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 1.65,
+    "height": 4,
+    "base": [
+     -116.0,
+     374.288,
+     138.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "CV_R"
+    ],
+    "name": "CV_led12"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 3.2,
+    "height": 4,
+    "base": [
+     -128.0,
+     408.138,
+     138.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "CV_R"
+    ],
+    "name": "CV_jack13"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 1.65,
+    "height": 4,
+    "base": [
+     -116.0,
+     408.138,
+     138.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "CV_R"
+    ],
+    "name": "CV_led13"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 3.2,
+    "height": 4,
+    "base": [
+     -128.0,
+     427.188,
+     138.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "CV_R"
+    ],
+    "name": "CV_jack14"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 1.65,
+    "height": 4,
+    "base": [
+     -116.0,
+     427.188,
+     138.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "CV_R"
+    ],
+    "name": "CV_led14"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 3.2,
+    "height": 4,
+    "base": [
+     -128.0,
+     446.238,
+     138.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "CV_R"
+    ],
+    "name": "CV_jack15"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 1.65,
+    "height": 4,
+    "base": [
+     -116.0,
+     446.238,
+     138.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "CV_R"
+    ],
+    "name": "CV_led15"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 3.2,
+    "height": 4,
+    "base": [
+     -128.0,
+     465.288,
+     138.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "CV_R"
+    ],
+    "name": "CV_jack16"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 1.65,
+    "height": 4,
+    "base": [
+     -116.0,
+     465.288,
+     138.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "CV_R"
+    ],
+    "name": "CV_led16"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 4.4,
+    "width": 4.8,
+    "height": 4,
+    "corner": [
+     -118.2,
+     142.263,
+     138.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "CV_L"
+    ],
+    "name": "CV_schuif1"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 4.4,
+    "width": 4.8,
+    "height": 4,
+    "corner": [
+     -118.2,
+     180.363,
+     138.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "CV_L"
+    ],
+    "name": "CV_schuif2"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 4.4,
+    "width": 4.8,
+    "height": 4,
+    "corner": [
+     -118.2,
+     233.263,
+     138.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "CV_L"
+    ],
+    "name": "CV_schuif3"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 4.4,
+    "width": 4.8,
+    "height": 4,
+    "corner": [
+     -118.2,
+     271.363,
+     138.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "CV_R"
+    ],
+    "name": "CV_schuif4"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 4.4,
+    "width": 4.8,
+    "height": 4,
+    "corner": [
+     -118.2,
+     324.26300000000003,
+     138.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "CV_R"
+    ],
+    "name": "CV_schuif5"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 4.4,
+    "width": 4.8,
+    "height": 4,
+    "corner": [
+     -118.2,
+     362.363,
+     138.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "CV_R"
+    ],
+    "name": "CV_schuif6"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 4.4,
+    "width": 4.8,
+    "height": 4,
+    "corner": [
+     -118.2,
+     415.26300000000003,
+     138.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "CV_R"
+    ],
+    "name": "CV_schuif7"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 4.4,
+    "width": 4.8,
+    "height": 4,
+    "corner": [
+     -118.2,
+     453.363,
+     138.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "CV_R"
+    ],
+    "name": "CV_schuif8"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 1.7,
+    "height": 4,
+    "base": [
+     -128.0,
+     123.138,
+     138.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "CV_L"
+    ],
+    "name": "CV_bus1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 1.7,
+    "height": 4,
+    "base": [
+     -128.0,
+     208.463,
+     138.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "CV_L"
+    ],
+    "name": "CV_bus2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 1.7,
+    "height": 4,
+    "base": [
+     -128.0,
+     299.463,
+     138.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "CV_R"
+    ],
+    "name": "CV_bus3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 1.7,
+    "height": 4,
+    "base": [
+     -128.0,
+     390.463,
+     138.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "CV_R"
+    ],
+    "name": "CV_bus4"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 1.7,
+    "height": 4,
+    "base": [
+     -128.0,
+     476.788,
+     138.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "CV_R"
+    ],
+    "name": "CV_bus5"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 1.25,
+    "height": 13,
+    "axis": "Y",
+    "base": [
+     -110.0,
+     10.0,
+     132.5
+    ],
+    "operation": "cut",
+    "targets": [
+     "CV_L"
+    ],
+    "name": "Voorgat_cv_L"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 1.25,
+    "height": 13,
+    "axis": "Y",
+    "base": [
+     -110.0,
+     481.7,
+     132.5
+    ],
+    "operation": "cut",
+    "targets": [
+     "CV_R"
+    ],
+    "name": "Voorgat_cv_R"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 1.6,
+    "height": 15,
+    "axis": "X",
+    "base": [
+     -156.0,
+     255.35,
+     132.5
+    ],
+    "operation": "cut",
+    "targets": [
+     "CV_L",
+     "CV_R"
+    ],
+    "name": "Schroefgat_cv_midden"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 1.25,
+    "height": 6.5,
+    "axis": "X",
+    "base": [
+     -141.5,
+     255.35,
+     132.5
+    ],
+    "operation": "cut",
+    "targets": [
+     "CV_R"
+    ],
+    "name": "Voorgat_cv_midden"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "Achter_s"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      -133,
+      0
+     ],
+     [
+      -133,
+      -82
+     ],
+     [
+      -129,
+      -82
+     ],
+     [
+      -129,
+      -4
+     ],
+     [
+      -76,
+      -4
+     ],
+     [
+      -76,
+      -12
+     ],
+     [
+      -56,
+      -12
+     ],
+     [
+      -56,
+      0
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Achter_s",
+    "distance": 238.8,
+    "operation": "new",
+    "name": "Achter_links",
+    "start_offset": 16.0,
+    "body_name": "Achter_L"
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Achter_s",
+    "distance": 233.89999999999998,
+    "operation": "new",
+    "name": "Achter_rechts",
+    "start_offset": 254.8,
+    "body_name": "Achter_R"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 14,
+    "width": 9.0,
+    "height": 40,
+    "corner": [
+     -133,
+     16.0,
+     0
+    ],
+    "operation": "join",
+    "targets": [
+     "Achter_L"
+    ],
+    "name": "Blok_L"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 14,
+    "width": 9.0,
+    "height": 40,
+    "corner": [
+     -133,
+     479.7,
+     0
+    ],
+    "operation": "join",
+    "targets": [
+     "Achter_R"
+    ],
+    "name": "Blok_R"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Achter_L_sleutel_blok_s"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      -129.6667,
+      17.0
+     ],
+     [
+      -122.3333,
+      17.0
+     ],
+     [
+      -120.0,
+      10.0
+     ],
+     [
+      -132.0,
+      10.0
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Achter_L_sleutel_blok_s",
+    "distance": 40,
+    "operation": "join",
+    "name": "Achter_L_sleutel_blok",
+    "targets": [
+     "Achter_L"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Achter_L_sleutel_rib_s"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      -69.6667,
+      17.0
+     ],
+     [
+      -62.3333,
+      17.0
+     ],
+     [
+      -60.0,
+      10.0
+     ],
+     [
+      -72.0,
+      10.0
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Achter_L_sleutel_rib_s",
+    "distance": 12,
+    "operation": "join",
+    "name": "Achter_L_sleutel_rib",
+    "targets": [
+     "Achter_L"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Achter_L_sleutel_mid_s"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      -69.6667,
+      253.8
+     ],
+     [
+      -62.3333,
+      253.8
+     ],
+     [
+      -60.0,
+      260.8
+     ],
+     [
+      -72.0,
+      260.8
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Achter_L_sleutel_mid_s",
+    "distance": 12,
+    "operation": "join",
+    "name": "Achter_L_sleutel_mid",
+    "targets": [
+     "Achter_L"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Achter_R_groef_mid_s"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      -69.8274,
+      253.8
+     ],
+     [
+      -62.1726,
+      253.8
+     ],
+     [
+      -59.85,
+      261.0
+     ],
+     [
+      -72.15,
+      261.0
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Achter_R_groef_mid_s",
+    "distance": 20,
+    "operation": "cut",
+    "name": "Achter_R_groef_mid",
+    "targets": [
+     "Achter_R"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Achter_R_sleutel_blok_s"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      -129.6667,
+      487.7
+     ],
+     [
+      -122.3333,
+      487.7
+     ],
+     [
+      -120.0,
+      494.7
+     ],
+     [
+      -132.0,
+      494.7
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Achter_R_sleutel_blok_s",
+    "distance": 40,
+    "operation": "join",
+    "name": "Achter_R_sleutel_blok",
+    "targets": [
+     "Achter_R"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Achter_R_sleutel_rib_s"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      -69.6667,
+      487.7
+     ],
+     [
+      -62.3333,
+      487.7
+     ],
+     [
+      -60.0,
+      494.7
+     ],
+     [
+      -72.0,
+      494.7
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Achter_R_sleutel_rib_s",
+    "distance": 12,
+    "operation": "join",
+    "name": "Achter_R_sleutel_rib",
+    "targets": [
+     "Achter_R"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 1.25,
+    "height": 16.0,
+    "axis": "Y",
+    "base": [
+     -66.0,
+     10.0,
+     6.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "Achter_L"
+    ],
+    "name": "Voorgat_achter_L_rib"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 1.25,
+    "height": 16.0,
+    "axis": "Y",
+    "base": [
+     -66.0,
+     478.7,
+     6.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "Achter_R"
+    ],
+    "name": "Voorgat_achter_R_rib"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 1.25,
+    "height": 14.0,
+    "axis": "Y",
+    "base": [
+     -126.0,
+     10.0,
+     30.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "Achter_L"
+    ],
+    "name": "Voorgat_achter_L_blok"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 1.25,
+    "height": 14.0,
+    "axis": "Y",
+    "base": [
+     -126.0,
+     480.7,
+     30.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "Achter_R"
+    ],
+    "name": "Voorgat_achter_R_blok"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 1.6,
+    "height": 17,
+    "axis": "X",
+    "base": [
+     -72,
+     257.8,
+     6.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "Achter_L",
+     "Achter_R"
+    ],
+    "name": "Schroefgat_achter_midden"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 1.25,
+    "height": 5,
+    "axis": "X",
+    "base": [
+     -76.5,
+     257.8,
+     6.0
+    ],
+    "operation": "cut",
+    "targets": [
+     "Achter_R"
+    ],
+    "name": "Voorgat_achter_midden"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 3.5,
+    "height": 40,
+    "base": [
+     -80.5,
+     35.85,
+     4
+    ],
+    "operation": "join",
+    "targets": [
+     "Achter_L"
+    ],
+    "name": "IO_paal1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 1.25,
+    "height": 12.5,
+    "base": [
+     -80.5,
+     35.85,
+     31.6
+    ],
+    "operation": "cut",
+    "targets": [
+     "Achter_L"
+    ],
+    "name": "IO_gat1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 3.5,
+    "height": 40,
+    "base": [
+     -80.5,
+     106.85,
+     4
+    ],
+    "operation": "join",
+    "targets": [
+     "Achter_L"
+    ],
+    "name": "IO_paal2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 1.25,
+    "height": 12.5,
+    "base": [
+     -80.5,
+     106.85,
+     31.6
+    ],
+    "operation": "cut",
+    "targets": [
+     "Achter_L"
+    ],
+    "name": "IO_gat2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 3.5,
+    "height": 40,
+    "base": [
+     -80.5,
+     283.85,
+     4
+    ],
+    "operation": "join",
+    "targets": [
+     "Achter_R"
+    ],
+    "name": "IO_paal3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 1.25,
+    "height": 12.5,
+    "base": [
+     -80.5,
+     283.85,
+     31.6
+    ],
+    "operation": "cut",
+    "targets": [
+     "Achter_R"
+    ],
+    "name": "IO_gat3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 3.5,
+    "height": 40,
+    "base": [
+     -80.5,
+     386.35,
+     4
+    ],
+    "operation": "join",
+    "targets": [
+     "Achter_R"
+    ],
+    "name": "IO_paal4"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 1.25,
+    "height": 12.5,
+    "base": [
+     -80.5,
+     386.35,
+     31.6
+    ],
+    "operation": "cut",
+    "targets": [
+     "Achter_R"
+    ],
+    "name": "IO_gat4"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 3.5,
+    "height": 40,
+    "base": [
+     -80.5,
+     479.85,
+     4
+    ],
+    "operation": "join",
+    "targets": [
+     "Achter_R"
+    ],
+    "name": "IO_paal5"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 1.25,
+    "height": 12.5,
+    "base": [
+     -80.5,
+     479.85,
+     31.6
+    ],
+    "operation": "cut",
+    "targets": [
+     "Achter_R"
+    ],
+    "name": "IO_gat5"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 3.5,
+    "height": 40,
+    "base": [
+     -120.5,
+     106.05000000000001,
+     4
+    ],
+    "operation": "join",
+    "targets": [
+     "Achter_L"
+    ],
+    "name": "IO_paal6"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 1.25,
+    "height": 12.5,
+    "base": [
+     -120.5,
+     106.05000000000001,
+     31.6
+    ],
+    "operation": "cut",
+    "targets": [
+     "Achter_L"
+    ],
+    "name": "IO_gat6"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 3.5,
+    "height": 40,
+    "base": [
+     -120.5,
+     301.8,
+     4
+    ],
+    "operation": "join",
+    "targets": [
+     "Achter_R"
+    ],
+    "name": "IO_paal7"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 1.25,
+    "height": 12.5,
+    "base": [
+     -120.5,
+     301.8,
+     31.6
+    ],
+    "operation": "cut",
+    "targets": [
+     "Achter_R"
+    ],
+    "name": "IO_gat7"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 3.5,
+    "height": 40,
+    "base": [
+     -90.5,
+     397.8,
+     4
+    ],
+    "operation": "join",
+    "targets": [
+     "Achter_R"
+    ],
+    "name": "IO_paal8"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 1.25,
+    "height": 12.5,
+    "base": [
+     -90.5,
+     397.8,
+     31.6
+    ],
+    "operation": "cut",
+    "targets": [
+     "Achter_R"
+    ],
+    "name": "IO_gat8"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 3.5,
+    "height": 40,
+    "base": [
+     -120.5,
+     480.85,
+     4
+    ],
+    "operation": "join",
+    "targets": [
+     "Achter_R"
+    ],
+    "name": "IO_paal9"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 1.25,
+    "height": 12.5,
+    "base": [
+     -120.5,
+     480.85,
+     31.6
+    ],
+    "operation": "cut",
+    "targets": [
+     "Achter_R"
+    ],
+    "name": "IO_gat9"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 3.5,
+    "height": 10,
+    "base": [
+     -124.5,
+     145.85,
+     4
+    ],
+    "operation": "join",
+    "targets": [
+     "Achter_L"
+    ],
+    "name": "CV_paal1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 1.25,
+    "height": 9.5,
+    "base": [
+     -124.5,
+     145.85,
+     4.6
+    ],
+    "operation": "cut",
+    "targets": [
+     "Achter_L"
+    ],
+    "name": "CV_gat1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 3.5,
+    "height": 10,
+    "base": [
+     -122.0,
+     226.05,
+     4
+    ],
+    "operation": "join",
+    "targets": [
+     "Achter_L"
+    ],
+    "name": "CV_paal2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 1.25,
+    "height": 9.5,
+    "base": [
+     -122.0,
+     226.05,
+     4.6
+    ],
+    "operation": "cut",
+    "targets": [
+     "Achter_L"
+    ],
+    "name": "CV_gat2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 3.5,
+    "height": 10,
+    "base": [
+     -82.0,
+     155.85,
+     4
+    ],
+    "operation": "join",
+    "targets": [
+     "Achter_L"
+    ],
+    "name": "CV_paal3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 1.25,
+    "height": 9.5,
+    "base": [
+     -82.0,
+     155.85,
+     4.6
+    ],
+    "operation": "cut",
+    "targets": [
+     "Achter_L"
+    ],
+    "name": "CV_gat3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 3.5,
+    "height": 10,
+    "base": [
+     -82.0,
+     226.85,
+     4
+    ],
+    "operation": "join",
+    "targets": [
+     "Achter_L"
+    ],
+    "name": "CV_paal4"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 1.25,
+    "height": 9.5,
+    "base": [
+     -82.0,
+     226.85,
+     4.6
+    ],
+    "operation": "cut",
+    "targets": [
+     "Achter_L"
+    ],
+    "name": "CV_gat4"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 8,
+    "width": 13.4,
+    "height": 19.599999999999998,
+    "corner": [
+     -137,
+     463.6,
+     45.300000000000004
+    ],
+    "operation": "cut",
+    "targets": [
+     "Achter_R"
+    ],
+    "name": "Gat_Power"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 4.3,
+    "height": 8,
+    "axis": "X",
+    "base": [
+     -137,
+     452.90000000000003,
+     52.1
+    ],
+    "operation": "cut",
+    "targets": [
+     "Achter_R"
+    ],
+    "name": "Gat_DC_12V"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 8,
+    "width": 10.0,
+    "height": 4.4,
+    "corner": [
+     -137,
+     432.52500000000003,
+     45.129999999999995
+    ],
+    "operation": "cut",
+    "targets": [
+     "Achter_R"
+    ],
+    "name": "Gat_USB"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 8,
+    "width": 29.0,
+    "height": 4.0,
+    "corner": [
+     -137,
+     399.05,
+     45.1
+    ],
+    "operation": "cut",
+    "targets": [
+     "Achter_R"
+    ],
+    "name": "Gat_SD"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 8.2,
+    "height": 8,
+    "axis": "X",
+    "base": [
+     -137,
+     381.8,
+     55.6
+    ],
+    "operation": "cut",
+    "targets": [
+     "Achter_R"
+    ],
+    "name": "Gat_IIC1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 8.2,
+    "height": 8,
+    "axis": "X",
+    "base": [
+     -137,
+     359.8,
+     55.6
+    ],
+    "operation": "cut",
+    "targets": [
+     "Achter_R"
+    ],
+    "name": "Gat_IIC2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 8.2,
+    "height": 8,
+    "axis": "X",
+    "base": [
+     -137,
+     337.8,
+     55.6
+    ],
+    "operation": "cut",
+    "targets": [
+     "Achter_R"
+    ],
+    "name": "Gat_IIC3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 8.2,
+    "height": 8,
+    "axis": "X",
+    "base": [
+     -137,
+     315.8,
+     55.6
+    ],
+    "operation": "cut",
+    "targets": [
+     "Achter_R"
+    ],
+    "name": "Gat_IIC4"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 8.2,
+    "height": 8,
+    "axis": "X",
+    "base": [
+     -137,
+     287.8,
+     55.6
+    ],
+    "operation": "cut",
+    "targets": [
+     "Achter_R"
+    ],
+    "name": "Gat_IN1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 8.2,
+    "height": 8,
+    "axis": "X",
+    "base": [
+     -137,
+     265.8,
+     55.6
+    ],
+    "operation": "cut",
+    "targets": [
+     "Achter_R"
+    ],
+    "name": "Gat_OUT1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 8.2,
+    "height": 8,
+    "axis": "X",
+    "base": [
+     -137,
+     243.79999999999998,
+     55.6
+    ],
+    "operation": "cut",
+    "targets": [
+     "Achter_L"
+    ],
+    "name": "Gat_IN2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 8.2,
+    "height": 8,
+    "axis": "X",
+    "base": [
+     -137,
+     221.79999999999998,
+     55.6
+    ],
+    "operation": "cut",
+    "targets": [
+     "Achter_L"
+    ],
+    "name": "Gat_OUT2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 8.2,
+    "height": 8,
+    "axis": "X",
+    "base": [
+     -137,
+     199.79999999999998,
+     55.6
+    ],
+    "operation": "cut",
+    "targets": [
+     "Achter_L"
+    ],
+    "name": "Gat_IN3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 8.2,
+    "height": 8,
+    "axis": "X",
+    "base": [
+     -137,
+     177.79999999999998,
+     55.6
+    ],
+    "operation": "cut",
+    "targets": [
+     "Achter_L"
+    ],
+    "name": "Gat_OUT3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 8.2,
+    "height": 8,
+    "axis": "X",
+    "base": [
+     -137,
+     155.79999999999998,
+     55.6
+    ],
+    "operation": "cut",
+    "targets": [
+     "Achter_L"
+    ],
+    "name": "Gat_IN4_PWR"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 8.2,
+    "height": 8,
+    "axis": "X",
+    "base": [
+     -137,
+     133.79999999999998,
+     55.6
+    ],
+    "operation": "cut",
+    "targets": [
+     "Achter_L"
+    ],
+    "name": "Gat_OUT4_BLM"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 1.95,
+    "height": 8,
+    "axis": "X",
+    "base": [
+     -137,
+     114.3,
+     48.1
+    ],
+    "operation": "cut",
+    "targets": [
+     "Achter_L"
+    ],
+    "name": "Gat_Reset"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": 4.95,
+    "height": 8,
+    "axis": "X",
+    "base": [
+     -137,
+     92.44999999999999,
+     54.7
+    ],
+    "operation": "cut",
+    "targets": [
+     "Achter_L"
+    ],
+    "name": "Gat_Footswitch"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 8,
+    "width": 10.0,
+    "height": 4.4,
+    "corner": [
+     -137,
+     66.375,
+     45.129999999999995
+    ],
+    "operation": "cut",
+    "targets": [
+     "Achter_L"
+    ],
+    "name": "Gat_USBH1"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 8,
+    "width": 10.0,
+    "height": 4.4,
+    "corner": [
+     -137,
+     53.375,
+     45.129999999999995
+    ],
+    "operation": "cut",
+    "targets": [
+     "Achter_L"
+    ],
+    "name": "Gat_USBH2"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 8,
+    "width": 10.0,
+    "height": 4.4,
+    "corner": [
+     -137,
+     40.375,
+     45.129999999999995
+    ],
+    "operation": "cut",
+    "targets": [
+     "Achter_L"
+    ],
+    "name": "Gat_USBH3"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 8,
+    "width": 10.0,
+    "height": 4.4,
+    "corner": [
+     -137,
+     27.375,
+     45.129999999999995
+    ],
+    "operation": "cut",
+    "targets": [
+     "Achter_L"
+    ],
+    "name": "Gat_USBH4"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 2.5,
+    "width": 231.9,
+    "height": 27.999999999999993,
+    "corner": [
+     -133.5,
+     22.900000000000002,
+     41.6
+    ],
+    "operation": "cut",
+    "targets": [
+     "Achter_L"
+    ],
+    "name": "Achterwand_venster_L"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 2.5,
+    "width": 227.0,
+    "height": 27.999999999999993,
+    "corner": [
+     -133.5,
+     254.8,
+     41.6
+    ],
+    "operation": "cut",
+    "targets": [
+     "Achter_R"
+    ],
+    "name": "Achterwand_venster_R"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "Ref_paneel_s"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      22.5921,
+      -28.1969
+     ],
+     [
+      -82.3779,
+      -133.1669
+     ],
+     [
+      -88.0348,
+      -127.51
+     ],
+     [
+      16.9352,
+      -22.54
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Ref_paneel_s",
+    "distance": 478.7,
+    "operation": "new",
+    "name": "Ref_paneel",
+    "start_offset": 13.0,
+    "body_name": "Ref_paneel"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "Ref_pcb_s"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      4.7376,
+      -34.7376
+     ],
+     [
+      -84.3578,
+      -123.8331
+     ],
+     [
+      -89.0955,
+      -119.0955
+     ],
+     [
+      -0.0,
+      -30.0
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Ref_pcb_s",
+    "distance": 464.3,
+    "operation": "new",
+    "name": "Ref_pcbs",
+    "start_offset": 17.67,
+    "body_name": "Ref_pcbs"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 24,
+    "width": 426.288,
+    "height": 1.6,
+    "corner": [
+     -133.5,
+     54.0,
+     126.9
+    ],
+    "operation": "new",
+    "body_name": "Ref_cvjack",
+    "name": "Ref_cvjack"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 62,
+    "width": 462.714,
+    "height": 1.6,
+    "corner": [
+     -128.5,
+     21.85,
+     44.0
+    ],
+    "operation": "new",
+    "body_name": "Ref_io",
+    "name": "Ref_io"
+   }
+  }
+ ]
+}

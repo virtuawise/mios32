@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1100" font-family="Helvetica, Arial" font-size="17">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="30" y="42" font-size="28" font-weight="bold">CV-plaat (geprint): zo zit hij vast</text>
+<text x="30" y="70" fill="#555">Doorsnede door één nokje (4 stuks: 2 aan elk uiteinde). Maten in mm, schaal ca. 22:1.</text>
+<defs><marker id="ah" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#000"/></marker><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#d9d9d9"/><line x1="0" y1="0" x2="0" y2="8" stroke="#9a9a9a" stroke-width="2"/></pattern></defs>
+<rect x="332.0" y="244.0" width="239.8" height="88.0" fill="url(#hatch)" stroke="#000" stroke-width="1.5" />
+<rect x="708.2" y="244.0" width="239.8" height="88.0" fill="url(#hatch)" stroke="#000" stroke-width="1.5" />
+<rect x="332.0" y="200.0" width="26.4" height="44.0" fill="url(#hatch)" stroke="#000" stroke-width="1.5" />
+<text x="322.0" y="294.0" text-anchor="end" fill="#444" font-size="17">kast (achterblok)</text>
+<text x="322.0" y="314.0" text-anchor="end" fill="#777" font-size="15">bodem van de sponning 4 mm</text>
+<rect x="362.8" y="200.0" width="585.2" height="44.0" fill="#3a3d42" stroke="#000" stroke-width="1.5" />
+<text x="960.0" y="228.0" text-anchor="start" fill="#000" font-size="17" font-weight="bold">CV-plaat 2 mm</text>
+<text x="960.0" y="248.0" text-anchor="start" fill="#555" font-size="15">ligt in de sponning,</text>
+<text x="960.0" y="266.0" text-anchor="start" fill="#555" font-size="15">gelijk met de bovenkant</text>
+<rect x="761.0" y="200.0" width="88.0" height="8.8" fill="#f2f2f2" stroke="#999" stroke-width="1" />
+<text x="805.0" y="190.0" text-anchor="middle" fill="#666" font-size="14">CV 1 (wit ingelegd)</text>
+<rect x="578.4" y="244.0" width="123.2" height="81.4" fill="#3a3d42" stroke="#000" stroke-width="1.5" />
+<rect x="604.8" y="237.4" width="70.4" height="88.0" fill="#c9a227" stroke="#7a5d00" stroke-width="1.2" />
+<line x1="604.8" y1="318.8" x2="675.2" y2="314.4" stroke="#7a5d00" stroke-width="1"/>
+<line x1="604.8" y1="308.9" x2="675.2" y2="304.5" stroke="#7a5d00" stroke-width="1"/>
+<line x1="604.8" y1="299.0" x2="675.2" y2="294.6" stroke="#7a5d00" stroke-width="1"/>
+<line x1="604.8" y1="289.1" x2="675.2" y2="284.7" stroke="#7a5d00" stroke-width="1"/>
+<line x1="604.8" y1="279.2" x2="675.2" y2="274.8" stroke="#7a5d00" stroke-width="1"/>
+<line x1="604.8" y1="269.3" x2="675.2" y2="264.9" stroke="#7a5d00" stroke-width="1"/>
+<line x1="604.8" y1="259.4" x2="675.2" y2="255.0" stroke="#7a5d00" stroke-width="1"/>
+<line x1="604.8" y1="249.5" x2="675.2" y2="245.1" stroke="#7a5d00" stroke-width="1"/>
+<line x1="604.8" y1="239.6" x2="675.2" y2="235.2" stroke="#7a5d00" stroke-width="1"/>
+<rect x="563.0" y="332.0" width="154.0" height="11.0" fill="#bfc5cc" stroke="#555" stroke-width="1.5" />
+<rect x="618.0" y="233.0" width="44.0" height="110.0" fill="#8d949c" stroke="#444" stroke-width="1.2" />
+<rect x="598.2" y="343.0" width="83.6" height="35.2" fill="#8d949c" stroke="#444" stroke-width="1.2" />
+<line x1="431.0" y1="411.2" x2="613.6" y2="283.6" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="427.0" y="433.2" text-anchor="end" fill="#000" font-size="17">nokje Ø5,6 (zit aan de CV-plaat vast)</text>
+<line x1="538.8" y1="446.4" x2="574.0" y2="299.0" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="534.8" y="468.4" text-anchor="end" fill="#000" font-size="17">gat in de kast Ø6,2 (0,3 mm speling)</text>
+<line x1="838.0" y1="415.6" x2="670.8" y2="274.8" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="842.0" y="437.6" text-anchor="start" fill="#000" font-size="17">M2-insert (M2×4×3,2) in het nokje</text>
+<line x1="838.0" y1="455.2" x2="706.0" y2="338.6" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="842.0" y="477.2" text-anchor="start" fill="#000" font-size="17">M3-ring Ø7 (groter dan het gat Ø6,2)</text>
+<line x1="838.0" y1="494.8" x2="681.8" y2="367.2" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="842.0" y="516.8" text-anchor="start" fill="#000" font-size="17">M2 × 5 schroef, van ONDEREN erin draaien</text>
+<line x1="508.0" y1="332.0" x2="560.8" y2="332.0" stroke="#c00" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="503.6" y="354.0" text-anchor="end" fill="#c00" font-size="14">nokje stopt 0,3 mm boven de onderkant,</text>
+<text x="503.6" y="372.0" text-anchor="end" fill="#c00" font-size="14">zodat de ring tegen de kast trekt</text>
+<line x1="893.0" y1="160.4" x2="893.0" y2="204.4" stroke="#1a7f37" stroke-width="4" marker-end="url(#ah)"/>
+<text x="903.0" y="169.2" text-anchor="start" fill="#1a7f37" font-size="16" font-weight="bold">schroef aandraaien = plaat wordt in de sponning getrokken</text>
+<text x="640.0" y="543.2" text-anchor="middle" fill="#000" font-size="16" font-weight="bold">↑ schroevendraaier van onderen (vanuit de kast, met het bovendeel eruit)</text>
+<text x="30.0" y="620.0" text-anchor="start" fill="#000" font-size="22" font-weight="bold">Bovenaanzicht CV-plaat (2 helften) — waar de 4 nokjes zitten</text>
+<rect x="70.0" y="680.0" width="1360.0" height="126.5" fill="#3a3d42" stroke="#000"/>
+<line x1="750.0" y1="680.0" x2="750.0" y2="806.5" stroke="#fff" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="750.0" y="828.5" text-anchor="middle" fill="#555" font-size="14">naad (overlap 6 mm, geen schroef)</text>
+<circle cx="153.2" cy="737.8" r="11.2" fill="#111" stroke="#aaa"/>
+<circle cx="153.2" cy="781.2" r="5.6" fill="#111" stroke="#777"/>
+<text x="153.2" y="709.3" text-anchor="middle" fill="#eee" font-size="11">CV 1</text>
+<circle cx="222.0" cy="737.8" r="11.2" fill="#111" stroke="#aaa"/>
+<circle cx="222.0" cy="781.2" r="5.6" fill="#111" stroke="#777"/>
+<text x="222.0" y="709.3" text-anchor="middle" fill="#eee" font-size="11">GATE 1</text>
+<circle cx="290.9" cy="737.8" r="11.2" fill="#111" stroke="#aaa"/>
+<circle cx="290.9" cy="781.2" r="5.6" fill="#111" stroke="#777"/>
+<text x="290.9" y="709.3" text-anchor="middle" fill="#eee" font-size="11">CV 2</text>
+<circle cx="359.8" cy="737.8" r="11.2" fill="#111" stroke="#aaa"/>
+<circle cx="359.8" cy="781.2" r="5.6" fill="#111" stroke="#777"/>
+<text x="359.8" y="709.3" text-anchor="middle" fill="#eee" font-size="11">GATE 2</text>
+<circle cx="482.2" cy="737.8" r="11.2" fill="#111" stroke="#aaa"/>
+<circle cx="482.2" cy="781.2" r="5.6" fill="#111" stroke="#777"/>
+<text x="482.2" y="709.3" text-anchor="middle" fill="#eee" font-size="11">CV 3</text>
+<circle cx="551.1" cy="737.8" r="11.2" fill="#111" stroke="#aaa"/>
+<circle cx="551.1" cy="781.2" r="5.6" fill="#111" stroke="#777"/>
+<text x="551.1" y="709.3" text-anchor="middle" fill="#eee" font-size="11">GATE 3</text>
+<circle cx="619.9" cy="737.8" r="11.2" fill="#111" stroke="#aaa"/>
+<circle cx="619.9" cy="781.2" r="5.6" fill="#111" stroke="#777"/>
+<text x="619.9" y="709.3" text-anchor="middle" fill="#eee" font-size="11">CV 4</text>
+<circle cx="688.8" cy="737.8" r="11.2" fill="#111" stroke="#aaa"/>
+<circle cx="688.8" cy="781.2" r="5.6" fill="#111" stroke="#777"/>
+<text x="688.8" y="709.3" text-anchor="middle" fill="#eee" font-size="11">GATE 4</text>
+<circle cx="811.2" cy="737.8" r="11.2" fill="#111" stroke="#aaa"/>
+<circle cx="811.2" cy="781.2" r="5.6" fill="#111" stroke="#777"/>
+<text x="811.2" y="709.3" text-anchor="middle" fill="#eee" font-size="11">CV 5</text>
+<circle cx="880.1" cy="737.8" r="11.2" fill="#111" stroke="#aaa"/>
+<circle cx="880.1" cy="781.2" r="5.6" fill="#111" stroke="#777"/>
+<text x="880.1" y="709.3" text-anchor="middle" fill="#eee" font-size="11">GATE 5</text>
+<circle cx="948.9" cy="737.8" r="11.2" fill="#111" stroke="#aaa"/>
+<circle cx="948.9" cy="781.2" r="5.6" fill="#111" stroke="#777"/>
+<text x="948.9" y="709.3" text-anchor="middle" fill="#eee" font-size="11">CV 6</text>
+<circle cx="1017.8" cy="737.8" r="11.2" fill="#111" stroke="#aaa"/>
+<circle cx="1017.8" cy="781.2" r="5.6" fill="#111" stroke="#777"/>
+<text x="1017.8" y="709.3" text-anchor="middle" fill="#eee" font-size="11">GATE 6</text>
+<circle cx="1140.2" cy="737.8" r="11.2" fill="#111" stroke="#aaa"/>
+<circle cx="1140.2" cy="781.2" r="5.6" fill="#111" stroke="#777"/>
+<text x="1140.2" y="709.3" text-anchor="middle" fill="#eee" font-size="11">CV 7</text>
+<circle cx="1209.1" cy="737.8" r="11.2" fill="#111" stroke="#aaa"/>
+<circle cx="1209.1" cy="781.2" r="5.6" fill="#111" stroke="#777"/>
+<text x="1209.1" y="709.3" text-anchor="middle" fill="#eee" font-size="11">GATE 7</text>
+<circle cx="1278.0" cy="737.8" r="11.2" fill="#111" stroke="#aaa"/>
+<circle cx="1278.0" cy="781.2" r="5.6" fill="#111" stroke="#777"/>
+<text x="1278.0" y="709.3" text-anchor="middle" fill="#eee" font-size="11">CV 8</text>
+<circle cx="1346.8" cy="737.8" r="11.2" fill="#111" stroke="#aaa"/>
+<circle cx="1346.8" cy="781.2" r="5.6" fill="#111" stroke="#777"/>
+<text x="1346.8" y="709.3" text-anchor="middle" fill="#eee" font-size="11">GATE 8</text>
+<rect x="179.3" y="773.6" width="16.6" height="15.2" fill="#111" stroke="#777"/>
+<rect x="317.0" y="773.6" width="16.6" height="15.2" fill="#111" stroke="#777"/>
+<rect x="508.3" y="773.6" width="16.6" height="15.2" fill="#111" stroke="#777"/>
+<rect x="646.1" y="773.6" width="16.6" height="15.2" fill="#111" stroke="#777"/>
+<rect x="837.3" y="773.6" width="16.6" height="15.2" fill="#111" stroke="#777"/>
+<rect x="975.1" y="773.6" width="16.6" height="15.2" fill="#111" stroke="#777"/>
+<rect x="1166.3" y="773.6" width="16.6" height="15.2" fill="#111" stroke="#777"/>
+<rect x="1304.1" y="773.6" width="16.6" height="15.2" fill="#111" stroke="#777"/>
+<circle cx="83.6" cy="765.0" r="10.1" fill="none" stroke="#ff9f1a" stroke-width="3" stroke-dasharray="3 2"/>
+<circle cx="83.6" cy="721.6" r="10.1" fill="none" stroke="#ff9f1a" stroke-width="3" stroke-dasharray="3 2"/>
+<circle cx="1415.5" cy="765.0" r="10.1" fill="none" stroke="#ff9f1a" stroke-width="3" stroke-dasharray="3 2"/>
+<circle cx="1415.5" cy="721.6" r="10.1" fill="none" stroke="#ff9f1a" stroke-width="3" stroke-dasharray="3 2"/>
+<text x="70.0" y="828.5" text-anchor="start" fill="#ff9f1a" font-size="15" font-weight="bold">← 2 nokjes</text>
+<text x="1430.0" y="672.0" text-anchor="end" fill="#ff9f1a" font-size="15" font-weight="bold">2 nokjes →</text>
+<text x="70.0" y="672.0" text-anchor="start" fill="#777" font-size="14">achterkant (kant van de achterwand)</text>
+<text x="1430.0" y="828.5" text-anchor="end" fill="#777" font-size="14">voorkant (kant van het paneel)</text>
+<text x="30.0" y="890.0" text-anchor="start" fill="#000" font-size="22" font-weight="bold">Volgorde</text>
+<text x="30.0" y="922.0" text-anchor="start" fill="#000" font-size="17">1. Inserts M2×4×3,2 in de 4 nokjes drukken (gelijk met het eind van het nokje).</text>
+<text x="30.0" y="950.0" text-anchor="start" fill="#000" font-size="17">2. Bovendeel (paneel + key-printen) uit de kast halen: dan kom je onder het achterblok.</text>
+<text x="30.0" y="978.0" text-anchor="start" fill="#000" font-size="17">3. Beide CV-helften in de sponning leggen; de nokjes vallen in de gaten Ø6,2 (eerst de linker, dan de rechter met de overlap erover).</text>
+<text x="30.0" y="1006.0" text-anchor="start" fill="#000" font-size="17">4. Van onderen per nokje: M3-ring + M2×5 erin draaien tot de plaat strak in de sponning ligt (niet te hard: plastic).</text>
+<text x="30.0" y="1034.0" text-anchor="start" fill="#000" font-size="17">5. Pas daarna het jackboard: van voren onder het achterblok schuiven, recht omhoog, jackmoertjes erop — die klemmen het midden (de naad).</text>
+</svg>

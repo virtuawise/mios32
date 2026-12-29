@@ -28,3 +28,21 @@ Punten die in deze bouw (4-OLED SEQ V4+) opvielen en bij een volgende revisie an
     soldeerjumper op de achterkant.
   - Geen onderdelen die je later nog nodig kunt hebben onder de OLED of onder de toetsen.
   - Bij het ontwerp een bouwvolgorde-check: "wat kan ik nog bereiken na stap X" (OLED, toetsen, LED-board, plaat).
+
+### Connectoren die vast blijven zitten (2026-12-24)
+- Nu: kale pinheaders (2,54 mm) op alle modules. Dupont-stekkers zitten te los, Molex-behuizingen op kale pinnen ook (de
+  vergrendeling mist). Losse kabels gaven al storingen (LED-ketting board 2-4 deed het pas weer na wiebelen aan J1/J2).
+- **Volgende keer:**
+  - 2-rijig (core J8/J9 2x5, J15 2x8, module-kabels): **shrouded box headers** (met codering, liefst met
+    vergrendelhendels) + IDC-flatcable. Zelfde 2,54 mm-gaten, dus ook nu nog uit te wisselen.
+  - 1-rijig (LED-kabels 3-polig, voeding): **Molex KK 254** printheaders met frictieslot (bv. 22-27-2031 voor 3 pins) +
+    KK-behuizing (22-01-3037) met krimpcontacten (08-50-0114). Zelfde 2,54 mm-raster, past in de huidige gaten.
+  - In KiCad de footprints van deze connectoren gebruiken (met de codering en de ruimte voor de vergrendeling).
+
+## Geprinte kast (gevonden 2026-12-27)
+- **Haaksleuf achter heeft geen bodem:** de sleuf onder het achterblok (switchplaat-haak en de tong van lichtplaat v3) heeft
+  alleen in de laatste ~1 mm materiaal eronder (de schuine onderkant van het achterblok); verder hangt alles vrij. De haak/tong
+  houdt het bovendeel daardoor wel omlaag, maar draagt niets. Bij een nieuwe romp: een doorlopende steunrand onder de sleuf
+  (2-3 mm breed, tot 0,2 mm onder de tong), dan rust de achterkant van het bovendeel over de hele breedte op de kast.
+- **Achterrand paneel ligt maar ~2 mm op de richel** (achterblok, lokaal y 146,4-148,4) met 0,2 mm speling onder de lip: een
+  bredere richel (4-5 mm) en de sleuf precies op paneeldikte (of een vilt-/schuimstrookje) maakt het vaster en rammelvrij.

@@ -1,0 +1,61 @@
+{
+ "plates": [
+  {
+   "plate_name": "Kast v2 testset: achter + voor + voorkap (x 255,5-287,9, bij het lichtplaat-testvak)",
+   "need_arrange": false,
+   "objects": [
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print2/test_samen/test_achter.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "object_name": "Achter: lip + paneelsleuf, haaksleuf + steunrand, latei",
+     "pos_x": [
+      -51.602
+     ],
+     "pos_y": [
+      3.3
+     ],
+     "pos_z": [
+      287.9
+     ]
+    },
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print2/test_samen/test_voor.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "object_name": "Voor: goot + rail",
+     "pos_x": [
+      135.031
+     ],
+     "pos_y": [
+      123.151
+     ],
+     "pos_z": [
+      287.9
+     ]
+    },
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print2/test_samen/test_voorkap.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "object_name": "Voorkap met lip",
+     "pos_x": [
+      -61.7
+     ],
+     "pos_y": [
+      147.459
+     ],
+     "pos_z": [
+      18.502
+     ]
+    }
+   ]
+  }
+ ]
+}

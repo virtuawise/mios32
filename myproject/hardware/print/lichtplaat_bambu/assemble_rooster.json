@@ -1,0 +1,114 @@
+{
+ "plates": [
+  {
+   "plate_name": "MX-roosterstrips (13, plat)",
+   "need_arrange": true,
+   "objects": [
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/print/rooster/rooster_01.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "object_name": "Rooster 1 (groep 1 rij 1)"
+    },
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/print/rooster/rooster_02.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "object_name": "Rooster 2 (groep 1 rij 2)"
+    },
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/print/rooster/rooster_03.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "object_name": "Rooster 3 (groep 1 rij 3)"
+    },
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/print/rooster/rooster_04.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "object_name": "Rooster 4 (groep 2 rij 1)"
+    },
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/print/rooster/rooster_05.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "object_name": "Rooster 5 (groep 2 rij 2)"
+    },
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/print/rooster/rooster_06.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "object_name": "Rooster 6 (groep 2 rij 3)"
+    },
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/print/rooster/rooster_07.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "object_name": "Rooster 7 (groep 3 rij 1)"
+    },
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/print/rooster/rooster_08.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "object_name": "Rooster 8 (groep 3 rij 2)"
+    },
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/print/rooster/rooster_09.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "object_name": "Rooster 9 (groep 3 rij 3)"
+    },
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/print/rooster/rooster_10.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "object_name": "Rooster 10 (groep 4 rij 1)"
+    },
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/print/rooster/rooster_11.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "object_name": "Rooster 11 (groep 4 rij 2)"
+    },
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/print/rooster/rooster_12.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "object_name": "Rooster 12 (groep 4 rij 3)"
+    },
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/print/rooster/rooster_13.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "object_name": "Rooster 13 (transport)"
+    }
+   ]
+  }
+ ]
+}

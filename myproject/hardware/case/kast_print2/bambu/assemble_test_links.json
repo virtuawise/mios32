@@ -1,0 +1,27 @@
+{
+ "plates": [
+  {
+   "plate_name": "Kast v2 testvak links (overgang schakelplaat -> OLED-steunrand, staand)",
+   "need_arrange": true,
+   "objects": [
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print2/kast_v2_testvak_links.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "object_name": "Kast v2 testvak links",
+     "pos_x": [
+      128.0
+     ],
+     "pos_y": [
+      128.0
+     ],
+     "pos_z": [
+      -95.0
+     ]
+    }
+   ]
+  }
+ ]
+}

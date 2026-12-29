@@ -1,0 +1,72 @@
+{
+ "commands": [
+  {
+   "command": "file.save_mesh",
+   "params": {
+    "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print2/cvplaat_labels/cvplaat_links.3mf",
+    "format": "3mf",
+    "bodies": [
+     "CV strip L",
+     "CV tekst L"
+    ],
+    "quality": "fine"
+   }
+  },
+  {
+   "command": "file.save_mesh",
+   "params": {
+    "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print2/cvplaat_labels/cvplaat_links_plaat.stl",
+    "format": "stl",
+    "bodies": [
+     "CV strip L"
+    ],
+    "quality": "fine"
+   }
+  },
+  {
+   "command": "file.save_mesh",
+   "params": {
+    "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print2/cvplaat_labels/cvplaat_links_tekst.stl",
+    "format": "stl",
+    "bodies": [
+     "CV tekst L"
+    ],
+    "quality": "fine"
+   }
+  },
+  {
+   "command": "file.save_mesh",
+   "params": {
+    "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print2/cvplaat_labels/cvplaat_rechts.3mf",
+    "format": "3mf",
+    "bodies": [
+     "CV strip R",
+     "CV tekst R"
+    ],
+    "quality": "fine"
+   }
+  },
+  {
+   "command": "file.save_mesh",
+   "params": {
+    "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print2/cvplaat_labels/cvplaat_rechts_plaat.stl",
+    "format": "stl",
+    "bodies": [
+     "CV strip R"
+    ],
+    "quality": "fine"
+   }
+  },
+  {
+   "command": "file.save_mesh",
+   "params": {
+    "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print2/cvplaat_labels/cvplaat_rechts_tekst.stl",
+    "format": "stl",
+    "bodies": [
+     "CV tekst R"
+    ],
+    "quality": "fine"
+   }
+  }
+ ]
+}

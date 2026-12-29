@@ -1,0 +1,97 @@
+{
+ "commands": [
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Lichtplaat links"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "180 deg",
+    "name": "Lichtplaat links paneelkant onder"
+   }
+  },
+  {
+   "command": "file.save_mesh",
+   "params": {
+    "path": "lichtplaat_1_links.stl",
+    "format": "stl",
+    "bodies": [
+     "Lichtplaat links"
+    ],
+    "quality": "fine"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Lichtplaat midden"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "180 deg",
+    "name": "Lichtplaat midden paneelkant onder"
+   }
+  },
+  {
+   "command": "file.save_mesh",
+   "params": {
+    "path": "lichtplaat_2_midden.stl",
+    "format": "stl",
+    "bodies": [
+     "Lichtplaat midden"
+    ],
+    "quality": "fine"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Lichtplaat rechts"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "180 deg",
+    "name": "Lichtplaat rechts paneelkant onder"
+   }
+  },
+  {
+   "command": "file.save_mesh",
+   "params": {
+    "path": "lichtplaat_3_rechts.stl",
+    "format": "stl",
+    "bodies": [
+     "Lichtplaat rechts"
+    ],
+    "quality": "fine"
+   }
+  }
+ ]
+}

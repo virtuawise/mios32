@@ -1,0 +1,44 @@
+{
+ "plates": [
+  {
+   "plate_name": "Naadtest kast v2 (pennen + boutzitting, staand)",
+   "need_arrange": false,
+   "objects": [
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print2/test_naad/naadtest_links.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "object_name": "Naadtest links",
+     "pos_x": [
+      118.0
+     ],
+     "pos_y": [
+      105.3
+     ],
+     "pos_z": [
+      -217.4
+     ]
+    },
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print2/test_naad/naadtest_rechts.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "object_name": "Naadtest rechts",
+     "pos_x": [
+      140.0
+     ],
+     "pos_y": [
+      105.3
+     ],
+     "pos_z": [
+      251.4
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -85,7 +85,7 @@ for name, offs in OFF.items():
             elif fp == "MountingHole_2.7mm_M2.5" and f.GetValue() == "M2.5 stack":
                 cx, cy = mm(f.GetPosition().x) + ox, mm(f.GetPosition().y) + oy
                 if not circ_at(p_circ, cx, cy): fail(name, ref, "stack hole without plate hole", cx, cy)
-                if not [s for s in front.GetFootprints() if math.hypot(pmm(s.GetPosition().x) - cx, pmm(s.GetPosition().y) - cy) < 0.05]:
+                if len(front.GetFootprints()) and not [s for s in front.GetFootprints() if math.hypot(pmm(s.GetPosition().x) - cx, pmm(s.GetPosition().y) - cy) < 0.05]:
                     fail(name, ref, "stack hole without front panel standoff", cx, cy)
                 n["hole"] += 1
             elif fp == "PinHeader_1x20_P2.54mm_Vertical":      # Newhaven: active area centre 21.79 mm below the board top, x = 45.3

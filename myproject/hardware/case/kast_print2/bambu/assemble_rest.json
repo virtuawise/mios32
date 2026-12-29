@@ -1,0 +1,225 @@
+{
+ "plates": [
+  {
+   "plate_name": "Wang links (buitenkant boven)",
+   "need_arrange": false,
+   "objects": [
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print2/wang_links.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "object_name": "Wang links",
+     "pos_x": [
+      56.898
+     ],
+     "pos_y": [
+      57.881
+     ],
+     "pos_z": [
+      -0.3
+     ]
+    }
+   ]
+  },
+  {
+   "plate_name": "Wang rechts (buitenkant boven)",
+   "need_arrange": false,
+   "objects": [
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print2/wang_rechts.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "object_name": "Wang rechts",
+     "pos_x": [
+      199.102
+     ],
+     "pos_y": [
+      57.881
+     ],
+     "pos_z": [
+      -479.014
+     ]
+    }
+   ]
+  },
+  {
+   "plate_name": "Vlinderzwaluwen 4x",
+   "need_arrange": true,
+   "objects": [
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print2/vlinder.stl",
+     "count": 4,
+     "filaments": [
+      1
+     ],
+     "object_name": "Vlinderzwaluw"
+    }
+   ]
+  },
+  {
+   "plate_name": "Inserttest (eerst printen)",
+   "need_arrange": false,
+   "objects": [
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print2/../kast_print/insert_test.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "object_name": "Inserttest M2 M3 M4",
+     "pos_x": [
+      80.0
+     ],
+     "pos_y": [
+      119.0
+     ],
+     "pos_z": [
+      -0.0
+     ]
+    }
+   ]
+  },
+  {
+   "plate_name": "Achterplaat links (buitenkant onder)",
+   "need_arrange": false,
+   "objects": [
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print2/achterplaat_links.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "object_name": "Achterplaat links",
+     "pos_x": [
+      4.35
+     ],
+     "pos_y": [
+      72.4
+     ],
+     "pos_z": [
+      152.74
+     ]
+    }
+   ]
+  },
+  {
+   "plate_name": "Achterplaat rechts (buitenkant onder)",
+   "need_arrange": false,
+   "objects": [
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print2/achterplaat_rechts.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "object_name": "Achterplaat rechts",
+     "pos_x": [
+      -230.607
+     ],
+     "pos_y": [
+      72.4
+     ],
+     "pos_z": [
+      152.74
+     ]
+    }
+   ]
+  },
+  {
+   "plate_name": "CV-plaat links (bovenkant onder)",
+   "need_arrange": false,
+   "objects": [
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print2/cv_plaat_links.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "object_name": "CV-plaat links",
+     "pos_x": [
+      -65.126
+     ],
+     "pos_y": [
+      258.24
+     ],
+     "pos_z": [
+      138.204
+     ]
+    }
+   ]
+  },
+  {
+   "plate_name": "CV-plaat rechts (bovenkant onder)",
+   "need_arrange": false,
+   "objects": [
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print2/cv_plaat_rechts.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "object_name": "CV-plaat rechts",
+     "pos_x": [
+      -253.3
+     ],
+     "pos_y": [
+      258.24
+     ],
+     "pos_z": [
+      138.204
+     ]
+    }
+   ]
+  },
+  {
+   "plate_name": "Voorkap links (voorkant onder)",
+   "need_arrange": false,
+   "objects": [
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print2/voorkap_links.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "object_name": "Voorkap links",
+     "pos_x": [
+      8.472
+     ],
+     "pos_y": [
+      147.459
+     ],
+     "pos_z": [
+      18.502
+     ]
+    }
+   ]
+  },
+  {
+   "plate_name": "Voorkap rechts (voorkant onder)",
+   "need_arrange": false,
+   "objects": [
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print2/voorkap_rechts.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "object_name": "Voorkap rechts",
+     "pos_x": [
+      -231.185
+     ],
+     "pos_y": [
+      147.459
+     ],
+     "pos_z": [
+      18.502
+     ]
+    }
+   ]
+  }
+ ]
+}
