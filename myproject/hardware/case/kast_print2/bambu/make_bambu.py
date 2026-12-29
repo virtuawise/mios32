@@ -23,14 +23,14 @@ def full(kind, name, overrides, new_name):
     d = resolve(kind, name); d.update(overrides); d.pop("inherits", None)
     d["name"] = new_name; d["from"] = "User"; d["is_custom_defined"] = "0"
     return d
-PRINTER, PROC, FIL = "Bambu Lab P2S 0.4 nozzle", "0.20mm Standard @BBL P2S", "Bambu PLA Matte @BBL P2S"
+PRINTER, PROC, FIL = "Bambu Lab P2S 0.4 nozzle", "0.20mm Standard @BBL P2S", "Generic PLA @BBL P2S"
 machine = resolve("machine", PRINTER); machine.pop("inherits", None)
 base = {"wall_loops": "4", "top_shell_layers": "5", "bottom_shell_layers": "4",
         "sparse_infill_density": "15%", "sparse_infill_pattern": "gyroid",
         "ironing_type": "no ironing",                      # matte look: no ironing (it polishes the top glossy)
         "top_surface_pattern": "monotonicline",            # even lines: the cheeks' sheen motif depends on them
         "seam_position": "back",
-        "brim_type": "no_brim", "curr_bed_type": "Textured PEI Plate", "compatible_printers": [PRINTER]}
+        "brim_type": "no_brim", "curr_bed_type": "High Temp Plate", "compatible_printers": [PRINTER]}
 # (2026-12-24) each body half in one piece, STANDING ON ITS END (end wall on the plate, 240 mm high): all long walls are
 # vertical. No supports (with them, Bambu grows tall trees beside the part into the CV opening for the 35 mm rib bridges,
 # which a P2S prints fine); 5 mm brim.
@@ -42,7 +42,7 @@ proc_body = full("process", PROC, dict(base, enable_support="0", thick_bridges="
                                        outer_wall_acceleration=["2000", "2000", "2000"], wall_sequence="inner-outer-inner wall"),
                  "Octopus kast v2 romp (PLA mat, staand op de eindwand)")
 proc_rest = full("process", PROC, dict(base, enable_support="0"), "Octopus kast v2 rest (PLA mat)")
-fil = full("filament", FIL, {"filament_colour": ["#1B1B1D"], "compatible_printers": [PRINTER]}, "Bambu PLA Matte zwart (kast)")
+fil = full("filament", FIL, {"filament_colour": ["#1B1B1D"], "compatible_printers": [PRINTER]}, "Generic PLA - PolyTerra Charcoal Black (kast)")
 json.dump(machine, open(os.path.join(D, "printer.json"), "w"), indent=1)
 json.dump(proc_body, open(os.path.join(D, "proces_romp.json"), "w"), indent=1)
 json.dump(proc_rest, open(os.path.join(D, "proces_rest.json"), "w"), indent=1)

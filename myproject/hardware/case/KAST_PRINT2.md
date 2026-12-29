@@ -170,3 +170,7 @@ het insertgat is 4,5 diep in de wand van 6, dus onder een groef van 0,6 blijft 0
   koos 0,16): laag 0,16, buitenwand 60 mm/s met acceleratie 2000, wandvolgorde binnen-buiten-binnen (`make_bambu.py`).
   Romp L 16 u 44 / 500 g, R 16 u 18 / 487 g; Bambu: alle platen OK. Naden: L 1636 onderrand, 1427 binnenhoek vensterrand,
   1307 binnenkant, 595 in de motiefgroeven; R idem met 146 in de groeven. De opofferbruggetjes (0,4 = 2,5 lagen) werken nog.
+- (2026-12-29) **Materiaal en plaat:** de gebruiker print met Polymaker PolyTerra PLA Charcoal Black als **Generic PLA** op een
+  BIQU CryoGrip-plaat als **Smooth PEI / High Temp Plate**. Omgezet in `kast_print2/bambu`, `kast_print2/cvplaat_labels`,
+  `kast_print/achterplaat_labels` en `print/lichtplaat_bambu` (v3, rooster, testvak); alles opnieuw gesliced, geen
+  waarschuwingen. Generic PLA = max. 12 mm3/s: romp L 18 u 25 / 456 g, R 17 u 56 / 444 g.

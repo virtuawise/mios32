@@ -25,11 +25,11 @@ PRINTER, PROC = "Bambu Lab P2S 0.4 nozzle", "0.20mm Standard @BBL P2S"
 machine = resolve("machine", PRINTER); machine.pop("inherits", None)
 process = full("process", PROC, {"wall_loops": "3", "top_shell_layers": "5", "bottom_shell_layers": "4",
     "ironing_type": "no ironing", "top_surface_pattern": "monotonicline", "detect_thin_wall": "1",
-    "brim_type": "no_brim", "enable_support": "0", "curr_bed_type": "Textured PEI Plate",
+    "brim_type": "no_brim", "enable_support": "0", "curr_bed_type": "High Temp Plate",
     "compatible_printers": [PRINTER]}, "Octopus achterplaat PLA (buitenkant boven)")
 json.dump(machine, open(os.path.join(D, "printer.json"), "w"), indent=1)
 json.dump(process, open(os.path.join(D, "proces.json"), "w"), indent=1)
-for n, fil, col in (("zwart", "Bambu PLA Matte @BBL P2S", "#1B1B1D"), ("wit", "Generic PLA @BBL P2S", "#F2F2F2")):
+for n, fil, col in (("zwart", "Generic PLA @BBL P2S", "#1B1B1D"), ("wit", "Generic PLA @BBL P2S", "#F2F2F2")):
     json.dump(full("filament", fil, {"filament_colour": [col], "compatible_printers": [PRINTER]}, "PLA %s (achterplaat)" % n),
               open(os.path.join(D, "pla_%s.json" % n), "w"), indent=1)
 def bbox(path):

@@ -20,14 +20,14 @@ def full(kind, name, overrides, new_name):
     d = resolve(kind, name); d.update(overrides); d.pop("inherits", None)
     d["name"] = new_name; d["from"] = "User"; d["is_custom_defined"] = "0"
     return d
-PRINTER, PROC, FIL = "Bambu Lab P2S 0.4 nozzle", "0.20mm Standard @BBL P2S", "Bambu PLA Matte @BBL P2S"
+PRINTER, PROC, FIL = "Bambu Lab P2S 0.4 nozzle", "0.20mm Standard @BBL P2S", "Generic PLA @BBL P2S"
 machine = resolve("machine", PRINTER); machine.pop("inherits", None)
 proc = full("process", PROC, {"wall_loops": "4", "top_shell_layers": "5", "bottom_shell_layers": "4",
                               "sparse_infill_density": "15%", "sparse_infill_pattern": "gyroid", "detect_thin_wall": "1",
                               "enable_support": "0",   # the tongue gets its own break-away wall (gen_lichtplaat.py: Tongsteun);
                               # Bambu's auto support also filled the low MX grid all over the plate
                               "seam_position": "back", "brim_type": "no_brim",
-                              "curr_bed_type": "Textured PEI Plate", "compatible_printers": [PRINTER]}, "Octopus lichtplaat v3 PLA")
+                              "curr_bed_type": "High Temp Plate", "compatible_printers": [PRINTER]}, "Octopus lichtplaat v3 PLA")
 fil = full("filament", FIL, {"filament_colour": ["#1B1B1D"], "compatible_printers": [PRINTER]}, "Bambu PLA Matte zwart (lichtplaat)")
 json.dump(machine, open(os.path.join(D, "printer.json"), "w"), indent=1)
 json.dump(proc, open(os.path.join(D, "proces_v3.json"), "w"), indent=1)

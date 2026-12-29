@@ -379,7 +379,7 @@
   "Bambu Lab P2S 0.4 nozzle"
  ],
  "brim_type": "outer_only",
- "curr_bed_type": "Textured PEI Plate",
+ "curr_bed_type": "High Temp Plate",
  "thick_bridges": "1",
  "wall_sequence": "inner-outer-inner wall",
  "is_custom_defined": "0"
