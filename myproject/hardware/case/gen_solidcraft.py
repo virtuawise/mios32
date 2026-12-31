@@ -171,7 +171,7 @@ dwc = P(*DW); bc = P(*BEAT)
 plate_holes = [(x, y) for x, y in col_stack if not (x >= XN and y < YN)]   # columns: only the 2 lower holes of each PCB lie under the plate
 plate_single = left_stack + [(x, y) for x, y in MARGIN if not (x >= XN and y < YN)]
 layer("Plate cut-outs", Z_PLATE1, mx_groups(14.0, 14.0) + small_groups(10.8, 10.8) +
-      [("r", dwc[0], dwc[1], 13.0, 14.0, 1, 0, 1, 0), ("c", bc[0], bc[1], 3.6, 1, 0, 1, 0)] + holes(plate_holes, plate_single, 2.2))
+      [("r", dwc[0], dwc[1], 13.0, 14.0, 1, 0, 1, 0), ("c", bc[0], bc[1], 3.6, 1, 0, 1, 0)] + holes(plate_holes, plate_single, 2.7 if METAL else 2.2))   # metal: M2.5 screw passes through the plate
 s("solid.extrude", sketch="Plate cut-outs", distance=Z_PLATE1 - Z_PLATE0, direction="negative", operation="cut", targets=["Switch plate"], name="Plate cut")
 
 # ---------------- key PCBs ----------------

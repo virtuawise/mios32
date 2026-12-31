@@ -9,6 +9,9 @@ layout-bestanden van de boards blijven ongewijzigd). Renders: `render_metal_*.pn
 - **Bak** – één gezette plaat aluminium 5754, 2 mm: bodem + beide zijkanten (bovenrand gelijk met de kap) +
   randje achter van 8 mm (steun achterwand en aanslag bij het schuiven; uitsparing boven de core).
 - **Switchplate** – los, aluminium 1,5 mm, **niet coaten** (MX-klikmaat), 2 mm smaller per kant dan het paneel.
+  Stapelgaten in de plate direct op 2,7 mm laseren (doorvoer M2,5; bij M2-busjes 2,4 mm).
+  De bestaande FR4-plate (switches al gesoldeerd) kan ook: links en rechts 2 mm afvijlen (zijlippen van de kap),
+  en alleen bij M2,5 de stapel- en randgaten opboren van 2,2 naar 2,7 mm.
 - 4 rubberen voetjes (geschroefd).
 
 ## Afwerking
@@ -26,8 +29,13 @@ layout-bestanden van de boards blijven ongewijzigd). Renders: `render_metal_*.pn
 | Bodem | afstandsbussen core (4), CV-board (1), IO-posten (9); 4 moeren voetjes; M4-draadeind massa |
 
 ## Bevestiging
-- Key-PCB's + switchplate → frontpaneel: M2,5 × 10 door PCB, buisje 3,5 mm en plate (22×), M2,5 × 5 in de randen (8×).
-  Stapelgaten in de key-PCB's opboren van 2,2 naar 2,7 mm (geen koper binnen 3,6 mm).
+- Key-PCB's + switchplate → frontpaneel, schroef van onderen in de blinde busjes:
+  - waar een LED-bordje onder zit (4 per column + 2 op de linker PCB = 18×): M2,5 × 12 door LED-bordje, PCB, buisje 3,5 mm en plate;
+  - de 4 overige punten op de linker PCB: M2,5 × 10;
+  - de 8 randpunten (alleen plate): M2,5 × 5.
+  Lengtes nog controleren tegen de draaddiepte van de busjes (schroef mag niet op de dichte bodem lopen).
+- Stapelgaten opboren van 2,2 naar 2,7 mm: column H5–H8, linker PCB H1–H6, LED-bordjes column H1–H4 en links H1–H2
+  (nergens koper of pads binnen 3,6 mm). Niet de OLED-gaten H1–H4 van de column (die zijn al 2,7).
 - Kap → bak: 5 per kant, zwarte bolkop M3 × 5 (ISO 7380) + ring, door sleufgaten 3,4 × 5 in de zijkanten.
   Speling lipjes ↔ zijkant 0,75 mm per kant (zettolerantie + lak).
 - IO-posten: M3-zeskantbussen op de bodembussen tot 44 mm; 3 gaan door de gaten van het CV-board.

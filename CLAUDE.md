@@ -84,6 +84,10 @@ Wisselt vaak; kijk eerst in het geheugen (`case-v2-status` en de andere notities
   - naden per vlak, uit de G-code;
   - andere varianten byte-gelijk (`cmp` van de build.json);
   - logboek en geheugen bijgewerkt.
+- **Voor het slicen:** eerst een opsomming van het gekozen filament per plaat (merk, type, kleur, profiel, nozzle,
+  temperaturen, plaat) en wachten op akkoord van Niels.
+- **Bij elke print klaar:** een korte herinnering "Voor het printen" (nozzle, AMS-sloten op het juiste preset, plaat
+  schoon, filament droog/gekalibreerd, onderdeel-specifiek).
 - **Een gewijzigde maat** gaat in alle bestanden die hem gebruiken, met daarna opnieuw bouwen. Behalve als Niels zegt dat
   het een test is.
 - **Testvakken:** voor nieuwe passingen eerst een klein testvak aanbieden. Getest en goedgekeurd blijft zo
@@ -116,7 +120,10 @@ Wisselt vaak; kijk eerst in het geheugen (`case-v2-status` en de andere notities
   `solidcraft-cli run X_build.json --save X.sc` en `solidcraft-cli run X_export.json --in X.sc`.
   Herstarten: `open -a SolidCraft --args --control 27878`.
 - Bambu: `kast_print2/bambu/run_bambu.sh` (meldt de waarschuwingen per plaat); het profiel staat in `make_bambu.py`.
-- Printer: Bambu Lab P2S. Filament: Polymaker PolyTerra PLA Charcoal Black, in Bambu als **Generic PLA**. Plaat: BIQU
+- Printer: Bambu Lab P2S. Filament: Polymaker PolyTerra PLA Charcoal Black, in Bambu het **PolyTerra-profiel van Polymaker**
+  (`myproject/hardware/print/profiles/polyterra.py`, over Generic PLA heen; wit = Generic PLA).
+  Ook vaak **SUNLU PLA en PETG**: `print/profiles/sunlu.py` (Bambu's SUNLU-waarden over het P2S Generic-profiel; Bambu heeft
+  zelf geen SUNLU-profiel voor de P2S). Plaat: BIQU
   CryoGrip, in Bambu als **Smooth PEI / High Temp Plate**. Nozzle 0.4 standaard; een **0.2-nozzle** is er ook: bij
   fijn werk (kleine tekst, fijne gravure/motief, kleine precieze onderdelen) die optie aanbieden met tijd en winst.
 - Openen voor Niels: `open bestand.3mf` / `open render.png`. Een printplaat tonen als één platte `render_top.png`.

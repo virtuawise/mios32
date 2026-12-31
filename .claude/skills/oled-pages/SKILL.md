@@ -5,6 +5,11 @@ description: Rules and workflow for the 4 x OLED (256x64) page layouts and the (
 
 # OLED pages – rules and workflow
 
+> **TAAL: ALTIJD NEDERLANDS.** Alles wat Niels ziet is Nederlands: antwoorden, tabellen, tussenberichten, vragen,
+> `result:`/`needs input:`-regels en de korte omschrijving bij elke tool-actie. Ook na lange technische stukken,
+> ook als de skill zelf Engels is. Alleen code-commentaar, commit-berichten en bestandsinhoud mogen Engels blijven.
+> (Hij heeft er op 2026-12-23 drie keer om moeten vragen.)
+
 The user (Dutch speaking, answers in Dutch) wants a calm, consistent UI and expects me to build, flash and check on the real SEQ myself.
 
 ## Layout rules (all pages)
