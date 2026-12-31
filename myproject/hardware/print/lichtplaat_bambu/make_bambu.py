@@ -2,6 +2,7 @@
 # 3 plates, black PLA Matte (as the case), P2S 0.4 nozzle, 0.20 mm layers, no slicer supports: the tongue (3 mm free) stands on
 # a modelled break-away wall (Tongsteun, in the same STL), the low MX grid bridges 21 mm as in v1/v2.   sh run_bambu.sh -> lichtplaat_v3.3mf
 import glob, json, os, struct
+import sys as _s; _s.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../profiles")); from polyterra import polyterra
 D = os.path.dirname(os.path.abspath(__file__)); P = os.path.abspath(os.path.join(D, ".."))
 SYS = "/Applications/BambuStudio.app/Contents/Resources/profiles/BBL"
 INDEX = {}
@@ -28,7 +29,7 @@ proc = full("process", PROC, {"wall_loops": "4", "top_shell_layers": "5", "botto
                               # Bambu's auto support also filled the low MX grid all over the plate
                               "seam_position": "back", "brim_type": "no_brim",
                               "curr_bed_type": "High Temp Plate", "compatible_printers": [PRINTER]}, "Octopus lichtplaat v3 PLA")
-fil = full("filament", FIL, {"filament_colour": ["#1B1B1D"], "compatible_printers": [PRINTER]}, "Bambu PLA Matte zwart (lichtplaat)")
+fil = polyterra(full("filament", FIL, {"filament_colour": ["#1B1B1D"], "compatible_printers": [PRINTER]}, "PolyTerra PLA Charcoal Black (lichtplaat)"))
 json.dump(machine, open(os.path.join(D, "printer.json"), "w"), indent=1)
 json.dump(proc, open(os.path.join(D, "proces_v3.json"), "w"), indent=1)
 json.dump(fil, open(os.path.join(D, "pla_mat_zwart.json"), "w"), indent=1)

@@ -1,0 +1,833 @@
+{
+ "commands": [
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "CV strip L",
+    "tools": [
+     "CV strip R"
+    ],
+    "operation": "join",
+    "touching": "one_body",
+    "name": "CV alu een plaat"
+   }
+  },
+  {
+   "command": "body.rename",
+   "params": {
+    "bodies": [
+     "CV strip L"
+    ],
+    "name": "CV alu"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "Rear plate L",
+    "tools": [
+     "Rear plate R"
+    ],
+    "operation": "join",
+    "touching": "one_body",
+    "name": "Achter alu een plaat"
+   }
+  },
+  {
+   "command": "body.rename",
+   "params": {
+    "bodies": [
+     "Rear plate L"
+    ],
+    "name": "Achter alu"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "138.204",
+    "name": "CV alu tekst schets"
+   }
+  },
+  {
+   "command": "sketch.text",
+   "params": {
+    "text": "CV 1",
+    "at": [
+     122.138,
+     140.74
+    ],
+    "align": "center",
+    "vertical_align": "middle",
+    "height": 2.4,
+    "font": "Avenir Next Medium",
+    "letter_spacing": 0.18
+   }
+  },
+  {
+   "command": "sketch.text",
+   "params": {
+    "text": "GATE 1",
+    "at": [
+     141.188,
+     140.74
+    ],
+    "align": "center",
+    "vertical_align": "middle",
+    "height": 2.4,
+    "font": "Avenir Next Medium",
+    "letter_spacing": 0.18
+   }
+  },
+  {
+   "command": "sketch.text",
+   "params": {
+    "text": "CV 2",
+    "at": [
+     160.238,
+     140.74
+    ],
+    "align": "center",
+    "vertical_align": "middle",
+    "height": 2.4,
+    "font": "Avenir Next Medium",
+    "letter_spacing": 0.18
+   }
+  },
+  {
+   "command": "sketch.text",
+   "params": {
+    "text": "GATE 2",
+    "at": [
+     179.288,
+     140.74
+    ],
+    "align": "center",
+    "vertical_align": "middle",
+    "height": 2.4,
+    "font": "Avenir Next Medium",
+    "letter_spacing": 0.18
+   }
+  },
+  {
+   "command": "sketch.text",
+   "params": {
+    "text": "CV 3",
+    "at": [
+     213.138,
+     140.74
+    ],
+    "align": "center",
+    "vertical_align": "middle",
+    "height": 2.4,
+    "font": "Avenir Next Medium",
+    "letter_spacing": 0.18
+   }
+  },
+  {
+   "command": "sketch.text",
+   "params": {
+    "text": "GATE 3",
+    "at": [
+     232.188,
+     140.74
+    ],
+    "align": "center",
+    "vertical_align": "middle",
+    "height": 2.4,
+    "font": "Avenir Next Medium",
+    "letter_spacing": 0.18
+   }
+  },
+  {
+   "command": "sketch.text",
+   "params": {
+    "text": "CV 4",
+    "at": [
+     251.238,
+     140.74
+    ],
+    "align": "center",
+    "vertical_align": "middle",
+    "height": 2.4,
+    "font": "Avenir Next Medium",
+    "letter_spacing": 0.18
+   }
+  },
+  {
+   "command": "sketch.text",
+   "params": {
+    "text": "GATE 4",
+    "at": [
+     270.288,
+     140.74
+    ],
+    "align": "center",
+    "vertical_align": "middle",
+    "height": 2.4,
+    "font": "Avenir Next Medium",
+    "letter_spacing": 0.18
+   }
+  },
+  {
+   "command": "sketch.text",
+   "params": {
+    "text": "CV 5",
+    "at": [
+     304.138,
+     140.74
+    ],
+    "align": "center",
+    "vertical_align": "middle",
+    "height": 2.4,
+    "font": "Avenir Next Medium",
+    "letter_spacing": 0.18
+   }
+  },
+  {
+   "command": "sketch.text",
+   "params": {
+    "text": "GATE 5",
+    "at": [
+     323.188,
+     140.74
+    ],
+    "align": "center",
+    "vertical_align": "middle",
+    "height": 2.4,
+    "font": "Avenir Next Medium",
+    "letter_spacing": 0.18
+   }
+  },
+  {
+   "command": "sketch.text",
+   "params": {
+    "text": "CV 6",
+    "at": [
+     342.238,
+     140.74
+    ],
+    "align": "center",
+    "vertical_align": "middle",
+    "height": 2.4,
+    "font": "Avenir Next Medium",
+    "letter_spacing": 0.18
+   }
+  },
+  {
+   "command": "sketch.text",
+   "params": {
+    "text": "GATE 6",
+    "at": [
+     361.288,
+     140.74
+    ],
+    "align": "center",
+    "vertical_align": "middle",
+    "height": 2.4,
+    "font": "Avenir Next Medium",
+    "letter_spacing": 0.18
+   }
+  },
+  {
+   "command": "sketch.text",
+   "params": {
+    "text": "CV 7",
+    "at": [
+     395.138,
+     140.74
+    ],
+    "align": "center",
+    "vertical_align": "middle",
+    "height": 2.4,
+    "font": "Avenir Next Medium",
+    "letter_spacing": 0.18
+   }
+  },
+  {
+   "command": "sketch.text",
+   "params": {
+    "text": "GATE 7",
+    "at": [
+     414.188,
+     140.74
+    ],
+    "align": "center",
+    "vertical_align": "middle",
+    "height": 2.4,
+    "font": "Avenir Next Medium",
+    "letter_spacing": 0.18
+   }
+  },
+  {
+   "command": "sketch.text",
+   "params": {
+    "text": "CV 8",
+    "at": [
+     433.238,
+     140.74
+    ],
+    "align": "center",
+    "vertical_align": "middle",
+    "height": 2.4,
+    "font": "Avenir Next Medium",
+    "letter_spacing": 0.18
+   }
+  },
+  {
+   "command": "sketch.text",
+   "params": {
+    "text": "GATE 8",
+    "at": [
+     452.288,
+     140.74
+    ],
+    "align": "center",
+    "vertical_align": "middle",
+    "height": 2.4,
+    "font": "Avenir Next Medium",
+    "letter_spacing": 0.18
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "CV alu tekst schets",
+    "distance": 0.4,
+    "direction": "positive",
+    "operation": "new",
+    "body_name": "CV alu tekst",
+    "name": "CV alu tekst"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "138.204",
+    "name": "CV alu accent schets"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      116.138,
+      137.34000000000003
+     ],
+     [
+      185.288,
+      137.34000000000003
+     ],
+     [
+      185.288,
+      137.74
+     ],
+     [
+      116.138,
+      137.74
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      207.138,
+      137.34000000000003
+     ],
+     [
+      276.288,
+      137.34000000000003
+     ],
+     [
+      276.288,
+      137.74
+     ],
+     [
+      207.138,
+      137.74
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      298.138,
+      137.34000000000003
+     ],
+     [
+      367.288,
+      137.34000000000003
+     ],
+     [
+      367.288,
+      137.74
+     ],
+     [
+      298.138,
+      137.74
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      389.138,
+      137.34000000000003
+     ],
+     [
+      458.288,
+      137.34000000000003
+     ],
+     [
+      458.288,
+      137.74
+     ],
+     [
+      389.138,
+      137.74
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "CV alu accent schets",
+    "distance": 0.4,
+    "direction": "positive",
+    "operation": "new",
+    "body_name": "CV alu accent",
+    "name": "CV alu accent"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "0",
+    "name": "Achter alu tekst schets"
+   }
+  },
+  {
+   "command": "sketch.text",
+   "params": {
+    "text": "12V DC",
+    "at": [
+     441.05,
+     -66.6
+    ],
+    "align": "center",
+    "vertical_align": "middle",
+    "angle": 180,
+    "height": 2.4,
+    "font": "Avenir Next Medium",
+    "letter_spacing": 0.18
+   }
+  },
+  {
+   "command": "sketch.text",
+   "params": {
+    "text": "USB PC",
+    "at": [
+     425.675,
+     -66.6
+    ],
+    "align": "center",
+    "vertical_align": "middle",
+    "angle": 180,
+    "height": 2.4,
+    "font": "Avenir Next Medium",
+    "letter_spacing": 0.18
+   }
+  },
+  {
+   "command": "sketch.text",
+   "params": {
+    "text": "SD CARD",
+    "at": [
+     401.7,
+     -66.6
+    ],
+    "align": "center",
+    "vertical_align": "middle",
+    "angle": 180,
+    "height": 2.4,
+    "font": "Avenir Next Medium",
+    "letter_spacing": 0.18
+   }
+  },
+  {
+   "command": "sketch.text",
+   "params": {
+    "text": "IIC OUT 1",
+    "at": [
+     369.95,
+     -66.6
+    ],
+    "align": "center",
+    "vertical_align": "middle",
+    "angle": 180,
+    "height": 2.4,
+    "font": "Avenir Next Medium",
+    "letter_spacing": 0.18
+   }
+  },
+  {
+   "command": "sketch.text",
+   "params": {
+    "text": "IIC OUT 2",
+    "at": [
+     347.95,
+     -66.6
+    ],
+    "align": "center",
+    "vertical_align": "middle",
+    "angle": 180,
+    "height": 2.4,
+    "font": "Avenir Next Medium",
+    "letter_spacing": 0.18
+   }
+  },
+  {
+   "command": "sketch.text",
+   "params": {
+    "text": "IIC OUT 3",
+    "at": [
+     325.95,
+     -66.6
+    ],
+    "align": "center",
+    "vertical_align": "middle",
+    "angle": 180,
+    "height": 2.4,
+    "font": "Avenir Next Medium",
+    "letter_spacing": 0.18
+   }
+  },
+  {
+   "command": "sketch.text",
+   "params": {
+    "text": "IIC OUT 4",
+    "at": [
+     303.95,
+     -66.6
+    ],
+    "align": "center",
+    "vertical_align": "middle",
+    "angle": 180,
+    "height": 2.4,
+    "font": "Avenir Next Medium",
+    "letter_spacing": 0.18
+   }
+  },
+  {
+   "command": "sketch.text",
+   "params": {
+    "text": "MIDI IN 1",
+    "at": [
+     275.95,
+     -66.6
+    ],
+    "align": "center",
+    "vertical_align": "middle",
+    "angle": 180,
+    "height": 2.4,
+    "font": "Avenir Next Medium",
+    "letter_spacing": 0.18
+   }
+  },
+  {
+   "command": "sketch.text",
+   "params": {
+    "text": "MIDI OUT 1",
+    "at": [
+     253.95,
+     -66.6
+    ],
+    "align": "center",
+    "vertical_align": "middle",
+    "angle": 180,
+    "height": 2.4,
+    "font": "Avenir Next Medium",
+    "letter_spacing": 0.18
+   }
+  },
+  {
+   "command": "sketch.text",
+   "params": {
+    "text": "MIDI IN 2",
+    "at": [
+     231.95,
+     -66.6
+    ],
+    "align": "center",
+    "vertical_align": "middle",
+    "angle": 180,
+    "height": 2.4,
+    "font": "Avenir Next Medium",
+    "letter_spacing": 0.18
+   }
+  },
+  {
+   "command": "sketch.text",
+   "params": {
+    "text": "MIDI OUT 2",
+    "at": [
+     209.95,
+     -66.6
+    ],
+    "align": "center",
+    "vertical_align": "middle",
+    "angle": 180,
+    "height": 2.4,
+    "font": "Avenir Next Medium",
+    "letter_spacing": 0.18
+   }
+  },
+  {
+   "command": "sketch.text",
+   "params": {
+    "text": "MIDI IN 3",
+    "at": [
+     187.95,
+     -66.6
+    ],
+    "align": "center",
+    "vertical_align": "middle",
+    "angle": 180,
+    "height": 2.4,
+    "font": "Avenir Next Medium",
+    "letter_spacing": 0.18
+   }
+  },
+  {
+   "command": "sketch.text",
+   "params": {
+    "text": "MIDI OUT 3",
+    "at": [
+     165.95,
+     -66.6
+    ],
+    "align": "center",
+    "vertical_align": "middle",
+    "angle": 180,
+    "height": 2.4,
+    "font": "Avenir Next Medium",
+    "letter_spacing": 0.18
+   }
+  },
+  {
+   "command": "sketch.text",
+   "params": {
+    "text": "IN 4 / BLM",
+    "at": [
+     143.95,
+     -66.6
+    ],
+    "align": "center",
+    "vertical_align": "middle",
+    "angle": 180,
+    "height": 2.4,
+    "font": "Avenir Next Medium",
+    "letter_spacing": 0.18
+   }
+  },
+  {
+   "command": "sketch.text",
+   "params": {
+    "text": "OUT 4 / BLM",
+    "at": [
+     121.95,
+     -66.6
+    ],
+    "align": "center",
+    "vertical_align": "middle",
+    "angle": 180,
+    "height": 2.4,
+    "font": "Avenir Next Medium",
+    "letter_spacing": 0.18
+   }
+  },
+  {
+   "command": "sketch.text",
+   "params": {
+    "text": "RESET",
+    "at": [
+     102.45,
+     -66.6
+    ],
+    "align": "center",
+    "vertical_align": "middle",
+    "angle": 180,
+    "height": 2.4,
+    "font": "Avenir Next Medium",
+    "letter_spacing": 0.18
+   }
+  },
+  {
+   "command": "sketch.text",
+   "params": {
+    "text": "FOOTSWITCH",
+    "at": [
+     80.6,
+     -66.6
+    ],
+    "align": "center",
+    "vertical_align": "middle",
+    "angle": 180,
+    "height": 2.4,
+    "font": "Avenir Next Medium",
+    "letter_spacing": 0.18
+   }
+  },
+  {
+   "command": "sketch.text",
+   "params": {
+    "text": "USB 1",
+    "at": [
+     59.525,
+     -66.6
+    ],
+    "align": "center",
+    "vertical_align": "middle",
+    "angle": 180,
+    "height": 2.4,
+    "font": "Avenir Next Medium",
+    "letter_spacing": 0.18
+   }
+  },
+  {
+   "command": "sketch.text",
+   "params": {
+    "text": "USB 2",
+    "at": [
+     46.525,
+     -66.6
+    ],
+    "align": "center",
+    "vertical_align": "middle",
+    "angle": 180,
+    "height": 2.4,
+    "font": "Avenir Next Medium",
+    "letter_spacing": 0.18
+   }
+  },
+  {
+   "command": "sketch.text",
+   "params": {
+    "text": "USB 3",
+    "at": [
+     33.525,
+     -66.6
+    ],
+    "align": "center",
+    "vertical_align": "middle",
+    "angle": 180,
+    "height": 2.4,
+    "font": "Avenir Next Medium",
+    "letter_spacing": 0.18
+   }
+  },
+  {
+   "command": "sketch.text",
+   "params": {
+    "text": "USB 4",
+    "at": [
+     20.525,
+     -66.6
+    ],
+    "align": "center",
+    "vertical_align": "middle",
+    "angle": 180,
+    "height": 2.4,
+    "font": "Avenir Next Medium",
+    "letter_spacing": 0.18
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Achter alu tekst schets",
+    "distance": 0.4,
+    "start_offset": 152.74,
+    "direction": "positive",
+    "operation": "new",
+    "body_name": "Achter alu tekst",
+    "name": "Achter alu tekst"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "CV alu"
+    ],
+    "color": "#1f2022"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Achter alu"
+    ],
+    "color": "#1f2022"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "CV alu tekst"
+    ],
+    "color": "#ecebe6"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Achter alu tekst"
+    ],
+    "color": "#ecebe6"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "CV alu accent"
+    ],
+    "color": "#e8a33a"
+   }
+  }
+ ]
+}

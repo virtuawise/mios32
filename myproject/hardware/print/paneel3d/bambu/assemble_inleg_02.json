@@ -1,0 +1,50 @@
+{
+ "plates": [
+  {
+   "plate_name": "Proef A 0.2 nozzle (voorkant onder, letters ingelegd)",
+   "need_arrange": false,
+   "objects": [
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/print/paneel3d/out_pla_inleg/proef_paneel.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "assemble_index": [
+      1
+     ],
+     "object_name": "Proef plaat",
+     "pos_x": [
+      93.0
+     ],
+     "pos_y": [
+      48.0
+     ],
+     "pos_z": [
+      0
+     ]
+    },
+    {
+     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/print/paneel3d/out_pla_inleg/proef_tekst.stl",
+     "count": 1,
+     "filaments": [
+      2
+     ],
+     "assemble_index": [
+      1
+     ],
+     "object_name": "Proef letters",
+     "pos_x": [
+      93.0
+     ],
+     "pos_y": [
+      48.0
+     ],
+     "pos_z": [
+      0
+     ]
+    }
+   ]
+  }
+ ]
+}

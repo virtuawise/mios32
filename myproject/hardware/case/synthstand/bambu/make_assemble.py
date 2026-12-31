@@ -3,6 +3,7 @@
 # "inherits"), same approach as print/knoppen/bambu/make_bambu.py; run_bambu.sh slices with Bambu Studio's CLI.
 # Cheeks lie flat on their outer face, rails stand upright as modelled: no supports.
 import glob, json, os
+import sys as _s; _s.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../print/profiles")); from polyterra import polyterra
 D = os.path.dirname(os.path.abspath(__file__)); P = os.path.join(D, "..", "print")
 SYS = "/Applications/BambuStudio.app/Contents/Resources/profiles/BBL"
 INDEX = {}
@@ -30,7 +31,7 @@ process = full("process", PROC, {
     "brim_type": "outer_only", "brim_width": "5",       # long rails / large flat cheeks: keep the corners down
     "curr_bed_type": "High Temp Plate",
     "compatible_printers": [PRINTER]}, "Octopus standaard PLA 0.4 nozzle")
-fil = full("filament", FIL, {"filament_colour": ["#161616"], "compatible_printers": [PRINTER]}, "Generic PLA zwart (standaard, 0.4)")
+fil = polyterra(full("filament", FIL, {"filament_colour": ["#161616"], "compatible_printers": [PRINTER]}, "PolyTerra PLA Charcoal Black (standaard, 0.4)"))
 json.dump(machine, open(os.path.join(D, "printer.json"), "w"), indent=1)
 json.dump(process, open(os.path.join(D, "proces.json"), "w"), indent=1)
 json.dump(fil, open(os.path.join(D, "filament_zwart.json"), "w"), indent=1)

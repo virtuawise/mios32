@@ -4,7 +4,7 @@
 #   kast_rest.3mf  (plates: cheek left, cheek right, 6 bowtie keys)
 cd "$(dirname "$0")" || exit 1
 python3 make_bambu.py || exit 1
-for T in romp rest; do
+for T in romp rest voorkap; do
   mkdir -p "gcode_$T"
   /Applications/BambuStudio.app/Contents/MacOS/BambuStudio \
     --load-settings "printer.json;proces_$T.json" \

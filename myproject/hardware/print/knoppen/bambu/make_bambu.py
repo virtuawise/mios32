@@ -4,6 +4,7 @@
 # CLI does not follow "inherits") and an assemble list; Bambu Studio's own CLI builds and slices the 3MF (run_bambu.sh).
 # Print upright as modelled (bore opening on the bed): no supports, grooves and bore vertical, finger dimple on top.
 import glob, json, os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../profiles")); from polyterra import polyterra
 D = os.path.dirname(os.path.abspath(__file__))
 KN = os.path.abspath(os.path.join(D, ".."))
 SYS = "/Applications/BambuStudio.app/Contents/Resources/profiles/BBL"
@@ -63,6 +64,8 @@ json.dump(machine, open(os.path.join(D, "printer.json"), "w"), indent=1)
 json.dump(process, open(os.path.join(D, "proces.json"), "w"), indent=1)
 fil = full("filament", FIL, {"filament_colour": ["#161616"], "compatible_printers": [PRINTER]},
            "Generic %s zwart (knoppen, 0.2)" % MAT.upper())
+if MAT == "pla":                                    # (2026-12-30) black PLA = PolyTerra Charcoal Black
+    fil = polyterra(fil)                            # name = "PolyTerra PLA @Bambu Lab P2S 0.2 nozzle"
 json.dump(fil, open(os.path.join(D, "filament_zwart.json"), "w"), indent=1)
 
 knob = os.path.join(KN, "encoder_knop.stl")

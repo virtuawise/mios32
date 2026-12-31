@@ -174,3 +174,66 @@ het insertgat is 4,5 diep in de wand van 6, dus onder een groef van 0,6 blijft 0
   BIQU CryoGrip-plaat als **Smooth PEI / High Temp Plate**. Omgezet in `kast_print2/bambu`, `kast_print2/cvplaat_labels`,
   `kast_print/achterplaat_labels` en `print/lichtplaat_bambu` (v3, rooster, testvak); alles opnieuw gesliced, geen
   waarschuwingen. Generic PLA = max. 12 mm3/s: romp L 18 u 25 / 456 g, R 17 u 56 / 444 g.
+
+## 2026-12-30 - romp links geprint; tegen draadjes in de CV-opening
+- Romp links goed geprint. Alleen fijne draadjes (stringing) langs de zijwand van de CV-opening tussen de ribben: de nozzle
+  rijdt bij elke laag over de open vakken. Valt onder de CV-plaat, met föhn/hand weg te halen.
+- Romp-profiel: `reduce_crossing_wall = 1` (om de wanden heen rijden i.p.v. over de vakken). Romp R 18 h 20 (was 17 h 56),
+  444 g, Bambu: alle 12 platen zonder waarschuwing; naden romp R per vlak gelijk aan de vorige slice (achterwand 146).
+- Nozzle bewust NIET lager (eerst 210 °C geprobeerd, teruggedraaid): matte PLA verandert van glans met de temperatuur en links
+  is op 220 °C geprint; beide helften moeten er hetzelfde uitzien.
+- Romp rechts wordt geprint (nog met Generic PLA, 220 °C, `reduce_crossing_wall`).
+- Vanaf nu het PolyTerra-profiel van Polymaker (`print/profiles/polyterra.py` + `polyterra_pla_p2s_0.4.json`) voor al het zwarte
+  PLA: kast, CV-plaat- en achterplaatlabels (zwart; wit blijft Generic), lichtplaat, synthstand, knoppen (0.2). 220 °C (gelijk),
+  flow 1,02 i.p.v. 0,98, dichtheid 1,37. Opnieuw gesliced: alle 12 kastplaten en de 2 CV-labelplaten zonder waarschuwing, overal
+  220 °C; romp R 17 h 16 / 511 g (gewicht nu met de echte dichtheid), naden romp R per vlak ongewijzigd (achterwand 146).
+- Voorkap (lat voor de frontplaat) gaf lijnen plat geprint -> nu STAAND, net als de romp (`kast_print2_export.json`: om Y
+  -90/+90 graden, naadkant met de 0,8 mm afschuiningen boven, wangkant op het bed, voorvlak naar de voorkant van het bed).
+  Eigen project `bambu/kast_voorkap.3mf` met het romp-profiel (0,16, buitenwand 60 mm/s, inner-outer-inner,
+  reduce_crossing_wall) en 8 mm brim. PolyTerra (220 °C). 2 h 57 / 55 g per helft, Bambu zonder waarschuwing, 0 zwevend,
+  0 overhang > 3 mm; naden: ~1496 per helft in de goot-hoek (paneelranden) en ~11 tegen de rail, 0 op voorvlak/schuine kant/lip.
+- Voorkap-naad: geprinte paspen zoals op de romp-naad (4,0 mm, afschuining 0,5, op voorkap L; gat 4,2 x 4,6 diep in R), in de
+  dikke kern van het profiel (Y -13, Z 22,5): de helften vallen op elkaar vóór het aandraaien (schroefgaten 3,4 gaven tot
+  ~0,4 mm speling). Schaduwvoeg 0,8 blijft (loopt door in die van de al geprinte romp). v1 byte-gelijk; v2-build alleen de 3
+  nieuwe stappen; interferentie voorkap L/R tegen alles: 0; 0 zwevend / 0 overhang; Bambu OK, 2 h 59 / 55 g per helft, 220 °C.
+- Tekening inserts romp: `inserts_kast_v2.png` (`gen_inserts_tekening.py`): 36x M3 (23x M3x6x5, 13x M3x4x5 achterplaat), met type per insert.
+- Alu frontpaneel voor een JLCCNC-offerte: `print/paneel3d/gen_paneel3d.py alu` -> `out_alu/alupaneel_1.5mm.step` (één plaat
+  476,7 x 148,4 x 1,5, AL5052, zelfde uitsparingen op nominale maat, geen busjes) + `alupaneel_opdruk.step` (letters, voor
+  UV-print/gravure) + `alupaneel_voorbeeld.png`. Kopie in ~/Downloads/alupaneel_jlccnc.
+- Alu frontpaneel definitief (2026-12-30): studio-look naar een voorbeeld van Niels: Avenir Next Medium wit; amber (2e
+  zeefdrukkleur): ring om het datawheel, per scherm doorgetrokken lijn boven + stippels opzij/onder, lijnen onder de
+  functielabels en naast MODE, logo "//// OCTOPUS SEQUENCER" met zuignap-stippen in de O's. Zwart mat poedercoat RAL 9005.
+  Bestanden: tekening + snijcontour-DXF + STEP + zeefdruk wit/amber (PDF+DXF) in out_alu/ en ~/Downloads/alupaneel_jlccnc;
+  mockup met echte OLED-beelden: gen_alupaneel_mockup.py.
+- Alu CV-plaat (376 x 35 x 2) en MIDI/IO-achterplaat (473 x 48 x 2) voor dezelfde JLC-batch: één plaat elk (helften
+  samengevoegd, naadspleet dicht), 2,0 mm = de geprinte platen; wit Avenir Next Medium (CV n / GATE n, IO-labels zoals de
+  geprinte achterplaat), amber lijn per kolom op de CV-plaat, boven elke uni/bipolair-schakelaar een golf-icoontje (links
+  bipolair = sinus rond de middenlijn = knop links ±5 V, rechts unipolair = golf op de onderlijn = 0-10 V).
+  `gen_alu_platen.py`, `alu_platen.sc`, kast_print2/alu_platen/.
+- Achterplaat alu herzien (2026-12-30, Niels: rommelig): per groep met amber titellijnen (PC, IIC OUT, MIDI, MIDI 4 · BLM,
+  USB HOST), korte label per connector (IN n / OUT n, 1-4, USB, SD, 12V DC, RESET, FOOTSWITCH), amber streepjes tussen de
+  MIDI-poorten. CV-plaat: amber ring (r 4,9) om elke jack. Tekeningen + gevulde 2-kleuren-DXF's van alle drie de panelen in
+  ~/Downloads/alupaneel_jlccnc/1_frontpaneel, 2_cvplaat, 3_achterplaat_midi (bron: kast_print2/alu_platen, print/paneel3d/out_alu).
+- CV-plaat alu: jackgaten 6,2 -> 6,4 en LED-gaten 3,1 -> 3,4 (met poedercoat ~6,25 / ~3,25); tekening + DXF opnieuw.
+- JLC (chat + hulppagina 2.2): Dichromatic = 2 kleuren uit hun kaart -> WIT + JLC Silkscreen YELLOW; DXF per paneel met lagen
+  WHITE / YELLOW / OUTLINE + kleurlegenda (*_silkscreen_wit_geel.dxf). Getoetst aan 2.2: letterafstand >= 0,3 (letterspatiering
+  0,18 -> 0,32 mm: nu min. 0,34 / 0,36 / 0,46), tekst >= 2,0 (< > 2,8 -> 2,06), lijnen 0,4, solid fill, >= 1 mm van de rand,
+  dubbele transportpijlen 0,6 mm uit elkaar. Tekeningnotities naar JLC-kleurnamen.
+
+## 2026-12-30 - Alu-panelen ook bij PCBWay (2-kleuren zeefdruk)
+- PCBWay wil de opdruk als AI/SVG: `print/paneel3d/gen_silkscreen_svg.py` maakt van de silkscreen-DXF een SVG (1:1 mm, lagen
+  `silkscreen_white`, `silkscreen_yellow` met fill-rule evenodd, `outline_not_printed` in rood).
+- PCBWay ondersteunt 2 kleuren als het op de tekening staat: `gen_silkscreen_kleurblad.py` maakt per paneel een A3-kleurblad
+  (afgewerkt 1:2, wit- en geelscheiding 1:3, legenda White / PANTONE 7408 U, maten + referentiegat); samengevoegd met de
+  onderdeeltekening tot `*_tekening_met_kleuren.pdf` (2 pagina's).
+- Controle: de Q in "SEQUENCER" leek dicht in een matplotlib-render (non-zero fill), maar DXF (odd parity) en SVG (evenodd) zijn
+  goed; het kleurblad draait nu elke lus naar zijn nestdiepte.
+- OLED-raampje verzonken: tekening tolerantie +-0,1 (was +-0,05), traphoek scherp; JLCCNC vroeg EUR 322 voor 8, offerte elders.
+- Tekeningen pagina 1 leveranciersneutraal: notitie 5 zonder "JLC", nu WHITE = PANTONE White / YELLOW = PANTONE 7408 U, verwijst
+  naar blad 2 (kleurblad) en de SVG. Front + achterplaat: notitie in SolidCraft aangepast en opnieuw geexporteerd; CV-plaat:
+  tekening opnieuw gemaakt vanuit `cv_set.step` (1:1,5, 376,15 x 35,0, zelfde notities). Gecontroleerd: 0x "JLC" in alle tekeningen.
+- PCBWay kan geen 2 kleuren silkscreen -> terug naar JLCCNC: notitie 5 weer "DICHROMATIC, JLC Silkscreen WHITE / YELLOW" + .dxf,
+  nu met verwijzing naar blad 2; kleurblad met `jlc` (legenda JLC Silkscreen White / Yellow). SVG's in de uploadmap verplaatst
+  naar `_pcbway_svg/`.
+- (2026-12-31) `inserts_kast_v2.png` nu met de schroef per groep: core/CV-print/jackboard M3 x 8, achterplaat M3 x 6, naad M3 x 16 + ring, IO-bussen M3 35 mm M-F (3x 31,4 op de CV-print, geen standaardmaat), wangen M4 x 10 van binnenuit, voorkap M3 x 16 van onder.
+- (2026-12-31) Tekening kastschroeven: `kast_schroeven_v2.png` (`gen_schroeven_tekening.py`), 35 stuks: wangen 10x M4 x 10, voorkap 8x M3 x 18 (16 kan), naad 4x M3 x 16 + ring, achterplaat 13x M3 x 6.

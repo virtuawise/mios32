@@ -12778,6 +12778,65 @@
 "command": "solid.cylinder",
 "params": {
 "base": [
+238.857,
+-13.0,
+22.5
+],
+"axis": [
+1,
+0,
+0
+],
+"diameter": 4.0,
+"height": 4.5,
+"operation": "join",
+"targets": [
+"Front cover L"
+],
+"name": "Cover seam pin"
+}
+},
+{
+"command": "solid.chamfer",
+"params": {
+"edges": [
+[
+243.357,
+-11.0,
+22.5
+]
+],
+"distance": 0.5,
+"body": "Front cover L",
+"name": "Cover seam pin chamfer"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
+239.357,
+-13.0,
+22.5
+],
+"axis": [
+1,
+0,
+0
+],
+"diameter": 4.2,
+"height": 4.6,
+"operation": "cut",
+"targets": [
+"Front cover R"
+],
+"name": "Cover seam pin socket"
+}
+},
+{
+"command": "solid.cylinder",
+"params": {
+"base": [
 212.357,
 -3.002,
 12.0

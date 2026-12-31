@@ -1,0 +1,55 @@
+{
+ "commands": [
+  {
+   "command": "file.export_step",
+   "params": {
+    "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/print/paneel3d/out_alu/alupaneel_1.5mm.step",
+    "bodies": [
+     "Paneel_A"
+    ]
+   }
+  },
+  {
+   "command": "file.export_step",
+   "params": {
+    "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/print/paneel3d/out_alu/alupaneel_opdruk.step",
+    "bodies": [
+     "Tekst_A"
+    ]
+   }
+  },
+  {
+   "command": "file.save_mesh",
+   "params": {
+    "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/print/paneel3d/out_alu/alupaneel.stl",
+    "format": "stl",
+    "bodies": [
+     "Paneel_A"
+    ],
+    "quality": "fine"
+   }
+  },
+  {
+   "command": "file.save_mesh",
+   "params": {
+    "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/print/paneel3d/out_alu/alupaneel_opdruk.stl",
+    "format": "stl",
+    "bodies": [
+     "Tekst_A"
+    ],
+    "quality": "fine"
+   }
+  },
+  {
+   "command": "file.save_mesh",
+   "params": {
+    "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/print/paneel3d/out_alu/alupaneel_accent.stl",
+    "format": "stl",
+    "bodies": [
+     "Accent_A"
+    ],
+    "quality": "fine"
+   }
+  }
+ ]
+}

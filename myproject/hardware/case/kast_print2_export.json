@@ -311,12 +311,12 @@
      0
     ],
     "axis": [
-     1,
      0,
+     1,
      0
     ],
-    "angle": "90 deg",
-    "name": "voorkap_links voorkant onder"
+    "angle": "-90 deg",
+    "name": "voorkap_links staand, naadkant boven"
    }
   },
   {
@@ -342,12 +342,12 @@
      0
     ],
     "axis": [
-     1,
      0,
+     1,
      0
     ],
     "angle": "90 deg",
-    "name": "voorkap_rechts voorkant onder"
+    "name": "voorkap_rechts staand, naadkant boven"
    }
   },
   {

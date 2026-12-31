@@ -1,0 +1,77 @@
+{
+ "commands": [
+  {
+   "command": "file.export_step",
+   "params": {
+    "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print2/alu_platen/cvplaat_alu_2mm.step",
+    "bodies": [
+     "CV alu"
+    ]
+   }
+  },
+  {
+   "command": "file.save_mesh",
+   "params": {
+    "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print2/alu_platen/cvplaat_alu_2mm.stl",
+    "format": "stl",
+    "bodies": [
+     "CV alu"
+    ],
+    "quality": "fine"
+   }
+  },
+  {
+   "command": "file.export_step",
+   "params": {
+    "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print2/alu_platen/achterplaat_alu_2mm.step",
+    "bodies": [
+     "Achter alu"
+    ]
+   }
+  },
+  {
+   "command": "file.save_mesh",
+   "params": {
+    "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print2/alu_platen/achterplaat_alu_2mm.stl",
+    "format": "stl",
+    "bodies": [
+     "Achter alu"
+    ],
+    "quality": "fine"
+   }
+  },
+  {
+   "command": "file.save_mesh",
+   "params": {
+    "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print2/alu_platen/cvplaat_alu_tekst.stl",
+    "format": "stl",
+    "bodies": [
+     "CV alu tekst"
+    ],
+    "quality": "fine"
+   }
+  },
+  {
+   "command": "file.save_mesh",
+   "params": {
+    "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print2/alu_platen/cvplaat_alu_accent.stl",
+    "format": "stl",
+    "bodies": [
+     "CV alu accent"
+    ],
+    "quality": "fine"
+   }
+  },
+  {
+   "command": "file.save_mesh",
+   "params": {
+    "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print2/alu_platen/achterplaat_alu_tekst.stl",
+    "format": "stl",
+    "bodies": [
+     "Achter alu tekst"
+    ],
+    "quality": "fine"
+   }
+  }
+ ]
+}

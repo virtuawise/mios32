@@ -174,52 +174,6 @@
      ]
     }
    ]
-  },
-  {
-   "plate_name": "Voorkap links (voorkant onder)",
-   "need_arrange": false,
-   "objects": [
-    {
-     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print2/voorkap_links.stl",
-     "count": 1,
-     "filaments": [
-      1
-     ],
-     "object_name": "Voorkap links",
-     "pos_x": [
-      8.472
-     ],
-     "pos_y": [
-      147.459
-     ],
-     "pos_z": [
-      18.502
-     ]
-    }
-   ]
-  },
-  {
-   "plate_name": "Voorkap rechts (voorkant onder)",
-   "need_arrange": false,
-   "objects": [
-    {
-     "path": "/Users/nielsvanvught/dev/mios32/.claude/worktrees/ledtest/myproject/hardware/case/kast_print2/voorkap_rechts.stl",
-     "count": 1,
-     "filaments": [
-      1
-     ],
-     "object_name": "Voorkap rechts",
-     "pos_x": [
-      -231.185
-     ],
-     "pos_y": [
-      147.459
-     ],
-     "pos_z": [
-      18.502
-     ]
-    }
-   ]
   }
  ]
 }

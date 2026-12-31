@@ -6,13 +6,19 @@
 #   PLA variant (2026-12-23): python3 gen_paneel3d.py pla -> paneel3d_pla_*.json, out_pla/: printed FACE UP, legends
 #   raised 0.4 mm on the front (= the last 2 layers, white), completely flat back: no bosses (the separately printed
 #   light-blocking plate behind the panel takes their place; a flat back is needed to print face up without support).
-import json, os, sys
+import json, math, os, sys
 PLA = len(sys.argv) > 1 and sys.argv[1] in ("pla", "pla_inleg")
+# (2026-12-30) ALU variant for a JLCCNC quote: ONE 1.5 mm aluminium sheet (fits the 1.85 panel slot of case v2), the same
+# cut-outs at their nominal size (no FDM allowance), no bosses, no motif; the legends (same font/places as the printed PLA
+# panel) as a separate body for the UV-print artwork. python3 gen_paneel3d.py alu -> paneel3d_alu_*.json, out_alu/
+#   solidcraft-cli run paneel3d_alu_build.json --save paneel3d_alu.sc; join the letters (paneel3d_alu_merge.json, combine of
+#   "Tekst_A (n)"); solidcraft-cli run paneel3d_alu_export.json --in paneel3d_alu.sc; preview: gen_alupaneel_voorbeeld.py
+ALU = len(sys.argv) > 1 and sys.argv[1] == "alu"
 # (2026-12-27) PLA with bosses: printed FACE DOWN (bosses up), legends INLAID 0.4 mm = the first 2 layers white, flush with the
 # front; same font / sizes / logo place as the PLA variant; no sheen motif (that needs the face up)
 INLEG = len(sys.argv) > 1 and sys.argv[1] == "pla_inleg"
 FACEUP = PLA and not INLEG
-SUF = "_pla_inleg" if INLEG else ("_pla" if PLA else "")
+SUF = "_alu" if ALU else ("_pla_inleg" if INLEG else ("_pla" if PLA else ""))
 D = os.path.dirname(os.path.abspath(__file__))
 MM = 62 / 19.05
 PW, PH, EXT = 1545 / MM, 470 / MM, 2.0
@@ -44,13 +50,15 @@ T = 1.5                     # same as the 1.5 mm aluminium hood: keys, encoders 
 BOSS_H = 5.0                # same gap as the 5 mm standoffs / PEM bushes (panel underside -> switch plate)
 BOSS_D, PILOT_D = 4.3, 2.2  # fits the 4.6 mm holes of the light frame (print/front_frame_*); M2.5 taps its own thread
 PILOT_DEPTH = BOSS_H + 0.4  # from the boss foot: 0.4 mm into the panel, 1.1 mm skin stays in front (0.7 behind the legends)
-INLAY = 0.4 if INLEG else 0.6   # white legends (PLA inlay: 0.4 = 2 layers): 0.6 mm (thinner white PETG shows the black through); 5 layers of 0.12 or 3 of 0.2
+INLAY = 0.6                      # (2026-12-30: PLA inlay 0.4 -> 0.6 = 6 layers of 0.1 with the 0.2 nozzle, Muted White over black) white legends: 0.6 mm (thinner white PETG shows the black through); 5 layers of 0.12 or 3 of 0.2
 FONT = "DIN Alternate Bold"
 TXT_SCALE, TXT_LS = 1.0, 0.12
-if PLA:                     # 2026-12-23: DIN strokes are 0.39 mm at 2.6 mm (< 1 nozzle line): condensed bold, all text x1.15
+if ALU:                     # (2026-12-30) silkscreen allows thin strokes: the calm, wide medium sans of the reference picture
+    FONT, TXT_SCALE, TXT_LS = "Avenir Next Medium", 1.0, 0.32   # 0.32: JLC silkscreen >= 0.3 mm between letters (0.18 gave 0.20)
+elif PLA:                   # 2026-12-23: DIN strokes are 0.39 mm at 2.6 mm (< 1 nozzle line): condensed bold, all text x1.15
     FONT, TXT_SCALE, TXT_LS = "Avenir Next Condensed Bold", 3.0 / 2.6, 0.10   # strokes 0.68 mm, PATTERN 16.6 mm wide
 RAISE = 0.4                 # PLA variant: legends 0.4 mm proud of the front (2 layers of 0.2)
-HOLE_FDM = 0.3              # round holes come out small on FDM
+HOLE_FDM = 0.0 if ALU else 0.3   # round holes come out small on FDM (metal: nominal)
 X0, X1 = -EXT, PW + EXT
 Y0, Y1 = -EXT, PH + EXT
 # OLED window as on the metal panel: 80 x 24 on the Newhaven NHD-3.12-25664UCY2 (bezel opening 82 x 22), 1.5 mm below
@@ -61,11 +69,11 @@ Y0, Y1 = -EXT, PH + EXT
 OLED_W, OLED_H = 80.0, 24.0   # 2026-12-19: 80 x 21 -> 80 x 24
 OLED_DY = 1.5                 # 2026-12-20: all the extra height below the pixels (was centred, 0.0)
 SEAMS = [103.6, 285.2]      # between left block | OLED 1+2 | OLED 3+4 (no boss, cut-out or legend on the seam)
-PIECES = [("L", X0, SEAMS[0]), ("M", SEAMS[0], SEAMS[1]), ("R", SEAMS[1], X1)]
+PIECES = [("A", X0, X1)] if ALU else [("L", X0, SEAMS[0]), ("M", SEAMS[0], SEAMS[1]), ("R", SEAMS[1], X1)]
 a1, a2 = SEAMS
 OUTLINE = {"L": [(X0, Y0), (a1, Y0), (a1, Y1), (X0, Y1)],
            "M": [(a1, Y0), (a2, Y0), (a2, Y1), (a1, Y1)],
-           "R": [(a2, Y0), (X1, Y0), (X1, Y1), (a2, Y1)]}
+           "R": [(a2, Y0), (X1, Y0), (X1, Y1), (a2, Y1)], "A": [(X0, Y0), (X1, Y0), (X1, Y1), (X0, Y1)]}
 def piece_of(x):
     return next(n for n, a, b in PIECES if a < x < b)
 BOSSES = [p for p in STACK + MARGIN if all(abs(p[0] - s) > BOSS_D / 2 + 0.3 for s in SEAMS)]
@@ -83,8 +91,11 @@ for n, a, b in PIECES:
     c("sketch.line", points=[W(*q) for q in OUTLINE[n]], closed=True)
     c("sketch.finish")
     c("solid.extrude", sketch="Omtrek_" + n, distance="T", operation="new", body_name="Paneel_" + n, name="Plaat_" + n)
-c("solid.fillet", edges=[[X0, -Y0, T / 2], [X0, -Y1, T / 2]], radius=round(CORNER, 3), name="Hoeken_L")
-c("solid.fillet", edges=[[X1, -Y0, T / 2], [X1, -Y1, T / 2]], radius=round(CORNER, 3), name="Hoeken_R")
+if ALU:
+    c("solid.fillet", edges=[[X0, -Y0, T / 2], [X0, -Y1, T / 2], [X1, -Y0, T / 2], [X1, -Y1, T / 2]], radius=round(CORNER, 3), name="Hoeken")
+else:
+    c("solid.fillet", edges=[[X0, -Y0, T / 2], [X0, -Y1, T / 2]], radius=round(CORNER, 3), name="Hoeken_L")
+    c("solid.fillet", edges=[[X1, -Y0, T / 2], [X1, -Y1, T / 2]], radius=round(CORNER, 3), name="Hoeken_R")
 
 # ---- cut-outs (through) ----
 CUTS = []                                            # (cx, cy, w, h) for the clearance check
@@ -113,10 +124,12 @@ circ(DW[0], DW[1], 7.5 + HOLE_FDM)
 circ(BEAT[0], BEAT[1], 3.2 + 0.2)
 c("sketch.finish")
 c("solid.extrude", sketch="Uitsparingen", through_all=True, direction="symmetric", operation="cut",
-  targets=["Paneel_L", "Paneel_M", "Paneel_R"], name="Uitsparingen_snijden")
+  targets=["Paneel_" + n for n, _, _ in PIECES], name="Uitsparingen_snijden")
 
 # ---- bosses on the back + pilot holes ----
-for n, a, b in ([] if FACEUP else PIECES):
+# (2026-12-30) none on any PLA variant (also not the inlay one): in case v2 the panel sits loose in the slot of the front
+# cover lip and the rear lip, nothing is screwed to it - flat back
+for n, a, b in ([] if (PLA or ALU) else PIECES):
     pts = [p for p in BOSSES if piece_of(p[0]) == n]
     c("sketch.create", plane="XY", name="Busjes_" + n)
     for x, y in pts:
@@ -152,8 +165,8 @@ if FACEUP and os.path.exists(MOT_F):
       targets=["Paneel_L", "Paneel_M", "Paneel_R"], name="Octopus_glans")
 
 # ---- legends: white inlay bodies, flush with the front ----
-LEG = {"L": [], "M": [], "R": []}                   # (text, cx, cy_centre, h)
-POLY = {"L": [], "M": [], "R": []}
+LEG = {"L": [], "M": [], "R": [], "A": []}          # (text, cx, cy_centre, h)
+POLY = {"L": [], "M": [], "R": [], "A": []}
 for r, row in enumerate(SMALL):
     for k, lbl in enumerate(row):
         LEG["L"].append((lbl, LXc[k], SROW[r] + 8.3, 2.4))
@@ -161,10 +174,10 @@ for r, row in enumerate(SMALL):
 LEG["L"].append(("BEAT", BEAT[0], BEAT[1] + 4.4, 2.2))
 FY = ROWS[2] + CAP / 2 + CUT_M + 2.6
 for i, x in enumerate(CX):
-    LEG[piece_of(x)].append((FNL[i], x, FY, 2.6))
-if PLA:   # 2026-12-23: in the synth stand the rail's 8 mm lip hides the bottom edge (logo was 5.8 mm up): top right,
+    LEG[piece_of(x)].append((FNL[i], x, FY, 2.8 if (ALU and FNL[i] in "<>") else 2.6))   # alu: < > 2.8 -> glyph >= 2.0 mm (JLC)
+if PLA or ALU:   # 2026-12-23: in the synth stand the rail's 8 mm lip hides the bottom edge (logo was 5.8 mm up): top right,
           # right-aligned with the OLED 4 window, between the cap strip lip (top 4.8 mm) and the window (16.45 mm down)
-    LOGO_W = 50.3                                    # width at 4.0 mm in Avenir Next Condensed Bold, measured in the exported STL
+    LOGO_W = 59.76 if ALU else 50.3                   # width in Avenir Next Medium (alu) / Condensed Bold (PLA), measured in the built model
     LEG["R"].append(("OCTOPUS SEQUENCER", OLED_C[3][0] + OLED_W / 2 - LOGO_W / 2, (2.8 + 14.45) / 2, 3.5))
 else:
     LEG["R"].append(("OCTOPUS SEQUENCER", PW - 40.0, PH - 3.8, 3.5))
@@ -172,12 +185,69 @@ s = 2.6                                              # transport symbols (x1.45 
 def tri(x, y, sz, left=False):
     POLY["L"].append([(x + sz / 2, y - sz / 2), (x + sz / 2, y + sz / 2), (x - sz / 2, y)] if left else
                      [(x - sz / 2, y - sz / 2), (x - sz / 2, y + sz / 2), (x + sz / 2, y)])
-tri(LXc[0] - 1.3, FY, s, True); tri(LXc[0] + 1.3, FY, s, True)
-tri(LXc[1] - 1.3, FY, s); tri(LXc[1] + 1.3, FY, s)
+TD = 1.6 if ALU else 1.3                             # alu: 0.6 mm between the two triangles (JLC >= 0.3)
+tri(LXc[0] - TD, FY, s, True); tri(LXc[0] + TD, FY, s, True)
+tri(LXc[1] - TD, FY, s); tri(LXc[1] + TD, FY, s)
 POLY["L"].append([(LXc[2] - 1.2, FY - 1.2), (LXc[2] + 1.2, FY - 1.2), (LXc[2] + 1.2, FY + 1.2), (LXc[2] - 1.2, FY + 1.2)])
 tri(LXc[3], FY, 2.9)
 for dx in (-0.9, 0.9):
     POLY["L"].append([(LXc[4] + dx - 0.5, FY - 1.3), (LXc[4] + dx + 0.5, FY - 1.3), (LXc[4] + dx + 0.5, FY + 1.3), (LXc[4] + dx - 0.5, FY + 1.3)])
+# (2026-12-30, user: studio-style look from a reference picture - thin amber lines, MODE / DATA headers, no "MIDIbox",
+# no TRACK 1-4, no subtitle / connector text) ALU only: accent lines = a 2nd silkscreen colour (amber), body "Accent_A"
+ACC_W = 0.4                                          # line width (silkscreen minimum ~0.2)
+ACCENT = []                                          # closed polygons in design coordinates (x right, y down)
+def hline(x0, x1, y, w=ACC_W):
+    ACCENT.append([(x0, y - w / 2), (x1, y - w / 2), (x1, y + w / 2), (x0, y + w / 2)])
+def vline(x, y0, y1, w=ACC_W):
+    ACCENT.append([(x - w / 2, y0), (x + w / 2, y0), (x + w / 2, y1), (x - w / 2, y1)])
+if ALU:
+    # line under every OLED window (2.5 mm below it)
+    for d in range(4):
+        cx, cy = OLED_C[d][0], OLED_C[d][1] + OLED_DY
+        fx0, fx1, fy0, fy1 = cx - OLED_W / 2 - 2.5, cx + OLED_W / 2 + 2.5, cy - OLED_H / 2 - 2.5, cy + OLED_H / 2 + 2.5
+        # (2026-12-30, user: "het gestippelde lijntje" of the reference) a dotted frame 3 mm around the window
+        DOT, PITCH, M = 0.4, 1.2, 3.0
+        dx0, dx1, dy0, dy1 = cx - OLED_W / 2 - M, cx + OLED_W / 2 + M, cy - OLED_H / 2 - M, cy + OLED_H / 2 + M
+        nx, ny = int(round((dx1 - dx0) / PITCH)), int(round((dy1 - dy0) / PITCH))
+        # (2026-12-30, user) solid line on top, dots on the sides and the bottom
+        pts = [(dx0 + (dx1 - dx0) * i / nx, dy1) for i in range(nx + 1)] + \
+              [(dx, dy0 + (dy1 - dy0) * j / ny) for j in range(1, ny) for dx in (dx0, dx1)]
+        hline(dx0 - DOT / 2, dx1 + DOT / 2, dy0)
+        for px_, py_ in pts:
+            ACCENT.append([(px_ - DOT / 2, py_ - DOT / 2), (px_ + DOT / 2, py_ - DOT / 2), (px_ + DOT / 2, py_ + DOT / 2), (px_ - DOT / 2, py_ + DOT / 2)])
+    # line under every function-label group and under the transport symbols
+    UL_Y = FY + 3.4
+    for d in range(4):
+        hline(CX[4 * d] - CAP / 2, CX[4 * d + 3] + CAP / 2, UL_Y)
+    hline(LXc[0] - CAP / 2, LXc[4] + CAP / 2, UL_Y)
+    # DATA under the datawheel knob (30 mm + 35 mm skirt), MODE with lines above the small keys
+    # (2026-12-30) amber ring printed on the panel around the datawheel, just outside the knob skirt (35 mm), DATA below it
+    RING_R, RING_W, RING_N = 19.5, 0.6, 180
+    for k in range(RING_N):
+        a0, a1 = 2 * math.pi * k / RING_N, 2 * math.pi * (k + 1.02) / RING_N
+        ro, ri = RING_R + RING_W / 2, RING_R - RING_W / 2
+        ACCENT.append([(DW[0] + ro * math.cos(a0), DW[1] + ro * math.sin(a0)), (DW[0] + ro * math.cos(a1), DW[1] + ro * math.sin(a1)),
+                       (DW[0] + ri * math.cos(a1), DW[1] + ri * math.sin(a1)), (DW[0] + ri * math.cos(a0), DW[1] + ri * math.sin(a0))])
+    LEG["L"].append(("DATA", DW[0], DW[1] + RING_R + 3.2, 2.4))
+    MODE_Y = SROW[0] - 11.2 / 2 - 4.6
+    LEG["L"].append(("MODE", (LXc[0] + LXc[4]) / 2, MODE_Y, 2.4))
+    MODE_HALF = 6.5
+    hline(LXc[0] - 5.6, (LXc[0] + LXc[4]) / 2 - MODE_HALF, MODE_Y)      # text is centred on MODE_Y
+    hline((LXc[0] + LXc[4]) / 2 + MODE_HALF, LXc[4] + 5.6, MODE_Y)
+    # logo: //// before OCTOPUS SEQUENCER (top right), header line from behind the datawheel to the slashes
+    LOGO_X0 = OLED_C[3][0] + OLED_W / 2 - LOGO_W
+    LOGO_YC = 8.63                                   # measured centre of the logo letters
+    for k in range(4):
+        x = LOGO_X0 - 11.0 + k * 2.3
+        ACCENT.append([(x, LOGO_YC + 2.0), (x + 0.8, LOGO_YC + 2.0), (x + 2.0, LOGO_YC - 2.0), (x + 1.2, LOGO_YC - 2.0)])
+    # (2026-12-30, user) no long header line along the top
+    # (2026-12-30, user) an amber dot in both O's of OCTOPUS, like a sucker (O centres measured in the built model:
+    # x 406.13 / 417.18, y 8.62; O 3.7 x 3.7, counter ~2.6)
+    for ox in (LOGO_X0 + 1.93, LOGO_X0 + 13.40):          # (letter spacing 0.32)
+        ACCENT.append([(ox + 0.55 * math.cos(2 * math.pi * k / 32), 8.62 + 0.55 * math.sin(2 * math.pi * k / 32)) for k in range(32)])
+if ALU:                                              # one sheet: all legends on it
+    for k in "LMR":
+        LEG["A"] += LEG[k]; POLY["A"] += POLY[k]
 for n, a, b in PIECES:
     c("sketch.create", plane="XY", offset="T", name="Tekst_" + n + "_schets")
     for txt, x, y, h in LEG[n]:
@@ -185,7 +255,7 @@ for n, a, b in PIECES:
     for pts in POLY[n]:
         c("sketch.line", points=[W(*p) for p in pts], closed=True)
     c("sketch.finish")
-    if FACEUP:                                       # raised on the front: printed last, one colour change
+    if FACEUP or ALU:                                # raised on the front: printed last, one colour change (alu: artwork only)
         c("solid.extrude", sketch="Tekst_" + n + "_schets", distance=RAISE, direction="positive", operation="new",
           body_name="Tekst_" + n, name="Tekst_" + n + "_opdruk")
         continue
@@ -193,6 +263,13 @@ for n, a, b in PIECES:
       targets=["Paneel_" + n], name="Tekst_" + n + "_uitsparing")
     c("solid.extrude", sketch="Tekst_" + n + "_schets", distance=INLAY, direction="negative", operation="new",
       body_name="Tekst_" + n, name="Tekst_" + n + "_inleg")
+if ALU and ACCENT:
+    c("sketch.create", plane="XY", offset="T", name="Accent_A_schets")
+    for pts in ACCENT:
+        c("sketch.line", points=[W(*q) for q in pts], closed=True)
+    c("sketch.finish")
+    c("solid.extrude", sketch="Accent_A_schets", distance=RAISE, direction="positive", operation="new", body_name="Accent_A", name="Accent_A_opdruk")
+    c("appearance.assign", bodies=["Accent_A"], color="#e8a33a")
 for n, _, _ in PIECES:
     c("appearance.assign", bodies=["Paneel_" + n], color="#1a1a1a")
     c("appearance.assign", bodies=["Tekst_" + n], color="#f4f4f4")
@@ -203,9 +280,15 @@ OUT = os.path.join(D, "out" + SUF)
 os.makedirs(OUT, exist_ok=True)
 e = []
 allb = [p + n for n, _, _ in PIECES for p in ("Paneel_", "Tekst_")]
-if not FACEUP: e.append({"command": "solid.move", "params": {"bodies": allb, "origin": [0, 0, 0], "axis": [1, 0, 0], "angle": "180 deg",
+if not FACEUP and not ALU: e.append({"command": "solid.move", "params": {"bodies": allb, "origin": [0, 0, 0], "axis": [1, 0, 0], "angle": "180 deg",
                                               "translate": [0, 0, T], "name": "Printstand"}})
-for n, a, b in PIECES:
+if ALU:                                              # JLCCNC: STEP of the sheet; legends separately (STEP + STL) for the print artwork
+    e.append({"command": "file.export_step", "params": {"path": os.path.join(OUT, "alupaneel_1.5mm.step"), "bodies": ["Paneel_A"]}})
+    e.append({"command": "file.export_step", "params": {"path": os.path.join(OUT, "alupaneel_opdruk.step"), "bodies": ["Tekst_A"]}})
+    e.append({"command": "file.save_mesh", "params": {"path": os.path.join(OUT, "alupaneel.stl"), "format": "stl", "bodies": ["Paneel_A"], "quality": "fine"}})
+    e.append({"command": "file.save_mesh", "params": {"path": os.path.join(OUT, "alupaneel_opdruk.stl"), "format": "stl", "bodies": ["Tekst_A"], "quality": "fine"}})
+    e.append({"command": "file.save_mesh", "params": {"path": os.path.join(OUT, "alupaneel_accent.stl"), "format": "stl", "bodies": ["Accent_A"], "quality": "fine"}})
+for n, a, b in ([] if ALU else PIECES):
     e.append({"command": "file.save_mesh", "params": {"path": os.path.join(OUT, "paneel3d_%s.3mf" % n), "format": "3mf",
                                                       "bodies": ["Paneel_" + n, "Tekst_" + n], "quality": "fine"}})
     for p in ("Paneel_", "Tekst_"):

@@ -5,6 +5,7 @@
 #   cheeks:      outer face UP (its top layer carries the tentacle sheen motif, 0.2 mm = 1 layer), no supports
 # Fully resolved presets (the CLI does not follow "inherits"), same approach as print/paneel3d/bambu/make_bambu_pla.py.
 import glob, json, os
+import sys as _s; _s.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../print/profiles")); from polyterra import polyterra
 D = os.path.dirname(os.path.abspath(__file__)); P = os.path.abspath(os.path.join(D, ".."))
 SYS = "/Applications/BambuStudio.app/Contents/Resources/profiles/BBL"
 INDEX = {}
@@ -39,14 +40,25 @@ base = {"wall_loops": "4", "top_shell_layers": "5", "bottom_shell_layers": "4",
 proc_body = full("process", PROC, dict(base, enable_support="0", thick_bridges="1",
                                        brim_type="outer_only", brim_width="5", brim_object_gap="0.1",
                                        layer_height="0.16", outer_wall_speed=["60", "60", "60"],
-                                       outer_wall_acceleration=["2000", "2000", "2000"], wall_sequence="inner-outer-inner wall"),
+                                       outer_wall_acceleration=["2000", "2000", "2000"], wall_sequence="inner-outer-inner wall",
+                                       # (2026-12-30) left half printed: fine strings across the CV openings between the ribs
+                                       # (travel over the open bays). Travel along the walls instead of across the gaps.
+                                       reduce_crossing_wall="1"),
                  "Octopus kast v2 romp (PLA mat, staand op de eindwand)")
+# (2026-12-30, user: the front cover strip showed lines printed flat) front covers STANDING like the body halves (seam end with
+# its 0.8 chamfers up, cheek end on the bed, front face to the bed front): all visible faces are vertical walls with the same
+# fine layer lines in the same direction as the body. Same process as the body (same look), wider brim for the slender
+# 240 mm strip (profile ~39 x 16 mm).
+proc_voorkap = dict(proc_body, brim_width="8", name="Octopus kast v2 voorkap (PLA mat, staand)")
 proc_rest = full("process", PROC, dict(base, enable_support="0"), "Octopus kast v2 rest (PLA mat)")
-fil = full("filament", FIL, {"filament_colour": ["#1B1B1D"], "compatible_printers": [PRINTER]}, "Generic PLA - PolyTerra Charcoal Black (kast)")
+fil = polyterra(full("filament", FIL, {"filament_colour": ["#1B1B1D"], "compatible_printers": [PRINTER]}, "PolyTerra PLA Charcoal Black (kast)"))
 json.dump(machine, open(os.path.join(D, "printer.json"), "w"), indent=1)
 json.dump(proc_body, open(os.path.join(D, "proces_romp.json"), "w"), indent=1)
 json.dump(proc_rest, open(os.path.join(D, "proces_rest.json"), "w"), indent=1)
+json.dump(proc_voorkap, open(os.path.join(D, "proces_voorkap.json"), "w"), indent=1)
 json.dump(fil, open(os.path.join(D, "pla_mat_zwart.json"), "w"), indent=1)
+# (2026-12-30) NOT a lower nozzle temperature for the right half: matte PLA changes sheen with temperature and the left half
+# was printed at 220 C - both halves must look the same. Against the strings only reduce_crossing_wall (above).
 import struct
 def bbox(path):
     d = open(path, "rb").read(); n = struct.unpack("<I", d[80:84])[0]; mn, mx = [1e9] * 3, [-1e9] * 3
@@ -70,9 +82,9 @@ for tag, plates in (("romp", [("Romp links (staand, eindwand op het bed)", [obj(
                               ("Achterplaat links (buitenkant onder)", [obj("achterplaat_links.stl", "Achterplaat links")]),
                               ("Achterplaat rechts (buitenkant onder)", [obj("achterplaat_rechts.stl", "Achterplaat rechts")]),
                               ("CV-plaat links (bovenkant onder)", [obj("cv_plaat_links.stl", "CV-plaat links")]),
-                              ("CV-plaat rechts (bovenkant onder)", [obj("cv_plaat_rechts.stl", "CV-plaat rechts")]),
-                              ("Voorkap links (voorkant onder)", [obj("voorkap_links.stl", "Voorkap links")]),
-                              ("Voorkap rechts (voorkant onder)", [obj("voorkap_rechts.stl", "Voorkap rechts")])])):
+                              ("CV-plaat rechts (bovenkant onder)", [obj("cv_plaat_rechts.stl", "CV-plaat rechts")])]),
+                    ("voorkap", [("Voorkap links (staand, naadkant boven)", [obj("voorkap_links.stl", "Voorkap links")]),
+                                 ("Voorkap rechts (staand, naadkant boven)", [obj("voorkap_rechts.stl", "Voorkap rechts")])])):
     json.dump({"plates": [{"plate_name": n, "need_arrange": o[0]["count"] > 1, "objects": o} for n, o in plates]},
               open(os.path.join(D, "assemble_%s.json" % tag), "w"), indent=1)
 print("ok")

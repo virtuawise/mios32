@@ -955,6 +955,16 @@ if PRINT:
         csegs = [[round(Y_FRONT, 3), round(ztf[1] / 2, 3)], mid(ztf, T(LIPL, ZT)), mid(T(LIPL, ZT), T(LIPL, ZL))]   # front face, top, lip end
         for half in ("Front cover L", "Front cover R"):
             s("solid.chamfer", edges=[[XS, y, z] for y, z in csegs], distance=V, body=half, name="Seam shadow groove " + half)
+        # (2026-12-30, user: do the front cover halves close nicely?) each half is screwed to the rail through 3.4 bores (up to
+        # ~0.4 mm play between the halves): one LOCATING PIN like the body seam (tested: 4.0 printed pin, 0.5 chamfer, socket
+        # +0.2 x 4.6 deep), in the cover's thick core (11 mm inscribed circle at Y -13, Z 22.5; both halves print standing with
+        # the seam end up: pin on top of L, socket in the top of R).
+        CPY, CPZ, CPD = -13.0, 22.5, 4.0
+        s("solid.cylinder", base=[round(XS - 0.5, 3), CPY, CPZ], axis=[1, 0, 0], diameter=CPD, height=4.5, operation="join",
+          targets=["Front cover L"], name="Cover seam pin")
+        s("solid.chamfer", edges=[[round(XS + 4.0, 3), round(CPY + CPD / 2, 3), CPZ]], distance=0.5, body="Front cover L", name="Cover seam pin chamfer")
+        s("solid.cylinder", base=[XS, CPY, CPZ], axis=[1, 0, 0], diameter=round(CPD + 0.2, 3), height=4.6, operation="cut",
+          targets=["Front cover R"], name="Cover seam pin socket")
         # (2026-12-28, user after assembling: a screw head sometimes went through the hole, and the halves should already sit
         # exactly on each other before tightening)
         # 1) HEAD SEAT: the halves print standing (Body L: -X down), so the seat of every seam screw head (X = XS - 8) was the

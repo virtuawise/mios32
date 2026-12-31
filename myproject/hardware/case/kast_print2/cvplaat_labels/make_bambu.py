@@ -3,6 +3,7 @@
 # per plate; without AMS Bambu Studio pauses for a manual change at 2.0 mm). P2S 0.4 nozzle, 0.20 mm layers, no supports
 # (the right half's 3 x 1 mm lap lip hangs over 3 mm only).   sh run_bambu.sh
 import glob, json, os, struct
+import sys as _s; _s.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../print/profiles")); from polyterra import polyterra, panchroma_matte
 D = os.path.dirname(os.path.abspath(__file__))
 SYS = "/Applications/BambuStudio.app/Contents/Resources/profiles/BBL"
 INDEX = {}
@@ -29,8 +30,9 @@ process = full("process", PROC, {"wall_loops": "3", "top_shell_layers": "5", "bo
     "compatible_printers": [PRINTER]}, "Octopus CV-plaat v2 PLA (bovenkant boven)")
 json.dump(machine, open(os.path.join(D, "printer.json"), "w"), indent=1)
 json.dump(process, open(os.path.join(D, "proces.json"), "w"), indent=1)
-for n, fil, col in (("zwart", "Generic PLA @BBL P2S", "#1B1B1D"), ("wit", "Generic PLA @BBL P2S", "#F2F2F2")):
-    json.dump(full("filament", fil, {"filament_colour": [col], "compatible_printers": [PRINTER]}, "PLA %s (cv-plaat)" % n),
+for n, fil, col in (("zwart", "Generic PLA @BBL P2S", "#1B1B1D"), ("wit", "Generic PLA @BBL P2S", "#E9E6DF")):
+    # (2026-12-30) white legends = Polymaker Panchroma PLA Matte Muted White (user)
+    json.dump((polyterra if n == "zwart" else panchroma_matte)(full("filament", fil, {"filament_colour": [col], "compatible_printers": [PRINTER]}, ("PolyTerra PLA Charcoal Black (cv-plaat)" if n == "zwart" else "PLA %s (cv-plaat)" % n))),
               open(os.path.join(D, "pla_%s.json" % n), "w"), indent=1)
 def bbox(path):
     d = open(path, "rb").read(); n = struct.unpack("<I", d[80:84])[0]; mn, mx = [1e9] * 3, [-1e9] * 3
