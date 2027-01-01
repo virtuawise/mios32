@@ -237,3 +237,5 @@ het insertgat is 4,5 diep in de wand van 6, dus onder een groef van 0,6 blijft 0
   naar `_pcbway_svg/`.
 - (2026-12-31) `inserts_kast_v2.png` nu met de schroef per groep: core/CV-print/jackboard M3 x 8, achterplaat M3 x 6, naad M3 x 16 + ring, IO-bussen M3 35 mm M-F (3x 31,4 op de CV-print, geen standaardmaat), wangen M4 x 10 van binnenuit, voorkap M3 x 16 van onder.
 - (2026-12-31) Tekening kastschroeven: `kast_schroeven_v2.png` (`gen_schroeven_tekening.py`), 35 stuks: wangen 10x M4 x 10, voorkap 8x M3 x 18 (16 kan), naad 4x M3 x 16 + ring, achterplaat 13x M3 x 6.
+- (2027-01-01) JLC heeft het alu-frontpaneel goedgekeurd met Silkscreen Dichromatic (wit + geel). Tegelijk besteld: tijdelijke linker print `left_ledbord` (io-board).
+- (2027-01-01) OLED-testpaneel (`print/paneel3d/gen_paneel3d.py oledtest` -> `out_oledtest/oled_testpaneel.stl`, Bambu `bambu/oled_testpaneel.3mf`): 92 x 81 x 1,5, kolom 1 (venster 80 x 24, OLED_DY 1,5, 4 encodergaten, toetsrij 1), zelfde maten als het alu-paneel; PolyTerra zwart, 0,16, 14 min 47 s, 8,0 g, geen waarschuwingen. Doel: testen of de onderste pixelrij zichtbaar blijft onder de kasthoek.

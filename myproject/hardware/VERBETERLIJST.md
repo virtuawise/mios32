@@ -47,3 +47,5 @@ Punten die in deze bouw (4-OLED SEQ V4+) opvielen en bij een volgende revisie an
 - **Achterrand paneel ligt maar ~2 mm op de richel** (achterblok, lokaal y 146,4-148,4) met 0,2 mm speling onder de lip: een
   bredere richel (4-5 mm) en de sleuf precies op paneeldikte (of een vilt-/schuimstrookje) maakt het vaster en rammelvrij.
 - (2026-12-31) Kolomprint J5/J6 en LED-bordjes J1-J3 (3-polig, nu 2,54-headers + Dupont, onwerkbaar bij het monteren): volgende batch JST XH 2,5 (B3B-XH-A) footprint met polarisatie in de zeefdruk; bestaande gaten 1,0 passen XH al.
+- (2027-01-01) Linker print: `left_ledbord/` (+ `fab/left_ledbord.zip`) is ALLEEN voor deze bouw (eerste batch + J6.2 = LED_IN naar
+  het LED-bordje). Volgende versie verder met de gewone `left/`: SK6812's op de print zelf, aan de achterkant (reverse mount).

@@ -1,0 +1,689 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "T",
+    "expression": "1.5 mm"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Omtrek_T"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      102.7129,
+      -4.0
+     ],
+     [
+      194.7129,
+      -4.0
+     ],
+     [
+      194.7129,
+      -85.2839
+     ],
+     [
+      102.7129,
+      -85.2839
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Omtrek_T",
+    "distance": "T",
+    "operation": "new",
+    "body_name": "Paneel_T",
+    "name": "Plaat_T"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Uitsparingen"
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     110.1379,
+     -81.2839
+    ],
+    "p1": [
+     187.2879,
+     -61.2839
+    ],
+    "radius": 1.0
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     110.1379,
+     -105.25
+    ],
+    "p1": [
+     187.2879,
+     -85.25
+    ],
+    "radius": 1.0
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     110.1379,
+     -129.2161
+    ],
+    "p1": [
+     187.2879,
+     -109.2161
+    ],
+    "radius": 1.0
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     108.7129,
+     -38.4529
+    ],
+    "p1": [
+     188.7129,
+     -14.4529
+    ],
+    "radius": 1.0
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     201.1379,
+     -81.2839
+    ],
+    "p1": [
+     278.2879,
+     -61.2839
+    ],
+    "radius": 1.0
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     201.1379,
+     -105.25
+    ],
+    "p1": [
+     278.2879,
+     -85.25
+    ],
+    "radius": 1.0
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     201.1379,
+     -129.2161
+    ],
+    "p1": [
+     278.2879,
+     -109.2161
+    ],
+    "radius": 1.0
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     199.7129,
+     -38.4529
+    ],
+    "p1": [
+     279.7129,
+     -14.4529
+    ],
+    "radius": 1.0
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     292.1379,
+     -81.2839
+    ],
+    "p1": [
+     369.2879,
+     -61.2839
+    ],
+    "radius": 1.0
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     292.1379,
+     -105.25
+    ],
+    "p1": [
+     369.2879,
+     -85.25
+    ],
+    "radius": 1.0
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     292.1379,
+     -129.2161
+    ],
+    "p1": [
+     369.2879,
+     -109.2161
+    ],
+    "radius": 1.0
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     290.7129,
+     -38.4529
+    ],
+    "p1": [
+     370.7129,
+     -14.4529
+    ],
+    "radius": 1.0
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     383.1379,
+     -81.2839
+    ],
+    "p1": [
+     460.2879,
+     -61.2839
+    ],
+    "radius": 1.0
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     383.1379,
+     -105.25
+    ],
+    "p1": [
+     460.2879,
+     -85.25
+    ],
+    "radius": 1.0
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     383.1379,
+     -129.2161
+    ],
+    "p1": [
+     460.2879,
+     -109.2161
+    ],
+    "radius": 1.0
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     381.7129,
+     -38.4529
+    ],
+    "p1": [
+     461.7129,
+     -14.4529
+    ],
+    "radius": 1.0
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     5.6702,
+     -129.2161
+    ],
+    "p1": [
+     101.8702,
+     -109.2161
+    ],
+    "radius": 1.0
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     10.0702,
+     -68.127
+    ],
+    "p1": [
+     21.2702,
+     -56.927
+    ],
+    "radius": 0.5
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     29.1202,
+     -68.127
+    ],
+    "p1": [
+     40.3202,
+     -56.927
+    ],
+    "radius": 0.5
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     48.1702,
+     -68.127
+    ],
+    "p1": [
+     59.3702,
+     -56.927
+    ],
+    "radius": 0.5
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     67.2202,
+     -68.127
+    ],
+    "p1": [
+     78.4202,
+     -56.927
+    ],
+    "radius": 0.5
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     86.2702,
+     -68.127
+    ],
+    "p1": [
+     97.4702,
+     -56.927
+    ],
+    "radius": 0.5
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     10.0702,
+     -84.719
+    ],
+    "p1": [
+     21.2702,
+     -73.519
+    ],
+    "radius": 0.5
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     29.1202,
+     -84.719
+    ],
+    "p1": [
+     40.3202,
+     -73.519
+    ],
+    "radius": 0.5
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     48.1702,
+     -84.719
+    ],
+    "p1": [
+     59.3702,
+     -73.519
+    ],
+    "radius": 0.5
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     67.2202,
+     -84.719
+    ],
+    "p1": [
+     78.4202,
+     -73.519
+    ],
+    "radius": 0.5
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     86.2702,
+     -84.719
+    ],
+    "p1": [
+     97.4702,
+     -73.519
+    ],
+    "radius": 0.5
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     10.0702,
+     -101.3109
+    ],
+    "p1": [
+     21.2702,
+     -90.1109
+    ],
+    "radius": 0.5
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     29.1202,
+     -101.3109
+    ],
+    "p1": [
+     40.3202,
+     -90.1109
+    ],
+    "radius": 0.5
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     48.1702,
+     -101.3109
+    ],
+    "p1": [
+     59.3702,
+     -90.1109
+    ],
+    "radius": 0.5
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     120.1379,
+     -54.3847
+    ],
+    "radius": 3.9
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     139.1879,
+     -54.3847
+    ],
+    "radius": 3.9
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     158.2379,
+     -54.3847
+    ],
+    "radius": 3.9
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     177.2879,
+     -54.3847
+    ],
+    "radius": 3.9
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     211.1379,
+     -54.3847
+    ],
+    "radius": 3.9
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     230.1879,
+     -54.3847
+    ],
+    "radius": 3.9
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     249.2379,
+     -54.3847
+    ],
+    "radius": 3.9
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     268.2879,
+     -54.3847
+    ],
+    "radius": 3.9
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     302.1379,
+     -54.3847
+    ],
+    "radius": 3.9
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     321.1879,
+     -54.3847
+    ],
+    "radius": 3.9
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     340.2379,
+     -54.3847
+    ],
+    "radius": 3.9
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     359.2879,
+     -54.3847
+    ],
+    "radius": 3.9
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     393.1379,
+     -54.3847
+    ],
+    "radius": 3.9
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     412.1879,
+     -54.3847
+    ],
+    "radius": 3.9
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     431.2379,
+     -54.3847
+    ],
+    "radius": 3.9
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     450.2879,
+     -54.3847
+    ],
+    "radius": 3.9
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     54.6919,
+     -23.3516
+    ],
+    "radius": 3.9
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     84.496,
+     -23.0444
+    ],
+    "radius": 1.7
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Uitsparingen",
+    "through_all": true,
+    "direction": "symmetric",
+    "operation": "cut",
+    "targets": [
+     "Paneel_T"
+    ],
+    "name": "Uitsparingen_snijden"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Paneel_T"
+    ],
+    "color": "#1a1a1a"
+   }
+  }
+ ]
+}

@@ -17,8 +17,11 @@ ALU = len(sys.argv) > 1 and sys.argv[1] == "alu"
 # (2026-12-27) PLA with bosses: printed FACE DOWN (bosses up), legends INLAID 0.4 mm = the first 2 layers white, flush with the
 # front; same font / sizes / logo place as the PLA variant; no sheen motif (that needs the face up)
 INLEG = len(sys.argv) > 1 and sys.argv[1] == "pla_inleg"
+# (2027-01-01) OLED test piece: 1.5 mm, one column (OLED window + 4 encoder holes + key row 1), same geometry as the alu
+# panel, to check on the real stack whether the bottom pixel row stays visible at the case angle. python3 gen_paneel3d.py oledtest
+OLEDTEST = len(sys.argv) > 1 and sys.argv[1] == "oledtest"
 FACEUP = PLA and not INLEG
-SUF = "_alu" if ALU else ("_pla_inleg" if INLEG else ("_pla" if PLA else ""))
+SUF = "_oledtest" if OLEDTEST else "_alu" if ALU else ("_pla_inleg" if INLEG else ("_pla" if PLA else ""))
 D = os.path.dirname(os.path.abspath(__file__))
 MM = 62 / 19.05
 PW, PH, EXT = 1545 / MM, 470 / MM, 2.0
@@ -69,13 +72,14 @@ Y0, Y1 = -EXT, PH + EXT
 OLED_W, OLED_H = 80.0, 24.0   # 2026-12-19: 80 x 21 -> 80 x 24
 OLED_DY = 1.5                 # 2026-12-20: all the extra height below the pixels (was centred, 0.0)
 SEAMS = [103.6, 285.2]      # between left block | OLED 1+2 | OLED 3+4 (no boss, cut-out or legend on the seam)
-PIECES = [("A", X0, X1)] if ALU else [("L", X0, SEAMS[0]), ("M", SEAMS[0], SEAMS[1]), ("R", SEAMS[1], X1)]
+TX0, TX1, TY0, TY1 = OLED_C[0][0] - 46.0, OLED_C[0][0] + 46.0, 4.0, ROWS[0] + 18.0 / 2 + 1.0 + 4.0
+PIECES = [("T", TX0, TX1)] if OLEDTEST else [("A", X0, X1)] if ALU else [("L", X0, SEAMS[0]), ("M", SEAMS[0], SEAMS[1]), ("R", SEAMS[1], X1)]
 a1, a2 = SEAMS
 OUTLINE = {"L": [(X0, Y0), (a1, Y0), (a1, Y1), (X0, Y1)],
            "M": [(a1, Y0), (a2, Y0), (a2, Y1), (a1, Y1)],
-           "R": [(a2, Y0), (X1, Y0), (X1, Y1), (a2, Y1)], "A": [(X0, Y0), (X1, Y0), (X1, Y1), (X0, Y1)]}
+           "R": [(a2, Y0), (X1, Y0), (X1, Y1), (a2, Y1)], "A": [(X0, Y0), (X1, Y0), (X1, Y1), (X0, Y1)], "T": [(TX0, TY0), (TX1, TY0), (TX1, TY1), (TX0, TY1)]}
 def piece_of(x):
-    return next(n for n, a, b in PIECES if a < x < b)
+    return next((n for n, a, b in PIECES if a < x < b), "T")   # oledtest: legends outside the piece are not used
 BOSSES = [p for p in STACK + MARGIN if all(abs(p[0] - s) > BOSS_D / 2 + 0.3 for s in SEAMS)]
 DROPPED = [p for p in STACK + MARGIN if p not in BOSSES]
 
@@ -91,7 +95,9 @@ for n, a, b in PIECES:
     c("sketch.line", points=[W(*q) for q in OUTLINE[n]], closed=True)
     c("sketch.finish")
     c("solid.extrude", sketch="Omtrek_" + n, distance="T", operation="new", body_name="Paneel_" + n, name="Plaat_" + n)
-if ALU:
+if OLEDTEST:
+    pass
+elif ALU:
     c("solid.fillet", edges=[[X0, -Y0, T / 2], [X0, -Y1, T / 2], [X1, -Y0, T / 2], [X1, -Y1, T / 2]], radius=round(CORNER, 3), name="Hoeken")
 else:
     c("solid.fillet", edges=[[X0, -Y0, T / 2], [X0, -Y1, T / 2]], radius=round(CORNER, 3), name="Hoeken_L")
@@ -129,7 +135,7 @@ c("solid.extrude", sketch="Uitsparingen", through_all=True, direction="symmetric
 # ---- bosses on the back + pilot holes ----
 # (2026-12-30) none on any PLA variant (also not the inlay one): in case v2 the panel sits loose in the slot of the front
 # cover lip and the rear lip, nothing is screwed to it - flat back
-for n, a, b in ([] if (PLA or ALU) else PIECES):
+for n, a, b in ([] if (PLA or ALU or OLEDTEST) else PIECES):
     pts = [p for p in BOSSES if piece_of(p[0]) == n]
     c("sketch.create", plane="XY", name="Busjes_" + n)
     for x, y in pts:
@@ -165,8 +171,8 @@ if FACEUP and os.path.exists(MOT_F):
       targets=["Paneel_L", "Paneel_M", "Paneel_R"], name="Octopus_glans")
 
 # ---- legends: white inlay bodies, flush with the front ----
-LEG = {"L": [], "M": [], "R": [], "A": []}          # (text, cx, cy_centre, h)
-POLY = {"L": [], "M": [], "R": [], "A": []}
+LEG = {"L": [], "M": [], "R": [], "A": [], "T": []}          # (text, cx, cy_centre, h)
+POLY = {"L": [], "M": [], "R": [], "A": [], "T": []}
 for r, row in enumerate(SMALL):
     for k, lbl in enumerate(row):
         LEG["L"].append((lbl, LXc[k], SROW[r] + 8.3, 2.4))
@@ -248,7 +254,7 @@ if ALU:
 if ALU:                                              # one sheet: all legends on it
     for k in "LMR":
         LEG["A"] += LEG[k]; POLY["A"] += POLY[k]
-for n, a, b in PIECES:
+for n, a, b in ([] if OLEDTEST else PIECES):
     c("sketch.create", plane="XY", offset="T", name="Tekst_" + n + "_schets")
     for txt, x, y, h in LEG[n]:
         c("sketch.text", text=txt, at=W(x, y + h * TXT_SCALE / 2), align="center", height=round(h * TXT_SCALE, 3), font=FONT, letter_spacing=TXT_LS)
@@ -272,7 +278,8 @@ if ALU and ACCENT:
     c("appearance.assign", bodies=["Accent_A"], color="#e8a33a")
 for n, _, _ in PIECES:
     c("appearance.assign", bodies=["Paneel_" + n], color="#1a1a1a")
-    c("appearance.assign", bodies=["Tekst_" + n], color="#f4f4f4")
+    if not OLEDTEST:
+        c("appearance.assign", bodies=["Tekst_" + n], color="#f4f4f4")
 json.dump({"commands": cmds}, open(os.path.join(D, "paneel3d%s_build.json" % SUF), "w"), indent=1)
 
 # ---- export: turn face down (front on the bed, bosses up), one 3MF per piece (2 parts: panel + legends) ----
@@ -280,15 +287,17 @@ OUT = os.path.join(D, "out" + SUF)
 os.makedirs(OUT, exist_ok=True)
 e = []
 allb = [p + n for n, _, _ in PIECES for p in ("Paneel_", "Tekst_")]
-if not FACEUP and not ALU: e.append({"command": "solid.move", "params": {"bodies": allb, "origin": [0, 0, 0], "axis": [1, 0, 0], "angle": "180 deg",
+if not FACEUP and not ALU and not OLEDTEST: e.append({"command": "solid.move", "params": {"bodies": allb, "origin": [0, 0, 0], "axis": [1, 0, 0], "angle": "180 deg",
                                               "translate": [0, 0, T], "name": "Printstand"}})
+if OLEDTEST:
+    e.append({"command": "file.save_mesh", "params": {"path": os.path.join(OUT, "oled_testpaneel.stl"), "format": "stl", "bodies": ["Paneel_T"], "quality": "fine"}})
 if ALU:                                              # JLCCNC: STEP of the sheet; legends separately (STEP + STL) for the print artwork
     e.append({"command": "file.export_step", "params": {"path": os.path.join(OUT, "alupaneel_1.5mm.step"), "bodies": ["Paneel_A"]}})
     e.append({"command": "file.export_step", "params": {"path": os.path.join(OUT, "alupaneel_opdruk.step"), "bodies": ["Tekst_A"]}})
     e.append({"command": "file.save_mesh", "params": {"path": os.path.join(OUT, "alupaneel.stl"), "format": "stl", "bodies": ["Paneel_A"], "quality": "fine"}})
     e.append({"command": "file.save_mesh", "params": {"path": os.path.join(OUT, "alupaneel_opdruk.stl"), "format": "stl", "bodies": ["Tekst_A"], "quality": "fine"}})
     e.append({"command": "file.save_mesh", "params": {"path": os.path.join(OUT, "alupaneel_accent.stl"), "format": "stl", "bodies": ["Accent_A"], "quality": "fine"}})
-for n, a, b in ([] if ALU else PIECES):
+for n, a, b in ([] if (ALU or OLEDTEST) else PIECES):
     e.append({"command": "file.save_mesh", "params": {"path": os.path.join(OUT, "paneel3d_%s.3mf" % n), "format": "3mf",
                                                       "bodies": ["Paneel_" + n, "Tekst_" + n], "quality": "fine"}})
     for p in ("Paneel_", "Tekst_"):
